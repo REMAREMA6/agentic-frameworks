@@ -1,0 +1,52 @@
+{
+  "record_type": "chore",
+  "chore_id": "chore-002",
+  "goal": "Record the chore-track deadlock as the second verified case in this workspace case bank: chore_cycle refused to settle a submitted chore that never reached chore_working, and the zod array envelope made judged-pass unsatisfiable, so no chore cycle could ever close.",
+  "scope": "Write exactly one case file into /home/lordwhitefire/agentic-frameworks/case-bank/ recording that deadlock as the second verified case. The CBR agent may also be dispatched twice more to demonstrate its two refusal paths (an unverified fix, and a near-duplicate), which write nothing. No other file is written, edited, or deleted; no change to any existing case, to the video framework, or to CBR mental-model.",
+  "scope_spec": {
+    "item": [
+      {
+        "args_includes": {
+          "item": "case-bank"
+        },
+        "tool": "write"
+      },
+      {
+        "args_includes": {
+          "item": "case-bank"
+        },
+        "tool": "edit"
+      }
+    ]
+  },
+  "state": {
+    "declared_at": "2026-09-26T11:38:08.994Z",
+    "submitted_at": "2026-09-26T12:20:51.006Z",
+    "acted": [],
+    "judged": {
+      "outcome": "user-ruled-discard",
+      "verdicts": [
+        {
+          "judge": "chore-content",
+          "verdict": "FAIL",
+          "evidence": "chore-002.json state.acted is an empty array: the declared work was performed by a separate CBR process, so this gate never observed an act on the chore track.",
+          "basis": "Voided by owner ruling. An empty work log cannot be judged against the declaration, so the chore is abandoned rather than passed."
+        },
+        {
+          "judge": "chore-traceability",
+          "verdict": "FAIL",
+          "evidence": "chore-002.json state.submitted_at is set and state.judged was null before this call: no work entry traces to any act on this track.",
+          "basis": "Voided by owner ruling. Nothing on this track traces to the declaration."
+        },
+        {
+          "judge": "chore-domain-relevance",
+          "verdict": "FAIL",
+          "evidence": "chore-002.json goal reads: Record the chore-track deadlock as the second verified case in this workspace case bank.",
+          "basis": "Voided by owner ruling. The declared recording chore is discarded, not accepted."
+        }
+      ],
+      "user_decision": "Owner ruling 2026-09-26: throw away chore-002. Close it, mark it void, not passed."
+    },
+    "closed_at": "2026-09-26T12:28:17.086Z"
+  }
+}

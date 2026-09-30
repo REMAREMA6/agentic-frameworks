@@ -1,0 +1,1667 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+================================================================
+File Summary
+================================================================
+
+Purpose:
+--------
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+
+File Format:
+------------
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  a. A separator line (================)
+  b. The file path (File: path/to/file)
+  c. Another separator line
+  d. The full contents of the file
+  e. A blank line
+
+Usage Guidelines:
+-----------------
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+
+Notes:
+------
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+
+
+================================================================
+Directory Structure
+================================================================
+[.opencode/skills/brain-precedence]/
+  SKILL.md
+
+[.opencode/skills/chunk-delegation]/
+  SKILL.md
+
+[.opencode/skills/decision-consultation]/
+  SKILL.md
+
+[.opencode/skills/declaration-check]/
+  SKILL.md
+
+[.opencode/skills/edit-artifacts]/
+  SKILL.md
+
+[.opencode/skills/editing-vocabulary]/
+  SKILL.md
+
+[.opencode/skills/edit-validation]/
+  SKILL.md
+
+[.opencode/skills/entry-file]/
+  SKILL.md
+
+[.opencode/skills/error-escalation]/
+  SKILL.md
+
+[.opencode/skills/framework-principles]/
+  SKILL.md
+
+[.opencode/skills/mental-model-refinement]/
+  SKILL.md
+
+[.opencode/skills/pdf-ocr]/
+  SKILL.md
+
+[.opencode/skills/route-file]/
+  SKILL.md
+
+[.opencode/skills/scope-check]/
+  SKILL.md
+
+[.opencode/skills/standard-work-flow]/
+  SKILL.md
+
+[.opencode/skills/video-editing]/
+  SKILL.md
+
+[.opencode/skills/video-work-flow]/
+  SKILL.md
+
+[.opencode/skills/web-fetching]/
+  SKILL.md
+
+================================================================
+Files
+================================================================
+
+================
+File: .opencode/skills/brain-precedence/SKILL.md
+================
+---
+name: brain-precedence
+description: "Which brain wins when two disagree — an agent carries its own workspace's model into every workspace, both are consulted, and the workspace being worked in wins on a clash. Use on entering a workspace, when a consultation returns something unexpected, or when deciding which material governs."
+---
+
+# Brain precedence — which brain wins
+
+There is more than one brain in play, and they do not have equal weight. This is the rule for
+choosing.
+
+## The one rule
+
+> **Both models are consulted. The workspace you are working in wins on a clash.**
+
+An agent **carries its own workspace's model with it** into every workspace it enters. That
+carried model is how the agent thinks — its judgment, its patterns. **It is not set aside because
+the agent walked into someone else's workspace.** An expert does not arrive in a new room with an
+empty head; they arrive with their expertise intact.
+
+So when a workspace declares a model of its own, there are **two**, and neither is a fallback for
+the other:
+
+| | Governs | Rank |
+|---|---|---|
+| **the model the agent carries** | how **the agent** thinks and decides | outranked on a clash |
+| **the model of the workspace being worked in** | how things work in **that workspace** | **wins on a clash** |
+
+On any point where they disagree, the working workspace's model **supersedes** the carried one.
+Not gap-filling — the carried model is consulted in full, and simply loses where the two conflict.
+
+**Without the carried model the agent is an empty file with tools.** There is no thinking pattern
+behind the calls, which is why it is consulted even when the working workspace has a model of its
+own.
+
+## The universal three-part format
+
+Every brain is the same three parts, wherever it lives:
+
+1. **mental model** — judgment: how an expert decides
+2. **ontology** — structure: named concepts and their relations
+3. **knowledge base** — the material the mental model was built from
+
+A brain folder may hold one, two, or all three. A scout reports whichever it found.
+
+## Where each layer sits
+
+| Brain | Location |
+|---|---|
+| **the model the agent carries** | the `intent/` directory of the **agent's own** workspace — the three parts under it are `mental-model/`, `ontology/`, `knowledge-base/` |
+| **the working workspace's model** | declared per workspace in `.opencode/domain-brain.json`; paths are **relative to that workspace** |
+
+Neither row names *which* model. The agent's own is wherever the agent came from; the other is
+whatever the workspace it is standing in declares. A skill that hardcoded either one would only
+work in one place.
+
+## Declaring a workspace's brain
+
+1. On entering a workspace, **spawn the Decision agent with a scout dispatch naming it** — see
+   `decision-consultation`. You do not search for the brain yourself.
+2. If brain material comes back, **write the returned declaration data verbatim** to
+   `.opencode/domain-brain.json` at the workspace root.
+3. If it reports no brain, **write nothing.** No declaration — and the agent still carries its own
+   model, which is then the only one consulted. It is not a fallback: it was never one.
+
+The declaration names the workspace's brain paths. It is the block's own configuration, not brain
+content, which is why it is the one declared path you can always read and write.
+
+## The hard block
+
+**Direct reads and writes into declared brain paths are refused at the tool boundary** — in the
+framework workspace and in any consumer workspace alike. The Decision agent is the only reader.
+This is the rule that an agent owns its mental model and may not read it: ownership is not
+access.
+
+## Never
+
+- **Never hardcode a workspace's brain.** It is declared, not assumed, so the same framework
+  works in any consumer workspace.
+- **Never drop the carried model because the workspace has one of its own.** Both are consulted;
+  the workspace wins the clash, it does not silence the other.
+- **Never let the carried model override the model of the workspace being worked in.**
+- **Never read a declared brain path directly**, not even to check a citation.
+- **Never write a declaration the scout did not return.** Verbatim, or nothing.
+
+================
+File: .opencode/skills/chunk-delegation/SKILL.md
+================
+---
+name: chunk-delegation
+description: "Split large work into chunks and dispatch each in a fresh session, with the 50% context checkpoint at the halfway mark. Use for long edits or any work too big for one context, or when a session is approaching its context limit."
+---
+
+# Chunk delegation — long work, fresh sessions, checkpoint at 50%
+
+Long work does not fit in one context. This is how it is split so each piece runs clean.
+
+**This is a skill, not a scheduler.** Nothing counts your tokens for you unless you ask it to.
+You decide when to start a chunk and when to stop.
+
+## The three rules
+
+1. **The coordinator stays thin** — it holds the index, not the content.
+2. **Fresh session per chunk** — a chunk that inherits the previous chunk's context is not
+   isolated, and isolation is the whole point.
+3. **Just-in-time context** — each chunk gets the minimum it needs to do its work, handed to it
+   at dispatch, not pre-loaded.
+
+## Token budget
+
+| | Tokens |
+|---|---|
+| **Per chunk** | ~15–20k |
+| **Session overhead** | ~8.15k |
+| **Checkpoint** | at **50%** of the context limit |
+
+Plan chunks against the *usable* budget, not the window size.
+
+## The steps
+
+**Step 0 — build the index.** Grep only. Do not read file contents to build the index; the index
+is filenames and locations, and reading them is the first chunk's job.
+
+**Step 1 — dispatch sequentially, one chunk at a time.** Re-locate each chunk's material when
+the chunk starts. **Do not trust a remembered location** — re-find it, because a previous chunk
+may have moved or rewritten it.
+
+**Step 2 — progress lives in files, not in context.** Where each chunk got to is written down.
+The coordinator reads that, not the chunks.
+
+**Step 2.5 — the 50% checkpoint. Mandatory.** At the halfway mark, stop and fill in
+`/home/lordwhitefire/agentic-frameworks/video-editing-methodology-framework/openspec/working-procedures/templates/checkpoint-50.md`:
+what is done so far, the real numbers against the plan, a re-estimate, and a decision —
+**CONTINUE / SPLIT / STOP-AND-ASK.** Write the result to
+`<workspace>/.opencode/checkpoint-state.md` and **stop for the owner.** Resume with the next
+chunk only on the owner's word.
+
+**Step 3 — dispatch order matters.** Sequential, one at a time. Parallel chunks that write to
+the same material will corrupt each other.
+
+## The five hardening rules
+
+These close the leaks that let a "safe" plan drift past the ceiling. Keep them in every
+application of this procedure.
+
+1. **Index with a search primitive, never a full-file open.** "Read only the headings" is a
+   permission slip — the agent can still open the file. **Name the tool** — a line-numbered
+   search (`grep -n` or equivalent) — and forbid `view`/`cat`/`read`/full-file opens in the
+   index step. Make the step **structurally incapable** of pulling bodies in.
+2. **Never trust a stale line number — re-locate by heading text.** The index is built before
+   any edits; every later chunk shifts lines. A recorded `file:line` is **where to look near**,
+   never a coordinate to edit at.
+3. **A prose budget is a request, not a cap.** If the harness supports a real per-session limit
+   (max tokens / max turns / max tool-calls) on dispatch, **set it** — don't rely on wording. If
+   it doesn't, cap behaviour instead (rule 4).
+4. **Strict veto: uncertainty = leave it, don't widen the read.** With no hard cap, a chunk may
+   read **only** the sections it was pointed to — no others, under any circumstance. If the
+   match isn't clear from those alone, the item is **left unprocessed** and reported as
+   unresolved. Opening additional sections is itself a violation, even if it might find a
+   better answer: a slightly wrong "unresolved" is acceptable; a session that goes looking for
+   more context is not.
+5. **Estimate before you dispatch — never dispatch to find out.** Size the chunk first.
+
+## Also
+
+- A chunk that fails goes back to the owner; do not retry it blind.
+- The checkpoint is not advisory — skipping it means the second half runs on an estimate that was
+  never checked.
+- Write progress as you go, not at the end. A session that dies mid-chunk must not lose the chunk.
+
+## What the coordinator never does
+
+The coordinator does not do the work, does not hold the content, and does not decide craft. It
+indexes, dispatches, and tracks. Anything that requires the content belongs in a chunk.
+
+## Never
+
+- **Never dispatch two chunks that write the same material.**
+- **Never skip Step 2.5.**
+- **Never start the next chunk before the owner has answered the checkpoint.**
+- **Never load a chunk's content into the coordinator.**
+
+================
+File: .opencode/skills/decision-consultation/SKILL.md
+================
+---
+name: decision-consultation
+description: "Consult the Decision agent correctly — the scout dispatch, the craft dispatch, what to send, what comes back, and the never-list. Use before declaring a decision, at Plan, or whenever a craft question needs answering from the brain."
+---
+
+# Decision consultation — hand over the package, get a decision
+
+The Decision agent (`decision-subagent`) is **one generic consultant**, the same file for every
+agent and every project. **It has no framework and no mental model of its own** — its authority
+is borrowed, never owned. It is the only reader of the brain; you are the executor.
+
+**The skill supplies the job.** Without a skill telling it to advise, it does nothing. That is
+by design: same file, every time.
+
+## The split
+
+| | You | `decision-subagent` |
+|---|---|---|
+| reads the brain | **never** | **only** |
+| reasons the edit | **never** | yes |
+| executes | yes | no — it is read-only apart from the one decision artifact it records |
+| owns the mental model | the framework does; **you may not read it** | it owns none of what it reads |
+
+## Dispatch 1 — scout, on entering a workspace
+
+Before any edit work, spawn it with a **scout dispatch naming the workspace**.
+
+- If it returns brain material (one or more of mental model / ontology / knowledge base found),
+  **write the returned declaration data verbatim** to `.opencode/domain-brain.json` at the
+  workspace root.
+- If it reports **no brain found**, write nothing and proceed. The workspace gets no declaration,
+  and its craft questions are answered from the framework brain through the decider.
+
+Do not look for the brain yourself. The scout's answer is the declaration.
+
+## Dispatch 2 — craft, before you declare and again at Plan
+
+Spawn it with the **whole package** and one question — *"what is your decision?"*
+
+**What to send — the whole package, together, not in pieces:**
+
+- the skill you are operating under
+- what the owner said
+- the videos, sounds, and analysis
+- the probe results and the discovered shots
+- the one question
+
+**What comes back — a decision artifact:** a file carrying **what was decided and why**, with the
+brain elements it cited. Those citations become your declaration's `informed_by` and the route
+file's plan.
+
+**It may ask for more** probing or analysis. Provide it and re-present the package until it
+answers. A partial package gets a partial answer, so re-presenting the whole thing is the point.
+
+## Discovery — knowledge-base material comes through the decider too
+
+When you discover shots from raw footage, the shot-methodology reasoning behind each
+discovery/labeling decision is **consulted through the Decision agent**: dispatch the discovery
+question, and it returns the relevant knowledge-base material and its citations for the split.
+You record which material informed each decision, in the shot list.
+
+The material that answers discovery sits in the knowledge base of the brain for the workspace you
+are working in — the decider brings it back to you with its citations. You do not open it.
+
+**The materials guide discovery and are never a gate.** A shot split that differs from what a
+material suggests is still accepted, unless it violates a mechanical invariant. Only
+`tools/validate` can reject a split.
+
+## Execute the returned decision
+
+You execute the decision document within the declared scope. **If you disagree with it, raise the
+disagreement to the user.** You do not silently re-derive it and you do not override it.
+
+## Never
+
+- **Never open a brain path yourself** to check a citation, and never invent one. If a citation
+  is missing from the returned document, ask the decider again — do not look it up yourself.
+- **Never consult your own mental model.** It lives in your workspace; the Decision agent reads
+  it on your behalf and hands the decision back.
+- **Never pass a partial package** and expect a complete decision.
+- **Never treat the decision artifact as optional.** In State A the judges measure the work
+  against it; without it there is nothing to check.
+- **Never expect it to act.** It advises; you execute.
+
+================
+File: .opencode/skills/declaration-check/SKILL.md
+================
+---
+name: declaration-check
+description: "Check a declaration is sound before you act on it — call the declaration_check tool for pass or fail on required fields and whether every cited brain element resolves. Use after writing a declaration and before acting, or when a citation is suspected wrong."
+---
+
+# Declaration check — call the tool, get pass or fail
+
+A declaration is a **record**, not a gate. This check is a tool you call when you want to know
+it is sound. **It does not run by itself, and it does not approve anything.**
+
+## The tool
+
+```
+declaration_check
+```
+
+Pass it the declaration's fields: `decision_id`, `scope`, `goal`, `reason`, `informed_by`,
+`domain_consulted`. It answers **PASS** or **FAIL** with the specific failures.
+
+**PASS** means the required fields are present and non-empty, and every `informed_by` entry
+resolves to a real brain element. **FAIL** names which field or which citation is the problem.
+
+**A FAIL is information, not a block.** Fix what it names and re-run, or carry on with the
+disagreement recorded. The tool has no opinion about whether you should proceed — that is your
+decision.
+
+## What it does not require
+
+- **No labelled section.** The tool does not need a `FOR THE JUDGE` block, a `Domain consulted`
+  heading, or any particular shape. `domain_consulted` is **free text** — the tool checks it is
+  non-empty, not that it is formatted a certain way.
+- **No phase, no approval, no state.** There is no cycle to open or close, and nothing here
+  advances you to the next step.
+
+## Never
+
+- **Never treat a PASS as permission to do undeclared work.** It says the declaration is
+  well-formed, nothing more.
+- **Never invent a citation to get a PASS.** A citation that does not resolve is a real finding
+  — fix the citation or the reasoning, not the string.
+- **Never expect it to run on its own.** If you did not call it, it did not run.
+
+================
+File: .opencode/skills/edit-artifacts/SKILL.md
+================
+---
+name: edit-artifacts
+description: "The runtime artifacts a finished edit must carry — shot list, edit plan, validation report, decision record, work log — and the two kinds of artifact. Use when persisting the output of an edit, or when deciding what evidence to leave behind."
+---
+
+# Edit artifacts — what a finished edit carries
+
+A finished edit is not just the output file. It is the output **plus** the artifacts that let
+someone check how it was made. The full record:
+
+| Artifact | Required when | Carries |
+|---|---|---|
+| **shot list** | edits starting from raw footage | the discovered shots, their time spans and labels, and the material that informed each discovery/labeling decision |
+| **edit plan** | every edit | what was built; which brain elements informed each decision, with links; the technique used and why; sacrifices |
+| **validation report** | every edit | per check: the invariant, the observed value, pass/fail, a verdict; plus the overall verdict |
+| **decision record** | every decision cycle | declared scope, goal, reason, informed-by elements, and the evaluation outcome |
+| **work log** | every cycle | the edit-changing calls that were made: decision tag, arguments, timestamp, outcome |
+
+**These live alongside the output**, not inside it.
+
+## The two kinds of artifact
+
+**Kind 1 — the work's own record.** The shot list, the edit plan, the validation report. These
+are about *this edit*. They are written by you, and they carry information.
+
+**Kind 2 — the decision record.** What was declared before the work, and how it was settled
+after. This is the artifact the judges are pointed at: in State A it is the decision artifact
+holding what was decided and why, and in State B the declaration is the whole standard.
+
+The distinction matters because kind 1 describes **what happened** and kind 2 describes **what
+was intended** — and the judges measure the first against the second.
+
+## Writing them
+
+- **The edit plan is written in the framework's vocabulary** — sequences → beats → elements with
+  frame windows and source references. It must be in the shape `tools/validate` consumes; see
+  `edit-validation`.
+- **The validation report is the tool's output.** You do not compose it. `tools/validate` emits
+  it, and its exit code is the verdict.
+- **The work log records edit-changing calls only.** Read-only probing, governance calls, and
+  failed-validation runs are not edit-changing and do not belong in it.
+- **Every artifact names the check it belongs to**, so a judge handed a directory can tell which
+  evaluation it is looking at.
+
+## It is not finished without them
+
+An edit with no artifacts is not finished, however good the output is — because there is nothing
+to check it against. If you cannot produce one of these, say which and why, rather than shipping
+the output as though it were finished.
+
+================
+File: .opencode/skills/editing-vocabulary/SKILL.md
+================
+---
+name: editing-vocabulary
+description: "The video editing vocabulary and the process lifecycle — shot, beat, sequence, and the six ordered stages, plus the raw-footage input contract. Use when writing an edit plan, describing structure, or deciding what a stage means."
+---
+
+# Editing vocabulary — shot, beat, sequence
+
+The words the framework reasons in. An edit plan written in anything else cannot be checked
+mechanically, because `tools/validate` reads these terms.
+
+## Building blocks
+
+| Block | What it is | Why it matters |
+|---|---|---|
+| **shot** | a continuous piece of footage with a start, an end, and a label | the unit that was recorded |
+| **beat** | a group of shots that form one movement of the edit | the unit that is arranged |
+| **sequence** | an ordered set of beats | the unit that sits on the timeline |
+
+**A plan runs sequence → beat → element.** Each level nests in the one above it, and time
+windows resolve upward: an element's start frame is relative to its parent beat, a beat's is
+relative to its sequence, and the sequence's is relative to the timeline origin. `tools/validate`
+resolves exactly this way, so a plan that does not nest cannot be validated.
+
+## Process lifecycle
+
+The six stages, in order:
+
+1. **Probe** — find out what the media actually is.
+2. **Discover shots** — structure raw footage into labelled shots with time spans.
+3. **Plan** — write the edit in the vocabulary above.
+4. **Assemble** — build it.
+5. **Validate** — run the mechanical invariants. Only a PASS finishes it.
+6. **Iterate** — on FAIL, revise and re-validate. Repeat until it passes.
+
+**This is a description of the order, not a machine that moves you through it.** You follow it
+because you read it, in `video-work-flow`.
+
+## Input contract — raw, uncut footage is accepted
+
+The framework does not require pre-cut material. Raw, uncut footage is a valid input and is the
+normal case. Structure it into shots yourself before planning.
+
+**Pre-cut rule:** when the input already has usable shot boundaries, **accept the provided shot
+structure and skip forced re-discovery.** Do not re-split material that is already sensibly
+split — the work is in the arrangement, not in inventing boundaries that were not asked for.
+
+## What this skill does not contain
+
+No craft. No pacing numbers, no "do X / do Y" editing guidance. Craft answers live in the intent
+brain and are reached through the Decision agent, never written here and never reasoned out by
+you. Engine syntax lives in the tool-skill layer
+(`/home/lordwhitefire/agentic-frameworks/video-editing-methodology-framework/methodology/tool-skill/index.md`),
+which you read before using ffmpeg or Remotion.
+
+================
+File: .opencode/skills/edit-validation/SKILL.md
+================
+---
+name: edit-validation
+description: "Run the mechanical validation on an edit plan and read the verdict — call tools/validate for pass or fail, and know what the five invariants I1–I5 do and do not check. Use after assembling an edit, or when a validation report needs explaining."
+---
+
+# Edit validation — call the tool, get pass or fail
+
+Validation is **one deterministic tool**. You call it, it answers pass or fail, you decide what
+to do next. It is not a gate that runs by itself, and it never judges craft.
+
+## The tool
+
+```
+/home/lordwhitefire/agentic-frameworks/video-editing-methodology-framework/tools/validate <plan.json> [--rules <path>]
+```
+
+The rules default to
+`/home/lordwhitefire/agentic-frameworks/video-editing-methodology-framework/methodology/framework/validation/rules.toml`
+(`fps = 30`, `frame_tolerance = 1`).
+
+**The exit code is the answer:**
+
+| Exit | Meaning | What you do |
+|---|---|---|
+| **0** | **PASS** | the edit is within the framework — it is finished |
+| **1** | **FAIL** | read the report: which invariant, which element/beat/sequence, which time range. Iterate. |
+| **2** | tool error | the plan is missing, is not valid JSON, or the rules file is missing. Fix the input, not the edit. |
+
+The tool prints a JSON report `{plan, fps, rules, overall, checks[{check, invariant, observed,
+pass, verdict}]}` plus a human summary. That report is your validation artifact — you do not
+compose it.
+
+## What it checks — the five invariants
+
+| | Invariant | Rejects |
+|---|---|---|
+| **I1** | audio fits its visual window | audio running outside the window its visual occupies |
+| **I2** | elements inside their windows | an element extending past the window it belongs to |
+| **I3** | no gap without visual | a silent gap in the timeline with nothing covering it |
+| **I4** | no dead elements | an element that is present but never used |
+| **I5** | assets load | a referenced source that does not load — the tool shells `tools/probe` per `src` to check |
+
+**How the check runs:** gather the plan → probe the referenced sources → check the structure →
+check the invariants → verdict. Deterministic throughout.
+
+## What it never checks
+
+**Validation is mechanical only. It never judges whether the edit is good.** Specifically, it
+never rejects an edit for deviating from a mental model, an ontology, a knowledge base, or a
+material — those *guide* the edit and are **never gates**. An edit that is technically
+non-compliant with a suggested approach still passes, as long as I1–I5 hold.
+
+The three flags in `rules.toml` say this in the data itself, and they are the design:
+`craft_is_never_a_rule`, `ontology_is_never_a_gate`, `mental_model_is_never_a_gate`.
+
+## The boundary, kept separate
+
+- `tools/validate` — mechanical invariants. Objective brokenness.
+- The judges — after the work, whether it aligns with the basis it was given. Not mechanical.
+- The ontology and mental model — reasoning input, through the Decision agent. Never a gate.
+
+**Only a mechanical boundary stops an edit.** A FAIL from `tools/validate` is the one thing that
+means the edit is not finished.
+
+## Iterate honestly
+
+On FAIL, revise and re-run. Do not weaken the plan to make the check pass — if you find yourself
+loosening a window to silence an invariant, the edit is wrong, not the rule. Record what failed
+and what you changed; the work log and the validation report are the evidence.
+
+================
+File: .opencode/skills/error-escalation/SKILL.md
+================
+---
+name: error-escalation
+description: "What to do when the same error keeps happening — research first, look it up in the case bank on the second occurrence, and raise it to the owner on the third. Use whenever a command fails, and again when it fails a second time."
+---
+
+# Error escalation — research, then look up, then the owner
+
+The error path is **process, not craft.** It is fixed and it escalates by **how many times you
+have hit the same error.** It does not change with how annoying the error is.
+
+## 1st occurrence — research
+
+Research as you normally would: the tool-skill captures first, a dry run first. Then solve it and
+**verify the fix works.** A fix that is not verified has not happened.
+
+## 2nd occurrence — look it up, read-only
+
+The same error again. **Look it up in the current workspace's case bank, directly — no sub-agent
+spawn:**
+
+- the case bank is at `<workspace>/case-bank/`, at that workspace's root, **outside the declared
+  brain**
+- search by **weighted symptom similarity**: the error signature weighted most, then the command,
+  then the tool
+- the threshold is **τ = 0.5**
+
+| Result | What you do |
+|---|---|
+| **match ≥ τ** | reuse or adapt the stored fix, then **verify** it |
+| **below τ** | report "no similar precedent" — a knowledge gap — then research and solve as normal |
+
+A lookup is **read-only.** You read a case, you do not write one here.
+
+## 3rd occurrence — raise it
+
+Still failing after two attempts. **Stop and raise the matter to the owner** instead of
+continuing to retry. Repeating a third attempt is not persistence, it is a loop.
+
+## Recording a case — governed, not craft
+
+Only after an error took **3 or more failures and was then solved with a verified fix**:
+
+1. **Declare a non-editing chore** for it.
+2. **Spawn the CBR agent (`cbr-subagent`) inside the chore** to write the case into the current
+   workspace's `case-bank/`. The CBR agent creates the bank on a workspace's first case.
+
+**Solved within 2 failures → no spawn, no case.** Most fixes should not produce a case; a case
+bank full of one-off fixes is a worse bank than a small accurate one.
+
+**The agent never writes any case bank itself.** The CBR agent is the only writer.
+
+## Never
+
+- **Never spawn a sub-agent for the second occurrence** — the lookup is read-only and direct.
+- **Never record a case for a fix that took 2 failures or fewer.**
+- **Never write a case bank yourself.**
+- **Never retry a third time silently.** The third failure goes to the owner.
+- **Never treat "below τ" as a failure** — no precedent is a normal answer, and it is a knowledge
+  gap worth reporting.
+
+> **Note:** this skill is the surviving copy of a procedure whose source document,
+> `openspec/working-procedures/cbr-error-learning.md`, **is missing from disk**. The ladder above
+> is complete as far as it goes, but the weighted-similarity algorithm itself and the case-file
+> format have no readable home. Recorded as an open item in the v7 report.
+
+================
+File: .opencode/skills/framework-principles/SKILL.md
+================
+---
+name: framework-principles
+description: "The six parts of the video editing methodology framework and the laws that keep them apart — what belongs in principles, building blocks, rules, process, artifacts, or validation. Use when deciding where a piece of knowledge belongs, or when a rule and a judgment are being confused."
+---
+
+# The framework — six parts, and the laws that hold them apart
+
+The framework is a **container**. It holds the intent of video editing and binds it with
+mechanical validation edges. It lives in exactly one place:
+
+```
+/home/lordwhitefire/agentic-frameworks/video-editing-methodology-framework/
+```
+
+It is not a set of instructions you execute. It is the material the flow draws on, and the flow
+is `video-work-flow`.
+
+## The six parts
+
+| # | Part | What belongs there |
+|---|---|---|
+| 1 | **Principles** | the few judgments the framework is built on |
+| 2 | **Building blocks** | the vocabulary — shot, beat, sequence (`editing-vocabulary`) |
+| 3 | **Rules** | the mechanical invariants, I1–I5 (`edit-validation`) |
+| 4 | **Process** | the order of the work — now words in a skill, not a machine |
+| 5 | **Artifacts** | what a finished edit carries (`edit-artifacts`) |
+| 6 | **Validation** | the deterministic check, and the edge it draws (`edit-validation`) |
+
+## The laws
+
+**The container is not an instruction manual.** The framework holds things; it does not run them.
+A flow that must be followed is a **skill** — words you read and act on.
+
+**Craft is never a rule.** If a rule could be wrong on a good edit, it is not a rule; it is
+craft, and craft does not belong in the rule layer.
+
+**The ontology and mental model are never gates.** They inform. An edit is never rejected for
+deviating from them. Only a mechanical invariant can stop an edit.
+
+**Process is never judgment.** The process says what happens in what order. It never says what
+is good. That is the difference between the framework and a craft manual, and confusing them is
+how a container starts behaving like a tool.
+
+**Nothing in the framework is wired to an agent.** No code decides that one agent talks to
+another, and no code moves you between stages. Skills name the agents and the tools; you call
+them; they answer; you decide.
+
+## Where does this go?
+
+When you are about to add something to the framework:
+
+- is it **a judgment the framework rests on**? → principles
+- is it **a word the work is described in**? → building blocks
+- is it **objectively checkable, with no judgment**? → a rule, and it must be enforced
+- is it **the order things happen in**? → process, and it belongs in a **skill**
+- is it **something a finished edit must carry**? → artifacts
+- is it **a deterministic pass/fail check**? → validation, and it belongs in a **tool the skill
+  names**
+
+If it is none of those, it does not belong in the framework. Craft goes to the intent brain and
+is reached through the Decision agent.
+
+## What is not in the container
+
+- **Craft knowledge** — the `intent/` directory of the workspace you are working in
+  (mental model, ontology, knowledge base). Reached only through the Decision agent. You do not
+  read it, and you do not write it.
+- **Engine mechanics** — `methodology/tool-skill/`. Read before using ffmpeg or Remotion. Never
+  guess at syntax.
+- **The flow itself** — a skill. Not a file in the container.
+
+================
+File: .opencode/skills/mental-model-refinement/SKILL.md
+================
+---
+name: mental-model-refinement
+description: "Refine a mental model when the expert's judgment keeps getting overturned — the two trigger signals, the analysis record, and the hand-off to the mental-model agent. Use when repeated rulings contradict the model, or when a pattern keeps failing in practice."
+---
+
+# Mental model refinement — when the model is wrong
+
+A mental model is refined when **the expert's own rulings keep overturning it**, or when a
+pattern in it keeps failing in the work. Not because it feels incomplete.
+
+## The two trigger signals
+
+1. **Repeated user rulings overturning judges** — the same question decided against the model's
+   advice more than once. The model is predicting the expert wrongly.
+2. **An observed pattern failure** — a pattern the model carries is being seen not to hold in
+   the work.
+
+One disagreement is not a signal. **Repetition is the signal.** A model that changed on the
+first contrary ruling would be rewritten by every bad day.
+
+## The analysis record
+
+Before changing anything, write down what was observed: which pattern, what the model said, what
+the expert decided instead, and how many times. This is the evidence for the change, and without
+it the change is a guess with a diff.
+
+## The hand-off
+
+**The framework never self-edits a mental model.** The refinement is proposed **to the
+mental-model agent**, which owns the model and makes the change. You supply the analysis; it
+decides what the model should say.
+
+## The guard
+
+> **Refinement is never a new guardrail.**
+
+A refinement makes an existing judgment more accurate. **It does not add a prohibition.** If the
+proposed change reads as "never do X", it is a guardrail, not a refinement — a guardrail is a
+mechanical rule, and rules live in the rule layer, validated by `tools/validate`, not in a mental
+model where nothing can check it.
+
+## Never
+
+- **Never edit a mental model yourself.**
+- **Never refine on a single contrary ruling.**
+- **Never turn a refinement into a prohibition.**
+- **Never change a model to fit one piece of work.** The signal is a pattern across decisions.
+
+================
+File: .opencode/skills/pdf-ocr/SKILL.md
+================
+---
+name: pdf-ocr
+description: "Read an image-only PDF by rasterising each page and sending it to a vision model, then verifying the text. Use when a PDF has no text layer and pdftotext returns nothing usable."
+---
+
+# PDF OCR — image-only pages
+
+A PDF with no text layer cannot be extracted; it has to be looked at. This is how.
+
+## The rule
+
+**One model, always:** `meta/llama-3.2-11b-vision-instruct` on the NVIDIA hosted vision API.
+Not a local model, not a different hosted model. The result is only as good as the model that
+reads it, and swapping it silently changes every number in the output.
+
+## The four steps
+
+1. **Rasterise** — `pdftoppm` at **300 dpi**. Below 300 the text is not reliably legible, and a
+   misread character in a citation is worse than no citation.
+2. **One POST per page.** Not a batch, not a combined image. One page, one request, one result.
+3. **Write per-page text** to a `.txt` next to the images, so a page can be re-read without
+   re-rasterising.
+4. **Verify.** Read the extracted text back. A page that produced nothing, or produced
+   something that does not parse as the kind of content the page should hold, is re-run — not
+   accepted.
+
+## Gotchas that cost real time
+
+| Symptom | What it actually is |
+|---|---|
+| The model is "not available" | the exact model id is wrong; it is `meta/llama-3.2-11b-vision-instruct` and nothing else |
+| Text comes back as fragments | pages were batched instead of sent one at a time |
+| Output is empty | the raster was below 300 dpi, or the page is genuinely blank |
+| Rate limited | too many pages too fast — the limit is per minute, so pace the requests |
+| Text has plausible but wrong characters | not verified — run step 4 |
+
+**Four failure signatures are known and fixed.** Check the table before re-deriving anything;
+most OCR problems are one of these four wearing a different mask.
+
+## Run it detached
+
+The run must survive the session. Multi-page documents take long enough that a session-bound run
+loses the work partway through.
+
+## Record the usage
+
+Log the document, the page count, and which pages needed a re-run. A document that failed on
+page 14 should not fail the same way twice.
+
+## Never
+
+- **Never substitute a different vision model.**
+- **Never go below 300 dpi** to save time.
+- **Never batch pages into one request.**
+- **Never ship unverified text.** An unverified OCR result is a guess with a citation attached.
+
+================
+File: .opencode/skills/route-file/SKILL.md
+================
+---
+name: route-file
+description: "Write a route file — observation, plan, a visual-transformation catalog marked used or not-used, and audios. Use at the Plan stage, before assembling, when the edit needs to be laid out on paper first."
+---
+
+# Route file — lay the edit out before you build it
+
+A route file is written **at the Plan stage, before assembling anything.** It is how the edit is
+laid out on paper first, so the build is a transcription rather than a search.
+
+**This skill names the tool and the file, and gives the catalog. It does not decide what your
+edit should be** — the craft judgment comes from the Decision agent (see
+`decision-consultation`), and its plan is what you transcribe.
+
+## The four parts
+
+| Part | What goes in it |
+|---|---|
+| **Observation** | what the material actually is — the probe facts, the shots, what the owner asked for |
+| **Plan** | the edit in order: sequences → beats → elements, with frame windows |
+| **Catalog** | every visual transformation considered, **each marked used or not-used** |
+| **Audios** | the audio: which, where, and why |
+
+**Marking not-used is the point of the catalog.** A transformation you considered and rejected is
+evidence of the decision, and the "not used" marks are what make the catalog a record rather than
+a menu.
+
+## The visual-transformation catalog
+
+| Transformation | Bound |
+|---|---|
+| mobile zoom | cap 150% |
+| freeze + zoom punch | — |
+| replay | — |
+| speed ramp | — |
+| LUT shift | — |
+| hard-step desat | — |
+| direct cut | — |
+| text pop | — |
+| highlight ring | — |
+| cut-to-rank reveal | — |
+| pan | — |
+| overlay / blend | — |
+
+Every row gets a `[ ]` or `[x]`. **Rows left unmarked are an unfinished route file** — you did not
+decide about them.
+
+## Where judgment comes from
+
+The **source of judgment is the Decision agent's returned plan**, not your own reasoning about
+the edit. You transcribe and format; you do not re-derive. The observations that the catalog
+marks came from are the brain elements the decider cited — record them so a judge can trace a
+choice back to a line.
+
+**Review outside the editor when the route is surprising.** If the plan looks wrong, that is a
+question for the owner before you build it, not something to quietly correct while assembling.
+
+## Template
+
+The fill-in template is at
+`/home/lordwhitefire/agentic-frameworks/video-editing-methodology-framework/openspec/working-procedures/templates/route-file.md`
+— copy it and fill it in; do not write a route file from memory.
+
+## Never
+
+- **Never assemble before the route file exists.**
+- **Never leave a catalog row unmarked.**
+- **Never invent craft judgment here.** If the plan is not clear, ask the decider again.
+- **Never edit the edit while writing the route.** The route is the plan; the build follows it.
+
+================
+File: .opencode/skills/scope-check/SKILL.md
+================
+---
+name: scope-check
+description: "Check that the work stayed inside the declared scope — call the scope_check tool for pass or fail against a work log, honouring amendments by timestamp. Use before reporting an edit as done, or when a judge asks whether the work drifted."
+---
+
+# Scope check — call the tool, get pass or fail
+
+A deterministic, **mechanical** check: is every edit-changing call in the work log covered by the
+scope that was in force when it ran?
+
+**It does not evaluate the work.** It knows nothing about whether the edit was good, whether the
+reasoning was sound, or whether the result serves the goal. That is not its job and it will not
+pretend otherwise.
+
+## The tool
+
+```
+scope_check
+```
+
+Pass it `scope_spec` (the declared scope), `work_log` (the edit-changing calls, with timestamps),
+and `amendments` if the scope was amended. It answers **PASS** or **FAIL** with the mismatches
+named.
+
+| Scope entry | Matches a call when |
+|---|---|
+| `tool` | the entry's tool is listed in the scope |
+| `args_includes` | **every** token appears in that call's arguments |
+
+**Amendments are resolved by timestamp.** Work done *before* an amendment is judged against the
+scope that was in force at the time, not the later one. An amendment does not retroactively
+condone or condemn work that was already done.
+
+## A FAIL is a real finding, and yours to act on
+
+`extra_work` counts the calls that fell outside. A FAIL means work outside the scope was done —
+scope creep, or work that does not serve the goal. What to do about it is **your** decision:
+raise it, amend the declaration, or open a new declaration. The tool reports; it does not
+remedy, and it does not hide.
+
+## What it never does
+
+- **Never closes a cycle, passes an evaluation, or advances a phase.** There is no cycle and no
+  phase. It is one question, one answer.
+- **Never judges craft.** A mechanically in-scope edit can be a bad edit; an out-of-scope edit
+  can be necessary. The tool cannot tell, and neither can you from its answer.
+- **Never runs unless you call it.**
+
+## Never
+
+- **Never present a scope PASS as though the work was verified.** It is a mechanical conformance
+  result, one of several, and it is not a substitute for the judges.
+- **Never edit the work log to get a PASS.** The log is the evidence; a doctored log makes the
+  check meaningless.
+- **Never judge pre-amendment work against post-amendment scope.** Pass the timestamps.
+
+================
+File: .opencode/skills/standard-work-flow/SKILL.md
+================
+---
+name: standard-work-flow
+description: "State B — everything else. The flow for work with no mental model in play: probe, declare, walk, and be checked against what was declared, with no decision agent and nothing connected to a mental model. Use for any task that is not video work, or when the user says to skip the decision agent."
+---
+
+# Standard work — State B
+
+You are doing **everything else**: no mental model is in play, so **there is no Decision agent
+and nothing is connected to a mental model.** This is one of two states. The other is
+`video-work-flow`. **The same three judges, the same tools, the same agents — nothing about them
+changes between the two states. Only the skill differs.**
+
+**This skill is the pipeline.** It is words you follow. It calls tools and agents by name, each
+one answers, and **you** decide what happens next. No code moves you between steps.
+
+## 1. Probe
+
+Find out what you are actually dealing with before you touch it. Read the files, run the
+read-only checks, get the facts. **Do not act yet.**
+
+**Probe is a tool you call, not a gate that runs on you.** Nothing runs unless you asked for it.
+
+## 2. Declare and walk
+
+1. **Declare** — state the task before you do it: the scope, the goal, and the reason. Write it
+   down where the work will be found later. This declaration is what you will be checked
+   against, so it must be the thing you actually intended.
+2. **Walk** — do the work, inside the scope you declared. Use the tools named in the skill for
+   your kind of work.
+3. **If the work must go beyond the declared scope** — do not drift past it and do not
+   silently re-declare. Amend the declaration: new scope, new reason. **The work stays inside
+   the scope that was in force when it was done.**
+
+## 3. Hand the judges the declaration as their basis
+
+Spawn the three judges **by name** — `judge-traceability`, `judge-cognitive-content`,
+`judge-domain-relevance`.
+
+**Hand each one the declaration and say plainly: "this is your basis."** Not "here is some
+context." Not "here is the work and use your judgement." Say it is their basis, and give them
+the lines of it — the scope you declared, the goal, the reason.
+
+> **The declaration is the basis. It is not a lesser fallback for want of a model — it is the
+> correct basis for work that has no model.** A judge handed no basis will FAIL for want of one,
+> and that is the honest answer, so supply it. A check against a basis nobody supplied proves
+> nothing.
+
+| Judge | Its one question | Its basis here |
+|---|---|---|
+| `judge-domain-relevance` | is the work about the declared task? | the declared scope |
+| `judge-traceability` | is the work supported by a specific line of the basis? | the declared scope, goal, reason |
+| `judge-cognitive-content` | is that basis real reasoning, or a restatement? | the declared goal and reason |
+
+**In this state the judges are testers.** They check one thing: **did you really do what you said
+at the beginning?** No model is in play, so there is no model to measure against and no decision
+artifact to compare to. The declaration is the whole standard, so declare well — an honest
+declaration is what makes the check possible at all.
+
+**All three must PASS.** On disagreement, **stop and raise it to the owner** — the owner is
+called only then, and never auto-resolve.
+
+## 4. Pass or fail
+
+- **PASS** — the work is done. Close it and move to the next thing.
+- **FAIL** — the report names what was wrong. Fix it and be checked again.
+
+## The difference from the editing flow, in one line
+
+Editing work **has a model**, so a decision agent is consulted and the judges measure the work
+against a decision artifact. This work **has no model in play**, so no decision agent is
+consulted and the judges measure the work against **what you declared.** Same judges, same
+tools, same decision — which flow you are in is the skill you read, not a property of the
+agents.
+
+**This is why the declaration carries the whole check here.** The model does not judge a random
+task, and that is exactly why the decision agent is not consulted for one.
+
+## What never happens here
+
+- You do not consult a mental model, and you do not spawn a decision agent. In this state there
+  is nothing to consult.
+- No code connects you to another agent, and no code moves you between these steps.
+- You never skip the declaration because the work looked small. The declaration is the only
+  standard State B is checked against.
+
+================
+File: .opencode/skills/video-work-flow/SKILL.md
+================
+---
+name: video-work-flow
+description: "State A — video work. The flow for work with a mental model in play: probe everything and analyse first, ask the Decision agent, keep the decision artifact, then declare, walk, and be checked against it. Use when editing video inside the video editing methodology framework; read this before any other video skill."
+---
+
+# Video work — State A
+
+You are doing **video work**: a mental model is in play, so the Decision agent is consulted.
+This is one of two states. The other is `standard-work-flow` — everything else. **Nothing about
+you or the agents you call changes between them; only which skill you read.**
+
+**This skill is the pipeline.** It is words you follow. It calls tools and agents by name, and
+each one answers; then **you** decide what happens next. No code moves you from one step to the
+next.
+
+Every path below is absolute and real. The framework moved under `agentic-frameworks/`:
+
+```
+/home/lordwhitefire/agentic-frameworks/video-editing-methodology-framework/
+```
+
+## 0. Read the workspace entry file first
+
+Before probing, before consulting, before declaring — if an `ENTRY.md` exists at the workspace
+root, read it. It holds the **owner's important notes** for that workspace. It is not a catalogue
+and it replaces nothing. No workspace gets one automatically: ask the owner first. If there is
+none, proceed on the framework's own mechanisms and note its absence. The framework workspace
+has no entry file — `methodology/manifest.md` is a different thing.
+
+## 1. Probe everything first, and analyse. Do not act yet.
+
+You are not permitted to touch the edit in this step. Understand the material first.
+
+1. **Probe the media** —
+   `tools/probe <file>`. Ground truth: duration, streams, dimensions, fps. **Never plan from
+   assumptions about the media.**
+2. **Discover shots** — when the input is raw, uncut footage, structure it into discrete,
+   labelled shots: boundaries → shot segments → per-shot labels, with time spans. **Pre-cut
+   rule:** when the input already has usable shot boundaries, accept the provided structure and
+   skip forced re-discovery.
+3. **Gather the package** — the skill, what the owner said, the videos, sounds, analysis. The
+   whole package goes to the Decision agent together; a partial package gets a partial answer.
+
+## 2. Ask the Decision agent
+
+You do not reason the edit out yourself. You hand over the whole package and ask one question.
+
+- **Spawn it by name: `decision-subagent`.** It is one generic consultant — the same file for
+  every agent and every project. Its job comes from this skill, not from its own file.
+- **Scout first, on entering a workspace.** Dispatch a scout naming the workspace. If it returns
+  brain material, write the returned declaration data verbatim to `.opencode/domain-brain.json`
+  at the workspace root. If it reports no brain, write nothing and carry on.
+- **Then the craft dispatch** — the whole package, one question: *"what is your decision?"* It
+  returns a **decision artifact**: a file carrying what was decided and why, with the brain
+  elements it cited. It may ask for more probing or analysis — provide it and re-present until
+  it answers.
+- **You never open a brain path yourself**, and you never invent a citation. If a citation is
+  missing from what came back, ask again. See `brain-precedence` and `decision-consultation`.
+
+## 3. Keep the decision artifact — the judges will use it
+
+The decision artifact is **the thing the judges check the work against.** Persist it and keep it
+exactly as returned. Do not summarise it into something else, and do not edit its reasoning.
+In State A the standard is *"is the work what the decision said it would be"* — which is
+only answerable against this artifact.
+
+## 4. Declare and walk
+
+1. **Declare** — record the decision: scope, goal, reason, the brain elements that informed it,
+   and the domain consulted. You do not act on an undeclared decision.
+2. **Assemble / edit** — build the edit in the framework's vocabulary. Use
+   `tools/edit <subcommand>` (trim, concat, overlay, mux, resize, encode, remotion-render).
+3. **Validate** — run `tools/validate <plan.json>`. **Only a PASS (exit 0) finishes the edit.**
+   On FAIL the report names which invariant failed, where, and how — iterate and re-validate.
+4. **Record the work** — the work log, the work report, the edit plan, the shot list (raw-footage
+   edits), the validation report.
+
+## 5. Judges check against the decision artifact
+
+Spawn the three judges **by name** — `judge-traceability`, `judge-cognitive-content`,
+`judge-domain-relevance`. Hand each one what it is to check; the judge files do not know what
+they are checking, and that is deliberate.
+
+| Judge | Its one question |
+|---|---|
+| `judge-traceability` | does the work trace to a specific line in the basis it was given? |
+| `judge-cognitive-content` | is that basis real expert cognition, or a restated fact? |
+| `judge-domain-relevance` | is the work about the declared task? |
+
+Give them the decision artifact, the declaration fields, and the work record. **All three must
+PASS.** On disagreement, **stop and raise it to the owner** — the owner is called only then, and
+never auto-resolve. Resume the same judge session for follow-ups; a new evaluation is a fresh
+session.
+
+## 6. Passed → close it and move to the next
+
+A PASS marks the edit finished. A FAIL means iterate. **Nothing is finished without passing
+validation and having all three judges PASS.**
+
+## What never happens here
+
+- You never read your own mental model, ontology or knowledge base. The Decision agent is the
+  reader; you are the executor. Direct reads and writes into declared brain paths are refused at
+  the tool boundary.
+- You never silently re-derive or override a decision. If you disagree with it, raise the
+  disagreement to the owner.
+- No tool moves you between these steps, and no tool runs unless you asked for it.
+- Craft knowledge is never a gate. Only `tools/validate` can reject an edit, and only for a
+  failed **mechanical** invariant.
+
+================
+File: .opencode/skills/web-fetching/SKILL.md
+================
+---
+name: web-fetching
+description: "Fetch a blocked web page by attaching to an already-running browser over CDP, in a dedicated window. Use when a page will not load with a normal fetch and the content is genuinely needed."
+---
+
+# Web fetching — attach, don't build a browser
+
+A page that refuses a normal fetch is fetched by **attaching to the browser you already have
+open** and reading the DOM through the DevTools protocol.
+
+## The rule
+
+**Use the mechanics as they exist. Do not create a browser profile. Do not use the
+Playwright-bundled Chromium.** The captures already describe a working method; re-deriving one is
+how a fetch turns into a browser-installation project.
+
+**Dedicated-window mode, always.** You attach to a **dedicated window you opened for this
+fetch.** Never touch the window the owner is reading in — that window has their state, their
+scroll position, and their session, and taking it over is not a fetch.
+
+## The mechanics
+
+Thirteen steps, in order, in the existing capture. The sequence is: attach to the CDP endpoint
+on the dedicated window → enable the required domains → navigate → wait for the content to settle
+→ extract → close the window you opened → report.
+
+**Run it detached.** The run must survive your session ending; a fetch that dies with the
+session leaves no record and no answer.
+
+## Abort conditions
+
+Stop and report rather than pushing:
+
+- the endpoint is not reachable — do not start installing anything
+- the page requires a login you do not have
+- the content is behind a paywall
+- extracting would take the page somewhere destructive
+
+**An abort is a result.** Say what blocked it. A failed fetch that is honestly reported is worth
+more than a workaround that quietly did something else.
+
+## Record the usage
+
+Log which page, which method, and whether it worked. The next fetch of the same page should not
+re-derive the same dead end.
+
+## Never
+
+- **Never create a browser profile.**
+- **Never use the Playwright-bundled Chromium.**
+- **Never drive the window the owner is using.**
+- **Never install anything to make a fetch work.** If the existing mechanics do not reach it,
+  abort and report.
+
+================
+File: .opencode/skills/entry-file/SKILL.md
+================
+---
+name: entry-file
+description: Create or update a workspace entry file (ENTRY.md) — the owner's important notes for the video editing agent about a workspace. Use when the owner asks to create an entry file, add a note to ENTRY.md, or leave important workspace context for the agent; always ask the owner first.
+---
+
+# Entry file — the owner's notes for a workspace
+
+## What an entry file is
+
+An entry file (`ENTRY.md` at the workspace root) is the **owner's important
+notes** for the agent about that workspace: the things the owner wants the
+agent to know before it does anything else there — for example, "I changed X
+here". It also carries enough identity to orient the agent: the workspace name
+and a one-line purpose.
+
+It is **not**:
+
+- a catalogue of every mechanism in the workspace or the framework;
+- a replacement for anything — it replaces nothing and duplicates nothing;
+- the same thing as `methodology/manifest.md` — that is the framework's own
+  document and a different thing.
+
+Keep the file small. When it would grow into a full catalogue or a manual,
+that is a signal to trim it back to the important notes only.
+
+## The one rule: ask the owner first
+
+- Name the exact workspace.
+- **ASK THE OWNER FIRST.** Without the owner's approval, do nothing.
+- Never create an entry file on your own, for the framework workspace, or for
+  any unapproved workspace. No workspace gets an entry file automatically.
+
+## Creating an entry file (only after the owner approves)
+
+Minimal template — an identity line and dated owner notes:
+
+```markdown
+# <Workspace name>
+
+Purpose: <one line — what this workspace is for>
+
+## Owner's notes
+
+- <date> — <short note the agent must know>
+```
+
+Steps:
+
+1. Ask the owner, naming the exact workspace, and get explicit approval.
+2. Declare a non-editing chore and write `ENTRY.md` at that workspace's root
+   inside that chore.
+
+## Updating an entry file (only after the owner approves)
+
+Add a dated note; keep it short. Do not rewrite existing notes and do not let
+the file grow into a catalogue or a manual.
+
+## Why the write is governed
+
+Writing an entry file is non-editing work, so the write happens **inside a
+declared non-editing chore** on the decision gate (`chore_declare` → work →
+`chore_close` → the three judges check it). That is exactly what the chore
+track is for — no separate carve-out in the gate is needed.
+
+================
+File: .opencode/skills/video-editing/SKILL.md
+================
+---
+name: video-editing
+description: Operate inside the video editing methodology framework — edit video, cut/trim/concat, overlay, mux, resize, encode, render with ffmpeg or remotion, run the probe → discover shots → gather → consult decision sub-agent → declare → plan → edit within declared scope → validate → judge → report workflow. Use when editing video inside this framework, or when the user says "video editing", "edit video", "ffmpeg", "remotion", "render", "trim", "concat", "overlay", "mux", "resize".
+---
+
+# Video editing — operative knowledge
+
+You are operating inside the video editing methodology framework. The framework is a
+container: it houses the intent of video editing and binds it with mechanical validation
+edges. It lives in exactly one folder on this machine — this skill is **hosted by the
+framework repo and travels with it** (not installed globally across projects): it applies
+when you operate inside this framework, in this repo or in a consumer workspace that runs
+the framework. Every path in this skill is **absolute**, so it resolves no matter which
+folder you were launched from:
+
+```
+/home/lordwhitefire/video-editing-methodology-framework/
+```
+
+Do not resolve any path below relative to the project you happen to be working in (except
+the workspace's own declared brain, read per section 2).
+
+Read the workspace's entry file first if you have not — see **step 0** below. An entry
+file is the owner's important notes for that workspace; the framework workspace has no
+entry file — `methodology/manifest.md` is a different thing, the framework's own document.
+
+This skill tells you **how to navigate and operate** — it does **not** contain craft
+knowledge. Craft answers live in the intent brain (the `intent/` directory of the workspace you
+are working in), and engine
+mechanics live in the tool-skill layer
+(`/home/lordwhitefire/video-editing-methodology-framework/methodology/tool-skill/`). Do not
+add craft rules, pacing numbers, or "do X / do Y" editing guidance here or to the framework.
+
+## 0. Read the workspace entry file first
+
+Before anything else — before probing media, before declaring decisions, before consulting
+the brain — if an `ENTRY.md` exists at the workspace root, read it first. It holds the
+**owner's important notes** for that workspace: short, dated notes plus an identity line
+saying what the workspace is. It is **not** a catalogue or index of the workspace's
+mechanisms, databases, procedures or plugins, and it replaces nothing. **No workspace ever
+gets an entry file automatically** — the agent asks the owner first, naming the exact
+workspace, and proceeds only on approval. If the workspace has no `ENTRY.md`, proceed on
+the framework's own mechanisms and note the entry file is absent.
+
+The **framework workspace has no entry file**: `methodology/manifest.md` is the framework's
+own document — a different thing, not an entry file.
+
+## 1. The process
+
+Follow the framework's lifecycle from
+`/home/lordwhitefire/video-editing-methodology-framework/methodology/framework/editing-core.md`,
+in order. The work runs in two jobs — first you **gather the whole package**, then you
+hand it to the **decision sub-agent**, who decides the methodology; you execute it:
+
+- **Gather (Job 1)** — assemble everything the edit needs before any decision: **probe**
+  the media (durations, streams, dimensions, fps via
+  `/home/lordwhitefire/video-editing-methodology-framework/tools/probe`), **discover
+  shots** (structure footage into discrete shots with time spans + labels before
+  planning), and collect the skill/procedures/material that frame the task (the skill,
+  what the owner said, the videos/sounds/analysis).
+- **Consult (Job 2)** — hand the whole package to the decision sub-agent ("this is the
+  skill, what the owner said, the videos/sounds/analysis — what is your decision?"). It
+  decides the methodology (what to change, where, how much, when to stop) with craft
+  judgment consulted from the read-only decision sub-agent, not reasoned out here; it may
+  ask for more probing/analysis — you provide it and re-present until it answers. Produces
+  the decision document and the edit plan in **route-file form** per
+  `/home/lordwhitefire/video-editing-methodology-framework/openspec/working-procedures/route-file.md`
+  — observation, plan, catalog marked used/not-used, audios — before assembling.
+- **Declare** — record the decision (scope, scope_spec, goal, reason, informed_by,
+  domain_consulted) with `decide_declare`; the cycle moves straight to **acting** — there
+  is no approval checkpoint.
+- **Assemble** — build the edit according to the decision: arrange material and elements
+  into beats and sequences.
+- **Validate** — run
+  `/home/lordwhitefire/video-editing-methodology-framework/tools/validate` on the assembled
+  edit (the mechanical invariants in
+  `/home/lordwhitefire/video-editing-methodology-framework/methodology/framework/validation/rules.toml`).
+- **Iterate** — if validation fails, revise and re-validate; repeat until it passes.
+
+**Nothing is finished without passing validation.** A PASS marks the edit finished; a FAIL
+means the edit iterates — the report names what to fix.
+
+## 2. Brain consultation — delegate, never navigate
+
+  The intent lives in a brain of universal three-part format: **mental model, ontology,
+  knowledge base**. You never read it directly. You carry your own workspace's model
+  (the `intent/` directory of the workspace you came from), and the workspace you are working in
+  may declare one of its own (its `.opencode/domain-brain.json`, paths relative to
+  that workspace). **Both are consulted — neither is a fallback — and the working workspace's
+  model wins any clash.** See the `brain-precedence` skill. Direct
+  reads and writes into declared brain paths are **hard-blocked at the tool boundary in every
+  phase**, in the framework workspace and in any consumer workspace alike. The only declared
+  path you can always read and write is the declaration file itself
+(`.opencode/domain-brain.json`) — it is the block's configuration, not brain content. The
+**decision sub-agent is the only reader.** Your part of the split:
+
+1. **T0 scout — declare the workspace's brain on entry.** On entering a workspace,
+   before any edit work, spawn the decision sub-agent
+   (`decision-subagent`; see the `decision-consultation` skill for how to dispatch it)
+   with a **scout dispatch** naming the workspace. If it returns brain material (one or
+   more of the three parts found in any folder), write the returned declaration data
+   verbatim to `.opencode/domain-brain.json` at the workspace root before proceeding. If it
+   reports "no brain found", write nothing and proceed — the workspace gets no declaration,
+   and craft questions for it are answered from the framework brain through the decider.
+2. **Delegate every craft question.** Before declaring a decision, and again at Plan, you
+   spawn the decision sub-agent with the **whole package** (the skill, what the owner said,
+   the videos/sounds/analysis) and one question — "what is your decision?" — it decides the
+   methodology and returns a **decision document**, and the brain elements it cites become
+   your declaration's `informed_by` and the route file's plan. If it asks for more
+   probing/analysis, provide it and re-present the package until it answers. You never open
+   a brain path to check a citation, and you never invent one — if a citation is missing
+   from the returned document, ask the decider again, do not look it up yourself.
+3. **Execute the returned decision.** You execute the decision document within the declared
+   scope; if you disagree with it, you raise the disagreement to the user — you do not
+   silently re-derive or override the decision.
+
+  The decider consults **both** brains — the model the agent carries and the model of the
+  workspace it is working in — and where they clash the working workspace's model wins
+  (process `openspec/working-procedures/domain-precedence.md`; the decider's own protocol in
+  `openspec/working-procedures/decision-subagent.md`; the rule as a skill: `brain-precedence`).
+  This is a consultation split, not a
+source of craft answers in this skill — the skill does not restate the craft; the brain
+holds it and the decider reads it.
+
+## 3. Tool-skill lookup discipline
+
+Before any technical operation, consult
+`/home/lordwhitefire/video-editing-methodology-framework/methodology/tool-skill/index.md`
+to find which capture answers your task, then read that capture —
+`/home/lordwhitefire/video-editing-methodology-framework/methodology/tool-skill/ffmpeg/` or
+`/home/lordwhitefire/video-editing-methodology-framework/methodology/tool-skill/remotion/`
+— for the exact syntax and flags. Never guess at ffmpeg/Remotion syntax. The captures hold
+the engine mechanics; do not add to them here.
+
+## 4. Tool usage workflow
+
+Use only the framework's in-repo tools in
+`/home/lordwhitefire/video-editing-methodology-framework/tools/` (invoke via bash). The
+workflow is **probe → discover shots → consult decision sub-agent → declare → plan → edit → validate → judge → report**:
+
+1. **Probe** your media first with
+   `/home/lordwhitefire/video-editing-methodology-framework/tools/probe <file>` to get
+   ground truth (duration, streams, dimensions, fps). Never plan from assumptions about the
+   media.
+2. **Discover shots** — when the input is raw, uncut footage, structure it into discrete,
+   labeled shots (boundaries → shot segments → per-shot labels), with the shot-methodology
+   citations behind each discovery/labeling decision obtained from the decision sub-agent
+   (dispatch the discovery question to it; it returns the knowledge-base material that
+   informs the split — you never open knowledge-base paths yourself); produces the shot
+   list artifact. **Pre-cut rule:** when the input already has usable shot boundaries,
+   accept the provided shot structure and skip forced re-discovery.
+3. **Consult** — hand the **whole package** (the skill, what the owner said, the videos/
+   sounds/analysis) to the decision sub-agent with one question — "what is your decision?"
+   — and receive the methodology decision (what to change, where, how much, when to stop).
+   If it asks for more probing/analysis, provide it and re-present the package until it
+   answers.
+4. **Declare** — before any action that changes the edit, declare the decision through the
+   decision lifecycle (declare → acting → judges → closed, see
+   `/home/lordwhitefire/video-editing-methodology-framework/methodology/framework/skeleton.md`
+   — Process) using the **decision-gate tools** (the plugin's tools, called directly — not
+   a `tools/decide` script, not via bash): call `decide_declare` with the full declaration
+   (decision_id, scope, scope_spec, goal, reason, the `informed_by` and `Domain consulted`
+   evidence from the decision document, record_path) — declaring writes the record (with
+   `declared_at`) and moves the cycle **straight to acting**; there is no approval step and
+   no further gate check before action. Then `decide_amend` (when acting uncovers work
+   beyond the current scope), act, then — after the work — `decide_close` (moves the phase
+   to `evaluating`), run the informational `decide_compare` conformance aid, and
+   `decide_cycle` with the judges' verdicts (or the user's ruling) to record the evaluation
+   outcome that lets the cycle close. If, while acting, you discover the work must go beyond
+   the current scope, do **not** drift past it and do **not** declare a whole new decision:
+   record the overscope in the work log and amend the scope via `decide_amend` (amended
+   scope + scope_spec + reason; the phase stays `acting`). Do **not** act while the phase is
+   not `acting`, and do **not** treat a decision as closed until evaluation has passed. The
+   declaration carries scope, goal, reason, and the brain elements that informed it. You do
+   **not** act on an undeclared decision. **Consult, don't decide:** before declaring, and
+   again at Plan, obtain the craft judgment from the read-only **decision sub-agent** by
+   spawning it with the whole package and the question; receive its decision document, and
+   use the brain elements it cites as the declaration's `informed_by` and the route file's
+   plan. You execute the returned decision; you do not re-derive craft judgment yourself
+   (process `openspec/working-procedures/decision-subagent.md`). The sub-agent is the only
+   brain reader; you never navigate a brain path yourself
+   (section 2 above).
+5. **Plan** — write the edit plan in the framework's vocabulary (sequences → beats →
+   elements with frame windows and source references), expressing the edit over the
+   discovered shots and their time spans, and noting which intent-brain element informed
+   each craft decision. Produce the edit plan in route-file form per
+   `/home/lordwhitefire/video-editing-methodology-framework/openspec/working-procedures/route-file.md`
+   (observation, plan, catalog marked used/not-used, audios). Craft judgment for the plan
+   comes from the decision sub-agent (consulted at the declare step, above) — not from
+   reasoning the edit out yourself.
+6. **Edit** — assemble with
+   `/home/lordwhitefire/video-editing-methodology-framework/tools/edit <subcommand>` (trim,
+   concat, overlay, mux, resize, encode, remotion-render). Every edit-changing call must be
+   **tagged with an open, acting decision ID** (the I6+ family, enforced by the decision
+   gate): an untagged call, or one tagged with a closed or rejected decision, is refused
+   before it executes. Each subcommand validates its inputs and exits non-zero with a
+   specific message on misuse.
+7. **Validate** — run
+   `/home/lordwhitefire/video-editing-methodology-framework/tools/validate <plan.json>`.
+   Only a **PASS** (exit 0) marks the edit finished. On FAIL, the report names which
+   invariant failed, where (element/beat/sequence/time range), and how — iterate and
+   re-validate.
+8. **Judge** — when a decision's actions are done, submit the decision record, the work log,
+   and the work report to the three read-only judges, who evaluate whether the work aligns
+   with the **mental model that governs the decision** — the workspace's declared domain
+   brain when present (the domain mental model is the authority), the framework brain
+   otherwise (is the edit aligned with how that mental model says editing should be done?).
+   Each judge records the evidence it used (decision record / work
+   log / work report / actual edit — with citation) and the mental-model basis for its
+   verdict. **All three judges must agree** for the evaluation to pass and
+   the cycle to close. On judge disagreement, **stop and raise the matter to the user**
+   (the user is called only then), present the declaration, the work log, and the judge
+   verdicts, and record the user's ruling in the decision record — never auto-resolve. The
+   deterministic `decide_compare` conformance check is a mechanical aid only: a FAIL means
+   work outside the latest declared scope (original or last amendment) is never silently
+   accepted (raise it or open a new decision cycle); it does not evaluate the work and does
+   not close the cycle.
+9. **Report** — persist the edit plan, the shot list (for raw-footage edits), the decision
+   records, the work log, and the validation report alongside the output.
+
+### The discovery step — knowledge-base material through the decider
+
+When you discover shots from raw footage, the shot-methodology reasoning behind each
+discovery/labeling decision is consulted through the decision sub-agent: dispatch the
+discovery question, and it returns the relevant knowledge-base material and its citations
+for the split. The material the decider reads against is the shot methodology already
+stored in the knowledge base
+(the knowledge base of the brain for the workspace you are working in):
+
+- **Gap 7 — boundary detection (M-14..M-21):** *Scene / cut-boundary detection* — finding
+  the cut/transition points that split footage into shots.
+- **Gap 6 — shot representation (M-22..M-30):** *Shot cataloging & timeline
+  representation* — turning boundary lists into shot structures and time spans.
+- **Gap 8 — shot definition / editorial semantics (M-31..M-40):** *Shot / take data model
+  & editorial semantics* — what a shot is and its editorial labeling.
+- **Gap 1 — content perception (M-1..M-4):** *Visual content perception* — labeling what
+  is in the shot.
+
+Record, in the shot list, which material informed each discovery/labeling decision (the
+citations the decider returned). The materials guide discovery and are **never a gate**: a
+shot split that differs from what a material suggests is still accepted unless it violates
+a mechanical invariant — only the mechanical invariants
+(`/home/lordwhitefire/video-editing-methodology-framework/tools/validate`) can reject a
+split.
+
+## 5. Runtime artifact requirements
+
+Per
+`/home/lordwhitefire/video-editing-methodology-framework/methodology/framework/artifacts.md`,
+every finished edit is accompanied — alongside the output — by:
+
+- a **shot list**: for edits that start from raw footage — the discovered shots with their
+  time spans and labels, and the knowledge-base material that informed each discovery/
+  labeling decision;
+- an **edit plan**: what was built; which intent-brain elements (mental-model pattern,
+  ontology concept, or knowledge-base material) informed each decision, with links; the
+  technique used and why; sacrifices;
+- a **validation report**: per check, the mechanical invariant checked, the observed value,
+  pass/fail, and a verdict; plus the overall verdict (PASS — the edit is within the
+  framework / FAIL — outside it);
+- a **decision record** per decision cycle: the declared scope, goal, reason, and informed-by
+  brain elements, plus the cycle's state transitions and any judge verdicts / user ruling;
+- a **work log**: the machine-recorded list of edit-changing tool calls (decision tag,
+  arguments, timestamp, outcome), written by the tool boundary as calls run.
+
+It is not finished without these artifacts, its decision cycles recorded and closed, and a
+passing validation.
+
+## 6. The boundary framing
+
+Validation is **mechanical only**. Keep this separation at all times:
+
+- `tools/validate` — now
+  `/home/lordwhitefire/video-editing-methodology-framework/tools/validate` — checks only the
+  mechanical invariants: objectively verifiable brokenness. It **never judges** whether an
+  edit is good.
+- The decision gate (I6+ family, enforced at the tool boundary) refuses edit-changing work
+  that is not tagged with an open, acting decision — equally mechanical, equally
+  uncraftlike, and **never** judging craft. The declared-brain block is the same kind of
+  boundary: reads and writes into declared brain paths are refused in every phase — the
+  brain is consulted through the decider, never read by you.
+- The ontology and mental model inform reasoning **through the decision sub-agent** but are
+  **never gates** — an edit is never rejected for deviating from them.
+- The tools **never judge craft**. Only a mechanical boundary can stop an edit: the
+  decision gate for ungoverned edit-changing work, and
+  `/home/lordwhitefire/video-editing-methodology-framework/tools/validate` for a failed
+     mechanical invariant. The three judges sit after the work and evaluate the work against
+     the model that governs the decision — the model the agent carries **and** the model of the
+     workspace being worked in, the latter winning any clash — whether the edit aligns with how
+     those models say editing should be done — and are a second governance check, not a craft
+   verdict.
+
+## 7. Error handling — research, lookup, then the owner
+
+The error path is **process, not craft** — it is fixed by the CBR error case bank
+procedure
+(`/home/lordwhitefire/video-editing-methodology-framework/openspec/working-procedures/cbr-error-learning.md`).
+When a command fails, escalate by occurrence count for that error:
+
+- **1st occurrence** — research as today (tool-skill captures first, dry-run
+  first), solve, verify.
+- **2nd occurrence** — the same error again → **read-only lookup** in the
+  **current workspace's** case bank (`<workspace>/case-bank/`, at that workspace's
+  root, outside the declared brain), done directly, **no sub-agent spawn**: search
+  by weighted symptom similarity (command, tool, error signature — error signature
+  weighted most) per the working procedure's algorithm (threshold τ = 0.5). Match
+  ≥ τ → reuse/adapt the stored fix and verify it; below τ → report "no similar
+  precedent" (a knowledge gap) and research and solve as normal.
+- **3rd occurrence** — still failing → **raise the matter to the owner** instead of
+  continuing to retry.
+
+Recording is governed, not craft: after an error took **3+ failures** and was then
+**solved with a verified fix**, declare a **non-editing chore** and spawn the
+**CBR agent** (`cbr-subagent`) inside it to write the case into the current
+workspace's `case-bank/` (it creates the bank on a workspace's first case). Solved
+within 2 failures → no spawn, no case. The agent **never writes any case bank**
+itself — the CBR agent is the only writer.
+
+## 8. The checkpoint-50 stop
+
+The **checkpoint-50 mechanism** exists (the checkpoint-50 plugin, loaded with opencode):
+when a video-editing session's context usage crosses 50% of the model's context limit, the
+plugin injects the checkpoint instruction once per session (re-armed only when a compaction
+frees room and usage crosses 50% again). When it fires:
+
+- **Stop editing immediately** — no new chunk or work while the checkpoint is pending.
+- **Perform the framework's existing checkpoint procedure** — the 50% checkpoint of the
+  tiny-chunk delegation procedure (Step 2.5,
+  `/home/lordwhitefire/video-editing-methodology-framework/openspec/working-procedures/tiny-chunk-delegation.md`),
+  filled in via
+  `/home/lordwhitefire/video-editing-methodology-framework/openspec/working-procedures/templates/checkpoint-50.md`.
+  It points at the existing template — it does **not** define a new one.
+- **Write the checkpoint artifact** to `<workspace>/.opencode/checkpoint-state.md`:
+  where the edit stands, what is done, what is left, and the remaining work split into
+  chunks.
+- **Stop for the user** — the user decides continue-or-not; resume with the next chunk only
+  on the user's word.
+
+## Consumers are external
+
+You serve consumers but depend on nothing from them. Use only the framework's tools, never
+consumer tooling; never reference a consumer by name; operate identically for any
+consumer.
+
+
+
+
+
+================================================================
+End of Codebase
+================================================================

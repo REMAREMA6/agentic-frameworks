@@ -1,0 +1,53 @@
+# ---------------------------------------------------------------
+# agentic-frameworks — root repository
+# This repo holds the OpenSpec ARCHITECTURE LAYER, not the build kits.
+# ---------------------------------------------------------------
+
+# ---- The 12 agent build kits: never in this repo's commits ----
+# Each agent lives in its own workspace and is versioned separately
+# (or not at all). The architecture layer references them, nothing more.
+ontology/
+video-editing-methodology-framework/
+documentation/
+cbr/
+software-assurance/
+product-management/
+openspec-architect/
+mental-model-agent/
+decision/
+judge-traceability/
+judge-cognitive-content/
+judge-domain-relevance/
+
+# ---- Shared v8 mirror identities (agent content, being retired) ----
+.opencode/agent/
+
+# ---- Per-project runtime state ----
+.opencode/decision-gate/
+
+# ---- Non-architecture root material ----
+archive/
+case-bank/
+mental-models/
+.saa/
+
+# ---- Dependencies ----
+node_modules/
+
+# ---- Environment / secrets ----
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*id_rsa*
+*id_ed25519*
+
+# ---- Scratch / OS junk ----
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*.log
+tmp-transcribe/

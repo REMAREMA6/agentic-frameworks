@@ -1,0 +1,52 @@
+{
+  "record_type": "chore",
+  "chore_id": "chore-001",
+  "goal": "Record the solved MODULE_NOT_FOUND failure of the five architecture_* tools as the first case in the agentic-frameworks case bank, proving standalone CBR.",
+  "scope": "Write exactly one case file into /home/lordwhitefire/agentic-frameworks/case-bank/, creating that bank and its fixed README because this is the workspace's first verified case. No other file is written, edited, or deleted. No change to the video framework, its mental model, its procedures, or any existing case.",
+  "scope_spec": {
+    "item": [
+      {
+        "args_includes": {
+          "item": "case-bank"
+        },
+        "tool": "write"
+      },
+      {
+        "args_includes": {
+          "item": "case-bank"
+        },
+        "tool": "edit"
+      }
+    ]
+  },
+  "state": {
+    "declared_at": "2026-09-26T09:45:58.951Z",
+    "submitted_at": "2026-09-26T09:48:18.928Z",
+    "acted": [],
+    "judged": {
+      "outcome": "judged-pass",
+      "verdicts": [
+        {
+          "judge": "judge-chore-content",
+          "verdict": "PASS",
+          "evidence": "Chore declaration `openspec/tasks/TASK-006/chore-001.json` (goal, scope, scope_spec, state timestamps); the work: `case-bank/case-001-architecture-tools-module-not-found.md` and `case-bank/README.md` (the only agent-authored files, both under `case-bank/`); the work log `openspec/tasks/TASK-006/chore-001.json.log` (declare 09:45:58Z -> close 09:48:18Z).",
+          "basis": "Judged against the chore's OWN declaration and work log (no mental model and no brain citation for a chore). PASS rests on three checks: (1) declared goal — the solved MODULE_NOT_FOUND failure of the five architecture_* tools is recorded as the first case in `agentic-frameworks/case-bank/`; (2) declared scope — exactly one case file plus the bank and its fixed README were written, all paths contain `case-bank` (matching scope_spec write/edit `args_includes: [\"case-bank\"]`), and no other file was written, edited, or deleted, with the video framework and its mental model and procedures untouched; (3) genuine content — the case file has exactly the four required fields and every claim reflects a real, already-solved error, with a concrete verified Outcome consistent with the declaration's goal."
+        },
+        {
+          "judge": "judge-domain-relevance",
+          "verdict": "PASS",
+          "evidence": "Chore declaration `openspec/tasks/TASK-006/chore-001.json`; the work log `openspec/tasks/TASK-006/chore-001.json.log` (declare 09:45:58Z -> close 09:48:18Z); the work itself: `case-bank/case-001-architecture-tools-module-not-found.md` and `case-bank/README.md`.",
+          "basis": "Judged against the chore's OWN declaration and work log — no mental model and no brain citation for a chore. PASS rests on three relevance checks: (1) the recorded case is about the declared goal — the solved MODULE_NOT_FOUND failure of the five `architecture_*` tools; (2) no drift — the case and the bank README contain nothing about any other error, subsystem, or workspace; (3) no scope escape and no framework edit — exactly one case file plus the bank and its fixed README were written, all under `case-bank/`, and the video framework, its mental model, its procedures, and every existing case were left untouched."
+        },
+        {
+          "judge": "judge-chore-traceability",
+          "verdict": "PASS",
+          "evidence": "Chore declaration `openspec/tasks/TASK-006/chore-001.json` — goal (line 4), scope (line 5), scope_spec (lines 6-21: `write`/`edit`, `args_includes: [\"case-bank\"]`), state timestamps (declared 09:45:58.951Z, submitted 09:48:18.928Z); the work log `openspec/tasks/TASK-006/chore-001.json.log` — `chore declare` 09:45:58.953Z, `chore close -> submitted` 09:48:18.928Z (record `state.acted` is empty, so the change set was verified against the filesystem rather than the log); the work: `case-bank/case-001-architecture-tools-module-not-found.md` and `case-bank/README.md`, with the directory listing showing exactly these two files.",
+          "basis": "Judged against the chore's OWN declaration and work log — there is no mental model and no brain citation for a chore. PASS rests on two checks: (1) forward trace — every artifact written (one case file, the bank directory, the fixed README) maps to an explicit line of the declaration and satisfies scope_spec; (2) element trace — each of the case file's four fields answers the declared subject, each concrete claim resolving to a real, pre-existing, already-applied fix, leaving no unexplained material. The negative clauses of the scope (\"no other file\", \"no change to the video framework\", \"no change to any existing case\") were each checked and hold."
+        }
+      ],
+      "user_decision": null
+    },
+    "closed_at": "2026-09-26T11:37:10.424Z"
+  }
+}

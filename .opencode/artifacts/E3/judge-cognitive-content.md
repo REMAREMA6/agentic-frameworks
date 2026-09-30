@@ -1,0 +1,11 @@
+# Judge verdict — E3
+
+- judge: judge-cognitive-content
+- verdict: PASS
+- reason: The basis states a precedence rule and a refusal decision, not a domain fact: it ranks necessity above quality and resolves the conflict (well-built yet duplicating) by turning the extension away — "is refused", "quality is not a reason to accept" — which the source's declarative wording never states, so it cannot be recited from the material without exercising judgment.
+- evidence used:
+  - the item as extracted — `ontology/mental-models/ontology-manager/extraction-log.md` line 36 (E3, classified "decision rule"), read against its source passage `ontology/intent/knowledge-base/extracts/uschold-gruninger-1996-method.md` lines 149–153
+  - the declared domain brain, which consumes E3 as a criterion and not as information: `judgment-criteria-model.md` J2 ("Necessity, not quality… Makes refusal the correct outcome for a well-made addition that duplicates coverage. Quality is not a reason to accept."); `cue-strategy-model.md` C12 ("Refuse the extension: the test is whether it is required, not whether it is well made") and S3 ("Before building anything, ask whether the extension is required at all"); `decision-model.md` D8 order of tests ("(1) is it required — can existing ontologies already answer these questions"); `mental-model.md` line 20 and line 34 ("an extension that existing ontologies can already answer is turned away however well constructed it is, because the test is whether it is *required*, not whether it is good")
+  - the work report — `ontology/mental-models/ontology-manager/build-report.md` (E3 among the U96 §6 extractions; what-if probing returned nothing for this corpus, so E3 is carried as the source's own evaluation rule rather than an elicited hypothetical)
+  - no decision document artifact exists for this item (`.opencode/artifacts/` holds SM-01…SM-10 only), so the extraction-log entry and the domain brain's use of it stand in as the FOR THE JUDGE basis
+- basis: the workspace's declared domain brain — `ontology/mental-models/ontology-manager/` (Ontology Manager model: cue-strategy, decision, judgment-criteria), under which J2 is the standing judgment criterion for D8 "may this extension be taken". Judged against that brain's own criterion model, which requires a precedence or an outcome, not a definition.

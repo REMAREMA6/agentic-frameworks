@@ -1,0 +1,185 @@
+--- a/decision-gate.ts
++++ b/decision-gate.ts
+@@ -153,6 +153,21 @@
+   return outcome === "user-ruled-revise" ? "chore_working" : "closed"
+ }
+ 
++// A zod `array` tool argument reaches the gate wrapped as `{ item: [...] }` —
++// that is the shape the tool schema itself documents, and the same shape the
++// gate already stores in its records (`scope_spec: { item: [...] }`). Reading
++// `.length` / `.filter` straight off that object yields `undefined` / empty, so
++// `verdicts.length !== 3` was ALWAYS true and both cycle tools were
++// unreachable — `judged-pass` could never be satisfied, which is what left
++// chore-001 deadlocked. Unwrap the envelope; a plain array passes through.
++function asArray<T>(v: unknown): T[] {
++  if (Array.isArray(v)) return v as T[]
++  if (v && typeof v === "object" && Array.isArray((v as { item?: unknown }).item)) {
++    return (v as { item: T[] }).item
++  }
++  return []
++}
++
+ const READ_ONLY_TOOLS = new Set([
+   "read",
+   "glob",
+@@ -703,10 +718,11 @@
+           if (s.phase !== "evaluating") {
+             return JSON.stringify({ ok: false, reason: `cycle settlement allowed only from evaluating (current: ${s.phase})` })
+           }
+-          if (args.outcome === "judged-pass" && args.verdicts.length !== 3) {
++          const verdicts = asArray<{ judge: string; verdict: string; evidence: string; basis: string }>(args.verdicts)
++          if (args.outcome === "judged-pass" && verdicts.length !== 3) {
+             return JSON.stringify({ ok: false, reason: "judged-pass requires all three judge verdicts" })
+           }
+-          const disagreed = args.verdicts.filter((v) => v.verdict !== "PASS").length
++          const disagreed = verdicts.filter((v) => v.verdict !== "PASS").length
+           if (args.outcome === "judged-pass" && disagreed > 0) {
+             return JSON.stringify({ ok: false, reason: "judged-pass requires all three judges to agree (PASS); disagreement must be raised to the user" })
+           }
+@@ -722,7 +738,7 @@
+           const passes = args.outcome === "judged-pass" || args.outcome === "user-ruled-continue"
+           try {
+             const rec = JSON.parse(readFileSync(args.record_path, "utf8"))
+-            rec.state.judged = { outcome: args.outcome, verdicts: args.verdicts, user_decision: args.user_decision ?? null }
++            rec.state.judged = { outcome: args.outcome, verdicts, user_decision: args.user_decision ?? null }
+             if (passes || args.outcome === "user-ruled-discard") {
+               rec.state.closed_at = new Date().toISOString()
+             }
+@@ -843,16 +859,24 @@
+         },
+         async execute(args) {
+           const s = loadState()
+-          if (s.chore.status !== "chore_working" || !s.chore.submitted) {
+-            return JSON.stringify({ ok: false, reason: `chore cycle settlement allowed only from a submitted chore (current: ${s.chore.status}, submitted: ${s.chore.submitted})` })
++          // A chore that did no edit-capable work never leaves `chore_declared`
++          // (CBR may be dispatched, refuse, and record nothing — an empty work
++          // log). Such a chore is still submittable and still settleable, so
++          // settlement is accepted from `chore_declared` as well as
++          // `chore_working`. `submitted` is the real precondition: only a
++          // submitted chore may be settled (TASK-006 deadlock fix).
++          const settleable = s.chore.status === "chore_working" || s.chore.status === "chore_declared"
++          if (!settleable || !s.chore.submitted) {
++            return JSON.stringify({ ok: false, reason: `chore cycle settlement allowed only from a submitted chore in chore_declared or chore_working (current: ${s.chore.status}, submitted: ${s.chore.submitted})` })
+           }
+           if (s.chore.choreID !== args.chore_id) {
+             return JSON.stringify({ ok: false, reason: `chore_id mismatch with the submitted chore` })
+           }
+-          if (args.outcome === "judged-pass" && args.verdicts.length !== 3) {
++          const verdicts = asArray<{ judge: string; verdict: string; evidence: string; basis: string }>(args.verdicts)
++          if (args.outcome === "judged-pass" && verdicts.length !== 3) {
+             return JSON.stringify({ ok: false, reason: "judged-pass requires all three judge verdicts" })
+           }
+-          const disagreed = args.verdicts.filter((v) => v.verdict !== "PASS").length
++          const disagreed = verdicts.filter((v) => v.verdict !== "PASS").length
+           if (args.outcome === "judged-pass" && disagreed > 0) {
+             return JSON.stringify({ ok: false, reason: "judged-pass requires all three judges to agree (PASS); disagreement must be raised to the user" })
+           }
+@@ -868,7 +892,7 @@
+           const passes = args.outcome === "judged-pass" || args.outcome === "user-ruled-continue"
+           try {
+             const rec = JSON.parse(readFileSync(args.record_path, "utf8"))
+-            rec.state.judged = { outcome: args.outcome, verdicts: args.verdicts, user_decision: args.user_decision ?? null }
++            rec.state.judged = { outcome: args.outcome, verdicts, user_decision: args.user_decision ?? null }
+             if (passes || args.outcome === "user-ruled-discard") {
+               rec.state.closed_at = new Date().toISOString()
+             }
+@@ -887,30 +911,39 @@
+       }),
+     },
+     "tool.execute.before": async (input, output) => {
+-      // Scope: only the video editing agent's primary session is governed.
+-      if (!isVideoEditingSession(input.sessionID)) return
++      // Two tracks share this hook. The CHORE track is workspace-agnostic: a
++      // declared/working chore governs work in ANY session, not only the video
++      // editing agent's — otherwise a chore declared by any other agent could
++      // never advance, never be worked, and never be settled (TASK-006 fix).
++      // The EDITING/DECISION track below stays scoped to the video editing
++      // agent's primary session exactly as before; for a non-video session with
++      // no chore open this hook still returns before any editing enforcement,
++      // which is the behaviour non-video sessions always had.
+       const s = loadState()
++      const videoSession = isVideoEditingSession(input.sessionID)
+       const t = input.tool
+       const args = output.args as Record<string, unknown> | undefined
+ 
+-      // T0 carve-out: the declaration file is the block's own configuration, not
+-      // brain content. Writing/editing exactly $cwd/.opencode/domain-brain.json
+-      // is permitted in any phase — including idle, before any decision cycle —
+-      // so the discovery write that declares the workspace's brain works at
+-      // entry. (Reads are already never refused by the phase gate.)
+-      if ((t === "write" || t === "edit") && typeof args?.filePath === "string") {
+-        if (resolve(process.cwd(), args.filePath) === resolve(process.cwd(), ".opencode/domain-brain.json")) return
+-      }
++      if (videoSession) {
++        // T0 carve-out: the declaration file is the block's own configuration, not
++        // brain content. Writing/editing exactly $cwd/.opencode/domain-brain.json
++        // is permitted in any phase — including idle, before any decision cycle —
++        // so the discovery write that declares the workspace's brain works at
++        // entry. (Reads are already never refused by the phase gate.)
++        if ((t === "write" || t === "edit") && typeof args?.filePath === "string") {
++          if (resolve(process.cwd(), args.filePath) === resolve(process.cwd(), ".opencode/domain-brain.json")) return
++        }
+ 
+-      // Declared-brain hard block: the video-editing agent never reads or writes
+-      // the brain, in ANY phase, regardless of decision approval or tags. The
+-      // declaration is re-read here on every governed call, so an edited
+-      // declaration takes effect immediately.
+-      const declared = loadDeclaredBrain(process.cwd())
+-      if (declared.length > 0 && args && resolveIntoDeclaredBrain(t, args, declared)) {
+-        throw new Error(
+-          `DECISION-GATE: ${t} of declared brain path "${brainTarget(t, args)}" blocked — the video-editing agent never reads or writes the brain; consult the decision sub-agent`
+-        )
++        // Declared-brain hard block: the video-editing agent never reads or writes
++        // the brain, in ANY phase, regardless of decision approval or tags. The
++        // declaration is re-read here on every governed call, so an edited
++        // declaration takes effect immediately.
++        const declared = loadDeclaredBrain(process.cwd())
++        if (declared.length > 0 && args && resolveIntoDeclaredBrain(t, args, declared)) {
++          throw new Error(
++            `DECISION-GATE: ${t} of declared brain path "${brainTarget(t, args)}" blocked — the video-editing agent never reads or writes the brain; consult the decision sub-agent`
++          )
++        }
+       }
+ 
+       if (GOVERNANCE_TOOLS.has(t) || READ_ONLY_TOOLS.has(t)) return
+@@ -928,8 +961,10 @@
+         // editing phase, so without this the CBR agent could never be spawned
+         // inside a declared recording chore. No name-based exceptions; the
+         // edit-capable classification stays by permission profile. The
+-        // chore-track OR-branch below is untouched.
+-        if (s.phase !== "acting" && !choreOpen(s.chore)) {
++        // chore-track OR-branch below is untouched. The refusal stays scoped to
++        // the editing track, so a non-video session is unaffected exactly as
++        // before (it previously returned above, before this check).
++        if (videoSession && s.phase !== "acting" && !choreOpen(s.chore)) {
+           throw new Error(
+             `DECISION-GATE: cannot spawn edit-capable subagent '${target}' — phase is ${s.phase} and no chore is open; the decision must be in acting or a chore must be open (declared/working, not submitted) before edit-capable subagents run`
+           )
+@@ -950,6 +985,9 @@
+         audit(s.chore.recordPath, `chore action ${t}`)
+         return
+       }
++      // No chore is open: from here on this is the editing/decision track, which
++      // is governed only in the video editing agent's primary session.
++      if (!videoSession) return
+       if (s.phase !== "acting") {
+         throw new Error(
+           `DECISION-GATE: edit-capable tool call '${t}' blocked — phase is ${s.phase}; declare a decision (decide_declare) before edit-changing work`
+@@ -958,13 +996,14 @@
+       audit(s.recordPath, `action ${t}`)
+     },
+     "tool.execute.after": async (input, output) => {
+-      if (!isVideoEditingSession(input.sessionID)) return
+       const s = loadState()
+       // Both open tracks log their own edit-changing work into their own work
+       // log. At most one track is open at a time (the single lock), but each is
+-      // handled on its own condition and its own record path.
++      // handled on its own condition and its own record path. The CHORE log is
++      // written in ANY session (a chore governs any agent's work); the
++      // EDITING/DECISION log stays scoped to the video editing session (TASK-006).
+       const choreAlive = choreOpen(s.chore)
+-      const editingAlive = s.phase === "acting"
++      const editingAlive = isVideoEditingSession(input.sessionID) && s.phase === "acting"
+       if (!choreAlive && !editingAlive) return
+       const t = input.tool
+       // The work log records edit-changing work only: governance calls, read-only

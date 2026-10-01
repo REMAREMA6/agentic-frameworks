@@ -1,0 +1,6 @@
+# Judge verdict — E36
+- judge: judge-domain-relevance
+- verdict: PASS
+- reason: The extracted item states the boundary condition on deferring commitment to a meta-ontology (it applies only to the informal capture phase; the meta-ontology must be settled before coding, and may be constrained by the representation language) — this is a rule for deciding and timing the ontology's own meta-level structure, i.e. exactly the ontology-engineering decision about what formal structure/definitions the ontology commits to, not a tooling, extraction, file-management, logging or reporting concern.
+- evidence used: /tmp/opencode/mma-gate/p96.txt lines 757-843 only (P96 §5.2.1 "Deciding what to do next": "Determining meta-ontology", lines 757-769, including the quoted boundary note at lines 767-769; work areas / terms / middle-out, lines 770-843). Extracted item from ontology/mental-models/ontology-manager/extraction-log.md.
+- basis: The expert definition given for this gate — ontology engineer / ontology manager building and maintaining a formal ontology (choosing concepts, terms, definitions, relations; judging adequacy/completeness/scope; reviewing and revising definitions). No workspace domain brain was consulted or cited; the gate's expert definition is the basis.

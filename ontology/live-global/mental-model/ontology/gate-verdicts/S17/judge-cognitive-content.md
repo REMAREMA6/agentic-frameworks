@@ -1,0 +1,6 @@
+# Judge verdict — S17
+- judge: judge-cognitive-content
+- verdict: PASS
+- reason: The basis is a sequencing decision with a trade-off and a boundary condition — defer the meta-ontology because early commitment constrains thinking and forces rework, keep vocabulary usage consistent in the interim, but commit before coding since the representation language then constrains it — plus a practitioner trigger ("pressure to fix the vocabulary early"), none of which is declarable from the material without exercising judgment.
+- evidence used: the extracted item (S17) from ontology/mental-models/ontology-manager/cue-strategy-model.md; the permitted source ranges only — uschold-gruninger-1996-method.md lines 69-96 (U96 §3, quoting the "initially, do not commit to any particular meta-ontology" clause) and /tmp/opencode/mma-gate/p96.txt lines 757-843 (P96 §5.2.7 "Deciding what to do next — Determining meta-ontology", including the closing note that the guideline applies only to the informal capture phase, that the meta-ontology must be determined before coding begins, and that it can be constrained by the representation language chosen).
+- basis: Framework mental model (the ontology-manager cue-strategy model, i.e. the workspace's own strategy/governance brain for how an ontology manager decides) — no separate declared domain brain governs this item.

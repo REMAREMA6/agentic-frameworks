@@ -1,0 +1,6 @@
+# Judge verdict — E18
+- judge: judge-cognitive-content
+- verdict: PASS
+- reason: The basis converts a descriptive account of work areas changing into a methodological stance — provisional structure revised by incoming evidence, never defended — i.e. a working judgment about how to build (scaffolding vs. defended structure) with a built-in precedence rule (new evidence outranks the current grouping) and a prohibition (do not defend the grouping), none of which the source states in that form.
+- evidence used: /home/lordwhitefire/agentic-frameworks/ontology/intent/knowledge-base/extracts/uschold-king-moralee-zorgios-1998-enterprise.md lines 45-48 ("These work areas were dealt with one by one... The original work areas evolved somewhat, as new terms were added, and others removed or moved to other areas. Eventually, these work areas became the major structuring element..."), read with lines 35-43 for the grouping criterion (more similarity in meaning within an area than between areas) and lines 54-60 for the judgement-based term criterion; item E18 as given.
+- basis: source line(s) only — the extract at lines 44-48, as fenced; no other basis consulted (did not read ontology/ontology.yaml, ontology/permanent-rules.md, openspec/specs/ontology/spec.md, or the ontology-manager agent file).

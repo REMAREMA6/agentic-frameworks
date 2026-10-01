@@ -1,0 +1,6 @@
+# Judge verdict — E12
+- judge: judge-cognitive-content
+- verdict: PASS
+- reason: The basis does not stop at the quoted fact; it discriminates between the two halves of the source's compound criterion (lines 54-56: "sufficiently important to the Enterprise Project" vs "capable of a common agreement on their meaning") and attributes the exclusion of ubiquitous words to the agreement half alone, then converts that attribution into an operative rule ("Popularity is not evidence; shared acceptability is") — an attribution/precedence judgment about which criterion does the work, not a restatement anyone could make from the material without deciding between the two halves.
+- evidence used: /home/lordwhitefire/agentic-frameworks/ontology/intent/knowledge-base/extracts/uschold-king-moralee-zorgios-1998-enterprise.md lines 54-60 (criterion sentence at 54-56 naming both "sufficiently important" and "common agreement on their meaning"; exclusion sentence at 56-58 attributing exclusion to absence of "sufficiently widely recognised or acceptable meaning")
+- basis: /home/lordwhitefire/agentic-frameworks/ontology/intent/knowledge-base/extracts/uschold-king-moralee-zorgios-1998-enterprise.md lines 54-60; no other basis

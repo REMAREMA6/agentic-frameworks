@@ -1,0 +1,6 @@
+# Judge verdict — E29
+- judge: judge-traceability
+- verdict: PASS
+- reason: Every quoted fragment in the item is verbatim from p96.txt line 896 ("a requirement that it be accessible to non-technical readers"), line 898 ("Kept the text definitions relatively informal"), and lines 899-900 ("Equivalent, but more technically precise definitions cast using the primitives in the meta-ontology are used in documentation directly accompanying the code"), and the item's "section 5.2.2" attribution matches the governing heading at p96.txt line 844 ("5.2.2 Reaching agreement") — so the two-layer/two-audience claim traces to specific cited lines, not to a paraphrase of something else.
+- evidence used: /tmp/opencode/mma-gate/p96.txt lines 844, 893-900 (only this file, only these lines read): line 894 "Wording"; 895-897 "there was a requirement that it be accessible to non-technical readers. To achieve an appropriate balance between technical precision and clarity, we:"; 898 "1. Kept the text definitions relatively informal."; 899-900 "2. Equivalent, but more technically precise definitions cast using the primitives in the meta-ontology are used in documentation directly accompanying the code."
+- basis: /tmp/opencode/mma-gate/p96.txt lines 896, 898, 899-900 (section 5.2.2, "Wording"); no other basis consulted.

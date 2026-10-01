@@ -1,0 +1,7 @@
+# Judge verdict — S18 (judge-domain-relevance)
+
+- judge: judge-domain-relevance
+- verdict: PASS
+- reason: The item's on-task action is critically reviewing and revising ontology definitions and keeping historical notes of overturned definition decisions (P96 §5.3 "Critically review definitions, revising as appropriate; where important decisions were made overturning previous decisions, keep track of the changes as a set of historical notes"), with the companion source (U96 §2) showing the same content-review practice of categorising terms for inclusion/exclusion and "keep notes to record such decisions for future reference" — both are the ontology content review/revision duty of the Ontology Manager, not workspace, tooling, extract, log or report activity.
+- evidence used: P96 lines 902–905 (§5.3 Review); U96 extract lines 44–68 (§2 Scoping — brainstorming, inclusion/exclusion categorisation, notes on decisions, semantic cross-references); the declared role of the Ontology Manager (ontology content: concepts, terms, definitions, relations; adequacy/completeness/scope; reviewing and revising definitions)
+- basis: Ontology Manager mental model — owner of ontology content and its review/revision; the item prescribes the review discipline for definitions (critical revision plus traceability of overturns) and, via U96, the scoping discipline for which terms belong. Note-keeping here is a content-provenance practice of definition review (which definition decision changed), not a logging/report activity outside the domain.

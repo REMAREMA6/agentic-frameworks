@@ -1,0 +1,7 @@
+# Judge verdict — S16
+
+- judge: judge-cognitive-content
+- verdict: PASS
+- reason: The basis is a decision rule, not a restatement — it prescribes a discriminating test ("test a candidate ... before admitting it") that an ontology modeller applies at the admission point, encoding which of the two readings (role vs. primary concept) governs, and a rejection outcome when the test fails; the fence supports exactly this gate (top-down analysis fails to recognise the same entity as both buyer and seller; "buyer and seller are secondary concepts ... roles defined in terms of the sale agreement", L825–827, so the test must be run before the candidate is admitted). A restatement would have been the declarative fact "roles are secondary notions" (L825–827, L831–832) or "the primary concepts are the legal entities" — the item does not state either; it prescribes how to decide.
+- evidence used: source pointer only — /tmp/opencode/mma-gate/p96.txt lines 757-843 (P96 "Deciding what to do next": primary concepts vs. roles analysis at L818-832, middle-out / decide-what-to-do-next guidance at L757-843). The extracted item under review was used as the claim being judged, not as evidence.
+- basis: framework mental model (no workspace domain brain declared for this item) — Uschold & Gruninger's ontology-building methodology as carried in the framework brain at P96 "Deciding what to do next", the section that prescribes the middle-out working order and the primary-concept/role discrimination for modelling decisions.

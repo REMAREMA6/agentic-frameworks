@@ -1,0 +1,17 @@
+# Judge verdict — J12 (judge-cognitive-content)
+
+- judge: judge-cognitive-content
+- verdict: FAIL
+- reason: The criterion's substance is the source's own descriptive procedure (developer-performed, reciprocal, iterative, two enumerated actions) plus a negative capability claim — "There is no automated validator in MOBMAS" — and the operative rule "no step may assume an automated determination" follows from that absence in one deductive step; nothing in the item ranks competing grounds, resolves the reciprocal tension (what adjudicates when the two directions disagree), or trades one way of judging against another, so a reader of SOURCES.md §1 and PM §6.4.4.3 could state it verbatim without exercising expert judgment.
+- evidence used: /home/lordwhitefire/agentic-frameworks/ontology/intent/knowledge-base/SOURCES.md lines 16-58 (esp. 47-51: verbatim §6.4.4.3 drift quote, "The check runs both ways ... A person does it, at numbered steps, at design time. There is no automated validator in MOBMAS."); /tmp/opencode/mma-gate/pm.txt lines 11731-11781 (PM §6.4.4.3: both-ways verification, "the need to reciprocally and iteratively develop the Agent Behaviour Model and Ontology Model", the two ordered developer actions). The artifact under review was not used as evidence.
+- basis: Ontology Manager judgment-criteria model (workspace mental model, /home/lordwhitefire/agentic-frameworks/ontology/mental-models/ontology-manager/judgment-criteria-model.md) — a criterion passes this judge's bar only if it carries the expert's deciding/judging/strategizing (precedence, conflict resolution, trade-off), not a domain fact restatable by any reader of the material.
+
+## What I checked
+1. Whether the criterion states how the expert DECIDES, or only what the methodology IS.
+   - "Manual, at design time, at numbered steps, iterative" restates pm.txt 11767-11781 ("the developer should: x use the developed ontologies ...; y examine the states and actions' parameters ..."), which is the source's own instruction to a person, not a judgement the expert makes among alternatives.
+   - "There is no automated validator in MOBMAS" is an absence claim about the source, marked in the item itself as a quotation.
+2. Whether the normative clause adds decision content. "No step in this model may assume an automated determination" is the direct negation of the absence claim — a one-step deduction, with no countervailing ground, no precedence ordering, and no stated cost of holding the manual line (e.g. no statement of what is sacrificed when verification stays with the reader).
+3. Whether the reciprocal check's built-in tension is adjudicated. The source's both-ways verification (pm.txt 11739-11747) sets up a genuine conflict case — behaviour model certifies ontology completeness while ontology certifies behaviour-model validity — yet the criterion never says which direction governs when the two disagree, nor what to do on a failed cross-check. That is the decision-shaped content the criterion leaves out.
+4. Whether the "how it shapes the judgment" sentence is a judgement or a paraphrase. "reasoning done by a person, reciprocally and iteratively" is the same declarative content in normative clothing; it restates SOURCES.md 51 rather than reasoning beyond it.
+
+Conclusion: restated fact (a procedure description plus an absence claim), with its derived prohibition following deductively and no precedence reasoning, conflict resolution, or trade-off present. FAIL.

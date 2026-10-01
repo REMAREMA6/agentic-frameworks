@@ -1,0 +1,11 @@
+# Judge verdict — S9 (cue/strategy model)
+- judge: judge-traceability
+- verdict: PASS
+- reason: the cue "Check each agent class' Belief Conceptualisation" and the trigger "an agent's Plan Templates or Reflexive Rule Specifications mention entities/concepts" are both stated verbatim in the paragraph at PM §6.4.4.4, lines 11785-11791 (inside the cited range 11783-11792).
+- evidence used:
+  - pm.txt line 11785-11786: "Since an agent needs to know about the entities/concepts that are mentioned in its Agent Plan Templates and Reflexive Rule Specifications, the conceptualisation of these" — the trigger condition, verbatim.
+  - pm.txt line 11787: "entities/concepts should have been defined in its Belief Conceptualisation."
+  - pm.txt line 11788-11789: "Accordingly, the developer should check each agent class' Belief Conceptualisation to confirm that it" — the cue action, verbatim.
+  - read: cited range lines 11783-11792, which fully contains the paragraph 11785-11791; no line outside the paragraph was used as support.
+  - no other file, sibling artifact, section, or verdict was read.
+- basis: the cited source line itself — PM §6.4.4.4, "Verify Agent Behaviour Model against Agent Class Model", lines 11788-11789 for the cue and 11785-11786 for the trigger. Both the cue and the trigger of the item trace to specific lines of that basis; nothing in the item departs from or overstates the paragraph.

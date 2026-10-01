@@ -1,0 +1,7 @@
+# Judge verdict — E48 (judge-cognitive-content)
+
+- judge: judge-cognitive-content
+- verdict: PASS
+- reason: The item is not a bare restatement of the source's descriptive note that MOBMAS does not model operations; it lifts the structure-vs-behaviour distinction into a scope decision rule — "a claim offered as ontology content that is really an operation, a method or a trigger is out of the ontology" — which is an inclusion/exclusion test the ontology manager must apply when deciding what belongs in the ontology model versus what is out of scope, and it names the discriminating work (deciding whether a candidate is a structural/declarative claim or a behavioural one) that only an expert performs.
+- evidence used: extracted item from /home/lordwhitefire/agentic-frameworks/ontology/mental-models/ontology-manager/extraction-log.md; source pointer /tmp/opencode/mma-gate/pm.txt lines 9704-9707 ("Operations/methods of classes are not modelled because ontologies only capture the structure of concepts, not their behaviour (Bergenti and Poggi 2002)"), read within the fence.
+- basis: Ontology-manager mental model — the judgment governing what an ontology may and may not contain, and the boundary the manager draws between structural concept content and operational/behavioural content. The source supplies the fact; the item supplies the precedence rule and the scope test derived from it, which is the cognitive content judged here. (Traceability and task-relevance are other judges' questions and are not assessed.)

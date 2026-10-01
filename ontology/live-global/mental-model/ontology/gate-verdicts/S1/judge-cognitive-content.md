@@ -1,0 +1,9 @@
+# Gate verdict — S1 (judge-cognitive-content)
+
+- item: Strategy — "Write the motivating scenario first, and read the intended solutions off it as the source of each object's meaning — before writing any definition." (cue-strategy-model.md, row S1)
+- verdict: PASS
+- reason: The basis is an actionable authoring strategy with a fixed precedence and trigger, not a restated fact: it prescribes an ordering (scenario precedes definition), ranks the scenario's intended solutions ABOVE the definition as the source of each object's meaning, and states the trigger condition ("Any new object or extension") — none of which is a declarative statement a non-expert could merely repeat from the material.
+- what I checked: whether the item is a decision/judgment/strategy or a restatement. It is stated as an imperative procedure with (a) an explicit precedence rule — intended solutions, not the definition, carry object semantics; (b) a sequencing constraint — "before writing any definition"; (c) an applicability condition. A restatement would only say the source material's motivating scenarios provide informal intended semantics; the item instead commits to a method (fix the authoring order, derive definitions from the scenario's solution set, apply on every new object or extension) that a reader could not state without adopting the expert's judgment about which artifact governs meaning.
+- source pointer consulted: /home/lordwhitefire/agentic-frameworks/ontology/intent/knowledge-base/extracts/uschold-gruninger-1996-method.md lines 122-137 (U96 §5 / paper §6.3)
+- basis: ontology-manager cue-strategy-model mental model — an item qualifies as a strategy when it tells the expert what to do, in what order, under which condition, and what governs when sources conflict.
+- scope note: I judged cognitive content only. I make no finding on whether the strategy traces to the cited source, nor on its relevance to any task.

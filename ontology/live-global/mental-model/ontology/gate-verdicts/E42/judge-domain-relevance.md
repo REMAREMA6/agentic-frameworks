@@ -1,0 +1,7 @@
+# Judge verdict — E42
+
+- judge: judge-domain-relevance
+- verdict: PASS
+- reason: The extracted item states the equivalence criterion for candidate axiomatisations ("equivalence with respect to a question ends that comparison") and the core/extensions relationship — i.e. the adequacy judgement when two candidate ontologies both fit a competency question, and the scoping decision of core versus extension. Both are decisions about which ontology and how it is scoped, which is exactly the ontology engineer/manager's task; no tooling, file-management, extraction, logging or reporting activity is the subject of the item.
+- evidence used: The extracted item itself, checked only against the permitted source pointer — /home/lordwhitefire/agentic-frameworks/ontology/intent/knowledge-base/extracts/uschold-gruninger-1996-method.md lines 169-180 (U96 §6.7, "Equivalence, and the core/extensions relationship"), which contains the "equivalent with respect to the question" sentence and the "common core ontology ... extensions specific to their applications ... explicitly characterise the relationships between the core and the different extensions" passage.
+- basis: Ontology engineer / ontology manager mental model — building and maintaining a formal ontology, judging whether a proposed ontology or extension is adequate, complete and correctly scoped, and reviewing/revising its definitions. No workspace domain brain or brain material was read (fence: only the cited source lines).

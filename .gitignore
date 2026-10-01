@@ -1,14 +1,17 @@
 # ---------------------------------------------------------------
 # agentic-frameworks — root repository
-# This repo holds the OpenSpec ARCHITECTURE LAYER, not the build kits.
+# This repo holds the OpenSpec ARCHITECTURE LAYER, and — on the
+# owner's explicit signal — the build kits that are the reference
+# implementations. This is the repo's only .gitignore; the kits do
+# not carry their own.
 # ---------------------------------------------------------------
 
 # ---- The agent build kits ----
-# Each agent lives in its own workspace. The video editing kit was
-# committed on the owner's explicit signal (2026-10-01) — it is the
-# reference kit, so it is versioned here. The remaining eleven are
-# still held out until the owner gives the same signal for each.
-ontology/
+# Each agent lives in its own workspace. Two kits were committed on
+# the owner's explicit signal (2026-10-01) — the video editing kit
+# and the ontology kit. They are the reference implementations, so
+# they are versioned here. The remaining ten are still held out until
+# the owner gives the same signal for each.
 documentation/
 cbr/
 software-assurance/

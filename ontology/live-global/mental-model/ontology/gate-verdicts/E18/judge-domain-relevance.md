@@ -1,0 +1,6 @@
+# Judge verdict — E18
+- judge: judge-domain-relevance
+- verdict: PASS
+- reason: The item concerns how the ontology's own work areas (its major structuring element) are grouped and then revised as terms are added, removed, or moved — that is the ontology engineer's own task of building and governing the formal conceptual model, not work on some other subject.
+- evidence used: /home/lordwhitefire/agentic-frameworks/ontology/intent/knowledge-base/extracts/uschold-king-moralee-zorgios-1998-enterprise.md lines 44-48 ("The original work areas evolved somewhat, as new terms were added, and others removed or moved to other areas. Eventually, these work areas became the major structuring element for the Ontology and is reflected in the major sections of this document."), read at lines 30-69 of that file only.
+- basis: The source line at lines 44-48 — the work areas are the major structuring element of the Ontology, and the discipline of evolving them with evidence instead of defending them is ontology-structuring practice; no other basis consulted (ontology/ontology.yaml, ontology/permanent-rules.md, openspec/specs/ontology/spec.md, and ~/.config/opencode/agent/ontology-manager.md were not read or cited).

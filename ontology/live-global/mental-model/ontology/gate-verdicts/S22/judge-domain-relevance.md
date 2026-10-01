@@ -1,0 +1,6 @@
+# Judge verdict — S22
+- judge: judge-domain-relevance
+- verdict: PASS
+- reason: The item's action — test an extension against preservation of the ontology's completeness theorems — is a content decision about the ontology's own completeness and scope, which is the Ontology Manager's declared task; it concerns no workspace, tooling, extract, log or report activity.
+- evidence used: /home/lordwhitefire/agentic-frameworks/ontology/intent/knowledge-base/extracts/uschold-gruninger-1996-method.md lines 182-201 (cited as U96 §8 / paper §6.8), the sole permitted source pointer; and the extracted item as stated (row S22 of cue-strategy-model.md: strategy "Test any extension against preservation of the completeness theorems", applies when "Considering an extension").
+- basis: Ontology Manager mental model — responsibility for the ontology's content (which concepts, terms, definitions and relations belong; adequacy, completeness, scope; reviewing and revising definitions). Source evidence states that completeness theorems define the conditions under which the solutions to the competency questions are complete for the ontology, and that they also determine the extendibility of an ontology because any extension must preserve them (lines 199-201). Judged against that content responsibility, not against process/tooling concerns.

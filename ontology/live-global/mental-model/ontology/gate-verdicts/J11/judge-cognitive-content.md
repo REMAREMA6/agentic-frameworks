@@ -1,0 +1,6 @@
+# Judge verdict — J11
+- judge: judge-cognitive-content
+- verdict: FAIL
+- reason: The criterion's content is a restatement of the PM's declarative role-boundary sentence (low-level/simple reasoning -> underlying servers; higher-level services -> authorisation, complex ontology-related query processing) plus a restatement of the two justifications (workload relief, authorisation) — naming it "the layer test" and saying it "fixes what kind of act is being asked for" labels the fact's use but supplies no decision rule, precedence ordering, conflict resolution or trade-off; anyone reading the material could state it without exercising judgment. The one real trade-off present in the range (direct access: simplicity vs. loss of authorisation control and duplicated reasoning, 9860-9866) is NOT part of this criterion's basis.
+- evidence used: source pointer only — /tmp/opencode/mma-gate/pm.txt lines 9814-9866 (PM §6.2.5): layer boundary 9846-9850, two reasons 9842-9845, direct-access trade-off 9860-9866; compared against the extracted item's "How it shapes the judgment" clause
+- basis: ontology-manager judgment-criteria model (J11) — whether a criterion encodes expert cognition (a decision, a judgment, a strategy) rather than a restated domain fact

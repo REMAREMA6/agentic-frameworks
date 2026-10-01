@@ -1,0 +1,6 @@
+# Judge verdict — E11
+- judge: judge-cognitive-content
+- verdict: PASS
+- reason: The basis states the admission test as a conjunctive two-part decision procedure the expert applies to gate every concept ("sufficiently important to the Enterprise Project" AND "capable of a common agreement on their meaning") — a judgment rule with precedence and conflict resolution (a concept failing either half is excluded, and the source shows the excluded class: common enterprise words rejected for having no widely recognised meaning, uschold-king-moralee-zorgios-1998-enterprise.md:57-60), not a declarative fact anyone could restate.
+- evidence used: /home/lordwhitefire/agentic-frameworks/ontology/intent/knowledge-base/extracts/uschold-king-moralee-zorgios-1998-enterprise.md lines 54-60 ("The ultimate criterion is the judgement of what concepts are likely to be sufficiently important to the Enterprise Project and be capable of a common agreement on their meaning" ... "Many words in common use in enterprise management have been judged to have no sufficiently widely recognised or acceptable meaning to be included in the ontology"); the decision record's E11 entry; the work report (ITEM E11 text)
+- basis: uschold-king-moralee-zorgios-1998-enterprise.md lines 54-60 only; no other basis consulted.

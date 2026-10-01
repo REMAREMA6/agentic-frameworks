@@ -1,5 +1,15 @@
 # TASK-020 — Reconciliation to v10: the Ontology Manager's mirror and live setup
 
+> **SUPERSEDED — 2026-10-01. Do not run this recon.**
+> This recon was written to walk the TASK-020 mirror against `openspec/specs/agent-workspace/spec.md`.
+> The plan of record has since changed: v10 now names **the video build kit and live setup** as the
+> reference, and it fixed the three things this recon predates — the `build` / `init` / `update` verbs,
+> the kit as reference-only (never operated, copied by hand), and the live global as the source of
+> truth. Walking the old spec would measure the wrong thing.
+> **Use instead:** `openspec/tasks/TASK-020/plan-complete-like-video.md` (the work order) and
+> `openspec/tasks/TASK-020/testing-complete-like-video.md` (how it is checked).
+> This file is kept as a record of what was intended at the time, and for nothing else.
+
 **Your report goes to:** `openspec/tasks/TASK-020/recon-report.md` (this folder)
 
 **Read first:**

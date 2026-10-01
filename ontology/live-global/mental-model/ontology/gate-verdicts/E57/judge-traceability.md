@@ -1,0 +1,11 @@
+# Judge verdict — E57
+- judge: judge-traceability
+- verdict: FAIL
+- reason: The two quoted phrases trace verbatim to PM lines 9842-9845, but the item's operative claim — "warranted by two named reasons, and both must hold" — rests on no line in either fence: PM 9842-9845 states the use of the agent "is useful in that" (a sufficiency/benefit statement) and "It also helps to ensure security" (a second benefit), and never states the two reasons are necessary conditions that must jointly hold; SOURCES.md 16-58 (§1, lines 27-35) attests the Ontology Manager, its four tasks, and its realness, and says nothing about two reasons or a conjunctive test.
+- evidence used: /tmp/opencode/mma-gate/pm.txt lines 9842-9845 (quoted basis only); /home/lordwhitefire/agentic-frameworks/ontology/intent/knowledge-base/SOURCES.md lines 16-58.
+- Quote-to-line check:
+  1. "helps to relieve the workload from other agents by taking care of all ontology-related reasoning and mapping activities" — MATCHES pm.txt 9842-9844 verbatim ("...it helps to relieve the workload from other agents by taking care of all ontology-related reasoning and mapping activities.").
+  2. "helps to ensure security by checking whether a particular agent is authorised to obtain a requested ontology or to update an ontology" — MATCHES pm.txt 9844-9845 verbatim (source reads "It also helps to ensure security by checking whether a particular agent is authorised to obtain a requested ontology or to update an ontology."; the quote drops only the leading "It also").
+  3. "warranted by two named reasons, and both must hold" — NO SUPPORTING LINE. pm.txt 9842 ("is useful in that") and 9844 ("It also helps") assert benefits/usefulness, not necessity; "must hold" is added normative weight the cited line does not carry. SOURCES.md 16-58 contains no such claim.
+- basis: PM §6.2.5 as recorded in the extraction-log source pointer (Tran, MOBMAS thesis, 2005, §6.2.5 "Step 5 – Identify Ontology-Management Role"), verified through pm.txt 9842-9845; the knowledge-base SOURCES.md §1 record is the corroborating pointer.
+- Fence note: only pm.txt 9842-9845 and SOURCES.md 16-58 were read. No other file, line range, artifact, or prior verdict was consulted; the extraction-log entry itself was treated as the item under judgment, not as evidence.

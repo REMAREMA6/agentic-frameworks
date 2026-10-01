@@ -1,0 +1,6 @@
+# Judge verdict — E39
+- judge: judge-domain-relevance
+- verdict: PASS
+- reason: The item states a two-part adequacy criterion for a formal ontology — it must both represent the competency questions in its terminology and characterise the answers in its axioms and definitions — which is the ontology manager's own test of whether a proposed ontology or extension is adequate and correctly scoped, not tooling, extraction, logging or reporting activity.
+- evidence used: Fenced source only — /home/lordwhitefire/agentic-frameworks/ontology/intent/knowledge-base/extracts/uschold-gruninger-1996-method.md lines 138-167 (U96 §6.4, "Informal competency questions"), which requires that every object, attribute, relation and axiom in a proposed extension have a justifying informal competency question, and warns that an ontology whose questions are all simple lookups is not well designed.
+- basis: Ontology engineer / ontology manager task definition — building and maintaining a formal ontology: deciding which concepts, terms, definitions and relations belong in it, judging whether a proposed ontology or extension is adequate, complete and correctly scoped, and reviewing its definitions. The cited criterion is a definitional part of that judgement, and the cited passage evaluates a proposed extension's adequacy and necessity.

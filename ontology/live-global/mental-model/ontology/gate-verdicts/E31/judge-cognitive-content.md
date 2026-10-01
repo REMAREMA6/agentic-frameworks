@@ -1,0 +1,6 @@
+# Judge verdict — E31
+- judge: judge-cognitive-content
+- verdict: PASS
+- reason: The basis is a sequencing strategy, not a restated fact: it states a decision rule the expert applies under a stated condition (tackle the most semantically cross-referenced work areas first, because error there propagates and forces re-work; when overlap is low, order does not matter and any sequence is acceptable) — a trade-off judgment with a discriminating condition, not declarative information about ontologies.
+- evidence used: /home/lordwhitefire/agentic-frameworks/ontology/intent/knowledge-base/extracts/uschold-gruninger-1996-method.md lines 66-68; /tmp/opencode/mma-gate/p96.txt lines 770-773 (section 5.2.1, "Work areas")
+- basis: ontology/intent/knowledge-base/extracts/uschold-gruninger-1996-method.md L66-68 — "identify semantic cross-references between the areas; i.e. concepts that are likely to refer to or be referred to by concepts in other areas ... to help identify which work area to tackle first to minimise likelihood of re-work"; /tmp/opencode/mma-gate/p96.txt L770-773 — "Start with work areas that have the most semantic overlap with other work areas. These are the most important to get right in the first place, because mistakes lead to more re-work. If there is little overlap between work areas, work on them in any order."

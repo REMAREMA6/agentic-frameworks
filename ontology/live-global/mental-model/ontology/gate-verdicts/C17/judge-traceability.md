@@ -1,0 +1,6 @@
+# Judge verdict — C17
+- judge: judge-traceability
+- verdict: PASS
+- reason: Every phrase in the item quotes a specific fenced line — "Avoid circularity in defining terms ... but is essential if they will be later formalised" (p96.txt L888-889) supports the circularity cue and "is 'essential' to avoid if later formalised"; "Each definition in an ontology requires careful understanding in relationship to the other definitions in the ontology" (uschold-king-moralee-zorgios-1998-enterprise.md L98-100) supports "every definition is judged in company"; "requires a willingness to suspend preconceptions based on the dictionary meaning and/or other common usage of terms" (same file L100-102) supports both "leans on the dictionary sense of its term" and "requiring dictionary preconceptions to be suspended".
+- evidence used: /tmp/opencode/mma-gate/p96.txt L844-901 (P96 §5.2.2); /home/lordwhitefire/agentic-frameworks/ontology/intent/knowledge-base/extracts/uschold-king-moralee-zorgios-1998-enterprise.md L92-110 (U98 §4); the extracted item (cue-strategy-model.md row C17) as the claim under review, not as evidence
+- basis: P96 §5.2.2 "Reaching agreement" guidelines and U98 §4 "Definitions — normative, not descriptive, and mutually dependent" (the two cited source pointers; no workspace domain brain consulted for this row)

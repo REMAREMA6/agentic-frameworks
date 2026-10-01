@@ -1,0 +1,6 @@
+# Judge verdict — E31
+- judge: judge-traceability
+- verdict: PASS
+- reason: Both cited lines support the item verbatim — the ordering rule ("Start with work areas that have the most semantic overlap with other work areas... If there is little overlap between work areas, work on them in any order") is stated at p96.txt:770-773, and the semantic-cross-reference basis for it at uschold-gruninger-1996-method.md:66-68.
+- evidence used: /home/lordwhitefire/agentic-frameworks/ontology/intent/knowledge-base/extracts/uschold-gruninger-1996-method.md:66-68 ("Finally, identify semantic cross-references between the areas; i.e. concepts that are likely to refer to or be referred to by concepts in other areas. This information can be used to help identify which work area to tackle first to minimise likelihood of re-work."); /tmp/opencode/mma-gate/p96.txt:770-773 ("Work areas / Address each work area in turn. Start with work areas that have the most semantic overlap with other work areas. These are the most important to get right in the first place, because mistakes lead to more re-work. If there is little overlap between work areas, work on them in any order."); item text under review (E31).
+- basis: uschold-gruninger-1996-method.md:66-68 and p96.txt:770-773 (section 5.2.1 "Work areas") — no other basis.

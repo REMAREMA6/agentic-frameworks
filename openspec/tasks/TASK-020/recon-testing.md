@@ -1,5 +1,12 @@
 # Testing — TASK-020 recon report, the Ontology Manager's v10 reconciliation
 
+> **SUPERSEDED — 2026-10-01. Do not run this testing task.**
+> It checks the recon in `recon-task.md`, which has been superseded — the plan of record now names the
+> video build kit and live setup as the reference, and the old recon predates the `build` / `init` /
+> `update` verbs and the reference-only kit rule.
+> **Use instead:** `openspec/tasks/TASK-020/testing-complete-like-video.md`.
+> This file is kept as a record of what was intended at the time, and for nothing else.
+
 **You did not write the recon report. You are checking work done by someone else, and your report decides whether the recon is sound enough to hand the Builder.**
 
 **Where your report goes:** `openspec/tasks/TASK-020/recon-testing-report.md` (this folder). You are **creating** it. Do not overwrite `recon-report.md`, the recon task, or anything else in the folder.

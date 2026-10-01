@@ -1,0 +1,6 @@
+# Judge verdict — E43
+- judge: judge-domain-relevance
+- verdict: PASS
+- reason: The item states a domain-modeling requirement — that the core/extension relations between a shared core ontology and application-specific extensions must be explicitly characterised as relations in the ontology (an ontological-commitment/axiom matter) — which is directly the ontology engineer's task of deciding which relations belong in the ontology and whether it is adequately and correctly scoped; it prescribes no tooling, file-management, extraction, logging or reporting activity.
+- evidence used: the decision record for E43 (ontology-manager mental model, gate on extracted item E43), the extracted item in /home/lordwhitefire/agentic-frameworks/ontology/mental-models/ontology-manager/extraction-log.md, and the fenced source /home/lordwhitefire/agentic-frameworks/ontology/intent/knowledge-base/extracts/uschold-gruninger-1996-method.md lines 169-180 (U96 §6.7/§7, "Equivalence, and the core/extensions relationship")
+- basis: ontology-manager domain brain (ontology engineer / ontology manager: which concepts, terms, definitions and relations belong in the ontology; adequacy, completeness and correct scoping; reviewing and revising definitions)

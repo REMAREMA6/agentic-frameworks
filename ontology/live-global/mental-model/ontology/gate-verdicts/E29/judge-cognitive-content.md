@@ -1,0 +1,6 @@
+# Judge verdict — E29
+- judge: judge-cognitive-content
+- verdict: PASS
+- reason: The basis names a design decision under a real constraint and a trade-off the expert had to resolve — the text ontology was the code specification yet had to stay accessible to non-technical readers, so precision was traded for clarity in the text layer and relocated as equivalent-but-formalised definitions into the code's own documentation — i.e. a two-audience definition strategy with a stated placement and rationale, not a restated fact about the domain.
+- evidence used: /tmp/opencode/mma-gate/p96.txt lines 895-900 ("Although the text version of the ontology served as the specification for producing code, there was a requirement that it be accessible to non-technical readers. To achieve an appropriate balance between technical precision and clarity, we: 1. Kept the text definitions relatively informal. 2. Equivalent, but more technically precise definitions cast using the primitives in the meta-ontology are used in documentation directly accompanying the code."), read only at those lines; the item's own quoted lines 893-899.
+- basis: /tmp/opencode/mma-gate/p96.txt lines 895-900 (uschold-gruninger-1996-ker.pdf, paper section 5.2.2, "Wording"); no other basis consulted.

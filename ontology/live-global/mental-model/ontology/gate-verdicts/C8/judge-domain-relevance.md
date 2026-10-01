@@ -1,0 +1,6 @@
+# Judge verdict — C8
+- judge: judge-domain-relevance
+- verdict: PASS
+- reason: The item is a term-inclusion/scope judgment on the ontology's own content — a word the ontology excludes for want of a shareable meaning may still be used provided its local sense is related to the shared terms (U98 §1.5.1, lines 54-60) — which is exactly the Ontology Manager's call on which terms belong and how their senses attach to the ontology, not workspace, tooling, extract, log or report activity.
+- evidence used: the fenced source pointer only — /home/lordwhitefire/agentic-frameworks/ontology/intent/knowledge-base/extracts/uschold-king-moralee-zorgios-1998-enterprise.md lines 31-60 (U98 §2 / §1.5.1 "Scope": inclusion criterion, terms discarded for lacking widely recognised/acceptable meaning, "does not mean they cannot be used in the project... the meaning of such words in the context of their use will have to be related to the terms in the ontology all of whose meanings are shared"), read against the extracted item as supplied (cue C8 + what the expert does).
+- basis: Ontology Manager's declared task — the ontology's content (which concepts, terms, definitions, relations belong; adequacy, completeness, scope; reviewing and revising definitions). No workspace domain brain was consulted; the fence barred any other file, and none was read.

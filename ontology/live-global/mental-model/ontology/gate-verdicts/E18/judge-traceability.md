@@ -1,0 +1,6 @@
+# Judge verdict — E18
+- judge: judge-traceability
+- verdict: PASS
+- reason: Checked lines 44-48 of uschold-king-moralee-zorgios-1998-enterprise.md: the item's quoted sentence "The original work areas evolved somewhat, as new terms were added, and others removed or moved to other areas." is verbatim at line 46, and the item's "working hypothesis expected to be revised / scaffolding, not defended structure" framing rests on that same line's "evolved somewhat" and on the surrounding lines 38-40 ("more or less distinct work areas" grouped by similarity, with no defence of the grouping) and 45 ("dealt with one by one") — the work traces to those specific lines.
+- evidence used: /home/lordwhitefire/agentic-frameworks/ontology/intent/knowledge-base/extracts/uschold-king-moralee-zorgios-1998-enterprise.md lines 38-40, 44-48 (verbatim quote located at line 46; grouping described as "more or less distinct" at 38-40, iterative handling at 45, revision at 46-47, structuring outcome at 47-48)
+- basis: the source line only — uschold-king-moralee-zorgios-1998-enterprise.md lines 44-48; no other basis consulted (fence honoured: ontology.yaml, permanent-rules.md, spec.md and ontology-manager.md not read or cited)

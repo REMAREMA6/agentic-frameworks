@@ -1,0 +1,6 @@
+# Judge verdict — E7
+- judge: judge-traceability
+- verdict: PASS
+- reason: Every clause of the item maps to specific cited lines — "three-valued and provisional" and "for each term" to line 61 ("Specifically, for each term: - provisionally categorise it for inclusion or exclusion, or note it as a borderline case."), and "determined mainly by reference to a previously agreed requirements document" / "the requirements document, not the expert's preference, is the reference" to line 62 ("This was determined mainly by reference to a previously agreed requirements document"); no clause of the item cites a line that does not say it.
+- evidence used: /home/lordwhitefire/agentic-frameworks/ontology/intent/knowledge-base/extracts/uschold-gruninger-1996-method.md lines 56-64 (specifically line 60 "Specifically, for each term:", line 61 "provisionally categorise it for inclusion or exclusion, or note it as a borderline case.", line 62 "This was determined mainly by reference to a previously agreed requirements document") — read directly at the cited lines; no other file read or cited.
+- basis: the source line; no other basis — uschold-gruninger-1996-method.md §5.1 Scoping — Grouping, lines 60-62.

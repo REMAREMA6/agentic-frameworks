@@ -1,0 +1,6 @@
+# Judge verdict — E7
+- judge: judge-domain-relevance
+- verdict: PASS
+- reason: E7 is about the scope-of-the-model call for candidate concepts — a three-valued, provisional include/exclude/borderline decision per term taken during the scoping and grouping of the formal model, and settled against the agreed requirements document rather than the engineer's personal preference; that is the ontology engineer's own task (deciding what belongs in the conceptual model and on what warrant), not work borrowed from some other role.
+- evidence used: /home/lordwhitefire/agentic-frameworks/ontology/intent/knowledge-base/extracts/uschold-gruninger-1996-method.md lines 56-64 (§5.1 Scoping — Grouping: "for each term: provisionally categorise it for inclusion or exclusion, or note it as a borderline case. This was determined mainly by reference to a previously agreed requirements document; keep notes to record such decisions for future reference; group similar terms and potential synonyms together for further consideration"), read at lines 44-68 for the surrounding §5.1 Scoping context.
+- basis: uschold-gruninger-1996-method.md lines 56-64 — the cited source line only; no other basis, no domain brain sought (workspace domain brain absent/not consulted, per the declared scope of evidence).

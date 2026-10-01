@@ -1,0 +1,6 @@
+# Judge verdict — E7
+- judge: judge-cognitive-content
+- verdict: PASS
+- reason: The basis is a governing decision rule, not a lookup-able fact: it fixes a precedence (the agreed requirements document adjudicates scope, the expert's own preference does not) and encodes "borderline" as a first-class deferral state so a premature binary commitment can be refused — neither is something a non-expert produces from the material without exercising judgment.
+- evidence used: /home/lordwhitefire/agentic-frameworks/ontology/intent/knowledge-base/extracts/uschold-gruninger-1996-method.md lines 56-64 (read only; §5.1 Scoping — Grouping, quoting the per-term provisional include/exclude/borderline categorisation and the "mainly by reference to a previously agreed requirements document" clause); lines 77-81 read for coherence of the provisionality stance (do not commit early, as premature commitment constrains thinking and causes rework). No off-limits material was read or cited.
+- basis: The cited source line — uschold-gruninger-1996-method.md lines 61-62, "provisionally categorise it for inclusion or exclusion, or note it as a borderline case. This was determined mainly by reference to a previously agreed requirements document." No other basis.

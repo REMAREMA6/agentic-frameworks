@@ -1,0 +1,15 @@
+# Judge verdict — D1 (Is this concept in scope for the ontology?)
+
+- judge: judge-cognitive-content
+- verdict: PASS
+- reason: The basis is a decision, not a restatement — it fixes a three-way choice (include / exclude / borderline) at a named trigger, carries the bounded-refusal trade-off, and, crucially, rules on what to do where the source is silent ("record it and escalate — not to invent a threshold"), which is judgment a mere reader of the material could not produce.
+- evidence used:
+  - Decision point D1 from ontology/mental-models/ontology-manager/decision-model.md (the item under review): question, trigger, options, outcome, recorded gap.
+  - uschold-gruninger-1996-method.md L60-64 (U96 §5.1 Grouping): "provisionally categorise it for inclusion or exclusion, or note it as a borderline case", determined "mainly by reference to a previously agreed requirements document"; the bullet then moves straight to note-keeping and synonym grouping — confirming the recorded gap that the borderline branch is named and given no procedure.
+  - uschold-king-moralee-zorgios-1998-enterprise.md L41-43, L54-60 (U98 §1.5.1): the inclusion criterion is explicitly "the judgement of what concepts are likely to be sufficiently important ... and be capable of a common agreement on their meaning", and a refusal is bounded — the word may still be used provided its local sense is related to the ontology's shared terms. This is the judgment/trade-off the item's outcome encodes, not a fact.
+  - uschold-gruninger-1996-method.md L138-167 (U96 §6.4): the anti-triviality and "is this extension required" test — corroborates that scoping here is an evaluative judgment, not a lookup.
+  - mobmas-tran-2005-ontology-model.md L41-71 and pm.txt L9406-9760 (M/PM §6.2.4): application-scope only, semantic-vs-syntactic mismatch distinction (pm.txt L9540-9548) and the reuse-vs-from-scratch trade-off (pm.txt L9600-9602) — same shape of scope judgment with a bounded rationale, not a declarative rule.
+- basis: The workspace's declared domain brain — the ontology-manager decision model grounded in the U96 / U98 / MOBMAS-PM intent extracts named above. Judged on whether the item encodes expert deciding behavior (options, criteria, precedence, and handling of a source gap), not on traceability or task relevance (other judges' questions).
+- checked and rejected as FAIL-for-restatement: the weakest candidate element is the options list, which alone restates U96 L61. The verdict does not rest on it. The load-bearing cognitive content is (a) the admission criterion being judgment about shared, common-agreement meaning, (b) the bounded refusal — a real trade-off between shared terminology and freedom of local usage — and (c) the recorded gap's decision rule: when the procedure is absent from the source, record and escalate rather than fabricate a threshold. An expert reading U96 L60-64 would have to stop where this item does not; that is the signature of cognition rather than restatement.
+
+Fence respected: only the five named source ranges were read. The artifact under review was not treated as evidence.

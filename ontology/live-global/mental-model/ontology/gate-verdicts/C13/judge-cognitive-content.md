@@ -1,0 +1,6 @@
+# Judge verdict — C13 (cue-strategy-model, ontology-manager)
+- judge: judge-cognitive-content
+- verdict: PASS
+- reason: The cue states the trigger condition, but "What the expert does" is a decision rule, not a restatement — it reads the equivalence as an exhaustion of one comparison axis and directs the expert to re-ground the comparison elsewhere ("that ground of comparison is exhausted. Change the grounds."), i.e. a strategy for what to do when the primary criterion stops discriminating, which cannot be stated without exercising judgment about method.
+- evidence used: /home/lordwhitefire/agentic-frameworks/ontology/intent/knowledge-base/extracts/uschold-gruninger-1996-method.md lines 169-180 (U96 §7 / paper §6.7: "axiomatisations can represent a competency question and characterise its solutions, then they are equivalent with respect to the question, and any comparison must use other criteria"), read under the fence; plus the extracted item's own Cue / "What the expert does" pair.
+- basis: ontology-manager cue-strategy model judged against the declared domain brain (U96 §7 / paper §6.7, read in the fenced range) — a strategy is accepted when it tells the expert how to act on a recognised condition, not merely what the condition is.

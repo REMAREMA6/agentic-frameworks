@@ -1,0 +1,6 @@
+# Judge verdict — E21
+- judge: judge-cognitive-content
+- verdict: PASS
+- reason: The basis exercises judgment, not recall: it identifies that the two criteria collide (conform to common usage must follow the very flexible, varying-meaning usage of real people, lines 69-72) and prescribes the resolution strategy — deliberate judgement under irreducible ambiguity, no mechanical rule (lines 83-84) — which is a decision rule for choosing, not a fact anyone could restate.
+- evidence used: /home/lordwhitefire/agentic-frameworks/ontology/intent/knowledge-base/extracts/uschold-king-moralee-zorgios-1998-enterprise.md lines 81-84 (the two criteria: "to conform to common usage and to avoid ambiguity"; "no absolutely correct choices; they can only be the result of careful judgement"), read together with lines 69-72 (real people use words "very flexibly (i.e. with varying meanings)") and lines 74-79 (a widely used word may be given "a more limited meaning, a surprisingly wide meaning, or even specifically excluded"), which is the ground for the stated tension. No other material was read or cited.
+- basis: the source line only (uschold-king-moralee-zorgios-1998-enterprise.md lines 81-84, with the in-file context at 69-72 and 74-79 that makes the tension derivable); no ontology.yaml, no permanent-rules.md, no ontology spec, no ontology-manager config.

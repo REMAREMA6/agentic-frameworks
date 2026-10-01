@@ -1,0 +1,6 @@
+# Judge verdict — E23
+- judge: judge-traceability
+- verdict: PASS
+- reason: The item's quoted clause is verbatim at lines 74-75 of the cited source ("Therefore, some of the terms used in the Enterprise Ontology may not be the natural choice for a particular concept for a particular reader"), and its "known cost, not a defect / price of a precise sense" framing is carried by lines 75-79 (the named reader-friction consequences: narrowed or widened meaning, exclusion, "unusual words or phrases may be introduced and frequently referred") and lines 68-69, 81-84, 86-90 (terms chosen for one precisely defined meaning; choices "far from being arbitrary... no absolutely correct choices; they can only be the result of careful judgement"; "social barriers" acknowledged, terms offered as a "suggested standard for comparison" to resolve misunderstandings).
+- evidence used: /home/lordwhitefire/agentic-frameworks/ontology/intent/knowledge-base/extracts/uschold-king-moralee-zorgios-1998-enterprise.md lines 68-90 (§1.5.2 Choosing terms), specifically the quoted clause at lines 74-75
+- basis: uschold-king-moralee-zorgios-1998-enterprise.md §1.5.2 lines 74-79 (with lines 68-69, 81-84, 86-90 for the cost-not-defect and precise-sense framing); no other basis

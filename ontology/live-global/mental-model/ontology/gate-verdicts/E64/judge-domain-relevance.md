@@ -1,0 +1,6 @@
+# Judge verdict — E64
+- judge: judge-domain-relevance
+- verdict: PASS
+- reason: The extracted item is an ontology-content claim — that the ontology's own term set must map tool-local words (procedure, method) onto one shared term for one underlying concept (process) — which is exactly the Ontology Manager's task of deciding which terms/definitions/relations belong in the ontology and how it serves tool integration; nothing in it concerns file management, extraction, logging or reporting.
+- evidence used: the extracted item in /home/lordwhitefire/agentic-frameworks/ontology/mental-models/ontology-manager/extraction-log.md; the fenced source, /tmp/opencode/mma-gate/p96.txt lines 455-465 (caption at 461-463: "Figure 3 Ontology as inter-lingua: Example ... The term procedure, used by one tool is translated into the term method used by the other via the ontology, whose term for the same underlying concept is process").
+- basis: the declared expert task given for this gate — the Ontology Manager owns ontology content (concepts, terms, definitions, relations), reviews/revises definitions, judges adequacy and scope, and decides the ontology-management role (which layer performs which service).

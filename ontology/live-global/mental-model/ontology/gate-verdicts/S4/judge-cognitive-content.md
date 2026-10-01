@@ -1,0 +1,6 @@
+# Judge verdict — S4
+- judge: judge-cognitive-content
+- verdict: PASS
+- reason: The item states an arbitration decision rule — a conflict trigger (rival proposals carrying different objects), a chosen move (return to the motivating scenario as the ground for deciding which object stands), and an explicitly rejected alternative (splitting the difference) — which is a judgment about how to resolve competing proposals, not a restatement of §6.3's declarative claim that scenarios supply the rationale for an ontology's objects.
+- evidence used: the extracted item (cue-strategy-model.md row S4: strategy + "Applies when: Conflict between proposals"); the only permitted source pointer, uschold-gruninger-1996-method.md lines 122-137 (U96 §5 / paper §6.3, read in full).
+- basis: the ontology-manager cue-strategy mental model as instantiated by the source extract — §6.3 says scenarios motivate ontology objects and give a rationale "particularly in cases when there are different objects in different proposals for the same ontology," which is the cognitive situation the strategy arbitrates. Checked: does the item merely restate that fact, or does it direct a decision? It directs one — the source asserts a rationale exists; the item prescribes using it and names the compromise it refuses.

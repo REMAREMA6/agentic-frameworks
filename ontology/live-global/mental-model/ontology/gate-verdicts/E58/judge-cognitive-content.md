@@ -1,0 +1,7 @@
+# Judge verdict — E58
+
+- judge: judge-cognitive-content
+- verdict: FAIL
+- reason: The cited basis (pm.txt L9846-9849) is purely declarative — it states what the underlying ontology servers provide (low-level, simple reasoning/maintenance) versus what the Ontology Manager layer offers (authorisation, complex query processing). The item relabels that division as a "layer boundary, and it routes requests" and then appends an interrogative framing ("is this a low-level maintenance act, or an authorisation or complex-query act?") — but that is a question posed to the reader, not a decision exercised: the source contains no conflict, no competing claims, and nothing to weigh, so no precedence is applied and no trade-off is resolved. Anyone reading the cited lines could state the same basis without being an expert. The decision-shaped wrapper does not supply cognition the source lacks.
+- evidence used: /tmp/opencode/mma-gate/pm.txt lines 9846-9850 (sole permitted evidence, read in full); the extracted item text from ontology/mental-models/ontology-manager/extraction-log.md as the artifact under judgment. No other file, line range, artifact, or verdict was read.
+- basis: Framework mental model (no workspace domain brain consulted or available within the fence); the bar is whether the FOR THE JUDGE basis shows how an expert decides, judges, or strategizes — precedence reasoning, conflict resolution, trade-off thinking — rather than declarative information restatable by any reader of the material.

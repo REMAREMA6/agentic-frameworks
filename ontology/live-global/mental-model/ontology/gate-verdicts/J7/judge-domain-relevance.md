@@ -1,0 +1,8 @@
+# Judge verdict — J7 (judge-domain-relevance)
+
+- judge: judge-domain-relevance
+- verdict: PASS
+- reason: The criterion "Stability — models which were not stable would be of limited use" governs the Ontology Manager's own content work — which concepts belong and how they are defined (primary legal entities vs. buyer/seller as secondary roles), the order and level of detail of definitions (middle-out vs. top-down/bottom-up), and the resulting stability that makes the ontology reusable across organisations and tools; the cited passage is about the adequacy and rework-cost of the ontology's concepts, not about workspace, tooling, extract, log, or report activity.
+- evidence used: SOURCE POINTER ONLY — /tmp/opencode/mma-gate/p96.txt lines 757-843 (P96 §5.2.1): bottom-up two-years-to-an-out-of-date-model example (l. 819-820), "risk of less stability in the model" from top-down (l. 796), "more likely to be stable ... leads to less re-work" from middle-out (l. 815-817), Figure 4 caption "results in stable models" (l. 810-812), and the closing BSDM reuse statement "Models which were not stable would be of limited use" (l. 840-842); plus the extracted criterion row J7 of ontology-manager/judgment-criteria-model.md as named in the prompt.
+- basis: Expert gate = Ontology Manager mental model (ontology content — which concepts/terms/definitions/relations belong, adequacy, completeness, scope, reviewing and revising definitions; plus ontology management/reuse). No workspace domain brain was consulted; the gate instruction names the Ontology Manager as the authority for this judgment.
+- fence: read only the permitted file and range; the artifact under review was not read as evidence; no other file, line, artifact, or judge verdict consulted.

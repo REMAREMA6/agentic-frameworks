@@ -1,0 +1,7 @@
+# Judge verdict — D5 (judge-domain-relevance)
+
+- judge: judge-domain-relevance
+- verdict: PASS
+- reason: The item decides which work area and which term within it to tackle first, with bottom-up / top-down / middle-out options and a stated price in rework — that is a decision about the ontology's own content (which terms/definitions are produced, in what order, to keep the concept set adequate, consistent and non-duplicated), not workspace, tooling, extract, log or report activity, and not MAS role/layer management.
+- evidence used: source pointer 1 — uschold-gruninger-1996-method.md lines 44-68 (U96 §2, §5.1: structure terms into work areas, identify semantic cross-references "to help identify which work area to tackle first to minimise likelihood of re-work"); source pointer 2 — p96.txt lines 757-843 (P96 §5.2.7: "Start with work areas that have the most semantic overlap with other work areas"; "Proceed in a middle-out fashion"; bottom-up increases effort, hides commonality, risks inconsistency; top-down imposes arbitrary high-level categories and destabilises the model). Both sources are the direct warrant for the decision point as written.
+- basis: Ontology Manager role — ownership of ontology content (which concepts, terms, definitions, relations belong; adequacy, completeness, scope; reviewing/revising definitions). Build-order and work-area prioritisation govern exactly which definitions land in the ontology and in what sequence, so the work serves the declared task.

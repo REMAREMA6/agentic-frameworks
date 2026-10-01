@@ -1,0 +1,7 @@
+# Judge verdict — J2
+
+- judge: judge-domain-relevance
+- verdict: PASS
+- reason: The on-task action checked is the necessity-vs-coverage test on an ontology extension — "the evaluation must determine whether the proposed extension is required or whether the competency questions can already be answered by existing ontologies" (extract lines 152-153), plus the demand-side rule that every object, attribute, relation and axiom in a prior or proposed extension must have an informal competency question requiring it (lines 155-158) — which is the Ontology Manager deciding whether given concepts/terms/relations belong in the ontology at all (content scope, adequacy, duplicate coverage) and refusing additions that add no coverage; it is not about workspace, tooling, extract, log or report activity.
+- evidence used: the decision record as given in the prompt (criterion J2, expert = Ontology Manager), the fenced source pointer `/home/lordwhitefire/agentic-frameworks/ontology/intent/knowledge-base/extracts/uschold-gruninger-1996-method.md` lines 138-167 (U96 §6 / §6.4).
+- basis: Ontology Manager mental model — the ontology's content: which concepts, terms, definitions and relations belong; adequacy, completeness and scope; reviewing and revising definitions. The fenced material is a test for whether a proposed addition is required by unanswered competency questions or already covered by existing ontologies, i.e. a scope/coverage ruling over ontology content, squarely inside that task.

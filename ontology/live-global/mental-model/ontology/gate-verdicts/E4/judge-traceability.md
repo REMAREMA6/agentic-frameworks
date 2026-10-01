@@ -1,0 +1,6 @@
+# Judge verdict — E4
+- judge: judge-traceability
+- verdict: PASS
+- reason: Checked uschold-gruninger-1996-method.md lines 121-136 (heading "5. Motivating scenarios — the rationale an object must have" at L121, §6.3 quote at L123-136); the item's quoted fragment is verbatim at L134-135 — "This provides a rationale for the objects in an ontology, particularly in cases when there are different objects in different proposals for the same ontology" — and that line is precisely the tiebreak function the item claims: when rival proposals carry different objects, the scenario supplies the rationale for choosing among them; the item's negative clauses (not splitting the difference, not picking by taste) are the contrapositive framing of that same line, not a departure from it.
+- evidence used: /home/lordwhitefire/agentic-frameworks/ontology/intent/knowledge-base/extracts/uschold-gruninger-1996-method.md lines 121-136 (specifically 134-135)
+- basis: uschold-gruninger-1996-method.md L134-135 (§6.3 Motivating scenarios: the scenario "provides a rationale for the objects in an ontology, particularly in cases when there are different objects in different proposals for the same ontology"); no other basis

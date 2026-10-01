@@ -1,0 +1,6 @@
+# Judge verdict — C16
+- judge: judge-cognitive-content
+- verdict: PASS
+- reason: The basis is a gated, ordered decision, not a restatement — a necessity gate first ("only necessary for heterogeneous MASs that contain non-agent software resources", i.e. does this system earn a Resource Application ontology at all, or is the ontology scope dropped) and then a minimal-holder scoping judgment ("only agents that directly interface with the resources will need to hold knowledge", with the rationale that only those agents require the conceptualisation of the resources' applications) — so the item encodes how the expert decides and in what precedence, not what a Resource Application ontology is.
+- evidence used: /home/lordwhitefire/agentic-frameworks/ontology/intent/knowledge-base/extracts/mobmas-tran-2005-ontology-model.md lines 49-71 (esp. 67-71, M §3 / paper §6.2.4); /tmp/opencode/mma-gate/pm.txt lines 9459-9463 (rule text), with 9448-9456 (the two-case definition, used only as the restatement contrast). No other file, artifact or verdict read.
+- basis: MOBMAS / MobMAS-Tran 2005 mental model as carried in the extract — "Develop Ontology Model" §6.2.4, the MAS Application vs Resource Application ontology split and its necessity-and-scope rule for Resource Application ontologies.

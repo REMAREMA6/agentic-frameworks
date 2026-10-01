@@ -1,0 +1,6 @@
+# Judge verdict — E27
+- judge: judge-traceability
+- verdict: PASS
+- reason: Both quoted sentences are verbatim in the cited source — "Each definition in an ontology requires careful understanding in relationship to the other definitions in the ontology" (lines 98-100) and "willingness to suspend preconceptions based on the dictionary meaning and/or other common usage of terms" (lines 100-102) — and the item's derived rule (a definition that reads correctly alone but conflicts with a sibling fails) restates those same lines together with line 98's "defines how a limited set of terms are to be used in relation to each other."
+- evidence used: /home/lordwhitefire/agentic-frameworks/ontology/intent/knowledge-base/extracts/uschold-king-moralee-zorgios-1998-enterprise.md lines 96-102 (the §1.5.3 Definitions blockquote; the two quoted sentences fall at 98-100 and 100-102)
+- basis: uschold-king-moralee-zorgios-1998-enterprise.md lines 100-102 ("Therefore, to understand the Enterprise Ontology requires a willingness to suspend preconceptions based on the dictionary meaning and/or other common usage of terms."), with the "judged only in company" clause from the same sentence pair at lines 98-100; no other basis

@@ -1,0 +1,11 @@
+# Judge verdict — D4 (judge-domain-relevance)
+
+- judge: judge-domain-relevance
+- verdict: PASS
+- reason: The extracted decision point asks whether a candidate claim belongs in the ontology's content at all or is behaviour (an operation, method or trigger) that belongs in the behaviour model — a content-membership/scope question over the ontology's own concepts, which is exactly the Ontology Manager's remit; its basis ("Operations/methods of classes are not modelled because ontologies only capture the structure of concepts, not their behaviour") is verbatim the source passage at PM §6.2.4.2 (pm.txt lines 9700-9707), where the Ontology Model Kind is defined as structure-only, with operations/methods excluded from it, so the item is on-task for deciding ontology content and the ontology/behaviour boundary, not a question about tooling, workspace, extract/log/report mechanics, or MAS role management.
+- evidence used: the fenced source range /tmp/opencode/mma-gate/pm.txt lines 9406-9760 (PM §6.2.4, esp. 9700-9707: "Operations/methods of classes are not modelled because ontologies only capture the structure of concepts, not their behaviour (Bergenti and Poggi 2002)"; 9700-9704: ontological concepts as classes/attributes, relations as relationships; 6.2.4.1 on selecting/specialising Domain/Task ontology concepts into MAS Application ontologies) and the extracted D4 decision-point item as quoted in the prompt.
+- basis: Ontology Manager domain brain (mental model role) — the Ontology Manager owns the ontology's content (which concepts, terms, definitions and relations belong; adequacy, completeness, scope; reviewing and revising definitions) and the ontology/behaviour boundary of the Ontology Model Kind in a MAS; judged against that, not against workspace, tooling, extract/log/report activity.
+
+## Notes (scope of this verdict, not other judges' questions)
+- The item's outcome routes rejected content "to the behaviour model", but the decision itself is a membership test on ontology content, decided by the Ontology Manager; it does not assert anything about the behaviour model's own content.
+- No off-task action was found: nothing in the item concerns workspace operations, file/log/report mechanics, or per-project agent role/duty assignment.

@@ -1,0 +1,6 @@
+# Judge verdict — E46
+- judge: judge-domain-relevance
+- verdict: PASS
+- reason: The item states that competency questions constrain the ontology design space rather than determine a design, and that they are the mechanism for evaluating the ontological commitments already made — this is directly the ontology manager's task of judging whether a proposed ontology/extension is adequate, complete and correctly scoped, and of reviewing its commitments; it is not about tooling, extraction, logging or reporting.
+- evidence used: Source pointer only — /tmp/opencode/mma-gate/p96.txt lines 1091-1146 (P96 §6.4, "Informal competency questions"), read within the fence; verified the quoted extraction (lines 1139-1144) and its surrounding context (lines 1098-1106: evaluation must determine whether the proposed extension is required; 1103-1106: every object, attribute, relation and axiom in a prior ontology or proposed extension should be backed by an informal competency question).
+- basis: Ontology engineer / ontology manager mental model — building and maintaining a formal ontology: deciding which concepts, terms, definitions and relations belong in it, judging adequacy/completeness/scope of a proposed ontology or extension, and reviewing and revising definitions and commitments.

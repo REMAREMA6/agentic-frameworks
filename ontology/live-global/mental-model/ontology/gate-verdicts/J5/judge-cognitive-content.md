@@ -1,0 +1,21 @@
+# Judge verdict — J5
+
+- judge: judge-cognitive-content
+- verdict: PASS
+- reason: The basis is an adjudication rule, not a restatement: it refuses solo evaluation ("judged only in relation to its siblings"; a definition that reads correctly alone but conflicts with a sibling fails), attaches a conditional severity rule for circularity (essential where the definitions will later be formalised, because the formalism cannot absorb it — general clarity otherwise), and makes a real structural drafting decision (keep the definition necessary-and-sufficient, push clarification to separate notes, add examples) — a set-level consistency test plus a conditional-precedence and structural-split call that a non-expert reader of the material could not state without exercising judgment.
+- evidence used: /tmp/opencode/mma-gate/p96.txt lines 844-901 (Guidelines 881-893, Wording 894-900); /home/lordwhitefire/agentic-frameworks/ontology/intent/knowledge-base/extracts/uschold-king-moralee-zorgios-1998-enterprise.md lines 92-110 (U98 §1.5.3); the extracted J5 item (criterion + "How it shapes the judgment"). No work report was supplied for this item and no other file, line, artifact or judge verdict was read.
+- basis: The two permitted source pointers in the ontology knowledge base — P96 §5.2.2 (method/authoring practice for reaching agreement on definitions: ambiguity handling, Guidelines, Wording) and U98 §1.5.3 (normative, mutually dependent definitions; suspension of dictionary sense) — which are the declared brain material for this ontology-manager judgment criterion. Judged against them for the presence of decision content, not against a generic standard.
+
+## What I checked
+
+- **Sole-evaluation refusal (the load-bearing element).** P96 881-893 is a flat "in all cases the following guidelines were followed" list; U98 96-102 states definitions are normative and "requires careful understanding in relationship to the other definitions in the ontology." J5 converts that into a discriminating test: the unit of acceptance is the sibling set, not the individual definition, and a solo-correct definition that conflicts with a sibling fails. That is a set-level consistency judgment, not a fact about definitions.
+- **Conditional severity / precedence.** P96 888-889 distinguishes increased clarity "in general" from being "essential if they will be later formalised." J5 carries that conditional forward and gives the reason (the formalism cannot absorb circularity), so the criterion tells the judge when it bites hard versus when it is general tidiness. A restatement would drop the condition or flatten it.
+- **Structural split decision.** P96 890-892 keeps the definition necessary-and-sufficient as far as natural language allows and requires clarification to live in separate notes, with examples (893). J5 treats that as a decision about how to draft (minimum definition, surplus material relocated), not as a property of definitions.
+- **Reading discipline.** U98 100-102 requires suspending the dictionary sense; J5 states this as a condition of the judgment, which is a methodological instruction to the adjudicator.
+
+## What I checked and found absent (recorded, not dispositive)
+
+- P96 894-900 (Wording) contains the sources' sharpest trade-off — balancing technical precision against accessibility to non-technical readers, resolved by informal text definitions as the specification and formal meta-ontology primitives only in code-facing documentation. J5 does not carry it.
+- P96 852-863 (Handling ambiguous terms) is a genuine conflict-resolution strategy: suspend the term, define the concepts with minimal technical vocabulary, attach neutral labels (x1, x2), select which concept earns ontology membership, then choose a term avoiding the ambiguous original. J5 does not carry it.
+
+J5's residual character is checklist-like — much of its surface reads as a paraphrase of the Guidelines list. I still rule PASS on the ground that the criterion's operative content is the sibling-relative test, the conditional formalization precedence, and the definition/notes structural split, each of which is a way of deciding rather than a fact about the domain. The omissions above bear on this criterion's coverage; they are not the restatement test.

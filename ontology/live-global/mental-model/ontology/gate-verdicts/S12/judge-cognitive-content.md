@@ -1,0 +1,6 @@
+# Judge verdict — S12
+- judge: judge-cognitive-content
+- verdict: PASS
+- reason: The basis is a repeatable authoring strategy with real judgment inside it — the expert's criteria for deciding a definition is acceptable (precision, necessity-and-sufficiency hedged by "as far as natural language allows" rather than asserted absolutely, non-circularity, sibling-term relationships), plus a structural decision that essential clarification rides as separate notes instead of inside the definition, and vocabulary reuse over coinage; these are evaluative trade-offs a practitioner applies, not declarative information about definitions that any reader could restate.
+- evidence used: source pointer /tmp/opencode/mma-gate/p96.txt lines 844-901 (P96 §5.2.2, "Reaching agreement"), read-only; the Guidelines block at lines 880-893 and the Wording block at 894-900. No other file, artifact, or verdict consulted. The extracted item itself was not treated as evidence.
+- basis: No workspace domain brain is declared for this ontology-manager mental model, so the basis was judged against the framework mental model governing decision-making cognition — i.e. whether the item encodes how an expert decides/judges/strategizes versus restating an available fact.

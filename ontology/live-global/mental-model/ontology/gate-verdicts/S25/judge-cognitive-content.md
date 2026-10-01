@@ -1,0 +1,11 @@
+# Judge verdict — S25
+- judge: judge-cognitive-content
+- verdict: PASS
+- reason: The basis is a practitioner's operating decision (modality, timing, placement, and iteration stance), not a restated fact — the source states only the check's two-directional content and "reciprocally and iteratively"; the "by hand / at design time / at numbered steps" package is the expert's judgment about how to operationalise the check given there is no automated validator, and a reader could not state it from the material without deciding those.
+- evidence used: SOURCE POINTER 1 — /home/lordwhitefire/agentic-frameworks/ontology/intent/knowledge-base/SOURCES.md lines 47-51 (the quoted datatypes rule, "The check runs both ways … and iteratively. A person does it, at numbered steps, at design time. There is no automated validator in MOBMAS."); SOURCE POINTER 2 — /tmp/opencode/mma-gate/pm.txt lines 11739-11752 and 11774-11781 (behaviour model verifies ontology completeness and vice versa; "the above guidelines imply the need to reciprocally and iteratively develop the Agent Behaviour Model and Ontology Model", with the developer's two bullets). No other file, line, artifact or verdict was read.
+- basis: Framework mental model — the ontology/mental-model cue-strategy layer itself, judged on the two permitted pointers: the item must encode how the expert decides or works, versus merely restating declarative content of the source. Restated-fact check applied: the candidate restatements in the cited range are "datatypes of variables should be defined in the application ontology (basic types excepted)" and "only ontology-defined concepts may type those variables" — declarative, non-expert content. The extracted item is not one of those; it is the method decision layered on top (who does it, when, where in the design, and what to expect of the process), which is the cognition the source only implies.
+
+# Note on what this verdict does NOT cover
+- Whether the item traces to the source (that is the source-trace judge's question) — not assessed here.
+- Whether the item is relevant to the target model row (that is another judge's question) — not assessed here.
+- No holistic or overall rating is given; this verdict answers only the cognitive-content question.

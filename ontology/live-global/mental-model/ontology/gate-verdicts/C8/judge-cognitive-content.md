@@ -1,0 +1,7 @@
+# Judge verdict — C8
+
+- judge: judge-cognitive-content
+- verdict: PASS
+- reason: The basis is a handling decision, not a restated fact — it resolves a cue by ruling "not a violation," then setting the obligation that follows (the word may be used, but its local sense must be tied to the shared ontology terms), i.e. "exclusion is not prohibition." The item tells a practitioner how to judge a non-ontology term and what to do about it; it is not a declarative statement anyone could state without exercising judgment.
+- evidence used: Source range only — /home/lordwhitefire/agentic-frameworks/ontology/intent/knowledge-base/extracts/uschold-king-moralee-zorgios-1998-enterprise.md lines 31-60 (U98 §2 / paper §1.5.1 "Scope"), in particular lines 54-60: many ordinary enterprise words were judged to lack a sufficiently widely recognised meaning and were therefore excluded; "This does not mean they cannot be used in the project. It does mean that the meaning of such words in the context of their use will have to be related to the terms in the ontology all of whose meanings are shared." That "does not mean X; it does mean Y" structure is the judgment being encoded, not a fact being repeated.
+- basis: Mental model of ontology curation/governance as stated in the cited U98 §1.5.1 Scope — term inclusion is a judgment about shared meaning, and the consequence of exclusion is a constraint on local sense rather than a ban on usage. No workspace domain brain was consulted beyond this cited extract (fence).

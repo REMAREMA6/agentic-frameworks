@@ -1,0 +1,6 @@
+# Judge verdict — E20
+- judge: judge-cognitive-content
+- verdict: FAIL
+- reason: The basis is a flat restatement of the source's stated term-qualification criterion (line 68, "should ideally have one meaning precisely defined") recast as a hard admission rule; its only added clause, "not a dominant one," is a logical entailment of the word "one," not a judgment — and the basis exercises none of the real cognitive content sitting in the cited span (lines 69-72: people use words flexibly, so the term criterion is a hard-won trade-off, not a flat gate; and the decision of how to weigh that tension), so anyone reading the source could state this basis without being an expert.
+- evidence used: /home/lordwhitefire/agentic-frameworks/ontology/intent/knowledge-base/extracts/uschold-king-moralee-zorgios-1998-enterprise.md lines 66-72 (§1.5.2 Choosing terms), read directly; the decision document's FOR THE JUDGE basis for E20 as presented in the item; the declaration fields named in the item (informed_by, Domain consulted) — no other file opened or cited.
+- basis: /home/lordwhitefire/agentic-frameworks/ontology/intent/knowledge-base/extracts/uschold-king-moralee-zorgios-1998-enterprise.md lines 66-72; no other basis.

@@ -1,0 +1,6 @@
+# Judge verdict — C13
+- judge: judge-domain-relevance
+- verdict: PASS
+- reason: The cue ("two candidate axiomatisations both represent the question and characterise its solutions" -> "equivalent with respect to the question, that ground of comparison is exhausted, change the grounds") is a judgement about the ontology's own content — which axiom set is adequate for a competency question and when one comparison basis is spent so the axiomatisation must be revised against other criteria — which is the Ontology Manager's content remit (adequacy/completeness/scope, reviewing and revising definitions), not MAS layer/role management, tooling, or extract/log activity.
+- evidence used: source pointer only — /home/lordwhitefire/agentic-frameworks/ontology/intent/knowledge-base/extracts/uschold-gruninger-1996-method.md lines 169-180 (U96 §7 / paper §6.7 closing), which reads "axiomatisations can represent a competency question and characterise its solutions, then they are equivalent with respect to the question, and any comparison must use other criteria."
+- basis: Ontology Manager mental model — owner of ontology content (concepts, terms, definitions, relations; adequacy, completeness, scope; reviewing and revising definitions); this item falls under the content side, so the item is on-task.

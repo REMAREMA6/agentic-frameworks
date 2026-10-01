@@ -1,0 +1,6 @@
+# Judge verdict — E45
+- judge: judge-cognitive-content
+- verdict: FAIL
+- reason: The basis is the cited passage's own declarative normative sentence re-voiced under a bolded headline ("any extension to the ontology must be able to preserve the completeness theorems"), and it carries no precedence over competing extension criteria, no conflict resolution, no trade-off, and no condition stating when the test binds or what to do when it fails — a reader of lines 199-201 could state it word-for-word without exercising judgment, so it is a restated fact, not a decision.
+- evidence used: the extracted item from ontology/mental-models/ontology-manager/extraction-log.md; the single permitted source range /home/lordwhitefire/agentic-frameworks/ontology/intent/knowledge-base/extracts/uschold-gruninger-1996-method.md lines 182-201 (U96 §6.8, the extension passage at 199-201).
+- basis: ontology-manager mental model — an extracted item is expert cognition only when it carries the expert's how-to-decide (a decision criterion weighted against alternatives, precedence, conflict resolution, or trade-off); judged against the only permitted evidence, the cited U96 §6.8 text, which the item paraphrases rather than operationalizes.

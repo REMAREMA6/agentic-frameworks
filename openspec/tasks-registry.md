@@ -83,7 +83,7 @@ What it actually is, as built and checked:
 
 **Nothing is outstanding in the build itself.** The command layer is empty because the agent has no commands yet, so there is nothing about it to check. When a command exists, it is checked then.
 
-**Recon to v10 queued:** `TASK-020/recon-task.md` + `recon-testing.md`. The mirror and live setup were built and checked under v9; the recon walks the v10 checklist and records only the gaps — the Builder executes the bump, the Software Assurance agent verifies it. The entry stays ticked for the v9-shape build; the v10 bump is tracked as recon work.
+**Plan to complete like video, 2026-10-01:** `TASK-020/plan-complete-like-video.md` + `TASK-020/testing-complete-like-video.md`. The old recon (`TASK-020/recon-task.md` + `recon-testing.md`) is **superseded** — it walked the spec, and the plan of record now names the video build kit and live setup as the reference. The plan closes seven gaps: no `build` verb, an inverted source direction (the kit was the source; it must be the live global), no downgrade guard on `update`, no read-only `check`, no `live-global/` folder, an 18 MB duplicate payload, and nothing versioned in git. The entry stays ticked for the v9-shape build **only**; the v10-shape completion is tracked as this plan.
 
 ### 2 — Video editing agent · `video-editing-methodology-framework/`
 

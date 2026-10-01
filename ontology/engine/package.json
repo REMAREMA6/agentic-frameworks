@@ -1,0 +1,11 @@
+{
+  "name": "ontology-manager",
+  "version": "1.0.8",
+  "private": true,
+  "type": "module",
+  "description": "The Ontology Manager's own program: a global engine that writes the instruction files into a workspace and creates the empty data folders. The data is per workspace; the engine is not.",
+  "bin": {
+    "om": "bin/om.mjs"
+  },
+  "main": "bin/om.mjs"
+}

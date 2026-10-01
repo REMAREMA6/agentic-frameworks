@@ -1,0 +1,6 @@
+# Judge verdict — E19
+- judge: judge-domain-relevance
+- verdict: PASS
+- reason: The item states a scoping-phase rule of ontology construction — that a brainstorming session yields a raw term list whose terms merely stand in for concepts and hide ambiguities, so the expert must not treat any listed word as a settled concept — which is directly the work of an ontology engineer building a formal conceptual model, not a topic outside that task.
+- evidence used: /home/lordwhitefire/agentic-frameworks/ontology/intent/knowledge-base/extracts/uschold-gruninger-1996-method.md lines 48-51 (brainstorming produces potentially relevant terms and phrases; "at this stage the terms alone represent the concepts, thus concealing significant ambiguities and differences of opinion"), read in its immediate phase context at lines 44-68 (Scoping — brainstorming then grouping, provisionally categorising terms, grouping similar terms and potential synonyms, and identifying semantic cross-references between work areas), and lines 70-79 (Producing definitions as "the main work of building" an ontology).
+- basis: /home/lordwhitefire/agentic-frameworks/ontology/intent/knowledge-base/extracts/uschold-gruninger-1996-method.md lines 48-51 — no other basis.

@@ -1,0 +1,6 @@
+# Judge verdict — J9 (ontology-manager, judgment-criteria-model.md)
+- judge: judge-cognitive-content
+- verdict: PASS
+- reason: The basis is a hard scope line with a real precedence ruling — behaviour-shaped content (operation, method, and, by transposition beyond the source's "operations/methods", trigger) is inadmissible as ontology content and is settled "independent of any other argument", i.e. this criterion overrides counter-considerations (usefulness, definability, semantic importance); that is a boundary decision an expert exercises, not a fact restated.
+- evidence used: /tmp/opencode/mma-gate/pm.txt lines 9704-9707 (PM §6.2.4.2) — "Operations/methods of classes are not modelled because ontologies only capture the structure of concepts, not their behaviour (Bergenti and Poggi 2002)"; the extracted J9 criterion's "How it shapes the judgment" field (hard scope line; operations/methods/triggers out; settled by the source, independent of any other argument). No other file, line, artifact or verdict was read; the artifact under review was not used as evidence.
+- basis: /home/lordwhitefire/agentic-frameworks/ontology/mental-models/ontology-manager/judgment-criteria-model.md (ontology-manager domain brain, the declared basis of this criterion; no separate workspace domain brain declared for this surface).

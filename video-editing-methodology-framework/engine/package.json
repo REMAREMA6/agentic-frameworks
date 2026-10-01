@@ -1,0 +1,11 @@
+{
+  "name": "video-editing",
+  "version": "1.0.2",
+  "private": true,
+  "type": "module",
+  "description": "The video editing agent's own program: a global engine that writes the instruction files into a workspace, creates the command layer and the empty data folder, and holds the deterministic declaration ledger. The data is per workspace; the engine is not.",
+  "bin": {
+    "vedit": "bin/vedit.mjs"
+  },
+  "main": "bin/vedit.mjs"
+}

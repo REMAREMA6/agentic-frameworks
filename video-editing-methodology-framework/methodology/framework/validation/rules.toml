@@ -1,0 +1,51 @@
+# framework/validation/rules.toml — the machine-readable, mechanical-only hard invariants.
+#
+# These are the ONLY enforced rules of the framework and they are mechanical ONLY:
+# - No craft judgment: nothing here decides whether an edit is good.
+# - Nothing from the ontology or mental model is a gate. The intent brain (knowledge
+#   base, ontology, mental model) informs reasoning and is never promoted into a rule
+#   that can stop an edit.
+#
+# video-validate parses this file (Python stdlib tomllib) and enforces every invariant
+# below against a machine-readable edit plan plus the media the plan references.
+
+[meta]
+title = "Mechanical validation invariants — the only enforced rules"
+version = "1.0"
+craft_is_never_a_rule = true
+ontology_is_never_a_gate = true
+mental_model_is_never_a_gate = true
+
+[defaults]
+fps = 30
+frame_tolerance = 1
+
+[[invariant]]
+id = "I1"
+name = "audio-fits-visual-window"
+when = "every voiceover/narration audio element"
+description = "A voiceover/narration audio element's window is fully inside the visual it accompanies (the same beat that holds both)."
+
+[[invariant]]
+id = "I2"
+name = "element-inside-window"
+when = "every scheduled element (visual, audio, overlay)"
+description = "No element starts before its parent beat/sequence or ends after it; every element is inside its parent window."
+
+[[invariant]]
+id = "I3"
+name = "no-gap-without-visual"
+when = "the assembled timeline within each beat"
+description = "No gap of >= 1 frame (1/fps seconds) with no visual; consecutive visuals must not leave a hole, and the beat's visual coverage must be contiguous."
+
+[[invariant]]
+id = "I4"
+name = "no-dead-elements"
+when = "every scheduled element"
+description = "No zero-duration element; no element whose opacity is statically zero (opacity is 0 and never changes)."
+
+[[invariant]]
+id = "I5"
+name = "assets-load"
+when = "every element that references a source file"
+description = "Every referenced source file exists and probes successfully (via the probe logic in video-validate over the installed ffprobe)."

@@ -1,0 +1,5 @@
+{
+  "mental_model": ["methodology/intent/mental-model"],
+  "ontology": ["methodology/intent/ontology"],
+  "knowledge_base": ["methodology/intent/knowledge-base"]
+}

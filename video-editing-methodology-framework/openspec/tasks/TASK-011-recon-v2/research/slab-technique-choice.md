@@ -1,0 +1,48 @@
+## Technique-choice (81 shipped; 40 valued / 41 no tag)
+
+Per-pattern audit for F1 (RC2), slab = `methodology/intent/mental-model/technique-choice.md` (81 entries: TC001–TC040, TC042, TC047–TC085, TC090). Every pattern whose `**Reliability**` field carries a value (not "no tag") was cross-checked against the first ~15 lines of its material in `methodology/intent/knowledge-base/`. Header state: **tag present → KEPT** (value matches the material's `**Reliability tag:**` header field); tag absent → DEMOTED to "no tag" (flagged). Matches the clarified rule: keep a value only when the material's header actually contains a Reliability tag field that matches; compound header tags (e.g. `openai-gpt4o-video-frames-guidance`) kept verbatim.
+
+| ID | Material (Source trace) | Header state | Value shown |
+|---|---|---|---|
+| TC047 | qwen2-vl-two-fps-sampling.md | tag present → **KEPT** | MEDIUM — arXiv preprint (peer-reviewed venue unconfirmed in capture); abstract + sampling quote verbatim from arXiv. |
+| TC048 | openai-gpt4o-video-frames-guidance.md | tag present → **KEPT** (verbatim header tag) | HIGH (cookbook — official primary, full pipeline verbatim) / MEDIUM (2–4 fps guidance — vendor community announcement, not peer-reviewed). |
+| TC049 | q-frame-query-aware-frame-selection.md | tag present → **KEPT** | HIGH — peer-reviewed (ICCV 2025 per arXiv listing); abstract verbatim. |
+| TC050 | videoagent-memory-augmented-agent.md | tag present → **KEPT** | HIGH — peer-reviewed (ECCV 2024); abstract verbatim; id verified (2403.11481). |
+| TC051 | godsill-rayner-digital-audio-restoration-click-detection.md | tag present → **KEPT** | HIGH — published Springer book (primary source); verbatim captured from the book PDF front matter/TOC. |
+| TC052 | pyloudnorm-bs1770-loudness-library.md | tag present → **KEPT** | MEDIUM — third-party open-source library; quotes captured via search excerpts (the pypi.org page itself was JavaScript-blocked at access time; the README at github.com/csteinmetz1/pyloudnorm corroborates the API). |
+| TC053 | nisqa-deep-cnn-self-attention-speech-quality.md | tag present → **KEPT** | HIGH — peer-reviewed conference paper; abstract captured verbatim from arXiv. |
+| TC054 | torchaudio-squim-reference-less-quality.md | tag present → **KEPT** | HIGH — peer-reviewed conference paper + official library release; abstract captured verbatim. |
+| TC055 | mumtaz-ucg-nonintrusive-audio-quality-gru.md | tag present → **KEPT** | HIGH — peer-reviewed IEEE journal paper; metadata + facts captured from the official PDF header and IEEE abstract capture. |
+| TC056 | remotion-skills-silence-detection.md | tag present → **KEPT** | MEDIUM — community-provided skill documentation (open source); captured via search excerpt (partially truncated). |
+| TC057 | telestream-vidchecker-file-based-qc.md | tag present → **KEPT** | MEDIUM — vendor documentation; the check lists are specific and checkable, and the Cerify lineage is independently corroborated (M-156), but numbers/claims are self-published. |
+| TC058 | dcpdoctor-dcp-validator.md | tag present → **KEPT** | MEDIUM — open-source README feature list, captured via search excerpt; the listed capabilities are concrete and checkable in the repo, but no third-party verification. |
+| TC059 | ffmpeg-framemd5-framehash.md | tag present → **KEPT** | HIGH — official FFmpeg documentation; section captured via direct webfetch of the formats page plus the muxers.texi source excerpt. |
+| TC060 | qctools-bavc-audiovisual-analytics.md | tag present → **KEPT** | HIGH for the quoted README wording — official repository of a well-known open-source tool; captured via search excerpt of the primary source. |
+| TC061 | ffmpeg-blackdetect-freezedetect-defect-detection-filters.md | tag present → **KEPT** | HIGH — official FFmpeg filter documentation; both pages fetched directly and the body (past the sidebar) verified verbatim from the saved output. |
+| TC062 | ffmpeg-blackframe-signalstats-mpdecimate-frame-statistics-duplicate-detection.md | tag present → **KEPT** | HIGH — official FFmpeg filter documentation; bodies verified verbatim from the saved fetch output. |
+| TC063 | ebu-qc-0016b-constant-colour-frames.md | tag present → **KEPT** | HIGH — official EBU QC platform; definitions published under CC-BY 4.0; page fetched directly. |
+| TC064 | multimedia-forensics-chapter-frame-deletion-duplication.md | tag present → **KEPT** | HIGH — peer-reviewed, editor-aggregated, Open Access book chapter (Springer, Advances in Computer Vision and Pattern Recognition series); captured via official-page search excerpts (direct fetch blocked by the site's JS client challenge). |
+| TC065 | kitware-c3d-frame-drop-detection.md | tag present → **KEPT** | HIGH — peer-reviewed CVPR workshop paper (CVPR 2017 Workshops of the IEEE/CVF); abstract captured verbatim. |
+| TC066 | brisque-nr-iqa.md | tag present → **KEPT** | HIGH — peer-reviewed IEEE journal paper; abstract fragment captured verbatim; the abstract's remaining sentences not re-verified in this pass (capture limit recorded). |
+| TC067 | niqe.md | tag present → **KEPT** | HIGH — peer-reviewed IEEE journal paper; abstract captured verbatim at access time from the author-hosted PDF record and the publisher record. |
+| TC068 | ffmpeg-quality-filters.md | tag present → **KEPT** | HIGH — official FFmpeg documentation; filter descriptions captured verbatim; the pages were partially truncated in capture (sidebar-only for some sections), recorded as a capture limit. |
+| TC069 | piq-pytorch-image-quality.md | tag present → **KEPT** | MEDIUM — captured verbatim from the PyPI metadata/README; library reliability depends on its own testing and maintenance, and the current version's coverage was not exhaustively re-verified in this pass (recorded capture limit). |
+| TC070 | vmafba-banding.md | tag present → **KEPT** | HIGH — arXiv preprint; abstract captured verbatim at access time. |
+| TC071 | itu-t-p1203-integral-quality-modules.md | tag present → **KEPT** | HIGH — international standard (ITU-T Recommendation, openly published; modules verified as In force with displayed dates 01/19 for P.1203.1 and superseded versions 12/16, 10/17). |
+| TC072 | twelvelabs-qc-node.md | tag present → **KEPT** | MEDIUM — vendor engineering blog (marketing-adjacent), but the *pattern* it describes (composable checks + machine-readable verdict) is corroborated by M-207, M-208, M-209, M-211; captured as a named-system example, not as authority. |
+| TC073 | fast-vqa-fragment-sampling.md | tag present → **KEPT** | HIGH — peer-reviewed conference paper (ECCV 2022); official arXiv abstract captured verbatim. |
+| TC074 | q-align-discrete-text-levels.md | tag present → **KEPT** | HIGH — peer-reviewed-adjacent technical report by the NUS/SJTU quality-assessment group; primary source captured. |
+| TC075 | g-eval-cot-form-filling.md | tag present → **KEPT** | HIGH — peer-reviewed (EMNLP 2023), primary source captured. |
+| TC076 | cutclaw-validate-before-render.md | tag present → **KEPT** | HIGH — official project repo of an arXiv-published multi-agent editing framework; README captured verbatim. |
+| TC077 | vmram95-mcp-video.md | tag present → **KEPT** | MEDIUM-HIGH — README captured verbatim with tool schemas; small community project (Phase 1 MVP only — transcribe/analyze tools are "Coming Soon"). |
+| TC078 | video-creator-ffmpeg-mcp.md | tag present → **KEPT** | MEDIUM-HIGH — verbatim README captured; public repo with 146 stars (community adoption signal); verify maintenance/license details on adoption. |
+| TC079 | gamhoi-mcp-ffmpeg-tools.md | tag present → **KEPT** | MEDIUM — public community implementation captured via search crawl; small project footprint (check maintenance/license on adoption). |
+| TC080 | deep-video-discovery-clip-database.md | tag present → **KEPT** | HIGH — peer-reviewed NeurIPS 2025; verbatim abstracts captured from arXiv and the official NeurIPS page. |
+| TC081 | agentic-video-intelligence-avi.md | tag present → **KEPT** | MEDIUM-HIGH — arXiv HTML excerpts captured verbatim; preprint without confirmed venue (re-verify on first build use). |
+| TC082 | egagent-entity-scene-graph.md | tag present → **KEPT** | MEDIUM — arXiv HTML excerpts captured via search crawl; preprint without confirmed venue (re-verify on first build use). |
+| TC083 | morevqa-modular-reasoning.md | tag present → **KEPT** | HIGH — peer-reviewed CVPR 2024; verbatim abstract captured; official CVPR Open Access entry confirms venue and pages. |
+| TC084 | vript-video-is-worth-thousands.md | tag present → **KEPT** | MEDIUM-HIGH — peer-reviewed NeurIPS 2024 D&B; verbatim excerpts from proceedings + arXiv HTML; full-page webfetch not performed this session (re-verify page-level details on first build use). |
+| TC085 | lenswalk-reason-scheduled-observation.md | tag present → **KEPT** | MEDIUM — CVPR 2026 posting captured via search excerpts; full PDF not fetched (page details may be truncated; re-verify on first build use). |
+| TC090 | video-llava-unified-vision-language.md | tag present → **KEPT** | HIGH — peer-reviewed (EMNLP 2024 main conference); arXiv abstract captured verbatim; official GitHub repository; code released (MIT-licensed implementation, open models). |
+
+**Summary:** valued = **40** (all KEPT, 0 demoted); no-tag = **41**; new violations found = **0**. Every valued pattern's `**Reliability**` value matches a `**Reliability tag:**` field actually present in its material's header; no value was invented or promoted from a Legitimacy flag / capture note. Compound header tags verified verbatim (TC048 openai-gpt4o-video-frames-guidance; openai-gpt4o-video-frames-guidance keeps its `HIGH (cookbook …) / MEDIUM (…guidance…)` compound verbatim).

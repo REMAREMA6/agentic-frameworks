@@ -16,7 +16,7 @@ import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 
-const HERE = path.dirname(fileURLToPath(import.meta.url))
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..")
 
 /** This agent's own names in the shared global: a prefix for skills/commands, exact names below. */
 const PREFIX = "video-"
@@ -145,7 +145,7 @@ export function bake(liveGlobal) {
   out.push("]")
   out.push("")
 
-  const libDir = path.join(HERE, "lib")
+  const libDir = path.join(ROOT, "lib")
   fs.mkdirSync(libDir, { recursive: true })
   const content = out.join("\n")
   fs.writeFileSync(path.join(libDir, "master.mjs"), content, "utf8")

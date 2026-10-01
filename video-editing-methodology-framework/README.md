@@ -3,13 +3,24 @@
 The Video Editing Agent edits video inside the video editing methodology framework. It probes
 media, hands the facts to the Decision agent, receives an edit directive, and executes it.
 
-This folder is a **build kit**. It is not a second copy of a running agent and it is not the place
-you edit the agent. It is everything needed to **build the live setup from nothing** on a machine
-that has never seen this project.
+This folder is a **build kit**: reference material, copied by hand, **never operated**. It is not a
+second copy of a running agent, it is not the place you edit the agent, and no command is ever run
+against it. It is what you read to understand the setup, and what you copy from when standing up a
+machine that has never seen this project.
 
 **The one rule that governs everything below:** the **live global** (`~/.config/opencode/`) is the
-source of truth. The agent is designed and edited there. This kit is rebuilt to match it. Where the
-two ever disagree, the live global wins.
+source of truth. The agent is designed and edited there. This kit is kept to match it by copying
+files across. Where the two ever disagree, the live global wins.
+
+### The two sides, and which one runs
+
+| | What it is | Is anything run here? |
+|---|---|---|
+| **The live setup** | `~/.config/opencode/` plus the engine at `~/.config/opencode/video-editing-agent/` | **Yes. This is the only place anything is run.** |
+| **This build kit** | `video-editing-methodology-framework/` | **No. Never.** It is read, and copied from. |
+
+`build`, `init` and `update` are commands of the **live** engine. They do not exist for the kit,
+and they are not run here. Updating the kit is a hand operation: copy a file across.
 
 ---
 
@@ -31,10 +42,14 @@ never installed into anything.
 |---|---|---|
 | Identity — who the agent is, a router and nothing else | 1 | `agent/video-editing-agent.md` |
 | Skills — what it works from | 16 | `skills/video-*/` |
-| Skill reference files — travel with their skill | 9 | `skills/video-*/references/` |
+| Skill reference files — travel with their skill | 7 | `skills/video-*/references/` |
 | Commands — what it can be told to do | 10 | `commands/video-*.md` |
 | Mental model — its own thinking | 8 | `.mental-model/video-editing/` (hidden) |
-| | **44** | |
+| | **42** | |
+
+The 42 are: 1 identity + 16 skills + 7 reference files + 10 commands = **34 instruction files**, plus
+**8 mental-model files**. `vedit init` prints the split this way, so its numbers add up to the total
+it reports.
 
 Every name is prefixed `video-`. That prefix is what keeps this agent's files apart from the other
 agents sharing the same global.
@@ -50,13 +65,27 @@ two **by content and intent, never by diffing paths**.
 
 ## Build the live setup
 
+Every command in this section runs in the **live setup**, never in this kit. `vedit` is on `PATH`
+only after step 1, because the engine is installed into the live setup and that is the copy the
+commands come from.
+
 ### 1 — Install the engine
 
 ```bash
 cp -r engine ~/.config/opencode/video-editing-agent
 ln -s ~/.config/opencode/video-editing-agent/bin/vedit.mjs ~/.local/bin/vedit
-vedit --version    # prints the current version (e.g. v1.0.3)
 ```
+
+Then bake the payload, in the live setup:
+
+```bash
+vedit build        # writes lib/master.mjs and advances the version
+vedit --version    # prints the current version
+```
+
+`engine/lib/master.mjs` is **not** in this kit, so the copy in step 1 has no payload until
+`vedit build` writes one. That is the intended order: install, then build. See
+[Why the payload is absent](#why-the-payload-is-absent).
 
 ### 2 — Place the live global
 
@@ -80,7 +109,7 @@ The identity file's own path is named inside it. If you install to a different c
 vedit check ~/.config/opencode
 ```
 
-Expect: `44 managed files, none drifted.` This is read-only and writes nothing. Run it with no
+Expect: `42 managed files, none drifted.` This is read-only and writes nothing. Run it with no
 argument from outside a project and it checks the live global for you.
 
 ### 4 — Set up a project
@@ -89,9 +118,11 @@ argument from outside a project and it checks the live global for you.
 vedit init /path/to/project
 ```
 
-That writes the identity, the 16 skills with their 9 reference files, the 10 commands and the
-mental model — 44 files — stamps the instruction files `generatedBy: "<current>"`, and creates an empty
-`edits/`. The mental model is written verbatim and never stamped.
+That writes the identity, the 16 skills with their 7 reference files, the 10 commands and the
+mental model — 42 files — stamps the instruction files `generatedBy: "<current>"`, and creates an
+empty `edits/`. The mental model is written verbatim and never stamped.
+
+All three of these are **live-setup** commands:
 
 ```bash
 vedit update /path/to/project          # rewrite only when payload is newer (never downgrade)
@@ -104,6 +135,35 @@ removes a file it did not write, and it never touches `edits/`.
 
 ---
 
+## Why the payload is absent
+
+`engine/lib/master.mjs` is **not in this kit, on purpose.** It is generated output, not source: it
+is created by installing the engine into the live setup and running `vedit build` there. Three
+reasons it is not shipped:
+
+1. **Nothing may read it.** The kit's engine is never run, so a payload inside it has no reader and
+   cannot do the job it would be kept for.
+2. **It is the proven source of false states.** A shipped payload drifts silently — it names a
+   builder that no longer exists, and it carries a version that falls behind the live one. That is
+   exactly the failure this kit had: both copies stale, counter moving, payload frozen.
+3. **It is derivable.** `vedit build` regenerates it byte-exactly from `live-global/`, which the kit
+   already carries in full. Storing it would add a thing that can be wrong.
+
+**Expect this when you try to run the kit's copy:**
+
+```
+$ node engine/bin/vedit.mjs --version
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module '.../engine/lib/master.mjs'
+```
+
+`engine/bin/vedit.mjs:43` imports `../lib/master.mjs`, so **the kit's copy of the CLI will not
+run.** That is expected, not a defect, and the import is deliberately left unpatched — patching it
+to make kit code loadable would turn reference source into something runnable, which is what the
+reference-only rule rules out. The import resolves in the **live** setup, after `vedit build` has
+written the payload there.
+
+---
+
 ## What this kit holds that is never installed
 
 | In the kit | What it is |
@@ -113,8 +173,9 @@ removes a file it did not write, and it never touches `edits/`.
 | `mental-models/cbr/` | **another agent's** mental model. Present by owner ruling; this agent neither installs nor reads it. |
 | `openspec/` | the v9 video-agent architecture. **Stale and superseded.** Kept deliberately for history. Nothing in the live setup depends on it. |
 | `data-workspace/README.md` | explains the data workspace. Ships as documentation; the engine creates the real `edits/` itself. |
-| `engine/lib/bake.mjs` | internal bake module used by `vedit build`. Not run by hand. |
-| `engine/bin/vedit.mjs` | the live CLI, now with `build`, `init`, `update`. |
+| `engine/lib/bake.mjs` | the internal bake module `vedit build` calls. Source, read to understand how the payload is produced. Not run by hand, and not run here at all. |
+| `engine/bin/vedit.mjs` | the CLI source: `build`, `init`, `update` and the operational commands. Byte-identical to the live engine's copy. Will not run from here — see [Why the payload is absent](#why-the-payload-is-absent). |
+| `engine/package.json` | a copy of the live engine's, at whatever version the live engine is really at. Not pinned: a version is a label on real content, and a pinned one would label it with a version that never existed. |
 
 `methodology/` belongs to **this** kit and is not part of the general recipe. It is here because this
 agent's instructions tell it to read those rules. Other build kits have no `methodology/` folder and
@@ -124,12 +185,12 @@ are not expected to.
 
 ## Lifecycle and the ten commands
 
-The engine runs with exactly three lifecycle commands: `build`, `init`, and `update`. The rest are
-operational.
+The live engine has exactly three lifecycle commands: `build`, `init`, and `update`. The rest are
+operational. **All three are run in the live setup only** — the kit is never operated.
 
 | Command | Does |
 |---|---|
-| `build` | Bakes the live global into `lib/master.mjs` and advances the version counter. The only command that makes the payload newer. |
+| `build` | Bakes the live global into `lib/master.mjs` and advances the version counter. The only command that makes the payload newer. Run it in the live setup. |
 | `init` | Installs the baked payload into a new project. |
 | `update` | Copies a newer payload over an older install. It never goes backwards: if the installed copy is ahead of the engine, it refuses and leaves files alone. |
 
@@ -149,6 +210,8 @@ The operational commands:
 | `video-checkpoint-50` | the 50%-context checkpoint trigger |
 
 ## The declaration flow
+
+These are **live-setup** commands, run from the installed engine, never from this kit.
 
 The agent declares before it edits. One open declaration per workspace, and the declaration is
 data — it records what was decided, it does not gate whether a tool may run.
@@ -184,9 +247,13 @@ the judges.
 The build reads the **live global**, never this kit. The kit cannot influence the payload.
 
 `vedit build` bakes the live global into the payload and advances the version automatically. There
-is no longer a loose `build-master.mjs` to run by hand.
+is no loose `build-master.mjs` to run by hand.
+
+**Steps 1–3 are run in the live setup. Step 4 is the hand-copy that brings the kit into line. The
+kit is never the input to a build and never runs an engine.**
 
 ```bash
+# ── live setup ──────────────────────────────────────────────────────────────
 # 1. edit the live global
 vim ~/.config/opencode/skills/video-editing/SKILL.md
 
@@ -196,20 +263,24 @@ vedit build                          # bakes lib/master.mjs, bumps the version
 # 3. confirm nothing drifted
 vedit check ~/.config/opencode
 
-# 4. refresh this kit's copy to match the live global
-cp -r ~/.config/opencode/agent/video-editing-agent.md  live-global/agent/
-cp -r ~/.config/opencode/skills/video-*               live-global/skills/
-cp -r ~/.config/opencode/commands/video-*.md          live-global/commands/
+# ── this kit: copy files across, by hand ────────────────────────────────────
+# 4. refresh the kit's source copies to match the live global
+cp    ~/.config/opencode/agent/video-editing-agent.md        live-global/agent/
+cp -r ~/.config/opencode/skills/video-*                     live-global/skills/
+cp    ~/.config/opencode/commands/video-*.md                live-global/commands/
 rm -rf live-global/mental-model/video-editing
-cp -r ~/.config/opencode/.mental-model/video-editing  live-global/mental-model/video-editing
-cp -r ~/.config/opencode/video-editing-agent/bin/*     engine/bin/
-cp -r ~/.config/opencode/video-editing-agent/lib/*     engine/lib/
-cp    ~/.config/opencode/video-editing-agent/package.json engine/package.json
-rm -f engine/build-master.mjs
+cp -r ~/.config/opencode/.mental-model/video-editing        live-global/mental-model/video-editing
+cp    ~/.config/opencode/video-editing-agent/bin/vedit.mjs  engine/bin/
+cp    ~/.config/opencode/video-editing-agent/lib/bake.mjs   engine/lib/
+cp    ~/.config/opencode/video-editing-agent/package.json   engine/package.json
 
-# 5. verify the kit and live payloads agree
-diff engine/lib/master.mjs ~/.config/opencode/video-editing-agent/lib/master.mjs
+# 5. verify the kit's content matches the live global
+diff -r live-global/skills ~/.config/opencode/skills
+diff -r live-global/commands ~/.config/opencode/commands
 ```
+
+**There is no payload to copy in step 4**, and no payload to diff in step 5. The kit ships
+`bake.mjs`, not `master.mjs` — see [Why the payload is absent](#why-the-payload-is-absent).
 
 ### The model is named differently in the two places, on purpose
 
@@ -262,6 +333,11 @@ this kit — so a build can never quietly come from the wrong tree.
   `.mental-model/video-editing/`.
 - **The kit's `live-global/` is a copy, not the truth.** If it disagrees with
   `~/.config/opencode/`, the live global is right and the kit is stale.
+- **Nothing is ever run in this kit.** No `vedit` command, no engine, no bake. It is reference
+  material, and it is brought into line by copying files across.
+- **`engine/lib/master.mjs` is absent on purpose, and `engine/bin/vedit.mjs` will not run here** — it
+  imports a payload this kit does not ship. That is the expected state, not a broken kit. See
+  [Why the payload is absent](#why-the-payload-is-absent).
 - **`methodology/` is never installed.** `vedit check` does not track it, because the engine does
   not own it. Losing it breaks `video-validate` at runtime, and no drift check will tell you.
 - **The mental model is stored visibly here and installed hidden.** Intent, not drift.

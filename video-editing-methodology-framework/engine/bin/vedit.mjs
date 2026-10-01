@@ -809,7 +809,10 @@ function readStdinOrExit(flag) {
 // ─── Argument parsing ─────────────────────────────────────────────────────────
 
 /** Flags that take no value. Everything else takes the next argument as its value. */
-const BOOLEAN_FLAGS = new Set(["standard", "force", "help"])
+// `quiet` belongs here because build reads it (cmdBuild) to drop its "next:" line. Without this
+// declaration the parser treats it as value-taking, swallows whatever follows as its value, and
+// `vedit build --quiet` is refused — the flag was readable in the body but unparseable on the line.
+const BOOLEAN_FLAGS = new Set(["standard", "force", "help", "quiet"])
 
 /**
  * Split argv into flags and positionals correctly.

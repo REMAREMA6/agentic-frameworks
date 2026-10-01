@@ -156,8 +156,17 @@ machine — can reconstruct every live piece of the agent (v10 §2, lines 35–4
 - a copy of the **live engine** (`engine/`),
 - an **empty data workspace**, not bare — accompanied by a README explaining what it is for and what
   belongs in it (`data-workspace/` + README), and
-- **anything else a builder would need** that the three items above do not capture (for this system:
-  the knowledge base).
+- **anything else a builder would need** that the three items above do not capture. Whether an agent
+  has any such material is a property of that agent, not of this recipe: a kit carries whatever its
+  own installed instructions read, and an agent whose instructions read nothing extra has nothing
+  extra to carry. What it is differs per kit, so no kit is named here — a kit's own README states
+  what that kit carries. Whatever it is, it is build-kit material: carried by the mirror and cited
+  at its kit home, and never installed into a target project.
+  *Owner's ruling, 2026-09-30: the build kit is anything needed to build to the setup — it is called a
+  build kit, not a duplicate of the live setup.*
+
+An installed instruction file that cites such material names the **kit's** copy of it, so the citation
+resolves for whoever holds the build kit; the engine is not expected to deliver it into a project.
 
 The mirror SHALL NOT be required to be byte-identical to the live global, on purpose (lines 45–49):
 the live global may be hidden per platform convention while the mirror keeps a plainly-named, visible

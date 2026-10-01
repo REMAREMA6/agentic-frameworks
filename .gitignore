@@ -3,9 +3,11 @@
 # This repo holds the OpenSpec ARCHITECTURE LAYER, not the build kits.
 # ---------------------------------------------------------------
 
-# ---- The 12 agent build kits: never in this repo's commits ----
-# Each agent lives in its own workspace and is versioned separately
-# (or not at all). The architecture layer references them, nothing more.
+# ---- The 12 agent build kits: part of this repo, committed on the
+# owner's explicit signal, not before ----
+# Each agent lives in its own workspace. They are intentionally held
+# out of version control until the owner says to commit them; when that
+# happens, the lines below are removed and the kits are added.
 ontology/
 video-editing-methodology-framework/
 documentation/

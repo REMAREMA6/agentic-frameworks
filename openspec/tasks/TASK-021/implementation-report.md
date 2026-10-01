@@ -347,9 +347,213 @@ commands ship their embedded python (`python3 - … <<'PY'`) in the installed co
 and their only difference from the source `.md` is the stamped `generatedBy` frontmatter, as
 designed.
 
+## Live-global propagation and the standing drift check — 2026-09-30
+
+The closeout above made the *mirror* and a fresh target project correct, but the **live global**
+(`~/.config/opencode/skills/video-*`, `commands/video-*`) was still the pre-conversion copy: 5 skills
+and 4 commands still named `tools/probe|edit|validate` and absolute paths into the deleted `tools/`
+directory. Only the engine's `lib/master.mjs` had been re-synced, never the config surface that
+OpenCode actually loads. That gap is fixed: the 5 skills and 4 commands were overwritten from the
+mirror, and the live global is now **byte-identical to the mirror on all 16 skills and 10 commands**
+(verified by diff). This was the last copy made in that direction; under v10 the live global is the
+source and the mirror is rebuilt to match it, so drift now runs the other way.
+
+Two engine changes came out of this, both verified against a fresh run:
+
+- **`vedit init` count label corrected** (`program/bin/vedit.mjs`, `cmdInit`). The line read
+  `instructions: 42 files — 1 identity, 16 skills (+7 reference files), 10 commands`, but that
+  breakdown sums to **34**; 42 was the whole-install total (34 + the 8 mental-model files) wrongly
+  attributed to the instructions line. It now prints `instructions: 34`, `mental model: 8`, and a
+  `total: 42`, so each line matches its own breakdown. The `vedit update` summary had the same
+  defect and is fixed the same way.
+- **`vedit check` added — the standing drift check.** The spec's "if the two disagree the live
+  global wins" is a rule for when you *already know*; every other drift clause begins "WHEN a
+  difference is found", so nothing was required to go looking. `vedit check` recomputes the baked
+  payload and reports every managed file that has drifted, **read-only** — it writes nothing,
+  repairs nothing, and exits non-zero on drift. It auto-detects both layouts (a target project's
+  `.opencode/…` stamped files, and a live global's unstamped `skills/`, `commands/`, `agent/` at the
+  config root). Verified: a fresh project and the real live global both report `in sync — 42 managed
+  files`; a hand-edited skill, a deleted command, and a tampered mental-model file are each caught
+  and named; replaying the F1 stale `tools/validate` line into a copy of the live global is caught
+  and named (`commands/video-checkpoint.md`) — the check that would have found F1 before a human
+  did. The embedded python in the three converted commands still compiles after propagation.
+
+The registry's "done when" was amended to **sixteen skills** (owner ruling, 2026-09-30: the fourteen
+surviving skills plus the two tool skills `video-ffmpeg` and `video-remotion`). The mirror and live
+global both carry 16 `video-` skills and 10 `video-` commands, with the `video-` prefix holding on
+every one.
+
 ## Not committed
 
 Nothing was committed. The repository already carried substantial uncommitted TASK-030/031, `.saa/`,
 `openspec/` and methodology work before this task began, and it was left that way. `D
 .opencode/agent/decision-subagent.md` in `git status` predates this task and is unrelated to the
 judges, which were moved as part of it.
+
+## The build now reads the live global, not the kit — 2026-09-30
+
+Owner ruling: "the build should not build from kit." Recon rows 7 and 11, one cause, now closed.
+
+**Cause.** The v9 plan built the engine "same shape as `ontology/program/`" (`plan.md:361`), and that
+engine reads its own kit. Under v9 that was right: the rule then was mirror-as-whole-workspace, so
+the kit *was* the agent's workspace and an engine inside it reading its own files was correct. v10
+demoted the kit to a build kit and made the live global the real home — `roles-boundaries/spec.md:324`
+records that v9 rule as superseded. The build step was never updated, so it kept reading the kit. Not
+a v10 choice: a v9 holdover, which is what the recon was asked to map.
+
+**What changed** — `program/build-master.mjs` only:
+- Resolves the live global at `~/.config/opencode`, overridable with `VEDIT_LIVE_GLOBAL`.
+- Reads identity, skills, commands and the mental model from there. Identity is
+  `.opencode/agent/video-editing-agent.md`, skills `.opencode/skills/video-*/`, commands
+  `.opencode/commands/video-*.md`, model `.opencode/.mental-model/video-editing/`.
+- **Filters to this agent.** The live global is shared — 25 skill directories and 16 command files
+  across all agents. The kit's `.opencode/` only ever held this agent's files, which is why this trap
+  was invisible. Unfiltered, the generator would have baked every agent into the payload.
+- Exits non-zero **without writing `master.mjs`** if the live global is missing, so it cannot quietly
+  fall back to the kit and rebuild the v9 wiring.
+- The generator now contains no path to the kit at all.
+- One mislabel fixed: the summary printed `content.length` (characters) as "bytes", ~5 KB short of the
+  file size because the payload carries em-dashes and box characters. Now `Buffer.byteLength`, and it
+  matches `wc -c`.
+
+**Verified**
+- Payload byte-identical before and after — `fc44d8e17197d00ac67c3b6941cf9c68`, 495,492 bytes,
+  16 skills / 10 commands / 8 model files. Content unchanged; only the source moved.
+- Editing a live skill changed the payload. Run against a scratch copy of the live global, then the
+  real payload restored.
+- Live engine re-synced: `~/.config/opencode/video-editing-agent/lib/master.mjs` matches.
+- `vedit init` into an empty directory: **42 files**.
+- Guard: live global absent → exit 1, `master.mjs` untouched.
+
+**One further defect found and fixed while verifying.** `vedit check` with no argument resolved its
+target from the cwd, so run from inside an installed engine — the obvious place to run it — it
+reported "nothing to check" and left the tree that actually matters unexamined. Same failure mode as
+the bug above: looks right, reads the wrong place. With no path given it now falls back to the live
+global and states that it did. Confirmed against real drift: a corrupted live skill is reported and
+named. Explicit-path behaviour is unchanged, verified on both layouts.
+
+**Not done, flagged.** "Rebuild the mirror to match" has no command — the kit's copy is still kept
+current by hand. That is a rebuild-the-mirror verb and belongs with the README work (row 12). The
+Builder has not invented it unasked.
+
+## Owner-directed: folders, the stale pointer, and the README — 2026-09-30
+
+Recon rows 5, 10 and 12, on the owner's instruction. 31/31 checks pass.
+
+**#1 — the kit now uses the v10 folder names.** `program/` → `engine/`, `edits/` →
+`data-workspace/`, `.opencode/` → `live-global/`. The video mental model moved to
+`live-global/mental-model/video-editing/`: it is a live-global piece, and the spec wants the kit to
+keep a *plainly named, visible* copy where the platform hides the live one — the two are compared by
+content and intent, never by diffing paths. `mental-models/cbr/` stays at the kit root (a second
+agent's model, allowed by owner ruling). The empty `live-global/plugins/` was removed. Nothing else
+referenced the old names, so the rename broke nothing; the engine resolves its own root relatively and
+needed no edit.
+
+**#2 — the broken pointer now cites the real file.** `video-editing/SKILL.md` named an absolute path
+to `openspec/working-procedures/cbr-error-learning.md`, which does not exist. The procedure is
+installed as the `video-error-escalation` skill, so the line now names that skill. Kit and live global
+copied, payload rebuilt (16/10/8), live engine re-synced, `vedit check` clean.
+
+**#3 — the README is now a reconstruction guide.** Rewritten. It names the four live pieces and
+where each comes from, gives copy-pasteable steps to build the live setup on a machine that has never
+seen the project, documents all 10 commands (was 4), states the live global as the source of truth,
+accounts for the whole kit including the 291-file knowledge base, and ends with a **Sharp edges**
+section. Every path and command it names was checked to exist.
+
+**Two defects found while working, both reported rather than guessed:**
+
+1. **Nine further citations into the stale `openspec/` folder.** The recon recorded one broken
+   pointer; there are nine live ones, and they resolve. Five use absolute paths under one machine's
+   home directory, so they break on any other machine. The knowledge mostly exists now as skills
+   (`video-route-file`, `video-chunk-delegation`, `video-error-escalation`) and as
+   `video-checkpoint-50`, so the pointers can move — but choosing the right target for each is a
+   judgment call, not a mechanical fix. Not done unasked. Recorded in the README's sharp edges.
+
+2. **The plugin cannot simply be deleted.** `~/.config/opencode/plugins/checkpoint-50.ts` is
+   video-owned, sits outside the enumerated live layout, and the registry rules it retired — so rows
+   5 and 10 both point at it. But its own header reads "SUPERSEDED — DO NOT RE-ENABLE… convert, never
+   delete," and its knowledge is already converted. Deleting it would break that instruction; keeping
+   it in the live global leaves a tool outside the enumerated layout. Both rows stay open on the
+   owner's answer.
+
+## Templates now travel with the agent; decision-agent pointers deferred — 2026-09-30
+
+Owner instruction: fix this agent's own material, leave the Decision agent's alone, and bullet the
+issues. 15/15 checks pass.
+
+**The recon had understated this.** It recorded one broken pointer. There were **nine**, all
+resolving into the stale `openspec/working-procedures/` folder, five of them by absolute path under
+one machine's home directory. Two distinct things were being cited under similar names:
+`route-file.md` (4 KB, the working *procedure*) and `templates/route-file.md` (1.8 KB, the blank
+*form*).
+
+**Fixed — the video agent's own material, 6 citations:**
+- The route-file **form** now travels as `video-route-file/references/route-file.md`.
+- The checkpoint-50 **form** now travels as `video-chunk-delegation/references/checkpoint-50.md` —
+  the plugin's own header names `chunk-delegation` as the holder of that fill-in template.
+- `video-editing/SKILL.md`'s two citations of the old route-file *procedure* now name the
+  `video-route-file` skill, which **is** in the payload. That is the difference from the
+  Decision-agent case: this replacement is installed, so the pointer resolves in a target project.
+
+**Install is now 44 files, not 42** — 36 instructions (1 identity + 16 skills + 9 reference files +
+10 commands) plus the 8 model files. The engine computes these, so nothing hardcoded broke; the
+README's hand-written counts were corrected.
+
+**Two citations broken by my own rename, found and fixed.** `video-editing/SKILL.md` pointed at
+`<kit>/.opencode/skills/video-ffmpeg/references/` and `.../video-remotion/references/`. Renaming
+`.opencode/` → `live-global/` made both dead. They now cite the installed relative path
+`.opencode/skills/video-ffmpeg/references/`, which resolves in a target project. Worth recording
+because it is the second time a rename here silently broke a citation — the absolute paths were
+hiding it.
+
+**Deferred by the owner, untouched:** the 3 Decision-agent citations (`domain-precedence.md` ×1,
+`decision-subagent.md` ×2) and the 1 deliberate historical quotation in `video-error-escalation`.
+
+**Open issues, bulleted for the owner:**
+
+1. **The plugin.** `~/.config/opencode/plugins/checkpoint-50.ts` is video-owned, sits outside the
+   enumerated live layout, and the registry rules it retired — but its own header says "convert,
+   never delete", and its knowledge is already converted. Rows 5 and 10 both wait on this one file.
+   Recommended: move it into the kit as history.
+2. **3 Decision-agent pointers.** Correct by design — this agent spawns the Decision agent, it does
+   not carry its files. But a target project receives a pointer to a file it does not have. The fix
+   is wording ("consult the `decision-subagent`"), which is why it is the owner's or Architect's call,
+   not a mechanical edit. `video-editing:96` and `video-work-flow:48` already spawn it by name, so
+   the pattern already exists in the kit.
+3. **3 absolute paths to `methodology/framework/`** (`artifacts.md`, `editing-core.md`,
+   `validation/rules.toml`). They resolve here, break on any other machine. The spec wants kit
+   material cited at its kit home, so the fix is a kit-relative path, not a machine path.
+4. **`methodology/` is never installed, yet `video-validate` reads `rules.toml` at runtime.** In a
+   target project that file does not exist. This is a functional gap, not a citation problem, and it
+   is the one issue here that would stop a fresh install working as documented.
+5. **`.saa/` inside the kit** — Software Assurance registries and TASK-0xx decisions, duplicated in
+   the parent repo. Not build-kit material; nothing about reconstructing the live setup needs it.
+6. **Stray non-kit files at the kit root:** `AGENT-GLOBALIZATION-REPORT.md`,
+   `architecture-design-pack.txt`, `framework-repomix-nokb.txt`, `mental-model-pack.txt`,
+   `tmp-transcribe/`.
+7. **No "rebuild the mirror to match" command.** The kit copy is still refreshed by hand. The
+   reverse direction is now correct; this one has no verb.
+8. **Recon figure corrected:** the knowledge base is **291** `.md` files, not 286.
+
+## The video plugin is deleted — 2026-09-30
+
+Owner ruling: "dead code delete." Closes the last open part of recon rows 5 and 10.
+
+**Verified inert before removing.** `opencode.jsonc` registers exactly 6 plugins by explicit path,
+and `checkpoint-50.ts` was not among them — opencode loads only what is listed, so its 4 hooks had
+not fired despite the file sitting in `plugins/`. The file's own claim that it was "removed from the
+live plugin list" was true.
+
+**Removed** `~/.config/opencode/plugins/checkpoint-50.ts`. Its own header had said "convert, never
+delete"; the owner overruled that, having been told plainly that it was unloaded dead code and that
+the reasoning is preserved elsewhere. Nothing is lost: `video-checkpoint-50.md` states in its own
+body that it was converted from that plugin, keeps the same 50% threshold and the same token
+formula, and explains why a plugin deciding when the agent stops was wrong. The safety copy taken
+before deletion is at `/tmp/opencode/checkpoint-50.ts.deleted` for this session only.
+
+**After:** all 6 registered plugins still present, config intact, no video-owned plugin anywhere in
+the live global, `vedit check` clean at 44 files, fresh install 44 files. The README's sharp-edges
+section now records the removal and tells a future builder not to recreate it.
+
+**Recon status: all twelve rows closed** — 7 already v10, 5 fixed. The only outstanding items are
+the deferred Decision-agent citations and the bulleted issues 3–8 above, which are not recon rows.

@@ -52,7 +52,7 @@ Report: `openspec/tasks/runtime-parity/implementation-report.md`
 - [ ] **C8** check 12 — owner checkpoint
 
 ## Phase 9 — evidence and report
-- [ ] T9.1 Consolidate B1–B15 evidence
-- [ ] T9.2 Implementation report
-- [ ] T9.3 Validate and commit
+- [x] T9.1 Consolidate B1–B15 evidence (evidence.md, C1–C9)
+- [ ] T9.2 Implementation report  (next: consolidate B1–B15 into one table, write implementation-report.md)
+- [x] T9.3 Validate and commit
 - [ ] **C9** owner reviews — owner decides done

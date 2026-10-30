@@ -1,0 +1,13 @@
+{
+  "ref": "http://127.0.0.1:4122/",
+  "states": [
+    {
+      "name": "default",
+      "actions": []
+    },
+    {
+      "name": "hover-primary",
+      "actions": []
+    }
+  ]
+}

@@ -1,0 +1,325 @@
+# Runtime Map — cards — card 3
+
+Route: http://127.0.0.1:4389/claim/card.html
+State: default
+Owner confirmed: 2026-10-30
+Captured: 2026-10-30T03:28:17.854Z
+Nodes: 4
+Page element count: 52
+Scope: body/0/0/1/1/2
+Root: {"lang":"en","dir":"","data":{"theme":"light","fixture":"reference"}}
+Plumbing: none
+
+## Captured
+- STATE default
+  - trigger: as loaded
+  - viewport: 1280x800
+- NODE body/0/0/1/1/2 | article |  | 
+  - display: block
+  - position: static
+  - top: auto
+  - right: auto
+  - bottom: auto
+  - left: auto
+  - float: none
+  - clear: none
+  - width: 293.344px
+  - height: 165px
+  - minWidth: auto
+  - maxWidth: none
+  - minHeight: auto
+  - maxHeight: none
+  - boxSizing: border-box
+  - marginTop: 0px
+  - marginRight: 0px
+  - marginBottom: 0px
+  - marginLeft: 0px
+  - paddingTop: 31px
+  - paddingRight: 18px
+  - paddingBottom: 18px
+  - paddingLeft: 18px
+  - borderTopWidth: 1px
+  - borderRightWidth: 1px
+  - borderBottomWidth: 1px
+  - borderLeftWidth: 1px
+  - borderTopStyle: solid
+  - borderStyle: solid
+  - borderTopColor: rgb(228, 228, 231)
+  - borderColor: rgb(228, 228, 231)
+  - borderTopLeftRadius: 10px
+  - borderRadius: 10px
+  - backgroundColor: rgb(255, 255, 255)
+  - backgroundImage: none
+  - color: rgb(24, 24, 27)
+  - opacity: 1
+  - visibility: visible
+  - flexDirection: row
+  - flexWrap: nowrap
+  - justifyContent: normal
+  - alignItems: normal
+  - alignSelf: auto
+  - flexGrow: 0
+  - flexShrink: 1
+  - flexBasis: auto
+  - gap: normal
+  - rowGap: normal
+  - columnGap: normal
+  - gridTemplateColumns: none
+  - gridTemplateRows: none
+  - gridAutoFlow: row
+  - fontFamily: "DejaVu Sans", "Liberation Sans", Arial, sans-serif
+  - fontSize: 16px
+  - fontWeight: 400
+  - fontStyle: normal
+  - lineHeight: 24px
+  - letterSpacing: normal
+  - textAlign: start
+  - textTransform: none
+  - textDecorationLine: none
+  - whiteSpace: normal
+  - textOverflow: clip
+  - overflow: visible
+  - overflowX: visible
+  - overflowY: visible
+  - zIndex: auto
+  - transform: none
+  - transitionDuration: 0.12s, 0.12s
+  - boxShadow: rgba(0, 0, 0, 0.06) 0px 1px 2px 0px
+  - outlineStyle: none
+  - cursor: auto
+  - pointerEvents: auto
+  - order: 0
+  - aspectRatio: auto
+  - NODE body/0/0/1/1/2/0 | h2 | Third | 
+    - display: block
+    - position: static
+    - top: auto
+    - right: auto
+    - bottom: auto
+    - left: auto
+    - float: none
+    - clear: none
+    - width: 255.344px
+    - height: 24px
+    - minWidth: 0px
+    - maxWidth: none
+    - minHeight: 0px
+    - maxHeight: none
+    - boxSizing: border-box
+    - marginTop: 0px
+    - marginRight: 0px
+    - marginBottom: 6px
+    - marginLeft: 0px
+    - paddingTop: 0px
+    - paddingRight: 0px
+    - paddingBottom: 0px
+    - paddingLeft: 0px
+    - borderTopWidth: 0px
+    - borderRightWidth: 0px
+    - borderBottomWidth: 0px
+    - borderLeftWidth: 0px
+    - borderTopStyle: none
+    - borderStyle: none
+    - borderTopColor: rgb(24, 24, 27)
+    - borderColor: rgb(24, 24, 27)
+    - borderTopLeftRadius: 0px
+    - borderRadius: 0px
+    - backgroundColor: rgba(0, 0, 0, 0)
+    - backgroundImage: none
+    - color: rgb(24, 24, 27)
+    - opacity: 1
+    - visibility: visible
+    - flexDirection: row
+    - flexWrap: nowrap
+    - justifyContent: normal
+    - alignItems: normal
+    - alignSelf: auto
+    - flexGrow: 0
+    - flexShrink: 1
+    - flexBasis: auto
+    - gap: normal
+    - rowGap: normal
+    - columnGap: normal
+    - gridTemplateColumns: none
+    - gridTemplateRows: none
+    - gridAutoFlow: row
+    - fontFamily: "DejaVu Sans", "Liberation Sans", Arial, sans-serif
+    - fontSize: 20px
+    - fontWeight: 700
+    - fontStyle: normal
+    - lineHeight: 24px
+    - letterSpacing: normal
+    - textAlign: start
+    - textTransform: none
+    - textDecorationLine: none
+    - whiteSpace: normal
+    - textOverflow: clip
+    - overflow: visible
+    - overflowX: visible
+    - overflowY: visible
+    - zIndex: auto
+    - transform: none
+    - transitionDuration: 0s
+    - boxShadow: none
+    - outlineStyle: none
+    - cursor: auto
+    - pointerEvents: auto
+    - order: 0
+    - aspectRatio: auto
+  - NODE body/0/0/1/1/2/1 | p | The third card, the one the style test changes. | 
+    - display: block
+    - position: static
+    - top: auto
+    - right: auto
+    - bottom: auto
+    - left: auto
+    - float: none
+    - clear: none
+    - width: 255.344px
+    - height: 48px
+    - minWidth: 0px
+    - maxWidth: none
+    - minHeight: 0px
+    - maxHeight: none
+    - boxSizing: border-box
+    - marginTop: 0px
+    - marginRight: 0px
+    - marginBottom: 12px
+    - marginLeft: 0px
+    - paddingTop: 0px
+    - paddingRight: 0px
+    - paddingBottom: 0px
+    - paddingLeft: 0px
+    - borderTopWidth: 0px
+    - borderRightWidth: 0px
+    - borderBottomWidth: 0px
+    - borderLeftWidth: 0px
+    - borderTopStyle: none
+    - borderStyle: none
+    - borderTopColor: rgb(82, 82, 91)
+    - borderColor: rgb(82, 82, 91)
+    - borderTopLeftRadius: 0px
+    - borderRadius: 0px
+    - backgroundColor: rgba(0, 0, 0, 0)
+    - backgroundImage: none
+    - color: rgb(82, 82, 91)
+    - opacity: 1
+    - visibility: visible
+    - flexDirection: row
+    - flexWrap: nowrap
+    - justifyContent: normal
+    - alignItems: normal
+    - alignSelf: auto
+    - flexGrow: 0
+    - flexShrink: 1
+    - flexBasis: auto
+    - gap: normal
+    - rowGap: normal
+    - columnGap: normal
+    - gridTemplateColumns: none
+    - gridTemplateRows: none
+    - gridAutoFlow: row
+    - fontFamily: "DejaVu Sans", "Liberation Sans", Arial, sans-serif
+    - fontSize: 16px
+    - fontWeight: 400
+    - fontStyle: normal
+    - lineHeight: 24px
+    - letterSpacing: normal
+    - textAlign: start
+    - textTransform: none
+    - textDecorationLine: none
+    - whiteSpace: normal
+    - textOverflow: clip
+    - overflow: visible
+    - overflowX: visible
+    - overflowY: visible
+    - zIndex: auto
+    - transform: none
+    - transitionDuration: 0s
+    - boxShadow: none
+    - outlineStyle: none
+    - cursor: auto
+    - pointerEvents: auto
+    - order: 0
+    - aspectRatio: auto
+  - NODE body/0/0/1/1/2/2 | a | Quick view | href="/reference/modal.html"
+    - display: inline
+    - position: static
+    - top: auto
+    - right: auto
+    - bottom: auto
+    - left: auto
+    - float: none
+    - clear: none
+    - width: auto
+    - height: auto
+    - minWidth: 0px
+    - maxWidth: none
+    - minHeight: 0px
+    - maxHeight: none
+    - boxSizing: border-box
+    - marginTop: 0px
+    - marginRight: 0px
+    - marginBottom: 0px
+    - marginLeft: 0px
+    - paddingTop: 0px
+    - paddingRight: 0px
+    - paddingBottom: 0px
+    - paddingLeft: 0px
+    - borderTopWidth: 0px
+    - borderRightWidth: 0px
+    - borderBottomWidth: 1px
+    - borderLeftWidth: 0px
+    - borderTopStyle: none
+    - borderStyle: none none solid
+    - borderTopColor: rgb(37, 99, 235)
+    - borderColor: rgb(37, 99, 235)
+    - borderTopLeftRadius: 0px
+    - borderRadius: 0px
+    - backgroundColor: rgba(0, 0, 0, 0)
+    - backgroundImage: none
+    - color: rgb(37, 99, 235)
+    - opacity: 1
+    - visibility: visible
+    - flexDirection: row
+    - flexWrap: nowrap
+    - justifyContent: normal
+    - alignItems: normal
+    - alignSelf: auto
+    - flexGrow: 0
+    - flexShrink: 1
+    - flexBasis: auto
+    - gap: normal
+    - rowGap: normal
+    - columnGap: normal
+    - gridTemplateColumns: none
+    - gridTemplateRows: none
+    - gridAutoFlow: row
+    - fontFamily: "DejaVu Sans", "Liberation Sans", Arial, sans-serif
+    - fontSize: 16px
+    - fontWeight: 400
+    - fontStyle: normal
+    - lineHeight: 24px
+    - letterSpacing: normal
+    - textAlign: start
+    - textTransform: none
+    - textDecorationLine: none
+    - whiteSpace: normal
+    - textOverflow: clip
+    - overflow: visible
+    - overflowX: visible
+    - overflowY: visible
+    - zIndex: auto
+    - transform: none
+    - transitionDuration: 0s
+    - boxShadow: none
+    - outlineStyle: none
+    - cursor: pointer
+    - pointerEvents: auto
+    - order: 0
+    - aspectRatio: auto
+## Watch list
+(no items yet — one line per item: ID | what to check | what is expected | last result)
+
+## Notes
+(no notes)

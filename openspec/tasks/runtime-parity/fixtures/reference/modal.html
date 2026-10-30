@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <title>Parity Fixture — Modal</title>
+  <meta name="description" content="Reference fixture for runtime parity: a quick-view dialog placed inline.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href="http://127.0.0.1/reference/modal.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%232563eb'/%3E%3C/svg%3E">
+  <meta property="og:title" content="Parity Fixture — Modal">
+  <meta property="og:description" content="A quick-view dialog placed inline.">
+  <link rel="stylesheet" href="/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/fixture.css">
+</head>
+<body class="pf-body">
+  <div id="root">
+  <div class="pf-page container">
+    <header class="pf-header">
+      <nav class="pf-nav" aria-label="Main">
+        <a class="pf-brand" href="/reference/cards.html">Parity Fixture</a>
+        <ul class="pf-links">
+          <li><a class="pf-link" href="/reference/cards.html">Cards</a></li>
+          <li><a class="pf-link" href="/reference/modal.html">Modal</a></li>
+          <li><a class="pf-link" href="/reference/motion.html">Motion</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="pf-main">
+      <section class="pf-hero">
+        <h1 class="pf-title">A page with a dialog</h1>
+        <p class="pf-lede">In the reference the dialog sits inline, between the grid and the footer.</p>
+        <button class="pf-btn btn" type="button" data-action="open">Open quick view</button>
+      </section>
+
+      <section class="pf-grid" aria-label="Cards">
+        <article class="pf-card" data-card="1">
+          <h2 class="pf-card-title">First</h2>
+          <p class="pf-card-text">The first card.</p>
+        </article>
+        <article class="pf-card" data-card="2">
+          <h2 class="pf-card-title">Second</h2>
+          <p class="pf-card-text">The second card.</p>
+        </article>
+        <article class="pf-card" data-card="3">
+          <h2 class="pf-card-title">Third</h2>
+          <p class="pf-card-text">The third card.</p>
+        </article>
+      </section>
+
+      <div class="pf-modal" id="quickview" role="dialog" aria-label="Quick view" data-state="closed">
+        <h2 class="pf-modal-title">Quick view</h2>
+        <p class="pf-card-text">This dialog is inline in the reference document.</p>
+        <button class="pf-btn btn" type="button" data-action="close">Close</button>
+      </div>
+    </main>
+
+    <footer class="pf-footer">
+      <p>Fixture footer — one line of text.</p>
+    </footer>
+  </div>
+  </div>
+
+  <script>
+    document.documentElement.dataset.fixture = "reference";
+    document.querySelector("[data-action='open']").addEventListener("click", () => {
+      document.getElementById("quickview").dataset.state = "open";
+      document.getElementById("quickview").style.display = "block";
+    });
+    document.querySelector("[data-action='close']").addEventListener("click", () => {
+      document.getElementById("quickview").dataset.state = "closed";
+      document.getElementById("quickview").style.display = "none";
+    });
+  </script>
+</body>
+</html>

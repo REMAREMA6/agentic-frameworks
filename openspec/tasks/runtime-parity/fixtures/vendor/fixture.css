@@ -1,0 +1,206 @@
+/* Fixture styles — shared by the reference and the renamed variant.
+ * Every page-specific rule is class-selector based so the variant generator can rename
+ * both the HTML class tokens and these selectors without changing a computed value.
+ */
+
+html {
+  background-color: rgb(250, 250, 250);
+}
+
+.pf-body {
+  margin: 0;
+  color: rgb(24, 24, 27);
+  background-color: rgb(250, 250, 250);
+  font-family: "DejaVu Sans", "Liberation Sans", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.pf-page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.pf-header {
+  border-bottom: 1px solid rgb(228, 228, 231);
+  padding-bottom: 12px;
+}
+
+.pf-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pf-brand {
+  color: rgb(24, 24, 27);
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.pf-links {
+  display: flex;
+  gap: 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pf-link {
+  color: rgb(37, 99, 235);
+  text-decoration: none;
+}
+
+.pf-link:hover {
+  text-decoration: underline;
+}
+
+.pf-main {
+  padding: 24px 0;
+}
+
+.pf-hero {
+  padding: 16px 0 24px;
+}
+
+.pf-title {
+  margin: 0 0 8px;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.pf-lede {
+  margin: 0 0 16px;
+  color: rgb(82, 82, 91);
+  font-size: 18px;
+}
+
+.pf-btn {
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 8px;
+  background-color: rgb(37, 99, 235);
+  color: rgb(255, 255, 255);
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.pf-btn:hover {
+  background-color: rgb(29, 78, 216);
+}
+
+.pf-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pf-grid--hot .pf-card {
+  background-color: rgb(239, 246, 255);
+}
+
+.pf-card {
+  padding: 18px;
+  border: 1px solid rgb(228, 228, 231);
+  border-radius: 10px;
+  background-color: rgb(255, 255, 255);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.pf-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.pf-card-title {
+  margin: 0 0 6px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.pf-card-text {
+  margin: 0 0 12px;
+  color: rgb(82, 82, 91);
+}
+
+.pf-card-link {
+  color: rgb(37, 99, 235);
+  text-decoration: none;
+  border-bottom: 1px solid rgb(37, 99, 235);
+}
+
+.pf-panel {
+  display: none;
+  margin-top: 24px;
+  padding: 16px;
+  border: 1px solid rgb(228, 228, 231);
+  border-radius: 10px;
+  background-color: rgb(255, 255, 255);
+}
+
+.pf-panel.is-open {
+  display: block;
+}
+
+.pf-panel-title {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.pf-footer {
+  border-top: 1px solid rgb(228, 228, 231);
+  padding-top: 12px;
+  color: rgb(113, 113, 122);
+  font-size: 14px;
+}
+
+.pf-note {
+  color: rgb(90, 90, 90);
+  font-size: 13px;
+}
+
+.pf-modal {
+  margin-top: 24px;
+  padding: 20px;
+  border: 1px solid rgb(228, 228, 231);
+  border-radius: 12px;
+  background-color: rgb(255, 255, 255);
+}
+
+.pf-modal-title {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+
+.pf-motion {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.pf-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: rgb(37, 99, 235);
+  animation: pf-pulse 2s ease-in-out infinite;
+}
+
+@keyframes pf-pulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.35); opacity: 0.55; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.pf-clock {
+  font-variant-numeric: tabular-nums;
+  color: rgb(82, 82, 91);
+}

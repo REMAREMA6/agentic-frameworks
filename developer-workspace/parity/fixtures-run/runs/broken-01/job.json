@@ -1,0 +1,9 @@
+{
+  "ref": "${BASE}/reference/cards.html",
+  "build": "${BASE}/variants/third-card.html",
+  "viewport": [1280, 800],
+  "states": [
+    { "name": "default" },
+    { "name": "hover-card", "actions": [{ "hover": { "css": "[data-card=\"3\"]" } }] }
+  ]
+}

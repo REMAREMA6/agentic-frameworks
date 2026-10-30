@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <title>Parity Fixture — Motion</title>
+  <meta name="description" content="Reference fixture for runtime parity: a running animation and a live clock.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href="http://127.0.0.1/reference/motion.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%232563eb'/%3E%3C/svg%3E">
+  <meta property="og:title" content="Parity Fixture — Motion">
+  <meta property="og:description" content="A running animation and a live clock.">
+  <link rel="stylesheet" href="/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/fixture.css">
+</head>
+<body class="pf-body">
+  <div id="root">
+  <div class="pf-page container">
+    <header class="pf-header">
+      <nav class="pf-nav" aria-label="Main">
+        <a class="pf-brand" href="/reference/cards.html">Parity Fixture</a>
+        <ul class="pf-links">
+          <li><a class="pf-link" href="/reference/cards.html">Cards</a></li>
+          <li><a class="pf-link" href="/reference/modal.html">Modal</a></li>
+          <li><a class="pf-link" href="/reference/motion.html">Motion</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="pf-main">
+      <section class="pf-hero">
+        <h1 class="pf-title">A page that moves</h1>
+        <p class="pf-lede">The dot pulses forever and the clock changes every second.</p>
+      </section>
+
+      <div class="pf-motion">
+        <span class="pf-dot" data-motion="dot"></span>
+        <span class="pf-clock" data-clock>--:--:--</span>
+      </div>
+
+      <section class="pf-panel is-open" data-panel="details">
+        <h2 class="pf-panel-title">Fixed content</h2>
+        <p class="pf-card-text">This part does not move and must compare exactly.</p>
+      </section>
+    </main>
+
+    <footer class="pf-footer">
+      <p>Fixture footer — one line of text.</p>
+    </footer>
+  </div>
+  </div>
+
+  <script>
+    document.documentElement.dataset.fixture = "reference";
+    const clock = document.querySelector("[data-clock]");
+    const tick = () => {
+      clock.textContent = new Date().toISOString().slice(11, 19);
+    };
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "url": "${BASE}/claim/card.html",
+  "scope": "body/0/0/1/1/2",
+  "cover": "cards — card 3",
+  "human": "card 3's padding is 31px; the three cards still pair by position",
+  "action": "none",
+  "expectation": "rule [data-card=\"3\"] padding-top 31px",
+  "writtenAt": "2026-10-30T12:00:00.000Z",
+  "checkedAt": "2026-10-30T03:07:34.879Z",
+  "result": "PASS",
+  "evidence": "padding-top = \"31px\"",
+  "expectationHash": "69246367e8e6",
+  "ownerReply": "yes",
+  "confirmedAt": "2026-10-30",
+  "map": "developer-workspace/parity/fixtures/runtime-maps/cards-card-3.md"
+}

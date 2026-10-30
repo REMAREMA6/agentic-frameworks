@@ -1,0 +1,18 @@
+runtime-parity
+reference : http://127.0.0.1:4389/reference/cards.html
+build     : http://127.0.0.1:4389/variants/renamed.html
+states    : default, hover-card
+
+state default (1280x800)
+  counts    : reference 40, build 40
+  structure : paired at every position
+  values    : identical (75 rules on 40 pairs)
+  behavior  : as loaded
+
+state hover-card (1280x800)
+  counts    : reference 40, build 40
+  structure : paired at every position
+  values    : identical (75 rules on 40 pairs)
+  behavior  : 1 action(s) — reference and build changed the same way
+
+verdict   : PASS — every rule on every pair, and every driven state, matches

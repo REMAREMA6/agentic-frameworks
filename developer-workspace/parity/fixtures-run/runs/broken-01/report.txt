@@ -1,0 +1,32 @@
+runtime-parity
+reference : http://127.0.0.1:4389/reference/cards.html
+build     : http://127.0.0.1:4389/variants/third-card.html
+states    : default, hover-card
+
+state default (1280x800)
+  counts    : reference 40, build 40
+  structure : paired at every position
+  values    : FAIL — 10 difference(s)
+    body/0/0/1/1/2 paddingTop: reference "18px", build "31px"
+    body/0/0/1/1/0 height: reference "152px", build "165px"
+    body/0/0/1/1/1 height: reference "152px", build "165px"
+    body/0/0/1/1/2 height: reference "152px", build "165px"
+    body/0/0/1/1 height: reference "152px", build "165px"
+    body/0/0/1/1 gridTemplateRows: reference "152px", build "165px"
+    ... +4 more
+  behavior  : as loaded
+
+state hover-card (1280x800)
+  counts    : reference 40, build 40
+  structure : paired at every position
+  values    : FAIL — 10 difference(s)
+    body/0/0/1/1/2 paddingTop: reference "18px", build "31px"
+    body/0/0/1/1/0 height: reference "152px", build "165px"
+    body/0/0/1/1/1 height: reference "152px", build "165px"
+    body/0/0/1/1/2 height: reference "152px", build "165px"
+    body/0/0/1/1 height: reference "152px", build "165px"
+    body/0/0/1/1 gridTemplateRows: reference "152px", build "165px"
+    ... +4 more
+  behavior  : 1 action(s) — reference and build changed the same way
+
+verdict   : FAIL — 2 failing check(s)

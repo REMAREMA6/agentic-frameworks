@@ -1,0 +1,49 @@
+## 1. Shared browser layer — `browser-attach`
+
+- [ ] 1.1 Write `~/.agents/skills/browser-attach/SKILL.md`: attach-only to the one Chrome on CDP `:9222`, never launch, never headless, ours-check before navigating, process guard (count before/after, never up), detach in `finally` leaving window and tabs open, no screenshots, tab rules (two tabs for two sites / one tab for one site, reused, never added), and the free-port rule (check what is taken, pick a free one, keep it for the whole job). No site port number appears anywhere in the file; `9222` is the only fixed number.
+- [ ] 1.2 Write `~/.agents/skills/browser-attach/scripts/attach.mjs`: connect over CDP, `assertOurs()` (automation marker present, no `Headless` in UA), `chromiumCount()` and `guardCount()`, `takeTabs(n)` that reuses existing tabs and stops when the required count is missing, `detach()`. Move the still-valid pieces of the old `browser.mjs`; carry `ensureChrome()` and the launch/start-command path nowhere.
+- [ ] 1.3 Write `pickPort()` (OS-assigned free port, held for the job) and prove the tab rules against the live Chrome: two-site run reuses exactly two tabs, one-site run reuses exactly one, a missing tab stops with a named message, and the process count is unchanged after detach.
+- [ ] 1.4 Prove the launch rule: with no Chrome on 9222 the skill stops with a clear message and creates no process; with the owner's Chrome present it attaches, drives nothing, and detaches. Record the before/after process counts as evidence.
+
+## 2. The comparison skill — `runtime-parity`
+
+- [ ] 2.1 Write `~/.agents/skills/runtime-parity/SKILL.md`: three scenarios and automatic detection from inputs; scenario 2 refusing a map without a confirmation date; scenario 3's flow (write expectation first, check in the real browser, report failure with no map, show evidence on success and stop, capture only after the owner confirms, only the edited scope); pairing by tree position with tag/text cross-check and no rescue matching; every node kept; every rule as a computed value; behavior as before/after/changed; first split reported and stop; mismatch is failure and the loop continues; result rules (PASS / FAIL / NOT RUN with reasons and evidence); cheap-to-run statement; browser procedure named as `browser-attach` with no copy of its rules; no sentence calls divergence expected, rarely identical or acceptable.
+- [ ] 2.2 Write `scripts/capture.mjs`: drive a page through named states using the shared browser layer, capture the DOM tree with position paths, per-element computed styles, visible text / accessible name, the allowed attributes (`href`, `type`, `alt`, `src`), and before/after/changed records for triggered states. Every state captured twice; anything that moved between the two captures is marked unstable and excluded. Emit the full `capture.json` and the owner-readable map body.
+- [ ] 2.3 Write `scripts/pair.mjs`: pair reference and build node lists by position path; cross-check tag and text; return pairs plus the **first split** (index and path) with the disagreement that proves it. No similarity score, no fuzzy match, no re-pairing; a text-vs-position disagreement is a finding.
+- [ ] 2.4 Write `scripts/compare.mjs`: compare counts first, then every rule on every paired node in pair order (repeated nodes included), then state diffs; stop at the first split; emit the short report — verdict line, first split, differing rules with reference value and build value, watch-item results, and what was not run. Exit code distinguishes PASS from FAIL.
+- [ ] 2.5 Write `scripts/detect.mjs` (or the equivalent front-door logic) implementing scenario detection: two URLs → 1; one URL plus a map → 2; a fresh-edit claim → 3; one URL alone → say so and allow only scenario 3's gate. Prove all four detections behave differently given the same questions.
+- [ ] 2.6 Write `scripts/map.mjs`: read/write the Runtime Map file (header with route, state, owner-confirmation date; Captured part; Watch list; Notes), refresh the Captured part without touching Watch list or Notes, and evaluate watch items to PASS / FAIL / NOT RUN with evidence (NOT RUN carries a reason).
+- [ ] 2.7 Rewrite `references/` (extraction and rule-extraction procedure) to the rebuilt rules: every node kept including script/style/meta, computed values only, stable-capture exclusion, first-split behavior. Delete the old "rarely a literal clone — expected" wording everywhere it survives.
+
+## 3. Scenario 3 gate (an agent's claim)
+
+- [ ] 3.1 Write the gate as a required pre-check: `expectation.md` is written before the page is loaded; the live check compares the page to that expectation; a mismatch ends FAIL with **no map written**; a match prints the three-part evidence (what was expected, what the browser showed, where the owner can look) and stops without capturing.
+- [ ] 3.2 Prove the gate: a deliberately broken edit is reported FAIL with no map file created, even when the project's test code passes; an unbroken edit prints evidence and stops with no map file; no run produces a map before the owner confirms; a confirmed run produces only the edited scope's map, header carrying the date.
+
+## 4. Sweep the living files
+
+- [ ] 4.1 Rewrite `truespec/developer-workspace/procedures/browser-check.md`: remove "Comparison: none", remove the fixed-port section (`:3210`, `:3211`, "never 3000"), state the three scenarios and the shared browser discipline, and point at `~/.agents/skills/runtime-parity/` and `~/.agents/skills/browser-attach/`.
+- [ ] 4.2 Rewrite the six harnesses (`truespec/developer-workspace/scripts/task-002/_lib.mjs`, `task-003`, `task-004`, `task-005`, `task-006`, `LAUNCH-001/_lib.mjs`): import the shared browser layer by its new path, drop every written port and use `pickPort()`, keep attach-only, and keep LAUNCH-001's checklist itself untouched.
+- [ ] 4.3 Re-point truespec's living registries: `.saa/tool-registry/profiles/{rd-compare,rd-browser,rd-extract,independent-census}/profile.yaml`, `.saa/methodology-registry/profiles/runtime-divergence/profile.yaml`, `.saa/project.yaml`, and `developer-workspace/README.md` to the rebuilt skill's name and paths. Closed evidence, plans, decisions and task notes are history and are left unchanged.
+- [ ] 4.4 Bring `athletica/athletica/developer-workspace/ROLL-12/browser-check.md` and `ROLL-13/browser-check.md` into agreement: method pointer, shared browser skill, ports chosen, scenario rule.
+- [ ] 4.5 Bring `ifedike_makuo/developer-workspace/procedures/browser-check.md` into agreement the same way.
+- [ ] 4.6 Run the living-file search: `runtime-divergence`, `runtime-divergence/scripts`, `3210`, `3211`, `3000` over all living files (procedures, harnesses, registries, READMEs, skill files) returns nothing. Record the search output as evidence.
+
+## 5. Retire the old and park the screenshot skill
+
+- [ ] 5.1 Move `~/.agents/skills/browser-testing-with-devtools/` to `archive/browser-testing-with-devtools/` in this repo (git-tracked, out of the folder agents read). Tell the owner the exact location.
+- [ ] 5.2 Remove `~/.agents/skills/runtime-divergence/` only after tasks 2–4 pass — no closer or named live reference may dangle. Record what was removed.
+
+## 6. Evidence suite — every goal G1 to G24
+
+- [ ] 6.1 G1 / G2 / G3 / G4: two maps named in the report; a Bootstrap-vs-Tailwind pair pairs with no class/id/selector cited; a page with wrappers reports every node and the map count equals the browser's element count; a build missing one node and a build with one extra wrapper each fail and name the first split.
+- [ ] 6.2 G5 / G6 / G7 / G8 / G9: a style change on the third card is caught by name of that card; a rename-only build passes and a one-value-only build fails; a broken hover effect is shown as changed in the reference and unchanged in the build; a mismatched run ends FAIL with no "expected/acceptable" wording; a build with two differences reports the earlier one first.
+- [ ] 6.3 G10 / G13 / G17 / G18: three inputs produce three different behaviors without a scenario being named; scenario 2 catches an unrelated change elsewhere on the site; repeated runs keep two tabs (two-site) and one tab (one-site) with no new tab; with the usual port taken the skill picks another and keeps it, and the living-file search finds no hardcoded port.
+- [ ] 6.4 G11 / G12 / G21 / G24: a map file holds header + Captured + Watch list + Notes; re-running a capture leaves the watch list and notes intact; an added watch item is answered PASS / FAIL / NOT RUN with evidence next run; an animated page does not cause a false failure; a map without a confirmation date is refused as a scenario 2 standard.
+- [ ] 6.5 G14 / G15 / G16 / G19 / G20 / G22 / G23: a broken edit fails in the browser even when test code passes; no map exists before the owner confirms; a scenario 3 map covers only the edited section; with no Chrome on 9222 the skill stops and launches nothing, the Chrome count is unchanged, a headless browser is refused and no screenshot file appears; another agent uses `browser-attach` alone; a full run's visible output is a short report; the old skill and the screenshot skill are gone from the skills folder and no living file contradicts the new rules.
+- [ ] 6.6 Record the evidence per goal in a final report that lists what passed, what failed, what was NOT RUN and what was NOT CHECKED. The owner decides done — the agent does not declare it.
+
+## 7. Close-out
+
+- [ ] 7.1 Run `openspec validate --all` in this repo and fix anything it reports.
+- [ ] 7.2 Present the owner with the change summary and the list of living files changed (with absolute paths), including where the screenshot skill was parked, per brief §8. The Architect seeds this repo's `openspec/tasks-registry.md` with the rebuild's entries and ticks them when the owner confirms — that is its job, not the Builder's.

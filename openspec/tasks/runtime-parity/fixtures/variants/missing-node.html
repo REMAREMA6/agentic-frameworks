@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <title>Parity Fixture — Cards</title>
+  <meta name="description" content="Reference fixture for runtime parity: a small page with a three-card grid.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href="http://127.0.0.1/reference/cards.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%232563eb'/%3E%3C/svg%3E">
+  <meta property="og:title" content="Parity Fixture — Cards">
+  <meta property="og:description" content="A small page with a three-card grid.">
+  <link rel="stylesheet" href="/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/fixture.css">
+</head>
+<body class="pf-body">
+  <div id="root">
+  <div class="pf-page container">
+    <header class="pf-header">
+      <nav class="pf-nav" aria-label="Main">
+        <a class="pf-brand" href="/reference/cards.html">Parity Fixture</a>
+        <ul class="pf-links">
+          <li><a class="pf-link" href="/reference/cards.html">Cards</a></li>
+          <li><a class="pf-link" href="/reference/modal.html">Modal</a></li>
+          <li><a class="pf-link" href="/reference/motion.html">Motion</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="pf-main">
+      <section class="pf-hero">
+        <h1 class="pf-title">A small page with a grid</h1>
+        <p class="pf-lede">Three cards. Every node kept, every rule compared.</p>
+        <button class="pf-btn btn" type="button" data-action="highlight">Highlight cards</button>
+      </section>
+
+      <section class="pf-grid" aria-label="Cards">
+        <article class="pf-card" data-card="1">
+          <h2 class="pf-card-title">First</h2>
+          <p class="pf-card-text">The first card, with a short sentence.</p>
+          <a class="pf-card-link" href="/reference/modal.html">Quick view</a>
+        </article>
+        <article class="pf-card" data-card="2">
+          <h2 class="pf-card-title">Second</h2>
+          <p class="pf-card-text">The second card, same shape as the first.</p>
+          <a class="pf-card-link" href="/reference/modal.html">Quick view</a>
+        </article>
+      </section>
+
+      <section class="pf-panel" data-panel="details">
+        <h2 class="pf-panel-title">Details</h2>
+        <p class="pf-card-text">A panel that opens when the button is pressed.</p>
+      </section>
+    </main>
+
+    <footer class="pf-footer">
+      <p>Fixture footer — one line of text.</p>
+      <p class="pf-note">A note styled by a style element inside the body.</p>
+    </footer>
+  </div>
+  </div>
+
+  <style>
+    .pf-note { letter-spacing: 0.01em; }
+  </style>
+  <meta name="fixture-marker" content="reference">
+  <script>
+    document.documentElement.dataset.fixture = "reference";
+    document.querySelector("[data-action='highlight']").addEventListener("click", () => {
+      document.querySelector(".pf-grid").classList.toggle("pf-grid--hot");
+      document.querySelector("[data-panel='details']").classList.toggle("is-open");
+    });
+  </script>
+</body>
+</html>

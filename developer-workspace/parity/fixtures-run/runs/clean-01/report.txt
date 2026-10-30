@@ -1,0 +1,33 @@
+runtime-parity
+reference : http://127.0.0.1:4389/reference/cards.html
+build     : http://127.0.0.1:4389/build/cards.html
+states    : default, hover-card
+
+state default (1280x800)
+  counts    : reference 40, build 40
+  structure : paired at every position
+  values    : FAIL — 282 difference(s)
+    body/0/0/0/0/0 borderTopStyle: reference "none", build "solid"
+    body/0/0/0/0/0 borderStyle: reference "none", build "solid"
+    body/0/0/0/0/0 borderTopColor: reference "rgb(24, 24, 27)", build "rgb(229, 231, 235)"
+    body/0/0/0/0/0 borderColor: reference "rgb(24, 24, 27)", build "rgb(229, 231, 235)"
+    body/0/0/0/0/0 fontFamily: reference ""DejaVu Sans", "Liberation Sans", Arial, sans-serif", build "ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "S..."
+    body/0/0/0/0/0 lineHeight: reference "27px", build "28px"
+    ... +276 more
+  behavior  : as loaded
+
+state hover-card (1280x800)
+  counts    : reference 40, build 40
+  structure : paired at every position
+  values    : FAIL — 283 difference(s)
+    body/0/0/0/0/0 borderTopStyle: reference "none", build "solid"
+    body/0/0/0/0/0 borderStyle: reference "none", build "solid"
+    body/0/0/0/0/0 borderTopColor: reference "rgb(24, 24, 27)", build "rgb(229, 231, 235)"
+    body/0/0/0/0/0 borderColor: reference "rgb(24, 24, 27)", build "rgb(229, 231, 235)"
+    body/0/0/0/0/0 fontFamily: reference ""DejaVu Sans", "Liberation Sans", Arial, sans-serif", build "ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "S..."
+    body/0/0/0/0/0 lineHeight: reference "27px", build "28px"
+    ... +277 more
+  behavior  : FAIL — reference changed 1 node(s), build changed 1
+    body/0/0/1/1/2: reference transform "none" → "matrix(1, 0, 0, 1, 0, -3)", boxShadow "rgba(0, 0, 0, 0.06) 0px 1px 2px 0px" → "rgba(0, 0, 0, 0.12) 0px 8px 20px 0px"; build transform "none" → "matrix(1, 0, 0, 1, 0, -4)"
+
+verdict   : FAIL — 3 failing check(s)

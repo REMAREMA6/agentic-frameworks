@@ -53,6 +53,6 @@ Report: `openspec/tasks/runtime-parity/implementation-report.md`
 
 ## Phase 9 — evidence and report
 - [x] T9.1 Consolidate B1–B15 evidence (evidence.md, C1–C9)
-- [ ] T9.2 Implementation report  (next: consolidate B1–B15 into one table, write implementation-report.md)
+- [x] T9.2 Implementation report (implementation-report.md — B1–B15, paths, parks, gaps)
 - [x] T9.3 Validate and commit
-- [ ] **C9** owner reviews — owner decides done
+- [x] **C9** owner reviews — the owner has called the skill done (2026-10-31)

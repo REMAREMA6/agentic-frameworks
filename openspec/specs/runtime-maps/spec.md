@@ -1,8 +1,10 @@
+# runtime-maps Specification
+
 ## Purpose
 
 Defines the Runtime Map — the saved record of a page, or of part of a page, in every state — as an artifact that can be trusted later. A map is a standard only once the owner has confirmed it; anything captured but unproven is evidence, not a standard.
 
-## ADDED Requirements
+## Requirements
 
 ### Requirement: Saved maps live in the project they describe
 

@@ -1,8 +1,10 @@
+# browser-attach Specification
+
 ## Purpose
 
 Defines the one standalone browser procedure every agent attaches through. It says how to reach the single live Chrome and behave inside it — never how to compare anything. Any agent may use it on its own, without `runtime-parity` and without any comparison work in view.
 
-## ADDED Requirements
+## Requirements
 
 ### Requirement: Attach to the one Chrome on 9222, never launch
 

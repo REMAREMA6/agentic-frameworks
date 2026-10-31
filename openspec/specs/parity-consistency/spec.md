@@ -1,8 +1,10 @@
+# parity-consistency Specification
+
 ## Purpose
 
 Defines the state of everything around the rebuilt skill. The rebuild is not finished when the skill alone is rebuilt: procedures, harnesses and the skills folder itself must agree with it, because an agent follows what is present, duplicates and stale rules keep giving opposite guidance.
 
-## ADDED Requirements
+## Requirements
 
 ### Requirement: The skills folder holds one browser procedure
 

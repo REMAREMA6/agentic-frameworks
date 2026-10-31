@@ -1,8 +1,10 @@
+# runtime-parity Specification
+
 ## Purpose
 
 Defines the rebuilt `runtime-parity` skill — the comparison job, renamed and inverted. Parity means equal: a mismatch is a failure to fix, not a finding to report. The skill runs in three scenarios, picks the scenario itself from what it is given, and tells the truth in one word per check: PASS, FAIL or NOT RUN.
 
-## ADDED Requirements
+## Requirements
 
 ### Requirement: The skill compares runtime maps, not sites
 

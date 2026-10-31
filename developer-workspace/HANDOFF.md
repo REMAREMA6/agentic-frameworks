@@ -3,6 +3,15 @@
 **Status: the rebuild is done.** The owner called it done on 2026-10-31. This file is the
 starting point for whoever picks up the *next* work: the live athleica check, or the follow-up sweep.
 
+**Architect's closing note, 2026-10-31:** the owner has since **used the rebuilt skill live in the
+ifedike_makuo project and is satisfied** — item 3 below (B10's human gate) is therefore **closed** by the
+person it belonged to. All seven RTP entries are ticked in `openspec/tasks-registry.md`; the change is
+archived at `openspec/changes/archive/2026-10-31-rebuild-runtime-parity/` and its four capability specs now
+live in `openspec/specs/`. The record of what the tick does **not** claim — no independent testing pass, the
+real athleica build still blocked by the `TS2352`, the 75+12 sweep remainder — is kept in the registry entry
+and in `openspec/tasks/runtime-parity/gate-review.md`. The ~112 MB of today's runs inside the deployed skill
+is a cleanup call, not an issue: the owner ruled "saves where it stands" is intended.
+
 ## 1. What exists, and where
 
 | thing | path |

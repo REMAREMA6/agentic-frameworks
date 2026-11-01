@@ -5,8 +5,8 @@ Plan: `developer-workspace/plans/publish-agent-engines-plan.md` · Decisions:
 One commit per task, path-scoped, nothing pushed. AlphaX Mini excluded by owner ruling.
 
 ## Phase 1 — facts and the build contract (EPA-01)
-- [ ] 1. The gap table — sixteen kits + AlphaX's deferred row
-- [ ] 2. The bake record — common shape + per-engine differences, nothing harmonized
+- [x] 1. The gap table — sixteen kits + AlphaX's deferred row
+- [x] 2. The bake record — common shape + per-engine differences, nothing harmonized
 - [ ] 3. `~/engines/` created (not a repo) + the engine-folder contract written
 - [ ] 4. The pilot's kit-side build — three kit repairs, builds from the kit alone
 - [ ] **Checkpoint C1** — contract and pilot build shown to the owner

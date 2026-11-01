@@ -1,0 +1,76 @@
+# The engine folder contract (task 3)
+
+Recorded 2026-11-01. `~/engines/` created; `git rev-parse` inside it fails — it is **not** a repository.
+`find agentic-frameworks -maxdepth 3 -name .git -type d` returns exactly one path, the repo itself, so
+nothing is nested. This file is the shape every engine folder holds, so all sixteen look the same.
+
+## Layout
+
+```
+~/engines/<agent-name>/            the agent's name, matching the repo and the package
+├── payload/                       the frozen, filtered product the kit produced
+│   ├── agent/                     the identity file
+│   ├── skills/                    the agent's skills, one directory each
+│   ├── commands/                  only where the agent has commands
+│   └── mental-model/              only where the agent has one — filtered
+├── build/                         what produced this payload, so the engine is rebuildable
+│   └── build.mjs                  reads the kit, writes payload/ and stamps it
+├── package.json                   name, version, bin, main, files, repository, license
+├── README.md                      what the agent is, its version, and how it was built
+└── STAMP.json                     written at install time — never by hand, never by the build
+```
+
+- **`~/engines/` itself is never a repository.** Each `<agent-name>/` inside it is its own repo, so a push
+  from one engine never carries another.
+- **The payload is filtered, not a copy of the kit.** Identity, skills, engine code, the mental model where
+  one exists, commands where they exist. Evidence, PDFs and eval artefacts stay in the kit.
+- **`build/` is the recipe in runnable form** — the same recipe the kit carries as documentation, so the
+  engine can be rebuilt without agentic-frameworks being consulted.
+- **No credential appears anywhere in the folder**, including in git config, `.npmrc` files or the README.
+
+## `package.json`
+
+```json
+{
+  "name": "@lordwhitefire/<agent-name>",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "…",
+  "bin": { "<cmd>": "bin/<cmd>.mjs" },
+  "main": "lib/master.mjs",
+  "files": ["bin/", "lib/", "payload/"],
+  "repository": { "type": "git", "url": "git+https://github.com/lordwhitefire/<agent-name>.git" },
+  "license": "UNLICENSED"
+}
+```
+
+- The **name is scoped and matches the folder, the repo and the package** — that ends the two mismatches
+  found in the engine check (`video-editing-agent`/`video-editing`, `decision`/`decision-agent`).
+- `private: false` is required for `npm publish`; `license: UNLICENSED` keeps it proprietary while staying
+  publishable.
+- `files` is the allowlist that keeps the package to identity + skills + engine code + model + commands.
+  **The pilot's actual list and the resulting size are shown to the owner before the first push.**
+- **Version 1.0.0 for every agent in this pass**, overriding the local counters (1.0.1–1.0.15) deliberately;
+  each README states that it was overridden and why.
+
+## `STAMP.json` — the install stamp
+
+Written by the engine the first time it installs, and updated only when the installed version changes:
+
+```json
+{ "version": "1.0.0", "installedAt": "2026-11-01T09:11:00.000Z", "engine": "<agent-name>" }
+```
+
+- Never hand-edited, never back-dated, never written by the build.
+- Re-installing at the same version leaves the stamp's recorded state unchanged.
+- The refresh verb reads this file, compares it to the published version, and refuses to overwrite a hand
+  edit at the same version.
+
+## What the pilot must prove before the loop starts
+
+1. the folder exists with this shape and `git init` inside it succeeds;
+2. `~/engines/` is still not a repository afterwards;
+3. `npm pack --dry-run` lists exactly the allowlist — nothing from the kit's evidence bulk;
+4. the README states the 1.0.0 override;
+5. the kit's hash is unchanged from before the build.

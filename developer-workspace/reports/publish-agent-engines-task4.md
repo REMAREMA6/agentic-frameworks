@@ -69,3 +69,25 @@ number is the owner's to accept before the first push.
 - nothing was pushed and nothing was published (both are the owner's steps);
 - the scratch install and the stamp (task 8) and the activation record (task 9) have not run yet;
 - `STAMP.json` was deliberately not written — the engine writes it at install.
+
+## The open question, answered by the owner (2026-11-01)
+
+**"add it"** — the mental model ships. The allowlist became `["bin/", "lib/", "payload/"]` and the package is
+now **576 files, 20.0 MB tarball, 32.9 MB unpacked**, with all 568 model files inside. Evidence, PDFs and
+eval artefacts still stay in the kit. The engine repo's second commit (`74d81f2`) carries the change, and
+the contract and this report state the ruling.
+
+## Where the pilot stands now
+
+| step | state |
+|---|---|
+| kit recipe written, absolute-path-free, code-free | done |
+| kit repairs 2 and 3, hash-proved | done |
+| repair 1 (folder rename) | **not applied** — no code reads that name under Ruling 2; overrule if you want it |
+| engine assembled by hand from the kit | done |
+| engine folder is its own git repo (`1f8254f`, `74d81f2`) | done |
+| `~/engines/` not a repo, nothing nested | proven |
+| package contents and size | shown, model included at your ruling |
+| repo pushed to GitHub | **yours — commands below** |
+| package published at 1.0.0 | **yours — token + command below** |
+| scratch install, stamp, activation | tasks 8 and 9, next |

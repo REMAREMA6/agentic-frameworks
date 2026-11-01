@@ -49,8 +49,10 @@ nothing is nested. This file is the shape every engine folder holds, so all sixt
   found in the engine check (`video-editing-agent`/`video-editing`, `decision`/`decision-agent`).
 - `private: false` is required for `npm publish`; `license: UNLICENSED` keeps it proprietary while staying
   publishable.
-- `files` is the allowlist that keeps the package to identity + skills + engine code + model + commands.
-  **The pilot's actual list and the resulting size are shown to the owner before the first push.**
+- `files` is the allowlist that keeps the package to identity + skills + engine code + model + commands —
+  `bin/`, `lib/`, `payload/`. **Owner's ruling 2026-11-01:** the mental model ships (it is the
+  currently-working material); evidence, PDFs and eval artefacts stay in the kit. The pilot's real
+  numbers: 576 files, 20.0 MB tarball, 32.9 MB unpacked.
 - **Version 1.0.0 for every agent in this pass**, overriding the local counters (1.0.1–1.0.15) deliberately;
   each README states that it was overridden and why.
 

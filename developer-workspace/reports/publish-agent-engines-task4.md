@@ -1,0 +1,71 @@
+# Task 4 — the recipe and the pilot engine, assembled by hand
+
+2026-11-01. Owner's Ruling 2 governs: the kit holds the materials and a written recipe; the agent builds
+by hand; no function runs, nothing is pointed at the kit, no absolute path anywhere.
+
+## What changed in the kits (hash-proved)
+
+Baseline taken first, then re-hashed after:
+
+| kit | before | after | exact delta |
+|---|---|---|---|
+| `ontology/` | `4a67b9319c388d9e` (590 files) | `b7facee74916b1c7` (591 files) | **one file added** — `BUILD.md` (the recipe) |
+| `product-management/` | `ffe00635fa9f4139` (60 files) | `f8f0b040ff1b425b` (60 files) | **one file changed** — `live-global/agent/product-management-agent.md` |
+
+- `product-management`: the stale Oct-2 copy replaced by the live Oct-7 identity, which is the version
+  carrying "Plan first, always". The two files are now byte-identical (`cc3431687ef44ae5`). The superseded
+  copy is snapshotted outside the kit at `developer-workspace/plans/snapshots/`, because that kit is
+  untracked and git holds no history.
+- **Repair 1 (rename `live-global/mental-model/` → `.mental-model/`) was NOT applied.** Under Ruling 2 no
+  code reads that folder name — the recipe reads it, and names it where it actually is. The rename has
+  nothing to fix, and applying it would be churn. It is listed for the owner to overrule.
+
+## The recipe
+
+`ontology/BUILD.md` — plain steps, relative paths only. Proven: **zero absolute paths** (search for `/home`
+and `~` returns nothing), **no runnable code**, and a fresh reading reproduces the same file list.
+It records, rather than hides, that `engine/lib/master.mjs` is not stored material: the payload is
+**built at every build** (the owner's ruling 2026-11-01), because storing it would let it drift the way
+the identity copy did.
+
+## The pilot engine — `~/engines/ontology-manager/`
+
+Assembled by hand following that recipe:
+
+| part | how |
+|---|---|
+| `payload/agent/` | the identity file, copied |
+| `payload/skills/` | the three skills, copied |
+| `payload/mental-model/` | 568 files, copied |
+| `lib/master.mjs` | **assembled**, not copied — 4 stamped entries (identity + 3 skills, `generatedBy: 1.0.0` injected) and 568 model entries (565 text with an appended note, 3 base64). 18.0 MB, and it parses: `STAMPED` and `MODEL` both import cleanly. |
+| `bin/om.mjs` | copied from the kit's `engine/bin/` (byte-identical to the live engine) |
+| `RECIPE.md`, `package.json`, `README.md` | written per the engine contract |
+
+**Proven:** the engine folder is its own git repo (`1f8254f`); `~/engines/` is still **not** a repository;
+the only `.git` under agentic-frameworks is the repo itself — nothing nested.
+
+**Package (npm pack --dry-run, before anything was pushed): 8 files, 10.1 MB tarball, 18.1 MB unpacked** —
+README, `bin/om.mjs`, `lib/master.mjs`, `package.json`, and the identity + three skills.
+
+## The one open question, and it is the owner's
+
+**The mental model is not in the package.** The engine contract's `files` allowlist lists
+`bin/`, `lib/`, `payload/agent/`, `payload/skills/` — the model's 568 files (17 MB of the 18.1 MB) sit in
+the engine folder but are excluded from the tarball. That was my contract, written before this pilot.
+
+- **If the model ships** (`payload/mental-model/` added to the allowlist): the installed agent has its full
+  brain, matching what the live engine installs today (572 files).
+- **If it does not**: the package stays ~10 MB but the installed agent is missing its brain — it would be a
+  shell, and the "install is real" benchmark (B3) fails.
+
+The owner's own rule was "identity skills plus engine code… the mental model… What will be in the engine is
+the filtered, the one that is currently working." The model *is* the currently-working material; the
+evidence PDFs are the bulk that should not ship. So my recommendation is **add `payload/mental-model/` to
+the allowlist and keep everything else out** — but it changes the package from 10 MB to ~18 MB, and that
+number is the owner's to accept before the first push.
+
+## Not done, by design, in this task
+
+- nothing was pushed and nothing was published (both are the owner's steps);
+- the scratch install and the stamp (task 8) and the activation record (task 9) have not run yet;
+- `STAMP.json` was deliberately not written — the engine writes it at install.

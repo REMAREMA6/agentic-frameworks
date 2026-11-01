@@ -9,7 +9,7 @@ One commit per task, path-scoped, nothing pushed. AlphaX Mini excluded by owner 
 - [x] 2. The bake record — common shape + per-engine differences, nothing harmonized
 - [x] 3. `~/engines/` created (not a repo) + the engine-folder contract written
 - [ ] 4. The pilot's kit-side build — three kit repairs, builds from the kit alone
-- [ ] **Checkpoint C1** — contract and pilot build shown to the owner
+- [ ] **Checkpoint C1** — the pilot engine is built and repo-initialised; shown to the owner before any push (pending the model question below)
 
 ## Phase 2 — the pilot, end to end (EPA-02)
 - [ ] 5. The pilot engine repo at `~/engines/ontology-manager/`, no nesting

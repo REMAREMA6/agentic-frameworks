@@ -13,8 +13,8 @@ nothing is nested. This file is the shape every engine folder holds, so all sixt
 │   ├── skills/                    the agent's skills, one directory each
 │   ├── commands/                  only where the agent has commands
 │   └── mental-model/              only where the agent has one — filtered
-├── build/                         what produced this payload, so the engine is rebuildable
-│   └── build.mjs                  reads the kit, writes payload/ and stamps it
+├── RECIPE.md                     how this engine was assembled, in relative paths — for an agent to
+│                                 follow by hand (Ruling 2: no build function runs)
 ├── package.json                   name, version, bin, main, files, repository, license
 ├── README.md                      what the agent is, its version, and how it was built
 └── STAMP.json                     written at install time — never by hand, never by the build
@@ -24,8 +24,8 @@ nothing is nested. This file is the shape every engine folder holds, so all sixt
   from one engine never carries another.
 - **The payload is filtered, not a copy of the kit.** Identity, skills, engine code, the mental model where
   one exists, commands where they exist. Evidence, PDFs and eval artefacts stay in the kit.
-- **`build/` is the recipe in runnable form** — the same recipe the kit carries as documentation, so the
-  engine can be rebuilt without agentic-frameworks being consulted.
+- **`RECIPE.md` is the recipe in written form** — the same one the kit carries, so a fresh agent can rebuild
+  the engine by reading it, with no absolute path and no runnable build code anywhere.
 - **No credential appears anywhere in the folder**, including in git config, `.npmrc` files or the README.
 
 ## `package.json`

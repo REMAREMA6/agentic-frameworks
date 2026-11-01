@@ -21,8 +21,9 @@ private, stop and show after each.
   written into the kit. Hashed before and after each.
 - **Engine = filtered product.** Identity + skills + engine code + the mental model (filtered) + commands.
   No evidence bulk. File list and size shown to the owner before the first push.
-- **Build from the kit, always.** The seven existing bakes read the machine's live global; the pilot's
-  kit-side build feeds the kit instead. No engine internals rewritten.
+- **The agent builds by hand, from the kit (Ruling 2).** The kit carries the materials and a written
+  recipe with relative paths only; the agent follows it and assembles the engine. No build function runs,
+  nothing is pointed at the kit, no absolute path anywhere — because the repo is meant to be forked.
 - **Credentials:** push by SSH (already works), publish by one `write:packages` token in the environment
   only, never in a file, never in `~/.npmrc`.
 - **One commit per task**, path-scoped to my own files, nothing pushed.
@@ -41,10 +42,11 @@ private, stop and show after each.
   engine-folder contract (frozen payload, the build that produced it, `package.json`
   name/version/bin/main, README, the `files` allowlist). *Accept:* `~/engines/` exists, no `.git`; the
   contract file names what every engine holds.
-- [ ] **4. The pilot's kit-side build** — the three kit repairs, then the build that runs from the kit
-  alone and produces one engine directory for ontology-manager. *Accept:* it runs with the machine's live
-  global renamed away (proving the kit is the source); output is one engine directory; kit hashes
-  before/after differ only by the three repairs.
+- [ ] **4. The recipe + the by-hand build** — write the recipe into the `ontology` kit (relative paths
+  only), apply the three kit repairs, then follow it by hand into one engine directory.
+  *Accept:* the recipe contains **no absolute path** (proved by search); the recipe contains no runnable
+  code; following it on a fresh reading reproduces the same file list; the kit hashes before/after differ
+  only by the three repairs.
 
 **Checkpoint C1** — the contract and the pilot's build shown to the owner before any repo work.
 

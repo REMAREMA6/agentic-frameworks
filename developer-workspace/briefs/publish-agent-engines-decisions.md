@@ -4,6 +4,31 @@ Recorded: 2026-11-01 · Task: `openspec/tasks/publish-agent-engines/task.md` (re
 Where my work lives: `developer-workspace/` — the owner ruled no further writes into `openspec/`.
 Status: **frontier closed.** These are the owner's answers, not my inferences.
 
+## Ruling 2 (2026-11-01) — how the build happens, and it supersedes my plan
+
+The owner's ruling, given after I twice proposed pointing a build setting at the kit. Recorded in his
+sense, not mine:
+
+> **The kit contains everything you need to build. When you come, you take the materials, you read the
+> instructions, and then you build. There is no function to run. You are the one doing the building.**
+
+What that means, exactly:
+
+1. **The kit holds materials + a written recipe.** The recipe is instructions for an agent to follow:
+   "the identity file is at `live-global/agent/<name>.md`; put it in the engine's `payload/agent/`", and
+   so on. Every path is **relative to the kit's own folder**.
+2. **The agent builds by hand, following the recipe.** No bake function runs, no build script executes,
+   no setting is pointed at the kit. My earlier proposal — setting `<PREFIX>_LIVE_GLOBAL` to the kit — is
+   dead: that is "holding the cow while milking it"; it only works while I stand there.
+3. **No hardcoded location anywhere.** Absolute paths are forbidden in the recipe, because
+   agentic-frameworks is meant to be **forked to another machine** and an absolute path breaks the moment
+   it is. If a recipe cannot be followed on a fresh clone from its own folder alone, the recipe is wrong.
+4. **Consequence for the plan:** task 4 becomes "write the recipe into the kit, then assemble the engine
+   by hand following it" — not "prove a build script reads the kit". The proof is that the recipe contains
+   no absolute path (verified by search) and that a fresh reading of it reproduces the same file list.
+5. **The kit never becomes functional.** The existing `bake.mjs` files stay exactly as they are; they are
+   not rewritten, and no new runnable build code is added to any kit.
+
 ## The corrected model — the kit is NOT the engine
 
 I had this backwards and the owner corrected it. The whole setup rests on it:

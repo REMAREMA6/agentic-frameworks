@@ -1,0 +1,47 @@
+# publish-agent-engines — task list
+
+Plan: `developer-workspace/plans/publish-agent-engines-plan.md` · Decisions:
+`developer-workspace/briefs/publish-agent-engines-decisions.md`
+One commit per task, path-scoped, nothing pushed. AlphaX Mini excluded by owner ruling.
+
+## Phase 1 — facts and the build contract (EPA-01)
+- [ ] 1. The gap table — sixteen kits + AlphaX's deferred row
+- [ ] 2. The bake record — common shape + per-engine differences, nothing harmonized
+- [ ] 3. `~/engines/` created (not a repo) + the engine-folder contract written
+- [ ] 4. The pilot's kit-side build — three kit repairs, builds from the kit alone
+- [ ] **Checkpoint C1** — contract and pilot build shown to the owner
+
+## Phase 2 — the pilot, end to end (EPA-02)
+- [ ] 5. The pilot engine repo at `~/engines/ontology-manager/`, no nesting
+- [ ] 6. The pilot package — scoped, publishable, 1.0.0, file list + size shown
+- [ ] 7. The owner pushes — remote and contents verified
+- [ ] 8. Scratch install + stamp (version + install date, engine-written)
+- [ ] 9. Workspace activation record, only that agent's files
+- [ ] **Checkpoint C2** — the owner reviews the whole pilot chain and says go
+
+## Phase 3 — the remaining fifteen, one at a time (EPA-03)
+- [ ] 10. video-editing-agent (build-from-kit crash + name mismatch — riskiest first)
+- [ ] 11. documentation-agent (no build tooling yet)
+- [ ] 12. cbr-agent (no build tooling yet)
+- [ ] 13. software-assurance-agent (no build tooling yet)
+- [ ] 14. product-management-agent (stale payload rebuilt from the refreshed kit)
+- [ ] 15. openspec-architect (no build tooling yet)
+- [ ] 16. mental-model-agent (no build tooling yet)
+- [ ] 17. decision-agent (name mismatch)
+- [ ] 18. judge-traceability
+- [ ] 19. judge-cognitive-content
+- [ ] 20. judge-domain-relevance
+- [ ] 21. Content Creator (kit authored in reverse)
+- [ ] 22. Designer (kit authored in reverse)
+- [ ] 23. Developer (kit authored in reverse)
+- [ ] 24. Scraper (kit authored in reverse)
+- [ ] **Checkpoint C3** after 10 · **C4** after 14 · **C5** after 18 · **C6** after 24
+
+## Phase 4 — refresh and the chooser (EPA-04)
+- [ ] 25. The refresh verb — diff shown, confirmation required, hand edit safe
+- [ ] 26. The chooser's per-workspace record — two workspaces, independent
+
+## Phase 5 — close (EPA-05)
+- [ ] 27. Evidence consolidation per agent + NOT RUN / NOT CHECKED
+- [ ] 28. The final report in `developer-workspace/reports/`
+- [ ] 29. `openspec validate --all`; `testing.md` handed to a separate tester

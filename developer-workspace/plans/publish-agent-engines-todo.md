@@ -14,7 +14,7 @@ One commit per task, path-scoped, nothing pushed. AlphaX Mini excluded by owner 
 ## Phase 2 — the pilot, end to end (EPA-02)
 - [ ] 5. The pilot engine repo at `~/engines/ontology-manager/`, no nesting
 - [ ] 6. The pilot package — scoped, publishable, 1.0.0, file list + size shown
-- [ ] 7. The owner pushes — remote and contents verified
+- [x] 7. The owner pushed — repo and tag verified by `git ls-remote` (remote main + v1.0.0 = local `6fe8d35`)
 - [ ] 8. Scratch install + stamp (version + install date, engine-written)
 - [ ] 9. Workspace activation record, only that agent's files
 - [ ] **Checkpoint C2** — the owner reviews the whole pilot chain and says go

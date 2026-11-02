@@ -91,3 +91,18 @@ the contract and this report state the ruling.
 | repo pushed to GitHub | **yours — commands below** |
 | package published at 1.0.0 | **yours — token + command below** |
 | scratch install, stamp, activation | tasks 8 and 9, next |
+
+## What the owner did, and what that proves (2026-11-02)
+
+- **Private repo created and pushed — proven.** `git ls-remote git@github.com:lordwhitefire/ontology-manager.git`
+  returns `refs/heads/main` and `refs/tags/v1.0.0`, both at `6fe8d356635521e18fbea1c52a49e20543962a67` — the
+  same commit as local `main` and the `v1.0.0` tag here. The repo page 404s to an anonymous visitor, which is
+  what a private repo should do.
+- **The package published — owner-attested, not independently verified.** GitHub Packages requires a token to
+  query (`npm view … --registry https://npm.pkg.github.com` returns **E401**), the public repo and Actions
+  pages 404 anonymously, and this machine holds **no** GitHub credential by the owner's own ruling — both the
+  `gh` CLI and the GitHub API return 401. So the publish cannot be confirmed from here. It is recorded as the
+  owner's attestation, and the real proof is the install in task 8, which only succeeds if the package is live.
+
+This is written down rather than smoothed over: "reported published" is not the same as "verified published",
+and the task's own rule is that anything not checked is listed, not omitted.

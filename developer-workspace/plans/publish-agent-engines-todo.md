@@ -15,8 +15,8 @@ One commit per task, path-scoped, nothing pushed. AlphaX Mini excluded by owner 
 - [ ] 5. The pilot engine repo at `~/engines/ontology-manager/`, no nesting
 - [ ] 6. The pilot package — scoped, publishable, 1.0.0, file list + size shown
 - [x] 7. The owner pushed — repo and tag verified by `git ls-remote` (remote main + v1.0.0 = local `6fe8d35`)
-- [ ] 8. Scratch install + stamp (version + install date, engine-written)
-- [ ] 9. Workspace activation record, only that agent's files
+- [x] 8. Scratch install + stamp — install PASSES; the install-date stamp is MISSING (found by the test, recorded as a defect for tasks 25–26)
+- [x] 9. Workspace activation — 572 files written, sandbox hashes prove nothing outside it was touched
 - [ ] **Checkpoint C2** — the owner reviews the whole pilot chain and says go
 
 ## Phase 3 — the remaining fifteen, one at a time (EPA-03)

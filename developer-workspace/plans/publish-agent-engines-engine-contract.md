@@ -13,6 +13,8 @@ nothing is nested. This file is the shape every engine folder holds, so all sixt
 │   ├── skills/                    the agent's skills, one directory each
 │   ├── commands/                  only where the agent has commands
 │   └── mental-model/              only where the agent has one — filtered
+├── .github/workflows/publish.yml  publishes to GitHub Packages on a v* tag, with GitHub's own
+│                                 GITHUB_TOKEN — no personal token, nothing written to a file
 ├── RECIPE.md                     how this engine was assembled, in relative paths — for an agent to
 │                                 follow by hand (Ruling 2: no build function runs)
 ├── package.json                   name, version, bin, main, files, repository, license

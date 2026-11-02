@@ -21,20 +21,30 @@ this recipe.
 | the data workspace | `data-workspace/` (kept, empty, as a shape) |
 | the working notes | `README.md` |
 
-> **Required material, currently missing from this kit.** `engine/bin/om.mjs` and `engine/lib/bake.mjs`
-> are here and match the live engine. **`engine/lib/master.mjs` is not here** — it is the generated payload
-> the runtime imports, and without it this kit is not self-contained, so step 5 cannot be followed as
-> written. Adding a generated file to the kit is a change beyond the three granted repairs, so it is put
-> to the owner, not improvised.
+> **The payload is built, never stored.** `engine/lib/master.mjs` — the glued-together payload the
+> runtime imports — is **not** kept in this kit. Step 5 below assembles it from the materials, fresh, at
+> every build. Storing it would let it go stale the way the identity copy did, which is the failure this
+> kit exists to end (owner's ruling 2026-11-01).
 
 ## How to build
 
 1. Create the engine folder outside agentic-frameworks, named `ontology-manager` (the engine contract
    says where; it is never inside this repo).
+2. **Bump the patch version in `package.json`** — every change gets its own version, so a pushed version
+   says what did what. The version is the only place it is written; nothing below hardcodes a number.
 2. Assemble `payload/agent/` with the identity file, copied from `live-global/agent/`.
 3. Assemble `payload/skills/`, one directory per skill, copied from `live-global/skills/`.
 4. Assemble `payload/mental-model/` from `live-global/mental-model/ontology/`.
-5. Copy the engine's runtime from `engine/bin/` and `engine/lib/` into the engine's `bin/` and `lib/`.
+5. Assemble the payload and copy the runtime — **both halves, or the engine will not load**:
+   - copy `engine/bin/` into `bin/` — every file in it;
+   - copy `engine/lib/` into `lib/` — every file in it, **`bake.mjs` as well as anything else that is
+     there**;
+   - assemble `lib/master.mjs` from the materials (this overwrites the copy where one exists): an ES
+     module exporting `STAMPED` (the identity in full, every skill in full) and `MODEL` (each
+     mental-model file as a `[relative-path, kind, content]` entry), with `generatedBy: "<version>"`
+     in the identity's frontmatter.
+   `bin/om.mjs` imports **both** `lib/master.mjs` and `lib/bake.mjs`. Shipping one without the other
+   gives an installed engine that cannot start — this step was written the hard way, on 2026-11-02.
 6. Copy this file in as `RECIPE.md`, unchanged.
 7. Write `package.json` per the engine contract: scoped name `@lordwhitefire/ontology-manager`,
    `version` `1.0.0` (the local counter is deliberately overridden — say so in the README),
@@ -43,6 +53,12 @@ this recipe.
    it was assembled by an agent following this recipe.
 9. **Do not write `STAMP.json`.** The engine writes it when it installs.
 10. Put **no credential anywhere** in the folder.
+
+16. **Add the publish workflow.** Copy `.github/workflows/publish.yml` into the engine repo — the same
+    file every engine carries: triggered on a `v*` tag or `workflow_dispatch`, `permissions: packages:
+    write`, `setup-node` with `registry-url: https://npm.pkg.github.com`, and `npm publish` with
+    `NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}`. **Without it, pushing a tag publishes nothing** — that
+    is how the second engine's `v1.0.0` reached GitHub unpublished. No token is ever created by hand.
 
 ## What must NOT go in
 

@@ -20,7 +20,7 @@ One commit per task, path-scoped, nothing pushed. AlphaX Mini excluded by owner 
 - [x] **Checkpoint C2** — the pilot chain is green end to end (2026-11-02), owner-installed 1.0.2
 
 ## Phase 3 — the remaining fifteen, one at a time (EPA-03)
-- [ ] 10. video-editing-agent (build-from-kit crash + name mismatch — riskiest first)
+- [x] 10. video-editing-agent — 1.0.0 published, installed, 42 files, stamp present, live hashes unchanged (2026-11-02)
 - [ ] 11. documentation-agent (no build tooling yet)
 - [ ] 12. cbr-agent (no build tooling yet)
 - [ ] 13. software-assurance-agent (no build tooling yet)

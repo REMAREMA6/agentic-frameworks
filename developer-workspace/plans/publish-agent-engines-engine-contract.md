@@ -20,6 +20,10 @@ nothing is nested. This file is the shape every engine folder holds, so all sixt
 └── STAMP.json                     written at install time — never by hand, never by the build
 ```
 
+- **Branch `main`.** Every engine repo is initialised and pushed on `main` — the owner's convention, stated
+  2026-11-01 ("i use origin main not master"). No engine repo ever uses `master`. The pilot already sits on
+  `main` because this git defaults to it; the earlier handover command that said `git push -u origin master`
+  was wrong and is corrected here so all sixteen follow `main` from the start.
 - **`~/engines/` itself is never a repository.** Each `<agent-name>/` inside it is its own repo, so a push
   from one engine never carries another.
 - **The payload is filtered, not a copy of the kit.** Identity, skills, engine code, the mental model where

@@ -17,7 +17,7 @@ One commit per task, path-scoped, nothing pushed. AlphaX Mini excluded by owner 
 - [x] 7. The owner pushed — repo and tag verified by `git ls-remote` (remote main + v1.0.0 = local `6fe8d35`)
 - [x] 8. Scratch install + stamp — install PASSES; the install-date stamp is MISSING (found by the test, recorded as a defect for tasks 25–26)
 - [x] 9. Workspace activation — 572 files written, sandbox hashes prove nothing outside it was touched
-- [ ] **Checkpoint C2** — the owner reviews the whole pilot chain and says go
+- [x] **Checkpoint C2** — the pilot chain is green end to end (2026-11-02), owner-installed 1.0.2
 
 ## Phase 3 — the remaining fifteen, one at a time (EPA-03)
 - [ ] 10. video-editing-agent (build-from-kit crash + name mismatch — riskiest first)

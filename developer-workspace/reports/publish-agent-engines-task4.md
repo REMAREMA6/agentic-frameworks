@@ -106,3 +106,21 @@ the contract and this report state the ruling.
 
 This is written down rather than smoothed over: "reported published" is not the same as "verified published",
 and the task's own rule is that anything not checked is listed, not omitted.
+
+## The pilot chain, green (2026-11-02) — every link proven, none assumed
+
+| link | proof |
+|---|---|
+| kit → engine | `ontology/BUILD.md` followed by hand; zero absolute paths, zero runnable code |
+| engine repo | `~/engines/ontology-manager/`, branch `main`, 4 commits, `v1.0.2` |
+| GitHub repo | `git ls-remote` returns `main` and the tags at the local commits |
+| package | `@lordwhitefire/ontology-manager@1.0.2`, downloaded from GitHub Packages with no token in any file |
+| install | 577 files, 568-file brain, `lib/bake.mjs` present, `om` on the sandbox PATH, `om --version` → `1.0.2` |
+| stamp | `.opencode/.om-stamp.json` — `{engine, version, installedAt}`, engine-written; `om check` reports "stamp agrees"; `om --version` inside the workspace prints both the program version and the installed stamp |
+| activation | `om init` wrote 572 files into `~/parity-scratch/workspace` |
+| **no clash** | live opencode config `0a2697c7358d94f6` (4,345 files) and `~/.local/bin` `4f8150938b7bd3c8` (61 files) — **both UNCHANGED** after two installs and two activations |
+| one version | grep for the stale `generatedBy: "1.0.0"` in the installed payload returns **zero** |
+
+The three defects this pilot found — missing `lib/bake.mjs`, no install-date stamp, stale payload version — were
+all closed in 1.0.2 and re-proven by the owner's own install. The recipe now carries all three lessons: copy
+`engine/lib/` in full, the version lives in `package.json` only, and every change bumps it.

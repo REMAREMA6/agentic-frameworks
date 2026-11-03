@@ -27,7 +27,7 @@ One commit per task, path-scoped, nothing pushed. AlphaX Mini excluded by owner 
 - [ ] 14. product-management-agent (stale payload rebuilt from the refreshed kit)
 - [ ] 15. openspec-architect (no build tooling yet)
 - [ ] 16. mental-model-agent (no build tooling yet)
-- [x] 17. decision-agent — 1.0.0 built, verified from a copy, tag ready (2026-11-02)
+- [x] 17. decision-agent — **1.0.0 published and installed** (2026-11-03), 3 files, stamp present, live hashes unchanged
 - [ ] 18. judge-traceability
 - [ ] 19. judge-cognitive-content
 - [ ] 20. judge-domain-relevance

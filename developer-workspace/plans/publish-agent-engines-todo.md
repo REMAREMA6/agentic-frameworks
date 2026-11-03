@@ -28,9 +28,9 @@ One commit per task, path-scoped, nothing pushed. AlphaX Mini excluded by owner 
 - [ ] 15. openspec-architect (no build tooling yet)
 - [ ] 16. mental-model-agent (no build tooling yet)
 - [x] 17. decision-agent — **1.0.0 published and installed** (2026-11-03), 3 files, stamp present, live hashes unchanged
-- [ ] 18. judge-traceability
-- [ ] 19. judge-cognitive-content
-- [ ] 20. judge-domain-relevance
+- [x] 18. judge-traceability — 1.0.0 built, verified from a copy, tag ready (2026-11-03)
+- [x] 19. judge-cognitive-content — 1.0.0 built, verified from a copy, tag ready (2026-11-03)
+- [x] 20. judge-domain-relevance — 1.0.0 built, verified from a copy, tag ready (2026-11-03)
 - [ ] 21. Content Creator (kit authored in reverse)
 - [ ] 22. Designer (kit authored in reverse)
 - [ ] 23. Developer (kit authored in reverse)

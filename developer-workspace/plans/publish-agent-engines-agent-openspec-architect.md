@@ -98,3 +98,15 @@ than letting the agent pretend it is present.
 - `~/engines/openspec-architect/**` (new, its own repo, `@lordwhitefire/openspec-architect@1.0.0`)
 - `developer-workspace/reports/publish-agent-engines-agent-openspec-architect.md` (new)
 - `developer-workspace/plans/publish-agent-engines-todo.md` (task 15 ticked when complete)
+
+## Progress
+
+- **Step 1 done (2026-11-03).** Kit before-hash `8abab8fb12e4f5f7` (136 files) → after
+  `136f673e29446abe` (137 files). Exactly one file added —
+  `live-global/agent/openspec-architect.md`, byte-identical to the live identity
+  (`~/.config/opencode/agent/openspec-architect.md`). Nothing removed, nothing changed.
+  The kit now holds the agent and can build from itself alone.
+  *Method note:* an earlier reading of the same tree gave a different digest because that script
+  truncated each file hash to 12 hex chars; the method is now pinned at 16 and verified stable across
+  two consecutive runs. Same class as error E2, recorded so it is not re-read as a real change.
+- Steps 2–6 not started.

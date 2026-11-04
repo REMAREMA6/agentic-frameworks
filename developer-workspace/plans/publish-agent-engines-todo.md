@@ -24,7 +24,7 @@ One commit per task, path-scoped, nothing pushed. AlphaX Mini excluded by owner 
 - [ ] 11. documentation-agent (no build tooling yet)
 - [ ] 12. cbr-agent (no build tooling yet)
 - [ ] 13. software-assurance-agent (no build tooling yet)
-- [ ] 14. product-management-agent (stale payload rebuilt from the refreshed kit)
+- [x] 14. product-management-agent — 1.0.0 built, current identity verified, tag ready (2026-11-04)
 - [ ] 15. openspec-architect (no build tooling yet)
 - [ ] 16. mental-model-agent (no build tooling yet)
 - [x] 17. decision-agent — **1.0.0 published and installed** (2026-11-03), 3 files, stamp present, live hashes unchanged

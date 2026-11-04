@@ -53,3 +53,34 @@ opencode config 4345 files `0a2697c7358d94f6`, `~/.local/bin` 61 files `4f815093
 from the tree root, unreadable entries excluded, and the entry count printed beside the digest so a
 method change is visible instead of silent. When a hash says CHANGED, the first suspect is the hasher, not
 the owner's files — and the second check is a listing, not a re-run of the same script.
+
+## E3 (2026-11-04) — my own typo in the package scope, published as a 403 that reads like permissions
+
+**What was seen.** openspec-architect's first publish failed: **403 Forbidden — "owner not found"** for
+`@lordwhiteire/openspec-architect`.
+
+**What was true.** The package name was missing an `f`: `lordwhiteire` instead of `lordwhitefire`. The
+repository is `lordwhiteire`, so GitHub answered "owner not found" — indistinguishable at a glance from a
+permissions problem, and it wasted a diagnosis on the wrong thing (the workflow's `packages: write` was
+fine all along).
+
+**How far it had spread.** Found by grepping the engines rather than trusting the one failure:
+- `openspec-architect/package.json` — **both** `name` and `repository.url` wrong (the blocker);
+- `video-editing-agent/package.json` — `repository.url` wrong (metadata only; its name was right, which is
+  why it had published and installed cleanly);
+- `openspec-architect/RECIPE.md` and the kit's `BUILD.md` — the recipe naming the wrong scope;
+- **every engine repo's git committer name** — `lordwhiteire`, including one "fix" attempt of mine that
+  re-typed the typo and set it again.
+
+**What fixed it, and why that way.** The correct login was taken from GitHub itself
+(`ssh -T git@github.com` → `Hi lordwhitefire!`), never typed by hand — because the failure mode is
+precisely that I cannot reliably type this string. Package names, repository URLs, recipes and committer
+names were all corrected from that one derived value.
+
+**The rule, now in the engine contract:** before any push,
+`grep -c lordwhiteire <engine>/package.json <engine>/RECIPE.md <engine>/README.md` must print **0**, and the
+committer name is set from GitHub's greeting, not from me. A 403 "owner not found" on publish means the
+scope is misspelled — check the name before touching permissions.
+
+**Also mine, recorded:** I tagged `video-editing-agent` as `v1.0.1` while its `package.json` still said
+`1.0.0`; caught by printing both before handing over, and fixed by amending.

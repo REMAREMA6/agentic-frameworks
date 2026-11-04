@@ -75,6 +75,20 @@ Written by the engine the first time it installs, and updated only when the inst
 - The refresh verb reads this file, compares it to the published version, and refuses to overwrite a hand
   edit at the same version.
 
+## The scope check (added after my own typo, 2026-11-04)
+
+Every engine's `package.json` must carry **`@lordwhitefire/<agent-name>`** and a `repository.url` under
+`github.com/lordwhitefire/`. A publish with a misspelled scope fails with **403 owner not found** — which
+reads like a permissions problem and is not one. Before every push:
+
+```bash
+grep -c lordwhiteire <engine>/package.json   # must print 0
+```
+
+Same for the engine's `RECIPE.md` and `README.md`. The git committer name is set to `lordwhitefire` too;
+existing history keeps whatever name it was written with, and rewriting pushed commits is worse than the
+typo.
+
 ## What the pilot must prove before the loop starts
 
 1. the folder exists with this shape and `git init` inside it succeeds;

@@ -1,80 +1,100 @@
-# Plan — agent 15, openspec-architect (the connected engine)
+# Plan — agent 15, openspec-architect (the composite engine)
 
-Date: 2026-11-03 · Task: 15 of the publish-agent-engines pass
-Owner rulings this plan follows: **Ruling 2** (the kit holds materials + a recipe; the agent builds by hand;
-no function runs, no absolute path) and the pass's standing decisions (private repo + package on GitHub
-Packages, 1.0.0, version bumped per change by the builder, owner pushes and publishes, install proven after).
+Date: 2026-11-03 · Task 15 of the publish-agent-engines pass
+Status: **planned, not started.** The owner confirmed the design on 2026-11-03; the next action is step 1.
 
-## What this agent is, and why it is different
+## What this agent is
 
-`openspec-architect` is the first engine whose value is a **connection to another tool**, not a frozen copy
-of material. Its kit carries identity and **one skill of its own** (`architect-boundaries`) — and that skill
-exists nowhere else on this machine.
+`openspec-architect` is the pass's first **composite** engine, and the only agent with no existing program:
+no engine folder, no bin, no package — the live setup is an identity file and one skill that is not even
+installed. Its kit is the richest in the repo: `intent/knowledge-base` **144 MB** of reference books,
+`mental-models/architect` **16 MB / 100 files**, `openspec/` (6 files), one skill — and **no identity**.
 
-The openspec skills are **not** copied into the engine. They are **generated at install time by the openspec
-CLI installed on the machine**, so the agent always carries exactly the skills that machine's openspec
-version provides.
+## The design, as the owner ruled it
 
-Why not copy: this machine has openspec **1.8.0**, which produces a **smaller set (6)** than the current
-**1.16.0 (13)**. A frozen copy would be stale the day openspec moves — the exact drift this pass exists to
-end.
+**The engine has two halves, kept clearly apart, and the difference is recorded.**
 
-## The design
+| half | what it is | where it comes from at install |
+|---|---|---|
+| **ours** | the identity, the `architect-boundaries` skill (which openspec does not provide), and the program itself | **our private package** `@lordwhitefire/openspec-architect` on GitHub Packages |
+| **OpenSpec's** | OpenSpec's skills and commands — "the everything" the architect needs to run openspec | **OpenSpec itself**: the Fission-AI/OpenSpec npm package installed on that machine, invoked by our program |
 
-| part | what it is |
+**How the halves stay distinguishable.** At install, the program writes a **manifest**
+(`.opencode/.architect-manifest.json`) recording every file it placed and **which half it came from** —
+`ours` or `openspec`. That manifest is the answer to "which side moved" and is what `check` and `update`
+read.
+
+**The program runs OpenSpec's own installer.** It never hand-copies openspec skills. It executes
+`openspec init --tools opencode` in the target workspace, so the openspec half is exactly what that
+machine's openspec version generates (proved on 2026-11-03: this machine's 1.8.0 writes **6 skills + 6
+commands = 13 files** into `.opencode/`). A machine with a newer openspec gets that version's set, and
+`check` reports the count found against the count recorded.
+
+**`init` / `update` / `check` mirror both halves.**
+- `init` — place our half from our package, then run OpenSpec's installer for its half, then write the
+  manifest and the stamp.
+- `update` — refresh **ours** from a newer version of our package; refresh **OpenSpec's** by re-running its
+  installer. Report per half: what moved, what stayed.
+- `check` — report drift per half, and whether openspec is present at all.
+
+**Missing OpenSpec is a warning, not a refusal** (owner's ruling, 2026-11-03): the install succeeds, prints
+a named line that openspec was not found and its half was not generated, records it in the manifest, and
+`check` reports it. It never silently ships half an agent, and never blocks a machine.
+
+## What ships, and what stays home
+
+| ships in the package | stays in the kit |
 |---|---|
-| `payload/agent/` | the identity, from `live-global/agent/openspec-architect.md` |
-| `payload/skills/architect-boundaries/` | its own skill, the kit's only skill |
-| openspec skills | **generated at `init`**, by running the machine's openspec, into the workspace's skills folder |
-| runtime | `engine/bin/architect.mjs` + `engine/lib/bake.mjs`, copied from the kit |
-| the stamp | `init` writes `.opencode/.architect-stamp.json` (engine, version, install date); `--version` and `check` read it |
-| package | `@lordwhitefire/openspec-architect@1.0.0`, `publishConfig` → GPR, `files` = `bin/`, `lib/`, `payload/` |
-| workflow | `.github/workflows/publish.yml`, publishing on a `v*` tag with GitHub's own token |
+| identity, `architect-boundaries` skill, the program, the mental model (**16 MB**), manifest + stamp design | `intent/knowledge-base` (**144 MB** — reference books, would make a ~160 MB package), the kit's own build reports and item files |
 
-**Missing-openspec behaviour (owner's ruling):** the agent **installs and warns loudly** — it does not refuse.
-`init` prints a named line saying openspec was not found and its skills were not generated, and `check`
-reports the same. It never silently ships an architect missing its openspec skills, and it never blocks a
-machine that only wanted the architect's own skill.
+The README names the knowledge base as kit-only, and `check` reports "knowledge base not shipped" rather
+than letting the agent pretend it is present.
 
 ## The steps
 
-1. **Prove the connection** — run this machine's openspec into a scratch folder; record what it generates,
-   how many skills, and where it writes them. This decides the engine's wiring, so it happens first.
-2. **Write the recipe** into `openspec-architect/BUILD.md`: materials, the generation step (openspec found on
-   PATH, never a hardcoded path), the missing-openspec behaviour, the stamp, the workflow, the proofs.
-3. **Kit before-hash** — the proof of what changed.
-4. **Build the engine** in `~/engines/openspec-architect/`, following the recipe by hand.
-5. **Verify from a copy, as it would install** — install into a scratch workspace, watch the skills generate,
-   count them, confirm the count matches step 1's number exactly, confirm the stamp and `check`.
-6. **Record** the agent's chain and any difference from the pilot.
-7. **Hand over** — the owner creates the private repo, pushes, tags, waits for the Actions run green, then
-   installs and pastes the output.
+1. **Copy the agent into the kit** — the identity from the live global, plus the skills layout. Kit
+   before-hash taken first; the kit's delta is recorded, not assumed.
+2. **Write the program** (`engine/bin/architect.mjs`, `engine/lib/`) in the pilot's shape — `build`,
+   `init`, `update`, `check`, `--version` — extended with: the openspec half (invoke openspec, capture its
+   result), the manifest, the missing-openspec warning, and per-half reporting in `update` and `check`.
+3. **Write the recipe** into `openspec-architect/BUILD.md` — absolute-path-free, code-free, and it states
+   the composite design and the manifest's shape so a fresh agent can rebuild it.
+4. **Build the engine** into `~/engines/openspec-architect/`, `git init`, workflow, tag.
+5. **Verify from a copy, as it would install** — install into a scratch workspace and prove: our half lands;
+   openspec's half is generated and its count matches step 1's number (6+6 on this machine); the manifest
+   records both halves; `check` agrees; with openspec removed from PATH the install warns and still
+   completes; the stamp is engine-written.
+6. **Record** the agent's chain, and hand the owner the push commands.
 
 ## Acceptance criteria
 
-- [ ] The engine's install on a machine with openspec produces **exactly the skills that openspec generates
-      there** — the count matches step 1, not a number I chose.
-- [ ] The engine contains **no openspec skill files** of its own — a grep for `openspec-` skill bodies in
-      `payload/` returns nothing.
-- [ ] With openspec absent, the install **succeeds** and prints a named warning; `check` reports it.
-- [ ] The stamp exists, is engine-written, and `--version` prints it beside the program version.
-- [ ] `BUILD.md` has no absolute path and no runnable code; the kit hash changes only by that file.
-- [ ] The workflow is in the repo **before** the tag is pushed (agent 2's lesson).
-- [ ] The install is proven by the owner from GitHub Packages, with the live-config hashes unchanged.
+- [ ] The kit holds the identity after step 1; the kit hash's only change is the copied agent plus `BUILD.md`.
+- [ ] Our half installs from our package only; **no openspec skill file exists inside the package** (grep).
+- [ ] openspec's half is generated by running openspec, and the count matches what that openspec generates
+      on that machine — not a number chosen here.
+- [ ] The manifest records every file with its half, and `check` reads it.
+- [ ] `update` refreshes the two halves separately and reports them separately.
+- [ ] With openspec absent: install succeeds, a named warning prints, the manifest records the gap, `check`
+      reports it.
+- [ ] The stamp is engine-written (version + install date); `--version` prints it beside the program version.
+- [ ] `BUILD.md` has no absolute path and no runnable code.
+- [ ] The workflow is in the repo before the tag is pushed.
+- [ ] The owner's install from GitHub Packages proves the whole chain, with the live-config hashes unchanged.
 
 ## Risks
 
 | risk | mitigation |
 |---|---|
-| openspec's generator writes outside the workspace | prove in step 1 where it writes; the engine resolves the workspace path and passes it explicitly |
-| openspec's skill set changes again | that is the point — the agent follows the tool, and the recipe says so |
-| openspec missing on a machine | install-and-warn, by ruling |
-| the generator needs a flag we get wrong | proved in step 1 before anything is built |
+| openspec's generator writes outside the target workspace | proved first in step 1 (it wrote into `.opencode/` of the path given); the program passes the path explicitly |
+| a different openspec version generates a different set | that is the design — the manifest records what was generated and `check` compares against it |
+| openspec not installed on a machine | install-and-warn by ruling, recorded in the manifest |
+| the knowledge base is missing elsewhere | named in the README, reported by `check` |
+| a ~160 MB package if the KB were shipped | the KB stays in the kit; only the 16 MB model ships |
+| writing a program from scratch, unlike every prior agent | the pilot's shape is the template; step 1 proves the openspec call before the program is written |
 
-## Files touched
+## Files touched (planned)
 
-- `developer-workspace/plans/publish-agent-engines-agent-openspec-architect.md` (this plan)
-- `openspec-architect/BUILD.md` (new)
-- `~/engines/openspec-architect/**` (new, its own repo)
+- `openspec-architect/BUILD.md` (new), `openspec-architect/engine/**` (new)
+- `~/engines/openspec-architect/**` (new, its own repo, `@lordwhitefire/openspec-architect@1.0.0`)
 - `developer-workspace/reports/publish-agent-engines-agent-openspec-architect.md` (new)
-- `developer-workspace/plans/publish-agent-engines-todo.md` (task 15 ticked)
+- `developer-workspace/plans/publish-agent-engines-todo.md` (task 15 ticked when complete)

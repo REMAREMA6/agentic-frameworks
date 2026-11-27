@@ -1,0 +1,48 @@
+# R-12 — `src/domain/residualUnknown.ts`
+
+- **URL read:** `https://api.github.com/repos/morluto/rea/contents/src/domain/residualUnknown.ts` (13,063 bytes, 404 lines, read in full).
+- **What it is:** the residual-unknown domain type — stable identity, revision chain, status vocabulary, resolution rules and the invariants that make the history trustworthy.
+- **Stable identity.** `unknown_id = "unk_" + digestCanonicalValue({domain: domain.trim(), question: question.replace(/\s+/gu, " ").trim(), scope_digest, optional comparison_conclusion_scope}, "Unknown identity")`. The identity commits only the **question, domain, scope digest and comparison scope** — not status, severity or evidence. So re-asking the same question in the same scope is the same unknown; changing the question or domain creates a different one.
+- **The record schema:**
+  - `unknown_id` (`unk_` prefixed), `revision >= 1`, `previous_revision_digest` (nullable 64-hex), `revision_digest` (64-hex), `scope_digest` (nullable 64-hex).
+  - `question`, `domain` — non-empty trimmed text.
+  - `status` — `open` | `investigating` | `blocked` | `contradicted` | `resolved`.
+  - `severity` — `low` | `medium` | `high` | `critical`.
+  - `comparison_conclusion_scope` — optional `{comparison_evidence_id, dimensions[]}`; dimensions are `overall` or a function-comparison dimension name, sorted and unique.
+  - `supporting_evidence_ids`, `contradicting_evidence_ids` — Evidence IDs.
+  - `required_authority` — the same five-value authority vocabulary, nullable.
+  - `required_confidence` — `observed` | `derived` | `inferred`.
+  - `required_environment` — nullable `{id, platform, architecture, isolation}` where each is nullable.
+  - `recommended_probes` — `[{operation, rationale}]`.
+  - `relationships` — `[{type: depends-on | related-to | contradicts, unknown_id}]`.
+  - `resolution` — nullable; `verified` requires `rationale` and **at least one** `evidence_ids`; `withdrawn` and `out-of-scope` require a rationale and accept zero evidence.
+  - `mutation_evidence_ids` — non-empty Evidence IDs, the proof that each revision was actually recorded.
+- **Invariants enforced by refinement — the part worth copying:**
+  - The ID matches its stable identity.
+  - Revision 1 has no predecessor, and only revision 1 has none (`(revision === 1) === (previous_revision_digest === null)`).
+  - `status === "resolved"` iff `resolution !== null` — no resolved unknown without a resolution, no unresolved one with one.
+  - `status === "contradicted"` requires at least one contradicting evidence ID.
+  - An unknown cannot relate to itself.
+  - Evidence IDs are unique within each of the supporting, contradicting and mutation lists.
+  - A comparison-conclusion scope's comparison evidence must appear in supporting or contradicting evidence, and the scope is only allowed in the `function-comparison` domain.
+  - The same Evidence ID cannot appear in both supporting and contradicting lists.
+  - Relationships are unique by `type:unknown_id`.
+  - `revision_digest` matches the canonical digest of the revision's semantic content.
+- **Creation (`createResidualUnknown(input, mutationEvidenceId, scopeDigest)`):**
+  - Normalizes the question's whitespace and trims the domain.
+  - Builds revision 1 with `previous_revision_digest: null`, the supplied scope digest, and status **`contradicted` if any contradicting evidence is already present, otherwise `open`**. So an unknown can be born contradicted, which is honest: the contradiction existed at creation.
+  - `projectRevisionDetails` sorts supporting/contradicting evidence IDs with `uniqueSorted` and sorts relationships by `(type, unknown_id)` Unicode code-point order, so the same set always commits the same digest.
+  - `createRevision` validates the generated revision and computes `revision_digest` from the canonical digest of the whole revision except the digest field.
+- **Update (`updateResidualUnknown(current, input, mutationEvidenceId)`):**
+  - Revision becomes `current.revision + 1`; `previous_revision_digest` is the current digest.
+  - Identity fields — `unknown_id`, `scope_digest`, `question`, `domain`, comparison scope — are **preserved from the current record, not taken from the update input**. An update cannot silently change what the unknown is about.
+  - Status, severity, evidence lists, required authority/confidence/environment, probes, relationships and resolution come from the input as a **complete replacement**, not a patch. A caller cannot accidentally drop a field by omitting it; the schema requires it.
+  - Mutation evidence accumulates: `uniqueSorted([...current.mutation_evidence_ids, mutationEvidenceId])`. Every revision keeps the full chain of proofs.
+  - Optimistic concurrency is enforced by the ledger's `expected_revision` check, not by this function; this function assumes it was called on the correct current head.
+- **Input schemas.** `RecordUnknownInput` omits ID, revision, previous digest, revision digest, scope digest, status, supporting/contradicting evidence, resolution and mutation evidence; supporting/contradicting default to `[]`. `UpdateUnknownInput` is a strict object with `unknown_id`, `expected_revision`, and the complete new state. Status is derived at creation, not accepted from the caller.
+- **Inputs / outputs:** inputs are the creation fields or a complete update state plus mutation evidence; outputs are a validated, digest-sealed revision.
+- **Assumptions and dependencies:** canonical digest and ordering utilities; the ledger supplies the current head and enforces the revision check; `functionComparisonDimensionNameSchema` defines the allowed comparison dimensions.
+- **Failure handling:** zod refinements reject every listed invariant violation; the generated revision is validated before the digest is computed; the digest itself is checked on parse.
+- **Real mechanism or prompt/doc:** **real mechanism**, E2. This is the cleanest formalization of "an open question with a history" in the survey.
+- **Relevance to our method:** extremely high. Our RE agent must report what it does **not** know. This file supplies the exact shape: stable question identity, severity, required evidence type, recommended probes, resolution dispositions, and a proof chain for every change. It also supplies the crucial rule that an update cannot change the question — if the question changes, it is a new unknown.
+- **Fit and conflict:** high fit. Conflict: `required_authority` and `required_environment` are about what evidence *would* settle the unknown; our brief also needs a plain-language "why this is still unknown" field for the owner. We would add that as a required text field, not replace these.

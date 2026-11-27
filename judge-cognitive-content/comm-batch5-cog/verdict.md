@@ -1,0 +1,43 @@
+# Judge verdict — comm-batch5-cog
+- judge: judge-cognitive-content
+- verdict: FAIL
+- reason: 33 items carry real rules/judgments/trade-offs/strategies; E-020 (and E-026) restate a definition/property with no decision, rule, or stance.
+- evidence used: the 35-item batch file comm-batch5-35items.md (declared type, source pointer, extractor judgment, verbatim quote); pref-judge-cognitive-content.txt; judge-cognitive-content-brain-precedence skill; the source extraction 06-extract-chunk5.md and book lines in openspec-architect. No workspace brain declared (no domain-brain.json), so the handed model governs.
+- basis: the extractor's one-line judgments and verbatim quotes for E-001..E-035 as supplied.
+
+## Item verdicts
+- E-001 PASS — action strategy: communicate each option's pros/cons and trade-offs to justify the choice and discount alternatives.
+- E-002 PASS — practice recommendation on where to record reasoning (ADRs as the place for trade-off analysis and pre-decision input).
+- E-003 PASS — communication strategy: preempt counterarguments by surfacing them; evaluative claim on ADRs' long-term value.
+- E-004 PASS — comparative judgment (project vs product organization) with a findability/reuse criterion.
+- E-005 PASS — risk judgment: missing information makes a new project likely to break something unnoticed.
+- E-006 PASS — directive strategy: switch to a product mindset and organize knowledge by product for discoverability.
+- E-007 PASS — comparative judgment: product mindset → long-term view/changing needs; project mindset → deadlines.
+- E-008 PASS — evaluative claim: shared visibility lets templates/standards emerge, cutting learning-curve and reuse costs.
+- E-009 PASS — comparative judgment: product organization yields a holistic view vs blinkered project snapshots.
+- E-010 PASS — evaluative causal claim: product-centric approach enables continuous improvement via holistic information.
+- E-011 PASS — evaluative rule: avoid folders-only systems; artifacts need multiple categories/tags.
+- E-012 PASS — conditional rule: with folders only, organize by product at the highest level or lose the overview.
+- E-013 PASS — rule with trade-off: use structured keys-and-values metadata; tags-for-everything becomes a mess.
+- E-014 PASS — communication rule: visual + abstracted beats paragraphs, with the caveat about not replacing text.
+- E-015 PASS — rule for when to use tables (lots of text, not diagram-suitable, relational).
+- E-016 PASS — negative rule: when tables are inappropriate; paragraphs for irregular content, tables for repeated.
+- E-017 PASS — guidance on chart vs table: charts for patterns/trends and comparison; tables for precise figures.
+- E-018 PASS — practice rule: Harvey balls for scoring options, one-ball fit, clock-fill, org-wide consistency.
+- E-019 PASS — accessibility rule: do not rely on traffic-light colour alone; use position or a second symbol.
+- E-020 FAIL — bare definition of "perspective" (a collection of artifacts addressing a stakeholder's concerns); no decision, rule, or evaluative stance.
+- E-021 PASS — recommendation: refine the definition process into templates/checklists/forms as an anticorruption layer.
+- E-022 PASS — evaluative comparison of documentation approaches: traditional vs wiki vs perspectives.
+- E-023 PASS — DRY rule for perspective-driven documentation plus the tool requirement for single-instance embedding.
+- E-024 PASS — rule: distinguish brittle from dynamic links and check which your system creates, esp. when choosing a KMS.
+- E-025 PASS — trade-off to DRY plus rule: for a frozen point in time or variant, make a clearly named explicit copy.
+- E-026 FAIL — describes the embedding composition mechanism ("perspectives are fractal", same instance keeps DRY); a stated property, no decision or rule.
+- E-027 PASS — rule: use layers to follow DRY and single responsibility, including a language layer for labels/text.
+- E-028 PASS — rule: apply single responsibility to documentation artifacts to limit the scope that must be updated.
+- E-029 PASS — rule with fallback: embed artifacts so the audience stays in context, else use a durable/findable link.
+- E-030 PASS — preference rule: flat structure with tags over folder hierarchies, with rationale about finding things.
+- E-031 PASS — naming decision with rationale: 'perspective' over the overloaded term 'view'.
+- E-032 PASS — risk judgment: one wrong early assumption can steer the architecture in a completely wrong direction.
+- E-033 PASS — cost-latency principle plus directive: identify issues before they become more costly to fix.
+- E-034 PASS — rule: get sign-off on assumptions before they affect design; if impossible, state it and assign IDs.
+- E-035 PASS — normative rule: documentation creation/maintenance must be shared, never one person's alone.

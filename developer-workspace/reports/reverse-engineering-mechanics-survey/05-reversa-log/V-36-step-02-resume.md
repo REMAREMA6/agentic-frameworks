@@ -1,0 +1,19 @@
+# V-36 — `agents/reversa/references/step-02-resume.md` (resume)
+
+- **URL read:** `https://raw.githubusercontent.com/sandeco/reversa/main/agents/reversa/references/step-02-resume.md` (read in full).
+- **What it is:** the procedure when a user types `reversa` in a session that already has state — a resume, not a first run. The notable part is a **pre-resume migration check** before anything else.
+- **Step 0 — migration in progress check:** read `state.json` for `output_folder` (default `_reversa_sdd`), then check `<output_folder>/migration/.state.json`. If it exists, classify the migration state:
+  - `pendingAgents.length > 0` or `currentAgent.agent != null` → **in progress**.
+  - `currentAgent.status == "awaiting_user_approval"` → **intra-agent pause pending**.
+  - `pendingAgents.length == 0`, `currentAgent.agent == null` and `handoff.md` exists → **completed**.
+  If **completed**, skip and proceed. If **in progress** or **pause pending**, present a four-option menu to the user before anything else: resume migration, resume Reversa flow, cancel, or other. **The agent never chooses.** Option 1 tells the user to type `/reversa-migrate` themselves — the orchestrator does not auto-activate it. Option 2 proceeds with the normal resume. Option 3 stops. Option 4 asks once more if ambiguous.
+- **Steps 1–6 — normal resume:** read `state.json` and `plan.md`; version check; greeting; show progress summary (completed phases, current phase with last checkpoint, pending phases); remind the `answer_mode` (file vs chat); ask “Continue from where we stopped? (CONTINUAR to proceed).” **Explicitly forbid** offering `/clear` + `/reversa` on resume — the pause-between-steps prompt only applies after an agent finishes work in *this* session, not at the greeting.
+- **What this establishes:** a **migration-aware resume procedure** with a hard pre-check that surfaces an orthogonal workflow (the Migration team) and lets the user pick which flow to continue. The explicit handoff (“type `/reversa-migrate` yourself”) is a clean boundary: the orchestrator never auto-starts another entry point.
+- **Inputs / outputs:** reads `state.json`, `plan.md`, `migration/.state.json`; presents a progress summary and a menu; on confirmation resumes the next pending task from the plan.
+- **Assumptions and dependencies:** the migration state file is the single truth for migration progress; the user understands the two flows (discovery vs migration) well enough to choose; the plan reflects the remaining work.
+- **Failure handling:** no state file → first-run path (V-06); migration state file corrupt → unspecified; user chooses 4 (other) with ambiguous intent → re-ask once; version check fails silently. There is no rule for a migration that is stuck in a non-recoverable state.
+- **Real mechanism or prompt/doc:** **procedure/doc.** E2 for the steps; the migration state classification is a real read.
+- **Relevance to our method:** **medium.** The **pre-resume orthogonal-workflow check** is a strong pattern: if a secondary engagement exists (migration, another RE job, a security scan), surface it and let the owner decide. Our RE agent could have a similar gate if the target is already under a different analysis. The **explicit handoff** (“type the other command yourself”) is the right boundary — no auto-spawning. The progress summary format (✅/🔄/⏳) is a usable display.
+- **Fit and conflict:** medium fit. Two cautions:
+  1. **The migration flow is a separate Reversa product.** Our RE agent is not a suite with sub-commands; but if it were, the same pattern applies.
+  2. **The progress summary is self-reported.** The ✅ phases come from `completed[]`, the 🔄 checkpoint comes from the last `checkpoints` entry — neither proves the artifacts exist or are correct. Our agent should verify the artifacts or label the summary as self-reported.

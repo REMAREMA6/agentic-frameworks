@@ -1,0 +1,6 @@
+# Judge verdict — eval-gate-packet
+- judge: judge-cognitive-content
+- verdict: PASS
+- reason: All 43 items in the sample contain expert cognition (judgments, criteria, cues, tradeoffs, constraints, strategies, patterns, decisions) with reasoning added beyond restating the quoted text; no empty paraphrases or pure fact summaries observed.
+- evidence used: /tmp/opencode/gate_packet.md (43 stratified items from extraction-log-v3.md), declaration fields as given, work report context as provided.
+- basis: The handed material consists of extracted items where each "what"/"why" adds interpretation, implications, testable criteria, decision rules, tradeoffs, or diagnostic cues rather than merely rewording quotes. Examples: E0015 adds contrast (atomic vs holistic) and interaction effects rationale (strategy); E0063 states explicit rejection and ripple mechanism (judgment/cue); E0110 gives explicit weighted tradeoff (broker vs mediator); E0164 names domain/architecture isomorphism as assessment criterion; E0205 gives diagnostic signature (recurring debate) and missing elements (technical+business justification); E0809 adds cross-view change and software cost implications (constraint with reasoning). Every item examined exhibits such added cognition.

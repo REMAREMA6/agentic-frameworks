@@ -1,3 +1,11 @@
+> **SUPERSEDED 2026-10-01 — do not test against this file.**
+> It checks a **kit-first** build and assumes nothing is live. Both are wrong now: the live setup is
+> the source of truth and the kit is rebuilt to match it, so the checks that matter — that
+> `build`/`init`/`update`/`check` work in the live setup, that `update` cannot downgrade, and that the
+> kit ships no payload — are not in this file.
+> **Use instead:** `openspec/tasks/TASK-030/testing-build-like-video.md`.
+> Kept whole as the record of what was agreed on 2026-09-30, and for nothing else.
+
 # Testing — TASK-030, the Product management agent
 
 **You did not build this. You are checking work done by someone else, and your report is what decides

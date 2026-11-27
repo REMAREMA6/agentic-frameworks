@@ -7,21 +7,23 @@
 # ---------------------------------------------------------------
 
 # ---- The agent build kits ----
-# Each agent lives in its own workspace. Two kits were committed on
-# the owner's explicit signal (2026-10-01) — the video editing kit
-# and the ontology kit. They are the reference implementations, so
-# they are versioned here. The remaining ten are still held out until
-# the owner gives the same signal for each.
+# Each agent lives in its own workspace. Four kits were committed on
+# the owner's explicit signal — the video editing kit and the ontology
+# kit (2026-10-01), the product management kit (2026-10-02) and the
+# decision kit (2026-10-03). They are the reference implementations,
+# so they are versioned here.
+# Two more, the traceability judge and the cognitive-content judge, are
+# built and tracked but NOT yet committed: they wait for the owner's
+# signal like the rest. Both are self-tested by their own builder, not
+# independently audited. A third, the domain-relevance judge, joins them
+# on 2026-10-03 — also self-tested only.
+# The remaining five are still held out until the owner gives that
+# signal for each.
 documentation/
 cbr/
 software-assurance/
-product-management/
 openspec-architect/
 mental-model-agent/
-decision/
-judge-traceability/
-judge-cognitive-content/
-judge-domain-relevance/
 
 # ---- Shared v8 mirror identities (agent content, being retired) ----
 .opencode/agent/
@@ -54,4 +56,4 @@ Thumbs.db
 *.swp
 *.swo
 *.log
-tmp-transcribe/
+tmp-transcribe/~/.config/

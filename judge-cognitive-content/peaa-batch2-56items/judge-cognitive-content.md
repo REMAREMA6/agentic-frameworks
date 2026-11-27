@@ -1,0 +1,65 @@
+# Judge verdict — peaa-batch2-56items
+- judge: judge-cognitive-content
+- verdict: PASS
+- reason: 50 of 56 items carry expert cognition (rules, tradeoffs, criteria, preferences, recipes); 6 items only restate definitions, structures, or taxonomy.
+- evidence used: /tmp/opencode/judge_inputs/peaa-batch2-56items.md (all 56 items: declared type, source pointer, extractor judgment, verbatim quote), spot-checked against cited lines of /home/lordwhitefire/agentic-frameworks/openspec-architect/intent/knowledge-base/10-peaa-full-text-epub-2002.txt (lines 734-735, 741, 761, 773, 779, 820, 838, 1022, 1136, 1203, 1340, 1368); work report not provided/not needed for this question.
+- basis: as supplied in the input file — 56 items, each with declared type, source pointer, extractor judgment, and verbatim quote.
+
+- E-001: FAIL — the quote only describes how the layering scheme is wired (higher uses lower, lower unaware, layers hidden); a structural/dependency fact with no rule to apply, no criterion, and no tradeoff weighed.
+- E-002: PASS — an imperative criterion: minimize inter-layer dependencies so a lower-layer change does not force edits above (independence-of-change as the reason to layer).
+- E-003: PASS — a named cost of layering: cross-cutting changes (UI field to database) must be threaded through every intermediate layer.
+- E-004: PASS — a weighed tradeoff: per-layer representation transforms cost performance, but an optimizable layer (transactions) usually returns more than it costs.
+- E-005: PASS — an expert judgment on where the difficulty lies: the hard work is deciding which layers exist and what each owns, not writing them.
+- E-006: PASS — a failure-mode judgment: logic embedded in screens duplicates and turns simple changes into a hunt, which is the rationale for pulling it out.
+- E-007: PASS — a tradeoff on stored procedures: weak structuring plus proprietary lock-in forfeits the vendor-change option SQL was valued for.
+- E-008: PASS — a prescribed strategy with rationale: split into presentation/domain/data source so intricate domain logic leaves the UI and can be structured properly.
+- E-009: PASS — a comparative judgment: rich-client business logic must be redone for the web, while a three-layer design just adds a presentation layer.
+- E-010: PASS — an expert's deliberate call that layers are not deployment units ("you do not have to run the layers on different machines"), freeing the designer from presumed distribution.
+- E-011: PASS — a boundary rule: presentation owns exactly display and command translation, so anything else does not belong there.
+- E-012: FAIL — a glossary-style definition of what counts as data source logic plus a note that the database is the biggest part; no decision or criterion attached.
+- E-013: FAIL — a definition of what domain logic is (calculations, validation, dispatch); membership description with no call behind it.
+- E-014: PASS — a stated preference over purity: presentation reaching the data store directly is impure but tends to work better in practice.
+- E-015: FAIL — a description of what applications commonly contain (several packages per layer, selective dependencies); structural observation with no rule, criterion, or tradeoff.
+- E-016: PASS — an expert's reasoning preference: keep the presentation/data-source asymmetry because the difference in clients changes how you think about the service.
+- E-017: PASS — a scaling heuristic: separate the layers at whatever granularity fits (subroutines, classes, packages), but never leave them unseparated.
+- E-018: PASS — an explicit prohibition: domain and data source must never call into presentation code.
+- E-019: PASS — an actionable diagnostic: add a radically different front end or store; whatever you must duplicate marks leaked domain logic.
+- E-020: PASS — a strategy for splitting the decision from the rendering: domain returns the Boolean, presentation only decides how to show it.
+- E-021: PASS — a judgment that the boundary is genuinely ambiguous: putting a display test in the UI is both a slippery slope and reasonable.
+- E-022: PASS — a selection criterion: server-side execution is judged by deployability — few upgrade points, no desktop rollout or sync.
+- E-023: PASS — a tradeoff: client-side buys responsiveness and disconnected use at the price of a server roundtrip per interaction.
+- E-024: PASS — a preference with cost: go pure HTML for public systems; scripting/applets buy responsiveness but cost compatibility.
+- E-025: PASS — a stated preference rule: web presentation if you can, rich client if you must.
+- E-026: PASS — a default-plus-exception criterion: domain logic on the server for maintainability; only responsiveness or disconnected use justifies moving it.
+- E-027: PASS — a tactic: if some logic must run client-side, isolate it in a dependency-free module that runs on either side.
+- E-028: PASS — an explicit heuristic: keep a node's code in one process; do not split layers into discrete processes unless forced.
+- E-029: PASS — a cost warning to weigh: distribution, threading, chasms, multiplatform, extreme performance are complexity boosters charged in development and maintenance.
+- E-030: FAIL — a bare taxonomy: names the three domain-logic patterns with page references; classification list, no decision or guidance.
+- E-031: PASS — an organizing recipe a practitioner can apply: one procedure per user action that takes input, validates, calculates, stores, invokes, replies.
+- E-032: PASS — a refinement rule: shared subroutines are fine, but the per-action procedure remains the organizing unit.
+- E-033: PASS — criteria for choosing Transaction Script: simple procedural model, simple data source layer, obvious transaction boundaries.
+- E-034: PASS — a cost judgment that gates the choice: as logic grows, duplication persists and the code becomes a tangled web without structure.
+- E-035: PASS — a build strategy: organize the model around the domain's nouns and place validation and calculation in it.
+- E-036: PASS — the deciding criterion between the two: Domain Model grows by adding strategy objects, Transaction Script by adding conditions, plus a stated preference.
+- E-037: PASS — a cost statement to weigh: a Domain Model's cost comes from using it and from the data source layer it forces.
+- E-038: PASS — an economic tradeoff: richer model means harder relational mapping; a sophisticated data source behaves like an upfront fixed cost.
+- E-039: FAIL — a structural distinction between two patterns (instance count, Record Set usage); "X differs from Y in Z" is classification, not a call.
+- E-040: PASS — a middle-ground tradeoff: table organization gives more structure and easier dedup but forfeits inheritance, strategies, and other fine-grained OO techniques.
+- E-041: PASS — a selection criterion: Table Module wins when it fits the environment's Record Set so query, manipulation, and display flow through unchanged.
+- E-042: PASS — a two-sided choice criterion: Domain Model's cost is not repaid on simple logic, while procedural approaches hit a wall as complexity rises.
+- E-043: PASS — a decision procedure: complexity is unmeasurable, so experienced people analyze requirements and make the judgment call.
+- E-044: PASS — a criterion adjusting the choice: team familiarity lowers Domain Model's entry cost, and the better the team, the more he leans that way.
+- E-045: PASS — a contextual criterion: Table Module's attractiveness hinges on Record Set tooling support in the environment.
+- E-046: PASS — a guidance rule: the choice is costly to reverse, so it deserves upfront thought rather than a default.
+- E-047: PASS — a directional call on refactoring: toward Transaction Script is usually not worthwhile unless it also simplifies the data source layer.
+- E-048: PASS — a call against false exclusivity: the three patterns may be mixed within one application.
+- E-049: PASS — a strategy with an inclusion criterion: add a Service Layer over Domain Model or Table Module, since a Transaction Script domain is not complex enough to warrant it.
+- E-050: PASS — a placement strategy: put transaction control and security in the Service Layer, described per method in properties or attributes.
+- E-051: PASS — names the decision and one end of it: how much behavior the Service Layer holds, minimal case being a use-case-oriented facade.
+- E-052: PASS — the other end of that decision with its payoff: fat Transaction Scripts in the service layer let domain objects stay simple and Active Record suffice.
+- E-053: PASS — an allocation rule: use-case-specific logic in use-case controllers, behavior shared across use cases on the domain entities.
+- E-054: PASS — a stated preference with an exception: if you use a Domain Model, make it dominant; only migrate an existing Transaction Script design, and never start there.
+- E-055: PASS — a preference judgment: service objects are fine as needed, but do not make them a fixed architectural layer.
+- E-056: PASS — a default heuristic: take the thinnest Service Layer that works — assume you do not need one and add it only if the application demands it.
+
+cognitive-content: 50 pass / 6 fail

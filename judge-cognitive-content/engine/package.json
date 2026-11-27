@@ -1,0 +1,11 @@
+{
+  "name": "judge-cognitive-content",
+  "version": "1.0.4",
+  "private": true,
+  "type": "module",
+  "description": "The Cognitive-Content Judge's own program: a global engine that writes the instruction files into a workspace and creates the empty data folder. The data is per workspace; the engine is not.",
+  "bin": {
+    "jcog": "bin/jcog.mjs"
+  },
+  "main": "bin/jcog.mjs"
+}

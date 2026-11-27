@@ -1,0 +1,65 @@
+# Judge verdict — peaa-batch2-56items
+- judge: judge-traceability
+- verdict: PASS
+- reason: all 56 collapsed verbatim quotes were found inside their cited line ranges of 10-peaa-full-text-epub-2002.txt (lines 731-1373) after joining cited lines with single spaces and collapsing whitespace runs
+- evidence used: input file /tmp/opencode/judge_inputs/peaa-batch2-56items.md (56 items: id, type, source pointer, judgment, quote); declaration fields = per-item source pointers "10-peaa-full-text-epub-2002.txt lines A-B"; work record = each item's verbatim quote; verification = programmatic substring containment check of each collapsed quote within the collapsed join of its cited lines, plus visual spot-checks of parsed ranges against the source text
+- basis: 10-peaa-full-text-epub-2002.txt at /home/lordwhitefire/agentic-frameworks/openspec-architect/intent/knowledge-base/, lines cited per item (731, 735, 739, 740, 741, 747, 748-749, 750, 752, 753-761, 773, 774-775, 778, 779, 780-781, 789, 790, 791, 793, 795, 796, 800-801, 802, 805, 807, 808, 820, 821, 832-834, 838-852, 858-863, 863-873, 874-891, 892, 898-903, 963-978, 979-984, 995-1006, 1007-1059, 1071-1086, 1087-1117, 1126-1127, 1136, 1137-1146, 1147-1157, 1182, 1192-1202, 1203-1218, 1220-1255, 1256-1266, 1267-1287, 1288-1307, 1308-1329, 1330-1365, 1366-1367, 1368-1373)
+
+- E-001: PASS — quote present at lines 731-731
+- E-002: PASS — quote present at lines 735-735
+- E-003: PASS — quote present at lines 739-739
+- E-004: PASS — quote present at lines 740-740
+- E-005: PASS — quote present at lines 741-741
+- E-006: PASS — quote present at lines 747-747
+- E-007: PASS — quote present at lines 748-749
+- E-008: PASS — quote present at lines 750-750
+- E-009: PASS — quote present at lines 752-752
+- E-010: PASS — quote present at lines 753-761
+- E-011: PASS — quote present at lines 773-773
+- E-012: PASS — quote present at lines 774-775
+- E-013: PASS — quote present at lines 778-778
+- E-014: PASS — quote present at lines 779-779
+- E-015: PASS — quote present at lines 780-781
+- E-016: PASS — quote present at lines 789-789
+- E-017: PASS — quote present at lines 790-790
+- E-018: PASS — quote present at lines 791-791
+- E-019: PASS — quote present at lines 793-793
+- E-020: PASS — quote present at lines 795-795
+- E-021: PASS — quote present at lines 796-796
+- E-022: PASS — quote present at lines 800-801
+- E-023: PASS — quote present at lines 802-802
+- E-024: PASS — quote present at lines 805-805
+- E-025: PASS — quote present at lines 807-807
+- E-026: PASS — quote present at lines 808-808
+- E-027: PASS — quote present at lines 820-820
+- E-028: PASS — quote present at lines 821-821
+- E-029: PASS — quote present at lines 832-834
+- E-030: PASS — quote present at lines 838-852
+- E-031: PASS — quote present at lines 858-863
+- E-032: PASS — quote present at lines 863-873
+- E-033: PASS — quote present at lines 874-891
+- E-034: PASS — quote present at lines 892-892
+- E-035: PASS — quote present at lines 898-903
+- E-036: PASS — quote present at lines 963-978
+- E-037: PASS — quote present at lines 979-984
+- E-038: PASS — quote present at lines 995-1006
+- E-039: PASS — quote present at lines 1007-1059
+- E-040: PASS — quote present at lines 1071-1086
+- E-041: PASS — quote present at lines 1087-1117
+- E-042: PASS — quote present at lines 1126-1127
+- E-043: PASS — quote present at lines 1136-1136
+- E-044: PASS — quote present at lines 1137-1146
+- E-045: PASS — quote present at lines 1147-1157
+- E-046: PASS — quote present at lines 1182-1182
+- E-047: PASS — quote present at lines 1192-1202
+- E-048: PASS — quote present at lines 1203-1218
+- E-049: PASS — quote present at lines 1220-1255
+- E-050: PASS — quote present at lines 1256-1266
+- E-051: PASS — quote present at lines 1267-1287
+- E-052: PASS — quote present at lines 1288-1307
+- E-053: PASS — quote present at lines 1308-1329
+- E-054: PASS — quote present at lines 1330-1365
+- E-055: PASS — quote present at lines 1366-1367
+- E-056: PASS — quote present at lines 1368-1373
+
+traceability: 56 pass / 0 fail

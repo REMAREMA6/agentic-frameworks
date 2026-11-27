@@ -1,0 +1,51 @@
+# Judge verdict — peaa-batch16-cog
+- judge: judge-cognitive-content
+- reason: E-001/E-014/E-032 are bare Pattern intent lines (restated fact); E-010 declares Strategy but states only a benefit assessment with no approach; E-034 declares Judgment but is a bare descriptive classification with no evaluative call; the other 42 items carry genuine expert cognition landing on software systems.
+
+E-001 FAIL
+E-002 PASS
+E-003 PASS
+E-004 PASS
+E-005 PASS
+E-006 PASS
+E-007 PASS
+E-008 PASS
+E-009 PASS
+E-010 FAIL
+E-011 PASS
+E-012 PASS
+E-013 PASS
+E-014 FAIL
+E-015 PASS
+E-016 PASS
+E-017 PASS
+E-018 PASS
+E-019 PASS
+E-020 PASS
+E-021 PASS
+E-022 PASS
+E-023 PASS
+E-024 PASS
+E-025 PASS
+E-026 PASS
+E-027 PASS
+E-028 PASS
+E-029 PASS
+E-030 PASS
+E-031 PASS
+E-032 FAIL
+E-033 PASS
+E-034 FAIL
+E-035 PASS
+E-036 PASS
+E-037 PASS
+E-038 PASS
+E-039 PASS
+E-040 PASS
+E-041 PASS
+E-042 PASS
+E-043 PASS
+E-044 PASS
+E-045 PASS
+E-046 PASS
+E-047 PASS

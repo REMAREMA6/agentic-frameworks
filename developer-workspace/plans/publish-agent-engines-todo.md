@@ -21,20 +21,23 @@ One commit per task, path-scoped, nothing pushed. AlphaX Mini excluded by owner 
 
 ## Phase 3 — the remaining fifteen, one at a time (EPA-03)
 - [x] 10. video-editing-agent — 1.0.0 published, installed, 42 files, stamp present, live hashes unchanged (2026-11-02)
-- [ ] 11. documentation-agent (no build tooling yet)
-- [ ] 12. cbr-agent (no build tooling yet)
-- [ ] 13. software-assurance-agent (no build tooling yet)
-- [x] 14. product-management-agent — 1.0.0 built, current identity verified, tag ready (2026-11-04)
-- [ ] 15. openspec-architect (no build tooling yet)
-- [ ] 16. mental-model-agent (no build tooling yet)
-- [x] 17. decision-agent — **1.0.0 published and installed** (2026-11-03), 3 files, stamp present, live hashes unchanged
-- [x] 18. judge-traceability — 1.0.0 built, verified from a copy, tag ready (2026-11-03)
-- [x] 19. judge-cognitive-content — 1.0.0 built, verified from a copy, tag ready (2026-11-03)
-- [x] 20. judge-domain-relevance — 1.0.0 built, verified from a copy, tag ready (2026-11-03)
-- [ ] 21. Content Creator (kit authored in reverse)
-- [ ] 22. Designer (kit authored in reverse)
-- [ ] 23. Developer (kit authored in reverse)
-- [ ] 24. Scraper (kit authored in reverse)
+- [ ] 11. documentation-agent — HELD: needs the MemP mental model, knowledge base, and framework scaffold (2026-11-11)
+- [ ] 12. cbr-agent — HELD: needs its mental model, working procedure, and two specs (2026-11-11)
+- [ ] 13. software-assurance-agent — HELD: missing `ask_uncertainty_*` tools and deterministic controller (2026-11-11)
+- [x] 14. product-management-agent — 1.0.3 published and installed (2026-11-11)
+- [x] 15. openspec-architect — 1.0.5 published and installed, global nesting fix (2026-11-11)
+- [x] 16. mental-model-agent — 1.0.0 built and verified, local tag v1.0.0, not pushed (2026-11-11)
+- [x] 17. decision-agent — **1.0.3 published and installed**
+- [x] 18. judge-traceability — **1.0.3 published and installed**
+- [x] 19. judge-cognitive-content — **1.0.3 published and installed**
+- [x] 20. judge-domain-relevance — **1.0.3 published and installed**
+- [x] 21. Content Creator — 1.0.0 built and verified, local tag v1.0.0, not pushed (2026-11-11)
+- [x] 22. Designer — 1.0.0 built and verified, local tag v1.0.0, not pushed (2026-11-11)
+- [x] 23. Developer — 1.0.0 built and verified, local tag v1.0.0, not pushed (2026-11-11)
+- [ ] 24. Scraper — HELD: its prompt contains two absolute host paths; needs sanitizing (2026-11-11)
+- [x] 24b. Sales Pitch — 1.0.0 built and verified, local tag v1.0.0, not pushed (2026-11-11)
+- [x] 24c. Ethical hacking — 1.0.0 published, Gatekeeper-served, verified (2026-11-11)
+- [x] 24d. Reverse engineering — 1.0.0 published, Gatekeeper-served, verified (2026-11-11)
 - [ ] **Checkpoint C3** after 10 · **C4** after 14 · **C5** after 18 · **C6** after 24
 
 ## Phase 4 — refresh and the chooser (EPA-04)

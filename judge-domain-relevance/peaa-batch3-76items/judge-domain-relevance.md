@@ -1,0 +1,83 @@
+# Judge verdict — peaa-batch3-76items
+- judge: judge-domain-relevance
+- verdict: PASS
+- reason: 74 of 76 judgments land on a software system (mapping/persistence structure, runtime behaviour, performance and design tradeoffs, option-fit); only E-019 and E-022 land on development effort/productivity, which does not stand once people and process are removed.
+- evidence used: the scope declaration quoted in the call; the work record /tmp/opencode/judge_inputs/peaa-batch3-76items.md (76 items with declared type, source pointer, extractor judgment and verbatim quote), read in full against the cited source lines 1392–2273 of openspec-architect/intent/knowledge-base/10-peaa-full-text-epub-2002.txt (all within in-scope Part 1); the bar of the two earlier batches of this build (peaa-batch1-28items and peaa-batch2-56items verdicts), whose FAILs are predicates wholly about project process, development toolset, who decides, and team skill.
+- basis: "does the judgment land on the system, or on the person, the process, the representation, or the event? It survives if a fact about the system, a quality attribute, a tradeoff, or whether an option meets a requirement still stands once people, process, and means are removed." / "A judgment counts only if it lands on a software system — not on a social system, a person, a process, a representation, or an event." People named as requirement sources or context inside a system predicate do not fail the item.
+
+- E-001: PASS — data source layer's role and SQL's standard core as why relational is the default: a fact about system structure.
+- E-002: PASS — the domain-logic-to-database architectural choice is far-reaching and hard to refactor: a design tradeoff on the system.
+- E-003: PASS — embedded SQL as a structural hazard (awkward embedding, SQL not locatable for tuning/indexing): developers and DBAs are the requirement source, the claim is about how SQL sits in the code.
+- E-004: PASS — Gateway separates SQL access from domain logic, one class per table: system structure.
+- E-005: PASS — Row Data Gateway's instance-per-row shape: system structure.
+- E-006: PASS — Table Data Gateway, one class per table returning record sets: system structure.
+- E-007: PASS — clear separation of SQL from domain logic is worth having at any size: system structure (author's script habit is context).
+- E-008: PASS — Table Data Gateway is the obvious pairing with Table Module because it fits the Record Set: option meets a requirement.
+- E-009: PASS — stored procedures as a Table Data Gateway with an in-memory gateway wrapping the calls: system structure.
+- E-010: PASS — conditions under which Active Record fits (close class-to-table correspondence, moderately complex logic): system design option.
+- E-011: PASS — Active Record reached by starting from a Row Data Gateway and adding domain logic: system structure.
+- E-012: PASS — Active Record breaks down as logic richens (one-to-one match fails, no relational home for inheritance, testing): system tradeoff.
+- E-013: PASS — Gateway still leaves the Domain Model coupled to the schema, and that transformation complicates domain objects: system coupling.
+- E-014: PASS — Data Mapper isolates Domain Model from database so both vary independently, at added complexity: system structure and quality tradeoff.
+- E-015: PASS — Gateway unfit as primary persistence; Active Record or Data Mapper chosen by domain-logic complexity: option-fit to system requirements.
+- E-016: PASS — exactly one primary persistence pattern; mixing gets messy: constraint on system design.
+- E-017: PASS — the techniques apply equally to views, stored-procedure queries and dynamic queries, and views are queried with table syntax: a database system fact (the book's word choice is the framing).
+- E-018: PASS — updating through views forces underlying-table manipulation, and without validation two update paths overwrite each other: system data-integrity behaviour.
+- E-019: FAIL — the predicate is development productivity and effort share (OO databases improve productivity; mapping costs about a third of programming effort, continuing through maintenance); remove the people and the building process and no fact about any system, quality attribute or option-fit remains.
+- E-020: PASS — technology-option judgment on system grounds: relational is proven and vendor-backed, SQL gives a standard interface for tools, no conclusive performance data either way.
+- E-021: PASS — buy-vs-build option-fit for the system's mapping layer (commercial tools more sophisticated than hand-built, Data Mapper a complicated endeavour), price the weighing factor.
+- E-022: FAIL — the predicate is workload: a tool does not make the effort go away and using/tuning it takes a significant chunk of work; that is about how the building work is resourced, not about the system's structure, behaviour or qualities.
+- E-023: PASS — the hardest part of O/R mapping is its architectural and behavioral aspects, not the structural ones: a fact about the design problem on the system.
+- E-024: PASS — tracking modified objects, and creating rows first because referencing rows need the new keys: persistence-behaviour constraint of the system.
+- E-025: PASS — reads must be isolated so no running process changes objects mid-work, else in-memory data is inconsistent: system concurrency quality.
+- E-026: PASS — Unit of Work tracks reads and modifications and sequences all commit processing in one place: system structure.
+- E-027: PASS — Unit of Work is the controller of the database mapping, which otherwise leaks into the domain layer: system structure.
+- E-028: PASS — loading a row twice yields two in-memory objects for one row; an Identity Map coordinates updates: system behaviour.
+- E-029: PASS — the Identity Map's primary purpose is correct identities, not performance: system quality/requirement.
+- E-030: PASS — Lazy Load's placeholder defers fetching the real object so reads pull back just enough: system behaviour/performance quality.
+- E-031: PASS — finders wrap SQL selects in a method-structured interface, unwieldy only for clause-heavy queries: system structure tradeoff.
+- E-032: PASS — finder placement follows the interfacing pattern: table-based classes combine finders with inserts/updates, row-based ones cannot: system structure constraint.
+- E-033: PASS — static find operations on row-based classes destroy substitutability (no Service Stub swap), so separate finder objects: system testability and structure.
+- E-034: PASS — finder methods work on database state, not in-memory object state: system behaviour constraint.
+- E-035: PASS — pull multiple rows in one query rather than fifty queries, barring pessimistic-locking risk: system performance tradeoff.
+- E-036: PASS — joins speed retrieval but databases are optimized for only three or four per query: system performance quality.
+- E-037: PASS — performance facts are configuration-specific and rules of thumb have exceptions because of caching: a fact about the system's measured behaviour (the profiling advice follows from it).
+- E-038: PASS — which structural mapping patterns each persistence pattern requires: a pattern-relationship fact about system structure.
+- E-039: PASS — objects and relations disagree on links twice, reversing the structure between object and table: system data-structure constraint.
+- E-040: PASS — Identity Field, Identity Map lookup and Foreign Key Mapping strategy for representing relational identity in objects: system structure.
+- E-041: PASS — collection foreign-key mapping complexity, metadata for larger systems, Dependent Mapping as simplification: system structure tradeoff.
+- E-042: PASS — a many-to-many relationship needs an Association Table: system structure.
+- E-043: PASS — relying on collection ordering is hard to maintain once stored relationally; unordered sets or sort cost: system tradeoff.
+- E-044: PASS — deferred referential-integrity checking or deliberate write ordering to reduce deadlocks and rollbacks: system behaviour.
+- E-045: PASS — small Value Objects embedded as an Embedded Value instead of their own table: system structure.
+- E-046: PASS — Serialized LOB stores a cluster in one column, cutting many small database roundtrips: system performance and structure.
+- E-047: PASS — Serialized LOB tradeoff: SQL cannot portably query it, and overuse turns the database into a transactional file system: system tradeoff.
+- E-048: PASS — relational systems lack standard inheritance, so a class hierarchy maps three ways to tables: system structure taxonomy.
+- E-049: PASS — the inheritance tradeoffs are all duplication of data structure versus speed of access: system quality tradeoff.
+- E-050: PASS — the three inheritance mappings are not mutually exclusive and can mix within one hierarchy, at added complexity: system structure.
+- E-051: PASS — no clearcut winner among the inheritance mappings; Single Table first for refactoring resilience: option judgment about system design (DBA consultation is context).
+- E-052: PASS — multiple inheritance via interfaces is coped with by variations of the three table mappings: system structure.
+- E-053: PASS — the three schema situations (chosen, fixed existing, negotiable existing) constrain how the mapping may be designed: system-design constraint on the data schema.
+- E-054: PASS — owning the schema with simple domain logic calls for classic table design plus a Row or Table Data Gateway: option-fit to system design.
+- E-055: PASS — beware a Domain Model shaped like a database design; Data Mapper gives most flexibility, Active Record where isomorphic: system design quality.
+- E-056: PASS — model-first without persisting along the way risks crippling performance problems needing heavy refactoring: a system quality risk (the iteration cadence is the follow-on advice).
+- E-057: PASS — with an existing schema the choices mirror the simple case: gateway classes, or Domain Model plus Data Mappers: option-fit.
+- E-058: PASS — two-step mapping through a logical data-store schema concentrates commonalities and confines differences: system structure.
+- E-059: PASS — simple repetitive mapping code signals a design defect, and Metadata Mapping removes the repetition: system design quality.
+- E-060: PASS — one line of metadata can define read/write code, joins, SQL, multiplicity and write orders: system capability.
+- E-061: PASS — Metadata Mapping is the foundation for Query Objects translating object-field expressions into SQL: system structure.
+- E-062: PASS — Repository largely hides the database behind Query Objects: system structure and abstraction.
+- E-063: PASS — a command needs one connection for its execution and its transaction must stay open; connected versus disconnected record sets: system runtime constraint.
+- E-064: PASS — pooling pays only where connection creation is expensive, and whether it helps must be checked: system performance tradeoff.
+- E-065: PASS — pooling behind a new-connection interface encapsulates the pooling choice: system structure/encapsulation.
+- E-066: PASS — connections are expensive resources: close promptly, keep a transaction's commands on one connection, thread-scoped Registry: system resource constraint.
+- E-067: PASS — closing inside a transaction usually rolls it back, so per-command closing is wrong: system behaviour (forgetfulness is the context clause).
+- E-068: PASS — a garbage-collection close can happen well after the last reference, so it is unreliable as the primary scheme: system resource behaviour.
+- E-069: PASS — tie connection lifetime to the transaction, with Unit of Work managing both: system structure.
+- E-070: PASS — outside a transaction use a fresh connection per command and let pooling absorb it: system resource strategy.
+- E-071: PASS — a disconnected record set closes its connection during manipulation, raising the risk of the data changing meanwhile: system concurrency constraint.
+- E-072: PASS — connection management is a feature of the database interaction software, so the strategy is dictated by the environment: option-fit of system components.
+- E-073: PASS — select * breaks positional-index code when columns change; name indices are clearer but may be slower: system code and performance tradeoff.
+- E-074: PASS — column-number accesses must stay next to the SQL, and a Table Data Gateway should use column-name indices because every finder shares its result set: system structure constraint.
+- E-075: PASS — prefer precompiled static SQL over dynamic SQL, and avoid string-concatenated queries: system performance and design.
+- E-076: PASS — batch multiple SQL queries into a single database call in production code: system performance.

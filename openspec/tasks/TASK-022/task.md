@@ -1,3 +1,10 @@
+> **SUPERSEDED — 2026-10-02. Do not build from this file.**
+> This file is dated 2026-09-28 and describes a retired arrangement: it calls the Decision agent
+> "entry 3 of 12" and points at a design document that is no longer the plan of record. It is kept
+> for the record of what was believed then, and nothing in it is current.
+>
+> **The current plan is `TASK-022/plan.md`.** Where this file and that one disagree, the plan wins.
+
 # TASK-022 — Decision agent
 
 **Registry entry 3 of 12.**

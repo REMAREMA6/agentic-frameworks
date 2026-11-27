@@ -1,0 +1,36 @@
+# Judge verdict — peaa-batch1-28items
+- judge: judge-traceability
+- verdict: PASS
+- reason: Every one of the 28 quotes is present verbatim at its cited line (or, where the pointer spans several lines, in the cited lines joined with single spaces and whitespace runs collapsed).
+- evidence used: `/tmp/opencode/judge_inputs/peaa-batch1-28items.md` (28 items: id, type, source pointer, judgment, quote) and `/home/lordwhitefire/agentic-frameworks/openspec-architect/intent/knowledge-base/10-peaa-full-text-epub-2002.txt` lines 435-659, read directly and compared quote-by-quote against each cited line/range.
+- basis: `/home/lordwhitefire/agentic-frameworks/openspec-architect/intent/knowledge-base/10-peaa-full-text-epub-2002.txt` (21,558 lines), with each item's cited line pointer as declared in the items file.
+
+Per-item verdicts:
+- E-001: PASS — quote found verbatim in line 441 (checked line 441).
+- E-002: PASS — quote found verbatim in line 442 (checked line 442).
+- E-003: PASS — quote found verbatim in line 457 (checked line 457).
+- E-004: PASS — quote found verbatim in line 469 (checked line 469).
+- E-005: PASS — quote found verbatim in line 477 (checked line 477).
+- E-006: PASS — quote found verbatim in line 551 (checked line 551).
+- E-007: PASS — quote found in lines 552-553 joined with single spaces ("...expert developers on a " + "project. Commonly..."); checked lines 552-553.
+- E-008: PASS — quote found verbatim in line 556 (checked line 556).
+- E-009: PASS — quote found verbatim in line 564 (checked line 564).
+- E-010: PASS — quote found verbatim in line 570 (checked line 570).
+- E-011: PASS — quote found verbatim in line 573 (checked line 573).
+- E-012: PASS — quote found in lines 574-577 joined with single spaces ("need to " + "integrate with other enterprise applications" + " scattered..." and "to integrate " + "its different systems..."); checked lines 574-577.
+- E-013: PASS — quote found in lines 578-580 joined with single spaces ("business process and " + "conceptual dissonance" + " with the data..."); checked lines 578-580.
+- E-014: PASS — quote found in lines 581-583 joined with single spaces ("leads to the " + "complex business “illogic”" + " that makes..."); checked lines 581-583.
+- E-015: PASS — quote found verbatim in line 584 (checked line 584).
+- E-016: PASS — quote found verbatim in line 586 (checked line 586).
+- E-017: PASS — quote found verbatim in line 590 (checked line 590).
+- E-018: PASS — quote found verbatim in line 591 (checked line 591).
+- E-019: PASS — quote found verbatim in line 592 (checked line 592).
+- E-020: PASS — quote found in lines 594-595 joined with single spaces ("some architectural " + "decisions affect performance..."); checked lines 594-595.
+- E-021: PASS — quote found verbatim in line 596 (checked line 596).
+- E-022: PASS — quote found verbatim in line 597 (checked line 597).
+- E-023: PASS — quote found verbatim in line 598 (checked line 598).
+- E-024: PASS — quote found verbatim in line 605 (checked line 605).
+- E-025: PASS — quote found verbatim in line 633 (checked line 633).
+- E-026: PASS — quote found verbatim in line 634 (checked line 634).
+- E-027: PASS — quote found verbatim in line 642 (checked line 642).
+- E-028: PASS — quote found in lines 643-653 joined with single spaces ("only see " + "Class Table Inheritance" + " (" + "285" + ")" + " if there’s a " + "Domain Model" + " (" + "116" + ")" + " in your design."); checked lines 643-653.

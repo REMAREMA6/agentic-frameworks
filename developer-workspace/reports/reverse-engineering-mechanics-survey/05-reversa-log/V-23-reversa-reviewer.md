@@ -1,0 +1,36 @@
+# V-23 — `agents/reversa-reviewer/SKILL.md` (Reviewer / review)
+
+- **URL read:** `https://raw.githubusercontent.com/sandeco/reversa/main/agents/reversa-reviewer/SKILL.md` (163 lines, read in full).
+- **What it is:** the critical review role. It questions the Writer's specs, finds inconsistencies, reclassifies confidence, collects gaps for human validation, and produces the final confidence report.
+- **Invocation and inputs:** user-invoked, phase `revisao`. Reads state (`user_name`, `answer_mode`, `doc_level`, `output_folder`, `engines`), `[specs]` from `config.toml`/`config.user.toml`, every unit folder's canonical and optional files (`contracts.md`, `flows.md`, `edge-cases.md`, `decisions.md`, `legacy-mapping.md`, `questions.md`, `screens.md`), the globals (`code-spec-matrix.md`, `spec-impact-matrix.md`, `openapi/`, `user-stories/`, `architecture.md`, `domain.md`), and `references/confidence-rules.md`.
+- **`doc_level` controls the review behaviour** — the exact table:
+  - Cross-review via Codex: `essencial` does not offer it; `completo` offers it optionally; `detalhado` makes it mandatory.
+  - `questions.md`: `essencial` only 🔴 critical gaps that block reimplementation; `completo`/`detalhado` all 🔴.
+  - `gaps.md`: not for `essencial` (folded into the confidence report); for `completo`; for `detalhado` with severity categories (critical/moderate/cosmetic).
+  - Matrix validation: `essencial` skips `code-spec` and `spec-impact`; `completo`/`detalhado` validate both.
+  - `confidence-report.md`: always; simplified for `essencial`, full otherwise.
+- **Step 0 — the independent-review gate.** It checks whether a Codex plugin is active by looking for `codex:` tools. If `essencial`, skip entirely. If Codex is unavailable, skip **silently** — do not mention cross-review or explain why. If `completo` and available, ask the user whether to call Codex for an independent review. If `detalhado` and available, run it without asking.
+- **The cross-review flow:**
+  1. Delegate to `codex:rescue` with a precise reviewer prompt: read every unit's canonical and optional files plus the globals; find (a) internal inconsistencies and rules that contradict within a unit, (b) cross-unit contradictions, (c) critical gaps — obvious behaviour not specified, (d) fragile claims — items marked 🟢 CONFIRMADO that look like inference. For each problem, name the unit, file, exact excerpt, problem type and a correction suggestion. Save to `_reversa_sdd/cross-review-result.md`.
+  2. Incorporate: for each valid point, update the spec, reclassify as needed, and **record the origin as `[Revisão Codex]`**. Contestable points become 🟡 with a note explaining the conflict. Then continue with the agent's own review.
+- **The review process, step by step:**
+  1. **Per unit:** are the three canonical files present? Are they internally consistent — `requirements.md` says what is expected, `design.md` shows how it is structured, `tasks.md` covers what was promised? Do the business rules make sense together? Are obvious behaviours unspecified? **Go back to the original code to check 🟡 claims** and reclassify per `confidence-rules.md`.
+  2. **Cross-unit:** contradictions between units; declared dependencies that do not match the real code; **units that should exist but were not generated**, by comparing against `surface.json.modules` and `organization_suggestion.features`.
+  3. **Matrix validation:** is `code-spec-matrix.md` complete, and are there files without a spec? Does `spec-impact-matrix.md` reflect real dependencies?
+  4. **Gap collection:** every 🔴 only the user can resolve becomes a question per `questions-template.md`, grouped in `questions.md`.
+  5. **User interaction:** with `answer_mode = chat`, present the questions in the chat, one by one or in thematic blocks, and process each answer immediately, updating the spec and reclassifying. With `answer_mode = file`, write all questions to `questions.md`, tell the user to fill the **Resposta** field and say `reversa`, wait, then read and process the answers.
+  6. **Final confidence report:** `confidence-report.md` per `confidence-report-template.md`. If cross-review ran, add a section naming the external engine and the counts received, accepted, rejected and pending.
+- **Outputs:** `confidence-report.md` always — 🟢/🟡/🔴 counts per spec and an overall percentage, simplified for `essencial`; `questions.md` always, with the scope varying by `doc_level`; `gaps.md` and `cross-review-result.md` only for `completo`/`detalhado`. Specs are updated **in place** with the reclassifications.
+- **Transversal layout:** the Reviewer's own artifacts sit at the root of `<output_folder>/`, outside the unit folders; the reclassifications happen inside the unit files.
+- **Checkpoint report:** specs reviewed, whether cross-review ran and which engine, the number of reclassifications (🔴→🟢, 🟡→🟢, etc.), questions generated and answered, and the final overall confidence percentage.
+- **What this establishes:** a **verification pass with four real checks** — source re-check, cross-unit consistency, completeness against the surface inventory, and human-gap collection — plus an optional independent reviewer and an explicit provenance tag for its findings.
+- **Inputs / outputs:** all generated specs, the source code, the surface inventory and the confidence rules in; updated specs, questions, gaps, a cross-review result and a confidence report out.
+- **Assumptions and dependencies:** the source code is still available for the re-check; `confidence-rules.md` defines the colors; a Codex plugin may or may not exist; the user is available in chat or file mode. The cross-review is **engine-dependent**.
+- **Failure handling:** missing canonical file → recorded as a gap; missing unit → detected against the surface; unanswered questions → `gaps.md`; Codex unavailable → silent fallback to self-review. There is no explicit rule for a source file that has disappeared since the Writer ran.
+- **Real mechanism or prompt/doc:** **prompt/doc with a real delegated review prompt.** E1. The Codex call is a real mechanism when the plugin exists; the rest is model judgement.
+- **Relevance to our method:** **very high.** This is the review layer our RE agent needs: re-check claims against the source, audit completeness against the surface inventory, collect owner questions, and report confidence. The independent-reviewer pattern and the `[Revisão Codex]` provenance tag are directly reusable.
+- **Fit and conflict:** high fit. Four conflicts:
+  1. **The independent reviewer is optional and engine-specific.** Our agent cannot assume a second model is available; it must record which review tier actually ran (independent vs self-review).
+  2. **A color count is not evidence coverage.** Many 🟢 marks can coexist with a whole behaviour omitted. Our agent should pair the confidence report with the coverage matrix and an explicit “not examined” list.
+  3. **In-place reclassification loses the original claim.** The Reviewer updates specs without a revision history; our agent should keep the previous claim and the reason for the change, or at least a change log.
+  4. **The final percentage is self-assessed.** It counts marks, not verified facts. It must be labelled as a confidence summary, not a correctness measure.

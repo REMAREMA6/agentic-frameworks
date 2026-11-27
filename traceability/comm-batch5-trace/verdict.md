@@ -1,0 +1,44 @@
+# Judge verdict — comm-batch5-trace
+- judge: judge-traceability
+- verdict: PASS
+- reason: Every one of the 35 items' quoted text appears verbatim in the whitespace-collapsed text of its cited source line range in 14-communication-patterns-2023.txt (lines 3220–3853).
+- evidence used: basis file /home/lordwhitefire/agentic-frameworks/openspec-architect/intent/knowledge-base/14-communication-patterns-2023.txt; the 35 declared items in /tmp/opencode/judge_inputs/comm-batch5-35items.md with their source pointers and verbatim quotes; the cited source lines as read.
+- basis: source file 14-communication-patterns-2023.txt, each item citing "14-communication-patterns-2023.txt lines A-B", quote checked against the collapsed (single-space) text of lines A-B.
+
+## Per-item results
+
+- E-001 PASS — quote matches lines 3220–3221 verbatim ("When comparing options for a solution, each always has pros and con. …not the best option.").
+- E-002 PASS — quote matches lines 3222–3224 verbatim ("ADRs can be a good place to document your trade-off analysis…before a decision is made."), present after the line's leading "ADRs".
+- E-003 PASS — quote matches line 3258 verbatim ("ADRs and trade-off analyses highlight counterarguments…whoever needs to understand it.").
+- E-004 PASS — quote matches lines 3310–3318 verbatim, including "project ," / "product ," and "project mindset and a product mindset".
+- E-005 PASS — quote matches line 3330 verbatim ("Imagine your new project is changing your product…code- or requirement-based.").
+- E-006 PASS — quote matches lines 3333–3335 verbatim ("Switching to a product mindset…the product they are working on").
+- E-007 PASS — quote matches lines 3340–3342 verbatim ("A product-centric approach…focus is more on meeting deadlines").
+- E-008 PASS — quote matches lines 3346–3347 verbatim ("Templates and standards can emerge…solution and tool reuse").
+- E-009 PASS — quote matches lines 3348–3350 verbatim ("Organizing knowledge by product gives a holistic view…areas for improvement").
+- E-010 PASS — quote matches lines 3355–3356 verbatim ("A product-centric approach…incremental changes over time").
+- E-011 PASS — quote matches lines 3375–3376 verbatim ("Folders are an outdated system…only folders and hierarchies").
+- E-012 PASS — quote matches lines 3378–3379 verbatim ("If you are using folders…you lose that overview").
+- E-013 PASS — quote matches lines 3381–3382 verbatim ("Metadata is information…the information is much clearer").
+- E-014 PASS — quote matches lines 3424–3426 verbatim ("When communicating about software architecture…process visuals and text very differently.").
+- E-015 PASS — quote matches lines 3457–3458 verbatim ("Tables are a useful way…including a chart or graph").
+- E-016 PASS — quote matches lines 3460–3461 verbatim ("Tables are inappropriate…irregular (nonrepetitive) content").
+- E-017 PASS — quote matches lines 3564–3565 verbatim ("graphs, and diagrams are great ways…a table of data").
+- E-018 PASS — quote matches lines 3520–3522 verbatim, including "(as shown in Figure 10-3 )".
+- E-019 PASS — quote matches lines 3525–3527 verbatim ("Traffic lights are a common way…represented in grayscale").
+- E-020 PASS — quote matches lines 3590–3592 verbatim ("perspective is a collection…web pages, diagrams, or tables").
+- E-021 PASS — quote matches line 3599 verbatim ("The definition process can be refined…across the company.").
+- E-022 PASS — quote matches lines 3602–3603 verbatim ("Traditional documentation…enhanced immensely using perspectives.").
+- E-023 PASS — quote matches lines 3606–3609 verbatim ("of the key principles…when the original is updated."), including "stakeholder ,".
+- E-024 PASS — quote matches lines 3619–3624 verbatim ("When linking to an artifact…a new knowledge management system.").
+- E-025 PASS — quote matches lines 3625–3626 verbatim ("The trade-off to the DRY principle…a specific software release").
+- E-026 PASS — quote matches lines 3631–3633 verbatim, including "(see Figure 10-5 )".
+- E-027 PASS — quote matches lines 3645–3647 verbatim ("Layers are useful for following the DRY…single responsibility principle.").
+- E-028 PASS — quote matches line 3652 verbatim ("This principle can also be applied…updating those artifacts.").
+- E-029 PASS — quote matches lines 3662–3665 verbatim ("you need to be able to embed artifacts…find and view that artifact."), including "Ideally ,".
+- E-030 PASS — quote matches lines 3667–3668 verbatim ("organizing artifacts…you know where to look.").
+- E-031 PASS — quote matches lines 3724–3734 verbatim ("I chose the term perspective…A perspective is personal").
+- E-032 PASS — quote matches lines 3771–3774 verbatim ("one incorrect assumption early on could steer the architecture in a completely wrong direction").
+- E-033 PASS — quote matches line 3789 verbatim ("The more time between a decision or action…more costly to fix.").
+- E-034 PASS — quote matches lines 3812–3814 verbatim ("One key time to get feedback…found to be false.").
+- E-035 PASS — quote matches lines 3852–3853 verbatim ("The creation and maintenance of documentation…effective and up-to-date.").

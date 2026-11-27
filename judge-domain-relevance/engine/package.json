@@ -1,0 +1,11 @@
+{
+  "name": "judge-domain-relevance",
+  "version": "1.0.1",
+  "private": true,
+  "type": "module",
+  "description": "The Domain-Relevance Judge's own program: a global engine that writes the instruction files into a workspace and creates the empty data folder. The data is per workspace; the engine is not.",
+  "bin": {
+    "jdom": "bin/jdom.mjs"
+  },
+  "main": "bin/jdom.mjs"
+}

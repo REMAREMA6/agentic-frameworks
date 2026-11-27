@@ -1,0 +1,32 @@
+# V-17 — `agents/reversa-resume/SKILL.md`
+
+- **URL read:** `https://raw.githubusercontent.com/sandeco/reversa/main/agents/reversa-resume/SKILL.md` (141 lines, read in full).
+- **What it is:** despite the name, this is **not** the discovery-pipeline resume. It resumes a paused **forward-cycle feature** and swaps it with the currently active one. The discovery resume lives in `reversa/references/step-02-resume.md`.
+- **Invocation:** `disable-model-invocation: true` — user-invoked only.
+- **Initial checks:** resolve `output_folder` and `forward_folder` from state; read `.reversa/active-requirements.json`; abort if it is missing (point to `/reversa-requirements`) or if `paused-features` is absent/empty. Apply `before-resume` hooks from `.reversa/hooks.yml`, filtering `enabled: false`, using the same logic as the other forward skills.
+- **Physical-stage detection — the key mechanic.** For each paused entry, check the folder:
+  - no `requirements.md` → `vazio`;
+  - `requirements.md` present, no `roadmap.md` → `requirements`;
+  - `roadmap.md` present, no `actions.md` → `plan`;
+  - `actions.md` with at least one unchecked row `| ... | [ ] |` → `coding-em-progresso`;
+  - `actions.md` with all rows `[X]` → `done`.
+  A missing folder → `ausente` (the entry is an orphan). For in-progress, count checked vs unchecked. The stage is therefore **derived from the artifacts on disk**, not from a separate mutable flag.
+- **Listing and choice:** a numbered list with id, physical stage, pause date and progress; orphans are marked as such. The user must choose; the skill explicitly does not choose for them.
+- **Orphan handling:** no swap; ask whether to remove the orphan entry; if yes, remove only that entry and write `active-requirements.json` atomically; if no, exit unchanged.
+- **The swap:**
+  - Build a pause entry for the currently active feature from all fields except `paused-features`, plus `paused-at` (ISO 8601) and `paused-from-stage` (detected physical stage).
+  - Current stage `requirements`/`plan`/`coding-em-progresso` → push to `paused-features` (pause).
+  - Current stage `done` → discard from active, do **not** push; the folder stays untouched. A finished feature does not occupy a paused slot.
+  - Current stage `vazio` → discard from active (corruption), do not push.
+  - Remove the chosen feature from `paused-features`.
+  - New active record: `schema-version: 1`, `feature-dir`, `feature-id`, `short-name`, `started-at` from the chosen feature, `current-stage` from the chosen or the detected physical stage, `stages-completed` from the chosen or `[]`, updated `paused-features`.
+  - Legacy entries without the rich fields fall back to the detected stage and the current time, and the fallback is reported to the user.
+  - **Atomic write: tempfile plus rename.**
+- **After:** apply `after-resume` hooks; report the resumed feature, its physical stage, progress, the previous active feature's destination, and the next suggested skill based on stage. It ends with CONTINUAR and does **not** auto-execute the next skill.
+- **What it establishes:** **state derived from artifacts, not from a flag.** This is the most important mechanic in the file. It also shows atomic JSON replacement and explicit orphan handling.
+- **Inputs / outputs:** active-requirements JSON, feature folders and hooks in; a swapped active record, reports and hook effects out.
+- **Assumptions and dependencies:** the forward-cycle feature layout; `active-requirements.json` schema; the hook runner; atomic rename semantics.
+- **Failure handling:** missing active/paused lists abort with instructions; orphan entries are handled explicitly; legacy entries fall back with a reported warning; no automatic next-step execution.
+- **Real mechanism or prompt/doc:** **prompt/doc with a real derived-state algorithm**, E1. The algorithm is precise enough to implement, but it is instructions to an agent, not code.
+- **Relevance to our method:** **very high.** Our RE agent must resume an engagement from whatever is on disk after a crash or a new session. The physical-stage table is exactly the right idea: derive progress from the artifacts, not from a self-reported phase. The atomic write and orphan handling are also directly reusable.
+- **Fit and conflict:** high fit. Conflict: the feature layout is specific to Reversa's forward cycle; our engagement layout differs. The principle transfers, the filenames do not.

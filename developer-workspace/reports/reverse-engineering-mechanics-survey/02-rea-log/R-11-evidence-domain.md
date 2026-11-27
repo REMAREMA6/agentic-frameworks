@@ -1,0 +1,35 @@
+# R-11 — `src/domain/evidence.ts`
+
+- **URL read:** `https://api.github.com/repos/morluto/rea/contents/src/domain/evidence.ts` (21,088 bytes, 567 lines, read in full).
+- **What it is:** the Evidence domain type — the schema, the semantic identity function, the display-metadata exclusion rules, and the constructors that seal a record. This is the definition the whole ledger depends on.
+- **The record schema, exactly as encoded:**
+  - `evidence_id` — `ev_` + a digest (prefixed digest schema).
+  - `subject` — nullable; base fields `name`, `digest.sha256`, `local_path`, extended by `withEvidenceSubjectDeclaration` with `format` and `architecture`.
+  - `provider` — strict `{id, name, version}` with version nullable.
+  - `analysis_profile` — nullable; if present, a refinement requires the profile's provider id/name/version to match the Evidence provider exactly.
+  - `predicate_type`, `operation` — non-empty strings.
+  - `parameters` — JSON object.
+  - `caller_input_path` — optional string, explicitly documented as **"Verbatim direct-request path; not part of semantic identity."**
+  - `caller_input_paths` — optional record of argument name to string or ordered string array, documented as **"Caller assertions are outside semantic identity."**
+  - `raw_result` — nullable JSON value; `normalized_result` — JSON value.
+  - `confidence` — `observed` | `derived` | `inferred`.
+  - `authority` — `shipped-artifact` | `controlled-replay` | `historical-reference` | `external-service` | `analyst-inference`.
+  - `environment` — nullable `{id, platform, architecture, isolation}` where isolation is `none` | `process` | `container` | `virtual-machine`.
+  - `limitations` — string array.
+  - `relationship_coverage` — nullable.
+  - `locations` — array of `address`, `address-range`, `artifact-path`, `file-offset`, `file-offset-range`.
+  - `evidence_links` — array of Evidence IDs.
+  - The object is `.strict()`; unknown keys are rejected.
+- **Semantic identity — the exact committed content.** `evidenceSemanticContent` includes: subject identity (digest, format, architecture only — **not** name and **not** local_path), provider, analysis_profile, predicate_type, operation, parameters, raw_result, normalized_result, confidence, authority, environment, limitations, relationship_coverage, locations, evidence_links. `evidence_id = "ev_" + digestCanonicalValue(content, "Evidence")`. So local paths, display names and caller path spellings are deliberately outside identity; two records of the same observation with different paths are the same fact.
+- **Tamper rejection.** The authenticated schema recomputes the ID and rejects a mismatch. It also diagnoses the pre-6.6 identity: if `relationship_coverage` is null and the ID matches a legacy projection that omitted the null field, the error explains that the record uses an earlier identity commitment and must be **recreated with the current release**; re-exporting the old bundle cannot update its identity. It does not rewrite or admit the old record.
+- **Sealing.** `parseEvidence` reuses a WeakMap of already-sealed objects, otherwise parses and seals. `immutableEvidence` copies mutable inputs and remembers the sealed snapshot. `createEvidence` builds the envelope, computes the ID once, and seals in place when the result is already an immutable snapshot or `immutable: true`; it avoids reparsing a large payload just to change the derived ID. `createImmutableEvidenceSteps` exposes validation and digest as generator steps for cooperative large-result construction, and requires the result to already be immutable.
+- **Display metadata and replacement.** `evidenceDisplayMetadataAgree(left, right)` compares only `subject.name`, `subject.local_path`, `caller_input_path` and `caller_input_paths` (deep equality). This is the exact predicate `EvidenceLedger.import` uses to decide whether an incoming same-ID record is a metadata replacement. Semantic content is already equal by ID; display metadata is the only thing that can differ.
+- **Path rebinding without identity change.** `rebindEvidenceToTargetPath` changes `subject.name`/`local_path` only when sha256, format and architecture match; otherwise returns the original. `withEvidenceCallerInputPath` binds the verbatim request path and auxiliary paths, returning the original when nothing differs. Both preserve the authenticated payloads and register the source members as immutable roots before sealing the changed envelope, so a rebind does not walk a document-sized result.
+- **Defaults and missing subject.** `predicate_type` defaults to `rea.analysis`; `confidence` to `observed`; `authority` to `shipped-artifact`; `environment` to null; `limitations` to `[]`. If no target is supplied, the constructor inserts `MISSING_EVIDENCE_SUBJECT_LIMITATION` — "Artifact identity is unavailable for this observation." — or the caller's `subjectUnavailableReason`, and `subject` is null. So the absence of artifact identity is itself recorded as a limitation, not left implicit.
+- **Pre-admission envelope.** `evidenceEnvelopeForAdmission` builds the complete envelope with a placeholder ID of `ev_` + 64 zeros so the retention layer can estimate and admit bytes **before** the canonical digest is computed. The real ID is derived afterward. This is how "admit before you build" is implemented at the domain level.
+- **Inputs / outputs:** inputs are a target identity, provider, observation fields and optionally an immutable result; outputs are a sealed Evidence record with a computed semantic ID.
+- **Assumptions and dependencies:** canonical JSON digesting, immutable JSON snapshots, zod schemas for the subject and profile, and the relationship-coverage schema.
+- **Failure handling:** strict schema rejection; semantic-ID mismatch rejection with the legacy-identity diagnostic; cooperative construction throws if the result is not already immutable; rebinds return the original when identity does not match.
+- **Real mechanism or prompt/doc:** **real mechanism**, E2. This is the highest-leverage file in the survey after the ledger: it is the definition of "a fact" for the whole agent.
+- **Relevance to our method:** extremely high. The three-part split — **semantic content / display metadata / unknown state** — is exactly what our RE reports need. It also answers a question our brief leaves open: what makes two observations "the same"? The answer here is the semantic content, not the path or the local name.
+- **Fit and conflict:** high fit. One conflict: the default authority `shipped-artifact` assumes the observation came from the target artifact; our agent's observations may come from a running system or a user demonstration, so the default must be chosen per evidence source, not inherited. A second: `subject` is nullable; our brief requires a named target element, so we would treat a null subject as an engagement-level limitation requiring explicit approval, not as a normal record.

@@ -1,0 +1,36 @@
+# Judge verdict — peaa-batch1-28items
+- judge: judge-cognitive-content
+- verdict: FAIL
+- reason: 2 of 28 items are restatements rather than cognition — E-003 (definitional scoping of "enterprise applications" with no call behind it) and E-028 (a catalog dependency fact: Class Table Inheritance requires Domain Model).
+- evidence used: the 28 items file (/tmp/opencode/judge_inputs/peaa-batch1-28items.md — id, declared type, source pointer, judgment, verbatim quote for each), read in full; the judge-cognitive-content-brain-precedence skill (read this session; the workspace declares no .opencode/domain-brain.json, so only the handed basis governs); the verbatim quotes themselves for context.
+- basis: the caller's stated criterion — an item passes if it carries a call, criterion, tradeoff, strategy, or practitioner cue (something the expert decided or judged), and fails if it is a restated fact, a definition with no call, book metadata, an anecdote, or a description with no judgment.
+
+Per-item verdicts:
+- E-001: PASS — causal expert judgment on why business logic resists logical structure and accumulates negotiated complexity; shapes what a designer should expect.
+- E-002: PASS — a call: take objects for the one reason that complex logic becomes tractable.
+- E-003: FAIL — a definition and taxonomy of enterprise applications plus a declarative contrast with embedded/desktop systems; scope statement with no decision, criterion, or tradeoff behind it.
+- E-004: PASS — a recommendation with a call: use asynchronous message-based communication inside a single application, not only across systems.
+- E-005: PASS — a practitioner call naming a failure mode: reach for existing tools before drifting into framework-building.
+- E-006: PASS — a criterion for what counts as architecture (hard-to-change decisions) plus the judgment that architectural significance itself shifts over a lifetime.
+- E-007: PASS — a judgment criterion: architectural status is withdrawn the moment the change cost proves low.
+- E-008: PASS — a default choice with a named alternative: layered architecture unless layers don't fit (pipes-and-filters).
+- E-009: PASS — design imperatives a practitioner must design against (data outlives program/hardware/OS, schema must evolve without disturbing stored data, migration on replacement).
+- E-010: PASS — a judgment on tooling limits: transactions absorb part of the concurrency burden, the rest stays with the developer.
+- E-011: PASS — an actionable cue: when interactive use cases drive the design, check that batch processing hasn't been forgotten.
+- E-012: PASS — an experience-based prediction and design stance: the enterprise's unifying integration technology is never finished, so expect multiple schemes to coexist.
+- E-013: PASS — a judgment that semantic reconciliation across divisions at record volume becomes a major work item, with an implied call to plan for read/munge/write.
+- E-014: PASS — a strategy under constraint: business rules are political not logical, so organize logic expecting it to keep changing.
+- E-015: PASS — a heuristic with a clear call: simplify architecture and process to turn a large project into a small one.
+- E-016: PASS — a judgment criterion: treat "always do this" as an alarm bell; design is judging tradeoffs between alternatives.
+- E-017: PASS — an explicit tradeoff: flexibility added now can itself impede evolution and delay benefit; under- and over-design both cost.
+- E-018: PASS — a criterion for choosing: no single architecture is right; pick from this system's particular problems.
+- E-019: PASS — a heuristic with tradeoff: keep the toolset small but match each tool to its intended application kind.
+- E-020: PASS — a constraint acting as a cue: some performance-affecting architectural decisions must be right at design time because later optimization can't repair them.
+- E-021: PASS — a judgment criterion: performance advice isn't fact until measured on your configuration; designs are routinely accepted/rejected on reasoning measurement disproves.
+- E-022: PASS — a strategy: measure optimization before and after, or the only certain effect is harder-to-read code.
+- E-023: PASS — an actionable cue: a significant configuration change voids prior performance facts; re-run optimizations or they may become pessimizations.
+- E-024: PASS — a heuristic with stated reason: minimize remote calls because latency is wire time the developer cannot improve.
+- E-025: PASS — a judgment criterion: capacity, efficiency, and scalability are independent, so one performance number can't decide which system is better.
+- E-026: PASS — a strategy with a tradeoff: build for hardware scalability rather than capacity/efficiency — buying servers is often cheaper than tuning code.
+- E-027: PASS — a strategy: never apply a pattern as delivered; adapt it per project, which also explains why pattern tools fail.
+- E-028: FAIL — a catalog dependency statement (Class Table Inheritance appears only with a Domain Model); a relationship fact with no call, criterion, or tradeoff in it.

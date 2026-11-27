@@ -1,0 +1,11 @@
+{
+  "name": "decision-agent",
+  "version": "1.0.3",
+  "private": true,
+  "type": "module",
+  "description": "The Decision agent's own program: a global engine that writes the instruction files into a workspace and creates the empty data folder. The data is per workspace; the engine is not.",
+  "bin": {
+    "dcon": "bin/dcon.mjs"
+  },
+  "main": "bin/dcon.mjs"
+}

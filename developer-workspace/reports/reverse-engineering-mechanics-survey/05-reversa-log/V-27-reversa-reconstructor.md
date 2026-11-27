@@ -1,0 +1,40 @@
+# V-27 — `agents/reversa-reconstructor/SKILL.md` (Reconstructor / rebuild from specs)
+
+- **URL read:** `https://raw.githubusercontent.com/sandeco/reversa/main/agents/reversa-reconstructor/SKILL.md` (243 lines, read in full).
+- **What it is:** the rebuild role. It turns the generated specs into an executable **bottom-up reconstruction plan**, then implements one task at a time on demand, preserving tokens and allowing pause/resume at any point.
+- **The fundamental rule, stated first:** “Never read more than necessary for each step.” The plan is created by reading a few files; each task reads only the files it declares. That is the token discipline that makes a large reconstruction tractable.
+- **Invocation flow, step by step:**
+  1. **Prerequisite check** — `_reversa_sdd/` must exist in the current directory, otherwise stop and tell the user to run Reversa on the original project and copy the folder.
+  2. **Source detection** — if `_reversa_sdd/migration/handoff.md` exists, the project has a completed migration and the user must choose: reconstruct from the **original specs** (faithful to the legacy system) or from the **migration specs** (the new system on the target stack), or describe another option. The agent never chooses on its own; an ambiguous “other” is re-asked once. A migration **in progress** (`.state.json` exists, `handoff.md` does not) is reported, and the agent proceeds with the original specs only if the user agrees, otherwise stops.
+  3. **Existing plan** — read only the first 30 lines of `reconstruction-plan.md`, read the `**Fonte:**` field, show completed/pending counts, and ask continue vs recreate. If the existing plan's source differs from the new choice, warn explicitly before continuing.
+- **Planning mode — original source. The read set is fixed and small:** state (`project`, `user_name`, `chat_language`), `gaps.md`, `confidence-report.md`, `architecture.md`, `dependencies.md`, `code-spec-matrix.md`. It deliberately does **not** read unit contents, `openapi/` or `user-stories/` at this stage; it only lists units from the matrix or dependency file.
+- **The canonical bottom-up order:**
+  1. Database schema — `database/erd.md` + `data-dictionary.md`.
+  2. Domain entities — `domain.md`.
+  3. State machines — `state-machines.md` if present.
+  4. **Leaf units** — one task per unit with no dependants.
+  5. Intermediate units — in dependency-tree order.
+  6. API layer — `openapi/`.
+  7. User flows — `user-stories/`.
+- **Dependency rule:** units without dependencies are implemented first; units that depend on others come after their dependencies; **infrastructure (database, cache, queues) always before the domain.**
+- **Pre-flight alerts:** 🔴 gaps from `gaps.md` and `confidence-report.md` that block specific tasks are attached to those tasks in the plan, so the human sees them before execution.
+- **Plan generation:** `reconstruction-plan.md` from `references/reconstruction-plan-template.md`, header `**Fonte:** original`. Every unit with the three canonical files becomes its own task. The `Lê:` field lists exactly the files the task will read (usually `<unit>/requirements.md`, `design.md`, `tasks.md`, plus applicable optionals). `Pronto quando:` is derived from the unit's acceptance criteria or its type. Units without `tasks.md` reference `dependencies.md`.
+- **Planning mode — migration source. Another fixed, small read set:** state, `migration/handoff.md`, `paradigm_decision.md`, `topology_decision.md`, `migration_strategy.md`, `target_architecture.md`, `ambiguity_log.md`. It does **not** read the target domain model, target data model, data migration plan, target business rules, parity specs or parity tests yet; those are read only by the tasks that need them.
+- **Migration order:** the macro strategy in `migration_strategy.md` comes first (big bang, strangler, parallel), then within each phase the canonical order: project setup → target schema → data migration plan → target entities and business rules → target modules (one task per module, dependency order) → cutover → parity validation.
+- **Migration pre-flight:** items marked **PENDENTES** in `ambiguity_log.md` should not exist after the Inspector finishes; if they do, alert critically. Items marked **REFERIDOS À CODIFICAÇÃO** become pre-flight alerts attached to the relevant module tasks.
+- **Execution mode — activated by `INICIAR`, `CONTINUAR`, or “execute task N”:**
+  1. Read the plan header and task list. The `**Fonte:**` only adjusts the path base; execution follows the task's own `Lê:` field.
+  2. Mark the task `in_progress`; read **only** the files in `Lê:`; announce `Executing Task N/Total`; implement strictly from the read specs; **pause and ask on every 🔴 gap**; mark `done`; announce the next task; **stop and wait.** Never advance automatically.
+- **Fidelity rule:** implement exactly what the specs say; do not invent undocumented behaviour; if a spec is incomplete, signal a gap and wait for the user.
+- **Output and ownership:** `reconstruction-plan.md` plus the implemented code files. The Reconstructor **does not modify any other file in `_reversa_sdd/`**.
+- **What this establishes:** a **token-bounded, resumable, dependency-ordered reconstruction procedure** with an explicit per-task read set, a hard stop between tasks, a fidelity rule, and clean ownership of the spec folder.
+- **Inputs / outputs:** original or migration specs, dependency tree, gaps and confidence report in; a reconstruction plan and code, one task at a time, out.
+- **Assumptions and dependencies:** the specs are complete and correct enough to rebuild from; the dependency file is accurate; the user is present to trigger each task; there is only one active reconstruction plan at a time.
+- **Failure handling:** missing `_reversa_sdd/` → stop; in-progress migration → warn and fall back; source mismatch → warn; 🔴 gap during execution → pause and ask; no pending tasks → report completion. There is **no parity check in original mode**: a faithful rebuild of a wrong spec is still wrong, and nothing in the original flow catches it.
+- **Real mechanism or prompt/doc:** **prompt/doc.** E1. The dependency ordering and read-set discipline are procedure; no parser enforces the `Lê:` field.
+- **Relevance to our method:** **very high for the reconstruction phase.** Three mechanics transfer directly: (1) **a plan with an explicit read set per task** — the strongest answer to context blow-up on a large target; (2) **dependency-ordered task generation** with infrastructure first; (3) the **fidelity rule** — never invent undocumented behaviour, pause on a gap. The source-selection step (original vs target specs) is also a useful pattern when two spec sets exist.
+- **Fit and conflict:** high fit, but one direct conflict and three cautions:
+  1. **Build-order conflict.** The Reconstructor's canonical order is **database → domain → leaf units → API → flows** (data-first). Our brief's build order is **Functionality → Business logic → Data → UI**. These cannot both be the default. The owner must decide whether reconstruction uses the data-first order (schema anchors types, so it is easier to rebuild) or our functionality-first order (observable behaviour anchors the rebuild). This is a real architectural decision, not a detail.
+  2. **Chat-bound pacing.** Stop-and-wait after every task assumes a supervising user. An autonomous engagement needs a batch policy with the same checkpoint granularity.
+  3. **The read set is a discipline, not an enforcement.** Nothing checks that the task opened only the declared files. Our agent can make it auditable by recording the files actually read and comparing them to `Lê:`.
+  4. **Original mode has no parity check.** Migration mode validates against parity specs; original mode rebuilds faithfully from specs that may themselves be wrong. Our adopted characterization / golden-master method is the missing verification: the rebuilt system must be compared against the legacy behaviour, not only against the spec.

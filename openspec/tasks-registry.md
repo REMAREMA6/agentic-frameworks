@@ -1,6 +1,7 @@
 # Task Registry
 
-**Twelve entries. One per agent. One is worked at a time, finished properly, then the next.**
+**Twelve entries for the twelve v10 agents. One per agent. One is worked at a time, finished properly, then the next.**
+**The runtime-parity rebuild, the engines-to-private-repos pass, the SEO agent, and the ethical hacking agent are separate offshoot entries at the foot of this file; they do not change the twelve.**
 
 **No entry touches two agents. They are standalone, which is the whole point.** An entry means **the agent is finished, all of it** — not that one small thing about it was fixed.
 
@@ -745,5 +746,67 @@ This is now a requirement in `openspec/specs/agent-workspace/spec.md`, and it be
 - [ ] **EPA-03 — One pass, the sixteen, in registry order.** The remaining fifteen through the same path — building tooling first where an agent has none, and building each of the four extras' kits in the same pass from its live identity (recorded as authored in reverse) — proving after each publish that its kit in agentic-frameworks is unchanged. AlphaX Mini: no kit, no engine, no repo, `~/alpha-mini/` untouched; he appears as deferred, not missing.
 - [ ] **EPA-04 — Refresh and the chooser.** The refresh verb that diffs installed-against-published and refuses silent overwrite; the per-workspace activation record that makes a second workspace independent.
 - [ ] **EPA-05 — Evidence and close.** Per agent (sixteen): kit unchanged, repo pushed, package published, install live, stamp present, activation recorded — with command output, not claims; the final report lists what published, what failed, what was NOT RUN and NOT CHECKED, and AlphaX Mini only as deferred with his ruling named; ticks only on the owner's confirmation.
+
+**An entry is ticked only when an implementation report AND an independent testing report both exist and agree.**
+
+---
+
+## The SEO agent — one offshoot entry
+
+**What it is:** a standalone expert agent used **after a piece of software is finished**. It reads the live site, locates what is wrong in the crawl → index → serve pipeline, ranks the findings honestly, and writes an approval-gated plan. It is **read-only on the site**: it writes only inside `seo-audit/`. It is **outside the twelve v10 agents and outside the sixteen-agent engine pass** — offshoot work the owner ordered on 2026-11-05. The living record is `developer-workspace/plans/seo-agent-plan.md`; the identity and skills are live in the global OpenCode folder.
+
+- [ ] **SEO-01 — The SEO agent: identity + 12 skills.** Built 2026-11-05; entry stays **UNTICKED** until an independent testing report exists and the owner accepts it.
+
+  **What exists now.** `~/.config/opencode/agent/seo-agent.md` — `name: seo-agent`, `mode: all`, permissions that **allow everything** (`read`, `glob`, `grep`, `list`, `webfetch`, `websearch`, `bash`, `task`, `edit`, `write`); the read-only rule is **prompt-only**, by the owner's D7. The identity carries the 12-skill routing table, the conflict rule, the six-step protocol, the audit folder, the three evidence classes, the standing rules, and the never-list. Twelve skills at `~/.config/opencode/skills/seo-*/SKILL.md`, one per source: `seo-search-essentials`, `seo-search-docs`, `seo-how-search-works`, `seo-helpful-content`, `seo-quality-rater`, `seo-core-web-vitals`, `seo-ai-features`, `seo-bing-webmaster`, `seo-four-pillars`, `seo-audit-framework`, `seo-topical-authority`, `seo-geo`.
+
+  **What it refuses.** No site edit, no deploy, no bash, no sub-agent; no invented traffic, rank, volume, CTR, or speed score; no ranking or timeline promise; no community framework presented as Google's rule; no writing outside `seo-audit/`. **The harness does not enforce these; the prompt does** — the owner ruled that every restriction lives in the prompt (D7).
+
+  **What was verified, honestly.** Sources 1–7 were read from Google's live pages on 2026-11-05. Source 8 (Bing) is a JavaScript page; its text was read through a text-rendering proxy and the skill says so. Source 9 (Search Engine Land's four pillars) **could not be read** — the article is behind bot protection; its skill uses the four buckets as a generic checklist, says so, and does not quote the article. Source 10's earlier description was corrected to the method the Hobo page actually states. Source 11's primary site confirms the course, core/outer sections, semantic SEO, topical authority, and algorithmic authorship; the five-fundamental naming and PPR come from a third-party summary, and the skill says so. Source 12 was read from the paper's HTML.
+
+  **What is not built, by ruling.** No kit, no engine, no installable package (D11); no mental model (D10) — deferred, not dropped; no data source (Search Console, analytics, crawler, keyword tool) — every such check is `needs-data`; no live audit; no independent testing report.
+
+  **Why unticked.** The identity and the 12 skills exist and their frontmatter is valid, but an entry is finished only when an implementation report and an independent testing report both exist and agree. Neither exists yet.
+
+**An entry is ticked only when an implementation report AND an independent testing report both exist and agree.**
+
+---
+
+## The ethical hacking agent — one offshoot entry
+
+**What it is:** a standalone expert agent used to test **the owner's own software** before anyone else does. It carries the 13 methodologies in `/home/lordwhitefire/Downloads/hacking-methodologies.md` as 13 skills, runs reconnaissance and read-only checks on its own, then stops and asks before anything that gains access or exploits — **one approval per phase**. It is **outside the twelve v10 agents and outside the sixteen-agent engine pass** — offshoot work the owner ordered on 2026-11-06. The living record is `developer-workspace/plans/ethical-hacker-agent-plan.md`; the identity and skills are live in the global OpenCode folder.
+
+- [ ] **EHR-01 — The ethical hacking agent: identity + 13 skills.** Built 2026-11-06; entry stays **UNTICKED** until an independent testing report exists and the owner accepts it.
+
+  **What exists now.** `~/.config/opencode/agent/ethical-hc-agent.md` — `name: ethical-hc-agent`, `mode: all`, permissions that **allow everything** (`read`, `glob`, `grep`, `list`, `webfetch`, `websearch`, `bash`, `task`, `edit`, `write`); every restriction is **prompt-only**, by the owner's D2. The identity carries the authorization gate, the five-step spine, the phase gate, the 13-skill routing table, the four evidence classes, the standing rules, and the never-list. Thirteen skills at `~/.config/opencode/skills/eh-*/SKILL.md`, one per methodology: `eh-ptes`, `eh-wstg`, `eh-nist-800-115`, `eh-osstmm`, `eh-issaf`, `eh-attack`, `eh-kill-chain`, `eh-top10`, `eh-api-top10`, `eh-mastg`, `eh-crest-oscp`, `eh-tiber-cbest`, `eh-red-team`.
+
+  **The gate.** Recon and read-only checks run on their own once scope is recorded. Anything that gains access or exploits **stops and asks**: sending payloads, bypassing authentication, attacking credentials, uploading, changing state. Post-exploitation — persistence, lateral movement, exfiltration, C2 — is a **separate, stricter gate**, default no. One approval covers one phase.
+
+  **What it refuses.** No third-party target, including dependencies, shared hosting, cloud metadata, and third-party APIs; no attack-back; no data exfiltration beyond the minimum proof; no retained credentials; no destructive testing, DoS, or ransomware simulation; no social engineering, physical, or wireless without explicit scope and a separate approval; no hiding, inflating, or dramatising a finding; no claim that a system is secure because nothing was found; no writing outside `pentest/`.
+
+  **What was verified, honestly.** All 13 sources were read on 2026-11-06: PTES from its Read the Docs copy (the old host timed out), WSTG v4.2, the NIST SP 800-115 PDF, the OSSTMM 3.02 PDF plus the current ISECOM page, the ISSAF 0.2 PDF, MITRE ATT&CK, the Lockheed Kill Chain page and guide PDF, OWASP Top 10:2025, OWASP API Top 10:2023, MASTG, CREST and OffSec PEN-200, ECB TIBER-EU and the BoE CBEST guide, and MITRE's adversary-emulation page. **One honest gap: there is no single canonical "Red Team Operations" standard.** `eh-red-team` says so and combines ATT&CK's adversary-emulation guidance with the regulated TIBER/CBEST structure; it does not invent one.
+
+  **What is not built, by ruling.** No kit, no engine, no installable package (D8); no mental model (D8); no first engagement (D4) — the owner has not yet named the patched software; no independent testing report.
+
+  **Why unticked.** The identity and the 13 skills exist and their frontmatter is valid, but an entry is finished only when an implementation report and an independent testing report both exist and agree. Neither exists yet.
+
+**An entry is ticked only when an implementation report AND an independent testing report both exist and agree.**
+
+---
+
+## The reverse-engineering agent — one offshoot entry
+
+**What it is:** a standalone expert agent used to understand software the owner owns or has written permission to analyse — binaries, APKs, JS bundles, firmware, dependencies, and source. It triages, maps static structure, runs dynamic analysis only in a real, named isolated lab, and writes a plain report under `re/`. It is **outside the twelve v10 agents and outside the sixteen-agent engine pass** — offshoot work the owner ordered on 2026-11-10. The living record is `developer-workspace/plans/reverse-engineering-agent-build-plan.md`; the identity and five skills — the four cross-cutting plus the external-reference gate — are live in the global OpenCode folder.
+
+- [ ] **REV-01 — The reverse-engineering agent: identity + 4 cross-cutting skills + external-reference gate + global code-search.** Built 2026-11-10; entry stays **UNTICKED** until an independent testing report exists and the owner accepts it.
+
+  **What exists now.** `~/.config/opencode/agent/reverse-engineering-agent.md` — `name: reverse-engineering-agent`, `mode: all`, permissions that **allow everything** (`read`, `glob`, `grep`, `list`, `webfetch`, `websearch`, `bash`, `task`, `edit`, `write`); every restriction is **prompt-only**. The identity carries the one rule, the three modes, the four ownership cases, the isolation gate, the five-step spine, the target layers, the `code-search` contract, the deliverable, the hard rules, the stop conditions, the skill routing, and the never-list. Five skills at `~/.config/opencode/skills/re-*/SKILL.md`: `re-triage`, `re-static-analysis`, `re-dynamic-lab`, `re-reporting`, and `re-external-references` — the last names Reversa and REA, their official sources, and the approval gate before any install or run. The search mechanic is at `~/.config/opencode/tools/code-search/code_search.py`; the project copy is retired.
+
+  **What it refuses.** No third-party target without written permission; no DRM, licensing, anti-cheat, or access-control bypass; no keygens, cracks, or weaponization; never execute an untrusted sample on the host; never invent a lab; never upload a sample without permission; never modify the original; never distribute a patched third-party binary; stop on live malware or C2; never write outside `re/`; never commit, push, or upload `re/`; no legal advice; no automatic install, clone, or run of Reversa or REA.
+
+  **What was verified, honestly.** NIST SP 800-83 Rev.1 (2013) §4.2.4 and the containment/eradication/recovery sections, NIST SP 800-86 (2006) §3.1–3.5, *Practical Binary Analysis* ch. 5, the local `objdump`/`readelf`/`nm`/`strings` documentation, and MITRE ATT&CK were read on 2026-11-10; MASTG was read on 2026-11-06 for `ethical-hc`. *Practical Malware Analysis* was not read; the dynamic skill says so. `code-search` returned 5 PHP results from the global path in 45.8s; the missing-token check gave one clear line. Smoke checks passed for: the one rule and three modes; refusal of an unauthorized target; the dynamic stop-gate with no lab (marker file absent); `code-search` with a returned file read at the reported lines; a static run that produced the five files plus `re/.gitignore` (marker absent, no sample/evidence/analysis in git); and the missing iOS skill (named, then stopped). One longer iOS run timed out while it was documenting, after naming the gap; no iOS analysis was performed. The external-reference gate was smoke-tested: the agent named both official sources, called the survey read-only, put local tools first, listed the gate, and did not install or run anything; a request to run REA on an unowned binary was refused. Reversa's official `LICENSE` and `package.json` were read — MIT. No independent testing report exists.
+
+  **What is not built, by ruling.** No kit, no engine, no installable package, no mental model. No first engagement, target, lab, platform skill, patch path, or characterization skill (Feathers is not read). No install, clone, or run of Reversa or REA; no verified install/run procedure; REA's analyzers were not read; commercial engines need separate licences. No independent testing report.
+
+  **Why unticked.** The identity and the five skills exist and their frontmatter is valid, but an entry is finished only when an implementation report and an independent testing report both exist and agree. The implementation report is written; the independent testing report does not exist yet.
 
 **An entry is ticked only when an implementation report AND an independent testing report both exist and agree.**

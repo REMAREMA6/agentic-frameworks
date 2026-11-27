@@ -1,0 +1,18 @@
+schema: spec-driven
+
+# The Decision sub-agent's own OpenSpec register.
+#
+# This register holds DESIGN ONLY. The Decision sub-agent deliberately has no
+# framework, no mental model and no knowledge base of its own, so there are no
+# specs/ promoted here — the change below describes the agent and the rule it
+# exists to enforce. The frameworks it consults belong to their own folders and
+# their own registers.
+
+context: |
+  The Decision sub-agent is the generic decision consultant for every agent in this
+  workspace. It reads the relevant framework / mental model, checks the question
+  against them, and hands the decision back — and records that decision as an
+  artifact under `.opencode/artifacts/`. It modifies nothing else, decides nothing on
+  its own authority, and owns no framework of its own. The rule it enforces: no
+  agent consults its own framework directly — only the Decision sub-agent consults
+  frameworks / mental models, and hands the decision over.

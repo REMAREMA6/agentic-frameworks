@@ -1,3 +1,18 @@
+> **SUPERSEDED 2026-10-01 — do not execute this file.**
+> This plan is built on one ordering that v10 and the two reference kits have since **reversed**. Its
+> step 7 reads: *"From the finished mirror, the global and live are made later. Nothing live is set up
+> now."* The shape the system settled on is the opposite: **the live setup comes first and is the
+> source of truth; the kit is rebuilt to match it, by hand, and is never operated.** Video and
+> ontology both went that way. This is the same defect as ontology's old `README.md:90`.
+> Two further things it predates: the agent's own engine verbs (`build` / `init` / `update`, plus a
+> read-only `check`), and the ruling that one root `.gitignore` governs the repo, so no kit carries
+> its own.
+> **Use instead:** `openspec/tasks/TASK-030/plan-build-like-video.md` (the work order) and
+> `openspec/tasks/TASK-030/testing-build-like-video.md` (how it is checked).
+> This file is kept whole as the record of what was agreed on 2026-09-30, and for nothing else. The
+> decisions it took that still hold — CIRCLES as the method, knowledge base before mental model,
+> recommend-but-do-not-decide, the folder stays `TASK-030` — are carried into the new plan.
+
 # TASK-030 — Architect's plan — Product management agent
 
 **Registry entry 6 of 12.** The product management agent. Built from nothing. This plan is the

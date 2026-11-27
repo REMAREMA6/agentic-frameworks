@@ -1,0 +1,67 @@
+# Judge verdict — peaa-batch2-56items
+- judge: judge-domain-relevance
+- verdict: PASS
+- reason: 54 of 56 items are predicates about system structure (layering, domain logic patterns, service layer, tradeoffs and requirement-fit of structural options) inside Part 1's in-scope lines 731–1373; only E-043 and E-044 land on people/process (who makes the choice, team skill) rather than the system.
+- evidence used: scope declaration from the build's map (Part 1 lines 729–3785 IN; predicates about project/team/process/toolchain FAIL, predicates about system structure/qualities/requirements PASS); the 56 items with their declared types, source pointers, extractor judgments, and verbatim quotes in /tmp/opencode/judge_inputs/peaa-batch2-56items.md; source text /home/lordwhitefire/agentic-frameworks/openspec-architect/intent/knowledge-base/10-peaa-full-text-epub-2002.txt lines 731–1373 (all within in-scope Part 1).
+- basis: "does the judgment land on the system, or on the person, the process, the representation, or the event? It survives if a fact about the system, a quality attribute, a tradeoff, or whether an option meets a requirement still stands once people, process, and means are removed."
+
+## Per-item verdicts
+
+- E-001: PASS — constraint on layer dependency direction and hiding; a fact about system structure.
+- E-002: PASS — criterion of independence of change between layers; a system quality (illustrative cable-company example aside).
+- E-003: PASS — tradeoff of layering: cascading changes across layers; a fact about system structure.
+- E-004: PASS — performance tradeoff of extra layers and representation transforms; a system quality attribute.
+- E-005: PASS — the difficulty is located in the architecture itself (which layers exist and their responsibilities), not in any person or process.
+- E-006: PASS — structural defect of domain logic embedded in UI screens (duplication, hard to change); a system quality.
+- E-007: PASS — tradeoff of stored-procedure domain logic: weak structuring and lost database portability; whether the option meets a requirement.
+- E-008: PASS — three-layer split of presentation/domain/data source; a system structure pattern.
+- E-009: PASS — structural consequence: buried client logic vs. adding a presentation layer; option meets a requirement.
+- E-010: PASS — layer as logical separation independent of node count; a system deployment/structure fact.
+- E-011: PASS — defined responsibilities of the presentation layer; a system component constraint.
+- E-012: PASS — defined scope of data source logic; a system component constraint.
+- E-013: PASS — defined scope of domain logic; a system component constraint.
+- E-014: PASS — structural option (presentation reaching the data store) judged on how well it works; system structure.
+- E-015: PASS — packaging and dependency patterns of layers within an application; system structure.
+- E-016: PASS — asymmetry of presentation vs data source interfaces; a system structure fact.
+- E-017: PASS — granularity of layer separation within the system; system structure heuristic.
+- E-018: PASS — dependency rule: domain/data source never depend on presentation; a system constraint.
+- E-019: PASS — diagnostic for where domain logic leaked into presentation; a fact about the system's structure.
+- E-020: PASS — placement of the decision in a domain method vs rendering in presentation; system structure.
+- E-021: PASS — ambiguity of the domain/presentation boundary; a fact about the system's structure.
+- E-022: PASS — deployability/upgradeability of server-side execution; an operational quality of the system's deployment architecture.
+- E-023: PASS — responsiveness/disconnected-operation vs roundtrip tradeoff of client-side execution; system quality tradeoff.
+- E-024: PASS — server-side HTML architecture option judged on responsiveness/compatibility; option meets requirements.
+- E-025: PASS — web vs rich-client presentation option; system structure option judged by capability.
+- E-026: PASS — placement of domain logic (server vs client) judged by maintainability/responsiveness; system quality.
+- E-027: PASS — isolating client-side logic into a self-contained module; system structure strategy.
+- E-028: PASS — keep a node's layers in a single process; a system/deployment structure constraint.
+- E-029: PASS — distribution, multithreading, paradigm chasms, performance as complexity boosters; system complexity tradeoff (cost framing is incidental to the system fact).
+- E-030: PASS — the three domain-logic patterns; system structure taxonomy.
+- E-031: PASS — internal organization of a Transaction Script; system structure.
+- E-032: PASS — subroutine factoring within Transaction Script while keeping the per-action unit; system structure.
+- E-033: PASS — criteria for the pattern's fit: simple data source layer and clear transaction boundaries are system qualities (developer-comprehension clause is a minor part of a system-requirement judgment).
+- E-034: PASS — duplication and loss of structure as domain complexity grows; system quality tradeoff.
+- E-035: PASS — building a Domain Model around domain nouns with logic inside it; system structure.
+- E-036: PASS — growth-by-strategy-objects vs growth-by-conditions; structural tradeoff deciding the option.
+- E-037: PASS — costs of a Domain Model borne by usage complexity and data source layer complexity; system tradeoff.
+- E-038: PASS — richer model implies more complex mapping, fixed-cost data source layer; system tradeoff.
+- E-039: PASS — instance-count and Record Set difference between Table Module and Domain Model; system structure.
+- E-040: PASS — Table Module middle-ground tradeoff (structure vs finer-grained OO techniques); system tradeoff.
+- E-041: PASS — architectural fit of Table Module with Record Set data flow; whether the option meets a requirement.
+- E-042: PASS — cost/break-point comparison of the patterns as domain complexity rises; system quality tradeoff.
+- E-043: FAIL — lands on person/process: the claim is that the choice is made by experienced people analyzing requirements and making a judgment call; remove the people and the process and no fact about the system remains.
+- E-044: FAIL — lands on person/team: the predicate is that team familiarity and team quality alter the choice; it is about the team, not about the system's structure or qualities.
+- E-045: PASS — whether Table Module meets a requirement depends on Record Set support in the platform; option-meets-requirement predicate about the system's context.
+- E-046: PASS — reversibility/cost-of-change of the pattern choice is a tradeoff of the system design; the upfront-thought advice follows from the system fact.
+- E-047: PASS — directionality of refactoring between patterns judged by whether the data source layer simplifies; system structure tradeoff.
+- E-048: PASS — the three domain-logic patterns are not mutually exclusive within one system; system structure fact.
+- E-049: PASS — Service Layer splitting the domain layer and gating presentation access; system structure pattern.
+- E-050: PASS — Service Layer as home for transaction control and security configuration; system structure/concern placement.
+- E-051: PASS — how much behavior the Service Layer holds (facade case); system structure decision.
+- E-052: PASS — the opposite extreme: logic in Service Layer scripts with Active Record beneath; system structure pattern.
+- E-053: PASS — controller-entity allocation of behavior between use-case scripts and domain entities; system structure.
+- E-054: PASS — dominance of Domain Model over mixed use-case controllers, duplication tradeoff; system structure heuristic.
+- E-055: PASS — whether service objects form a fixed architectural layer; system structure judgment.
+- E-056: PASS — thinnest-workable Service Layer default; system structure heuristic.
+
+domain-relevance: 54 pass / 2 fail

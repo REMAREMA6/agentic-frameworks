@@ -1,3 +1,11 @@
+> **SUPERSEDED 2026-10-01 — do not execute this file.**
+> It instructs the Builder to build the **kit first** and says nothing live is set up. That ordering
+> is reversed: the live setup is the source of truth and the only place the engine runs, and the kit
+> is rebuilt to match it by hand. It also predates the engine verbs and the single root `.gitignore`.
+> **Use instead:** `openspec/tasks/TASK-030/plan-build-like-video.md` and
+> `openspec/tasks/TASK-030/testing-build-like-video.md`.
+> Kept whole as the record of what was agreed on 2026-09-30, and for nothing else.
+
 # TASK-030 — Product management agent
 
 **Registry entry 6 of 12.** The only one of the twelve being built **from nothing**. Everything else

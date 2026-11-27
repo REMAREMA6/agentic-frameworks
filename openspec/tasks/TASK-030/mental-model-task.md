@@ -1,3 +1,12 @@
+> **SUPERSEDED 2026-10-01 — do not execute this file.**
+> Its subject is the **kit's** mental model. Under the settled shape the model belongs to the **live
+> global** first, and the kit carries a copy under `live-global/mental-model/` — it is never built
+> there and never operated.
+> The one thing that still stands is the standing of the material: the model is built from the
+> fetched knowledge base, never from the agent's own instructions.
+> **Use instead:** `openspec/tasks/TASK-030/plan-build-like-video.md`.
+> Kept whole as the record of what was agreed on 2026-09-30, and for nothing else.
+
 # Mental model task — TASK-030, the Product management agent
 
 **For the Mental Model agent (registry entry 8).** This file lives inside TASK-030 because the model

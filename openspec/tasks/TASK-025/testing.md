@@ -1,3 +1,10 @@
+> **SUPERSEDED — 2026-10-02. Do not test from this file.**
+> This file is dated 2026-09-28 and tests a retired arrangement. It is kept for the record, and
+> nothing in it is current.
+>
+> **Testing is defined by the bar in `TASK-022/plan.md`.** Where this file and the plan disagree, the
+> plan wins.
+
 # Testing TASK-025 — Judge: traceability
 
 You are checking someone else's work. **Do not fix anything.**

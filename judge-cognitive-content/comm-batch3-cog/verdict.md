@@ -1,0 +1,32 @@
+# Judge verdict — comm-batch3-cog
+- judge: judge-cognitive-content
+- verdict: FAIL
+- reason: 23 items carry real rules/judgments/trade-offs; E-003 restates the quote's fact.
+- evidence used: the 24-item batch file comm-batch3-24items.md (extractor type, judgment, verbatim quote); brain-precedence instructions.
+- basis: the extractor's one-line judgments and verbatim quotes for E-001..E-024 as supplied.
+
+## Item verdicts
+- E-001 PASS — actionable direction to use two named patterns.
+- E-002 PASS — rule for deliberate deviation, with trade-off.
+- E-003 FAIL — restates the quote's declarative fact; no evaluation or rule.
+- E-004 PASS — antipattern recognition cue with rationale.
+- E-005 PASS — priority rule for choosing canvas first.
+- E-006 PASS — conditional rule with named exception.
+- E-007 PASS — rule for audience fit; rationale given.
+- E-008 PASS — font-legibility rule for viewing conditions.
+- E-009 PASS — presentation strategy with context-preserving technique.
+- E-010 PASS — rule for differentiating duplicated labels.
+- E-011 PASS — default rule with stated reason.
+- E-012 PASS — evaluative recognition cue plus action rule.
+- E-013 PASS — evaluative claim that no style is universally best.
+- E-014 PASS — recognition cue on style swaying decision-makers.
+- E-015 PASS — baseline rule with acknowledged exceptions.
+- E-016 PASS — scale-consistency rule with misleading rationale.
+- E-017 PASS — abstraction/accuracy trade-off judgment.
+- E-018 PASS — recognition cue on misleading max instance counts.
+- E-019 PASS — sizing rule with explicit trade-off.
+- E-020 PASS — evaluative claim on balance's limited effect.
+- E-021 PASS — approximate-symmetry rule for readability.
+- E-022 PASS — asymmetry strategy with seesaw method.
+- E-023 PASS — evaluative prioritization of consistency over prettiness.
+- E-024 PASS — glossary rule with meaning-mismatch rationale.

@@ -1,0 +1,83 @@
+# Judge verdict — peaa-batch3-76items
+- judge: judge-cognitive-content
+- verdict: PASS — 71 of 76 items carry genuine expert cognition; 5 are description-only
+- reason: Every passing item contains a decision, recommendation, criterion, tradeoff, or heuristic when judgment line and quote are read together; the 5 failures are terminological notes, structural observations, or bare taxonomies with no call in them
+- evidence used: Read all 76 items in /tmp/opencode/judge_inputs/peaa-batch3-76items.md line by line, judged each item as judgment+quote jointly against the criterion, and opened the cited source lines (1636-1639, 1794-1800, 1964-1970, 2020-2030, 2210-2216) in 10-peaa-full-text-epub-2002.txt to confirm surrounding context for the borderline items
+- basis: The stated batch criterion (PASS = decision/recommendation/judgment/strategy/heuristic/tradeoff/judgment criterion; FAIL = definition, taxonomy of kinds, structural observation of wiring, context statement, or restatement with no call), applied to the verbatim quotes and extractor judgments, with the Fowler 2002 source text for context
+
+- E-001: PASS — gives a reason for the default choice (SQL's mostly-standard core keeps relational the default)
+- E-002: PASS — decision guidance: this choice is far-reaching, hard to refactor, deserves early deliberate attention
+- E-003: PASS — recommends language-fitting access over embedded SQL, with developer-skill and DBA-tuning reasons
+- E-004: PASS — explicit strategy: separate SQL into one class per table as a Gateway
+- E-005: PASS — criterion for the row-based variant: per-row instance fits an OO way of thinking
+- E-006: PASS — conditional rule: with a Record Set a single class per table (Table Data Gateway) suffices
+- E-007: PASS — personal recommendation to use a gateway pattern even for simple applications
+- E-008: PASS — judgment criterion: Table Data Gateway is the obvious pairing with a Table Module
+- E-009: PASS — recommends keeping an in-memory gateway over stored procedures, with encapsulation reason
+- E-010: PASS — conditional rule: simple isomorphic Domain Model → let objects load/save themselves (Active Record)
+- E-011: PASS — heuristic: start from a Row Data Gateway when Transaction Script code repeats
+- E-012: PASS — explicit breakdown criteria for Active Record as domain logic grows
+- E-013: PASS — weighs the Gateway option: solves some problems but leaves schema coupling and field-mapping complexity
+- E-014: PASS — recommends Data Mapper with an explicit tradeoff (most complicated, but complete isolation)
+- E-015: PASS — direct recommendation with a two-branch criterion (simple → Active Record, complex → Data Mapper)
+- E-016: PASS — rule plus exception: pick one primary persistence pattern, don't mix, Gateway still usable alongside
+- E-017: FAIL — terminology/reading convention ("I use 'table' to mean tabular structure"); no decision, criterion, or call
+- E-018: PASS — recommends encapsulating view/query update logic in one place, with the overwrite hazard and validation condition
+- E-019: PASS — weighs the OO-database option on productivity with an effort estimate and an honest evidence caveat
+- E-020: PASS — criterion for rejecting OO databases: risk, proven vendors, standard SQL tooling, no conclusive perf data
+- E-021: PASS — recommends buying an O/R tool with an explicit price-versus-self-build tradeoff
+- E-022: PASS — cautions that a tool does not remove the effort; patterns still guide mapping choices
+- E-023: PASS — expert judgment directing effort: the hard part is architectural/behavioral, not structural
+- E-024: PASS — required sequencing with reason: create rows first to get keys before modifying referencing rows
+- E-025: PASS — requirement with consequence: isolate reads or the in-memory data goes inconsistent
+- E-026: PASS — strategy: Unit of Work tracks and sequences all commit processing in one place
+- E-027: PASS — judgment/factoring rule: some object must be the mapping controller; factor it out
+- E-028: PASS — strategy with rationale: check the Identity Map first so duplicate rows don't diverge
+- E-029: PASS — judgment criterion: primary purpose is identity correctness, not performance
+- E-030: PASS — strategy with benefit: Lazy Load placeholder avoids dragging out the whole object graph
+- E-031: PASS — strategy plus boundary condition: finder methods, unwieldy only with many clauses (rare)
+- E-032: PASS — placement rule: table-based classes can combine finders with writes, row-based cannot
+- E-033: PASS — tradeoff and recommendation: static finders break stub-substitutability → use separate finder objects
+- E-034: PASS — hazard plus advice: finders see database state, so query at the beginning
+- E-035: PASS — heuristic with a concrete tradeoff: one over-broad query beats fifty narrow ones, watch locking
+- E-036: PASS — heuristic with a numeric threshold: up to three or four joins, beyond that performance suffers
+- E-037: PASS — heuristic: profile with your own database and data rather than trusting rules of thumb
+- E-038: PASS — applicability criterion: which structural mapping patterns matter for which persistence pattern
+- E-039: FAIL — structural description of how objects versus relations represent links; no decision or recommendation in it
+- E-040: PASS — strategy: Identity Field, Identity Map lookup, Foreign Key Mapping, replace references on save
+- E-041: PASS — strategy with selection criteria (metadata for larger systems, Dependent Mapping for scoped elements)
+- E-042: PASS — decision rule: many-to-many cannot be held directly, so use an Association Table Mapping
+- E-043: PASS — tradeoff: don't rely on collection order; unordered sets or pay for sorting on each query
+- E-044: PASS — heuristic with conditionals: defer referential integrity if available, else order writes (topological/hardcoded)
+- E-045: PASS — rule with criterion: small Value Objects get embedded rather than their own table, no Identity Map needed
+- E-046: PASS — strategy with benefit: serialize a cluster to one column to replace many small roundtrips
+- E-047: PASS — explicit tradeoff: Serialized LOB blocks portable queries; overuse makes the database a file system
+- E-048: FAIL — bare taxonomy of the three inheritance mapping options with no criterion for choosing among them
+- E-049: PASS — full tradeoff weighing of all three inheritance mappings on duplication versus access speed
+- E-050: PASS — judgment permitting mixing with a stated cost (mixing adds complexity)
+- E-051: PASS — decision guidance: no clear winner, default to Single Table Inheritance, consult the DBAs
+- E-052: PASS — strategy for a specific situation: interfaces/multiple inheritance are handled by extending each of the trio
+- E-053: FAIL — plain list of the three schema-situation kinds; classifies the situation but gives nothing to decide
+- E-054: PASS — conditional strategy: own schema with simple logic → classic table design plus a gateway
+- E-055: PASS — heuristic with tradeoff: don't design the Domain Model like a database; Data Mapper flexible but complex
+- E-056: PASS — judgment criterion with risk and iteration-length guidance (six months risky, iterations of six weeks)
+- E-057: PASS — process strategy for an existing schema, split by domain-logic complexity
+- E-058: PASS — strategy with a payoff condition: two-step mapping only pays when there are many commonalities
+- E-059: PASS — judgment plus strategy: repetitive mapping signals a design fault → Metadata Mapping
+- E-060: PASS — rationale for a choice: metadata buys high expressiveness from little input (why tools use it)
+- E-061: PASS — strategy: Query Object on top of metadata so developers need no SQL or schema knowledge
+- E-062: PASS — pattern plus fit criterion: Repository suits rich Domain Model systems and hides the database
+- E-063: FAIL — descriptive account of how connections, transactions, and record sets are wired in database interfaces; no call
+- E-064: PASS — conditional recommendation: pool only if creation is expensive, and first verify pooling helps
+- E-065: PASS — design recommendation: hide pooling behind a create-connection interface so the choice is encapsulated
+- E-066: PASS — strategy: close early, keep one connection per transaction, use a thread-scoped Registry instead of passing it down
+- E-067: PASS — recommendation with reasons: don't close explicitly (forgettable; closing rolls back the transaction)
+- E-068: PASS — weighed options: GC-based closing is convenient but late; prefer other schemes, keep GC as backup
+- E-069: PASS — strategy: tie connection lifetime to the transaction, let Unit of Work manage both
+- E-070: PASS — heuristic: fresh connection per command outside a transaction, let pooling absorb it
+- E-071: PASS — strategy for disconnected Record Sets plus the stale-data concern it raises
+- E-072: PASS — judgment on how to decide: the environment's interaction software often dictates the strategy
+- E-073: PASS — heuristic with tradeoff: avoid select * with positional indices; names are clearer but maybe slower — measure
+- E-074: PASS — heuristics: keep positional accesses next to the SQL, use names in Table Data Gateway, test CRUD per mapping
+- E-075: PASS — rule of thumb: prefer precompilable static SQL and avoid string concatenation
+- E-076: PASS — recommendation: batch queries into one call in production code

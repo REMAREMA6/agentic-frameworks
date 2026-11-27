@@ -1,0 +1,43 @@
+# V-03 — `lib/installer/detector.js`
+
+- **URL read:** `https://raw.githubusercontent.com/sandeco/reversa/main/lib/installer/detector.js` (167 lines, read in full).
+- **What it is:** the engine catalog and detection table. It defines where each AI coding engine expects skills and its entry file, and detects which engines are present in a project.
+- **The engine table — 14 entries.** Each has `id`, `name`, `star`, `entryFile`, `entryTemplate`, `skillsDir`, `universalSkillsDir`:
+  - `claude-code`: `CLAUDE.md`, skills `.claude/skills`, universal `.agents/skills`.
+  - `codex`: `AGENTS.md`, skills `.agents/skills`.
+  - `cursor`: `.cursorrules`, skills `.agents/skills`.
+  - `gemini-cli`: `GEMINI.md`.
+  - `windsurf`: `.windsurfrules`.
+  - `antigravity`: `AGENTS.md`.
+  - `kiro`: **no entry file**, skills `.kiro/skills`, universal `.agents/skills`.
+  - `opencode`: `AGENTS.md`.
+  - `hermes`: `AGENTS.md`.
+  - `cline`: `.clinerules`.
+  - `roo-code`: `.roorules`.
+  - `github-copilot`: `.github/copilot-instructions.md`.
+  - `aider`: `CONVENTIONS.md`.
+  - `amazon-q`: `.amazonq/rules/reversa.md`.
+  Six engines share `AGENTS.md`; one shares `CLAUDE.md` only with Claude Code; the installer's entry-file dedupe exists because of this.
+- **Detection.** `detectEngines(projectRoot)` maps each engine through a detector that checks a filesystem marker or a command:
+  - claude-code: `.claude/` or `claude` command.
+  - codex: `AGENTS.md` or `codex`.
+  - cursor: `.cursor/` or `.cursorrules`.
+  - gemini-cli: `GEMINI.md` or `gemini`.
+  - windsurf: `.windsurf/` or `.windsurfrules`.
+  - antigravity: `.antigravity/` or `agy`.
+  - kiro: `.kiro/` or `kiro`.
+  - opencode: `.opencode/` or `opencode`.
+  - hermes: `.hermes/` or `hermes`.
+  - cline: `.clinerules` or `.cline/`.
+  - roo-code: `.roorules` or `.roo/`.
+  - github-copilot: `.github/copilot-instructions.md`.
+  - aider: `.aider.conf.yml` or `aider`.
+  - amazon-q: `.amazonq/` or `q`.
+- **The command check.** `commandExists(cmd)` first rejects any command not matching `/^[a-zA-Z0-9_-]+$/`, then runs `which` on POSIX or `where` on Windows with `execFileSync(..., {stdio: 'pipe'})`. This is a real injection guard and a good pattern: the command name is validated before it reaches an executable finder.
+- **What detection means.** Detection is advisory only — it marks `detected: true` on the catalog entries, and the prompt layer uses it to preselect engines. The install command still filters by `answers.engines`, so a user can install for an undetected engine.
+- **Inputs / outputs:** project root in; the engine list with a `detected` boolean out.
+- **Assumptions and dependencies:** `existsSync`, `which`/`where`, `execFileSync`. Paths are joined to the project root, so detection is project-local.
+- **Failure handling:** any command lookup failure is `false`; an unknown engine id is `false` via `?? false`. No exception escapes.
+- **Real mechanism or prompt/doc:** real mechanism (catalog + detection), E2. It is a useful reference for where each engine looks, not a reverse-engineering mechanic.
+- **Relevance to our method:** medium. If our RE agent is distributed as a skill across engines, this table is the practical mapping. The injection guard is worth copying.
+- **Fit and conflict:** neutral. Conflict: the catalog is hard-coded; a new engine requires a code change. Our distribution should read the target engine's own skill root rather than maintain a parallel table where possible.

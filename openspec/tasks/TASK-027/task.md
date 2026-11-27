@@ -1,3 +1,10 @@
+> **SUPERSEDED — 2026-10-02. Do not build from this file.**
+> This file is dated 2026-09-28 and describes a retired arrangement. It is kept for the record of
+> what was believed then, and nothing in it is current.
+>
+> **The current plan is `TASK-027/plan.md`**, with the shared mechanics in `TASK-022/plan.md`.
+> Where this file and those disagree, they win.
+
 # TASK-027 — Judge: domain relevance
 
 **Registry entry 9 of 12.**

@@ -19,7 +19,7 @@ The Mental Model output is kept separate from the source catalogue. All reconstr
 | P1 — Understand | ACCEPTED FOR P2 BY USER |
 | P1 validation gate | USER-RESOLVED: ADMITTED DESPITE COGNITIVE CONTENT FAIL |
 | GitHub Actions judge runner | IMPLEMENTED; LIVE EXECUTION VERIFIED |
-| P2 — Extract | AUTHORIZED; SOURCE ACCESS / EXTRACTION NOT YET STARTED |
+| P2 — Extract | IN PROGRESS — EXTRACTION LOG INITIALIZED; SOURCE ACCESS PENDING |
 | P2 validation gate | NOT STARTED |
 | P3 — Analyze | NOT STARTED |
 | P3 validation gate | NOT STARTED |
@@ -28,7 +28,7 @@ The Mental Model output is kept separate from the source catalogue. All reconstr
 | Build Report | NOT STARTED |
 | Final review | NOT STARTED |
 
-P1's judge disagreement remains in the record. The user explicitly resolved the disagreement by approving admission of the P1 Source Map into P2. This is a user-authorized phase transition, not a retroactive PASS from the Cognitive Content judge. P2 is authorized, but actual source extraction must not be claimed until source documents have been accessed and examined.
+P1's judge disagreement remains in the record. The user explicitly resolved the disagreement by approving admission of the P1 Source Map into P2. This is a user-authorized phase transition, not a retroactive PASS from the Cognitive Content judge. P2 has been started administratively: the extraction log and evidence rules are in place. Actual document-level extraction must not be claimed until source documents have been accessed and examined.
 
 ## 2. Source inventory
 
@@ -86,7 +86,9 @@ Completed:
 
 ### P2 — Extract
 
-**Status:** AUTHORIZED; SOURCE ACQUISITION AND DOCUMENT-LEVEL EXTRACTION NOT YET STARTED
+**Status:** IN PROGRESS — extraction log initialized; source acquisition and document-level extraction pending
+
+**Working artifact:** `P2-EXTRACTION-LOG.md`
 
 Required output: Extraction Log. Required methods from the Mental Model Agent methodology: knowledge audit, decision-point mapping and what-if probing (ACTA/CDM techniques). Every extracted item must carry a specific source path and line/page reference.
 
@@ -154,14 +156,15 @@ No majority vote is permitted. The P1 disagreement remains visible in the audit 
 | 4 | 2026-12-07 | Added the Mental Model judge execution procedure to target repository `AGENTS.md`; documented dispatch authentication and default-branch requirement | Project instructions point to runner | Make workflow available on default branch and execute live P1 gate |
 | 5 | 2026-12-07 | Updated dispatcher authentication fallback; re-verified runner files and documentation; offline checks passed | Live Tinsel Alpha invocation remained untested | Execute the real P1 gate |
 | 6 | 2026-12-07 | Increased judge response budget to 4096 tokens; updated workflow trigger; live run `47839877628` returned valid independent verdicts: Traceability PASS, Cognitive Content FAIL, Domain Relevance PASS. Consolidated report recorded disagreement without majority voting | P1 user decision required | Present judge reasons and ask user to resolve disagreement |
-| 7 | 2026-12-07 | User explicitly approved admitting P1 Source Map into P2 despite Cognitive Content FAIL. Updated this tracker to preserve the original verdicts and record the user's phase-transition decision | P1 admitted to P2 by user; P2 authorized, document-level extraction not yet started | Establish source retrieval/access for a selected initial source set, then begin traceable extraction |
+| 7 | 2026-12-07 | User explicitly approved admitting P1 Source Map into P2 despite Cognitive Content FAIL. Recorded the decision and preserved the original judge verdicts | P1 admitted to P2 by user | Initialize the P2 Extraction Log and establish source retrieval/access |
+| 8 | 2026-12-07 | Created `P2-EXTRACTION-LOG.md` with extraction rules, traceability fields, and a clear record that no PDFs have yet been read. P2 is now IN PROGRESS; document-level extraction remains pending because PDF retrieval and licensing constraints are unresolved | P2 extraction framework initialized; no document-derived knowledge claimed | Establish a permitted, reliable way to retrieve and read a justified initial subset of upstream PDFs |
 
 ## 7. Stop/resume checkpoint
 
 **Repository destination:** `REMAREMA6/agentic-frameworks/cybersecurity/mental-model/`. The source catalogue at `cybersecurity/intent/knowledge-base/` remains unchanged and must not be edited as part of reconstruction.
 
 On resume:
-1. Read this tracker, `Source-Map.md`, and `tools/mental-model-judges/README.md`.
+1. Read this tracker, `Source-Map.md`, `P2-EXTRACTION-LOG.md`, and `tools/mental-model-judges/README.md`.
 2. Verify the target branch and runner files on GitHub before relying on them.
 3. Preserve the P1 judge report and the user's explicit approval to admit the Source Map into P2.
 4. Establish a safe, reliable way to retrieve and read selected upstream PDF documents. Do not claim content extraction from filenames or manifest metadata.

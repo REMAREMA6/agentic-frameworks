@@ -3,7 +3,7 @@
 - Phase: P3 — Analyze
 - Input: P2 Extraction Log, EX-001–EX-040
 - Evidence scope: selected pages from five partially inspected PDFs
-- Status: Draft for independent P3 gate
+- Status: ACCEPTED — independent P3 gate PASS (run 47876527768)
 - Boundary: source-grounded criteria for evaluating choices and results; not a universal maturity scale or complete standard.
 
 A criterion is a question used to judge whether a proposed choice, method or conclusion fits its purpose. Criteria are not weighted or ranked unless a source supplies a local scoring approach. The NSM impact × probability score is a subjective threat-prioritization aid, not an overall security-effectiveness score.

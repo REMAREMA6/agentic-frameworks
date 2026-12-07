@@ -65,7 +65,9 @@ const userPrompt = [
 
 async function callModel() {
   let lastStatus = null;
-  for (let attempt = 1; attempt <= 3; attempt++) {
+  let transientAttempts = 0;
+  let generationRetryUsed = false;
+  while (transientAttempts < 3) {
     const response = await fetch("https://api.kilo.ai/api/gateway/chat/completions", {
       method: "POST",
       headers: {
@@ -79,7 +81,7 @@ async function callModel() {
           { role: "user", content: userPrompt }
         ],
         temperature: 0,
-        max_tokens: 4096,
+        max_tokens: generationRetryUsed ? 12288 : 8192,
         stream: false
       }),
       signal: AbortSignal.timeout(120000)
@@ -88,8 +90,13 @@ async function callModel() {
     if (response.ok) {
       const body = await response.json();
       const content = body?.choices?.[0]?.message?.content;
+      const first = body?.choices?.[0] ?? null;
+      if (first?.finish_reason === "length" && !generationRetryUsed) {
+        generationRetryUsed = true;
+        console.warn("Tinsel Alpha stopped at the output limit; retrying once with a larger response budget.");
+        continue;
+      }
       if (typeof content !== "string" || !content.trim()) {
-        const first = body?.choices?.[0] ?? null;
         console.error("Tinsel Alpha response shape:", JSON.stringify({
           topLevelKeys: body && typeof body === "object" ? Object.keys(body) : [],
           error: body?.error ? { message: body.error.message, type: body.error.type, code: body.error.code } : null,
@@ -108,9 +115,10 @@ async function callModel() {
     }
 
     lastStatus = response.status;
-    if (![429, 500, 502, 503, 504].includes(response.status) || attempt === 3) break;
+    transientAttempts++;
+    if (![429, 500, 502, 503, 504].includes(response.status) || transientAttempts >= 3) break;
     const retryAfter = Number(response.headers.get("retry-after"));
-    const delayMs = Number.isFinite(retryAfter) && retryAfter > 0 ? Math.min(retryAfter * 1000, 15000) : attempt * 3000;
+    const delayMs = Number.isFinite(retryAfter) && retryAfter > 0 ? Math.min(retryAfter * 1000, 15000) : transientAttempts * 3000;
     await new Promise(resolve => setTimeout(resolve, delayMs));
   }
   fail("Tinsel Alpha request failed (HTTP " + (lastStatus ?? "network error") + "). The API response body and credential are intentionally not logged.");

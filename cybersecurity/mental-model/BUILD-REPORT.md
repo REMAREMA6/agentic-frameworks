@@ -151,6 +151,8 @@ The model deliberately keeps distinct:
 | Build Report | cybersecurity/mental-model/BUILD-REPORT.md | Scope, method, gate history, limitations and provenance |
 | P2 incident report | cybersecurity/mental-model/P2-JUDGE-EXECUTION-INCIDENT.md | Failed attempts and corrected P2 execution |
 | P3 work report | cybersecurity/mental-model/P3-ANALYSIS-WORK-REPORT.md | P3 analysis procedure and boundaries |
+| P3 gate report | cybersecurity/mental-model/P3-GATE-REPORT.md | Independent P3 verdicts and execution correction |
+| P4 final gate report | cybersecurity/mental-model/P4-FINAL-GATE-REPORT.md | Final whole-model independent verdicts |
 
 ## 8. Completion state
 

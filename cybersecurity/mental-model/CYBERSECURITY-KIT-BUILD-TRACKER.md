@@ -19,7 +19,7 @@ The Mental Model output is kept separate from the source catalogue. All reconstr
 | P1 — Understand | ACCEPTED FOR P2 BY USER |
 | P1 validation gate | USER-RESOLVED: ADMITTED DESPITE COGNITIVE CONTENT FAIL |
 | GitHub Actions judge runner | IMPLEMENTED; LIVE EXECUTION VERIFIED |
-| P2 — Extract | IN PROGRESS — 2 PDFs PARTIALLY INSPECTED; 17 EXTRACTION RECORDS CREATED |
+| P2 — Extract | IN PROGRESS — 3 PDFs PARTIALLY INSPECTED; 25 EXTRACTION RECORDS CREATED |
 | P2 validation gate | NOT STARTED |
 | P3 — Analyze | NOT STARTED |
 | P3 validation gate | NOT STARTED |
@@ -28,7 +28,7 @@ The Mental Model output is kept separate from the source catalogue. All reconstr
 | Build Report | NOT STARTED |
 | Final review | NOT STARTED |
 
-P1's judge disagreement remains in the record. The user explicitly resolved the disagreement by approving admission of the P1 Source Map into P2. This is a user-authorized phase transition, not a retroactive PASS from the Cognitive Content judge. P2 has moved into limited document-level extraction: two PDFs have been retrieved and hash-verified, selected pages have been read, and 17 page-referenced extraction records have been created. Neither source was read cover to cover; their different scopes are recorded, and neither is treated as representative of the full collection.
+P1's judge disagreement remains in the record. The user explicitly resolved the disagreement by approving admission of the P1 Source Map into P2. This is a user-authorized phase transition, not a retroactive PASS from the Cognitive Content judge. P2 has moved into limited document-level extraction: three PDFs have been retrieved and hash-verified, selected pages have been read, and 25 page-referenced extraction records have been created. Neither source was read cover to cover; their different scopes are recorded, and neither is treated as representative of the full collection.
 
 ## 2. Source inventory
 
@@ -40,7 +40,7 @@ P1's judge disagreement remains in the record. The user explicitly resolved the 
 | `blackhat` | 2 | 1 | Partial inspection | `BlackHat_Python.pdf` selected pages read; second PDF not inspected |
 | `comptia` | 2 | 0 | Not started | Two catalogue entries share an LFS OID |
 | `cryptography` | 34 | 0 | Not started | Catalogue titles only |
-| `cybersecurity` | 327 | 1 | Partial inspection | `Cyber Security Policy Guidebook.pdf` selected pages read; 326 other entries not inspected |
+| `cybersecurity` | 327 | 2 | Partial inspection | `Cyber Security Policy Guidebook.pdf` and `Applied Network Security Monitoring...pdf` selected pages read; 325 other entries not inspected |
 | `darknet` | 78 | 0 | Not started | Catalogue titles only |
 | `ethical-hacking` | 42 | 0 | Not started | Catalogue titles only |
 | `forensics` | 11 | 0 | Not started | Catalogue titles only |
@@ -49,7 +49,7 @@ P1's judge disagreement remains in the record. The user explicitly resolved the 
 | `pentesting` | 3 | 0 | Not started | Catalogue titles only |
 | `python` | 32 | 0 | Not started | Catalogue titles only; domain relevance must be content-checked |
 | `web` | 10 | 0 | Not started | Catalogue titles only |
-| **Total** | **651** | **4** | **Partial document-level extraction** | Two root metadata files plus selected pages from two PDFs; no other PDF inspected |
+| **Total** | **651** | **5** | **Partial document-level extraction** | Two root metadata files plus selected pages from three PDFs; no other PDF inspected |
 
 The grouped table does not replace the manifest's exact path-level inventory. No PDF has been marked inspected.
 
@@ -86,24 +86,25 @@ Completed:
 
 ### P2 — Extract
 
-**Status:** IN PROGRESS — two PDFs partially inspected; 17 page-referenced extraction records created
+**Status:** IN PROGRESS — three PDFs partially inspected; 25 page-referenced extraction records created
 
 **Working artifact:** `P2-EXTRACTION-LOG.md`
 
 Required output: Extraction Log. Required methods from the Mental Model Agent methodology: knowledge audit, decision-point mapping and what-if probing (ACTA/CDM techniques). Every extracted item must carry a specific source path and line/page reference.
 
 P2 start conditions and work:
-- [x] Establish and verify selective Git LFS retrieval for two PDFs through GitHub Actions (runs `47842680471`, `47846516770` and `47847994613`).
+- [x] Establish and verify selective Git LFS retrieval for three PDFs through GitHub Actions (runs `47842680471`, `47846516770`, `47847994613` and `47849239370`).
 - [x] Establish a safe content-inspection handoff using encrypted transfer; no plaintext PDF or full extracted text was uploaded as an Actions artifact.
-- [ ] Resolve any permissions required for bulk retrieval or redistribution. Both inspected books state all rights reserved; no redistribution permission is established.
+- [ ] Resolve any permissions required for bulk retrieval or redistribution. All three inspected books state all rights reserved; no redistribution permission is established.
 - [ ] Verify catalogue anomalies and duplicate LFS references before relying on affected entries.
 - [x] Partially inspect `blackhat/BlackHat_Python.pdf` (6,812,973 bytes; LFS OID `f6ee0ec804b9099649ffcab065507e5b978f6a2a7f5a56c36a16210097e909a3`); classify it as a narrow offensive-tooling source.
 - [x] Partially inspect `cybersecurity/Cyber Security Policy Guidebook.pdf` (3,350,987 bytes; LFS OID `deb42d686ef84c1184f3730b35f0cee08839b0a4fb016a30cf5c47c145d3d6e1`); confirm its enterprise policy/governance scope from actual contents.
-- [x] Read selected source pages and create 17 traceable extraction records with exact PDF page references.
-- [x] Apply initial knowledge audits, decision-point maps and what-if probes to both sources; label analytical probes separately from source statements.
-- [x] Compare the two sources while keeping technical/tooling and governance levels distinct.
+- [x] Partially inspect `cybersecurity/Applied Network Security Monitoring Collection, Detection, and Analysis.pdf` (13,301,889 bytes; LFS OID `bc47ce2d0ed3522df8bdf8e40bbc0de2cb04f426d707b033653854058a490847`); confirm its defensive NSM scope and ACF from actual contents.
+- [x] Read selected source pages and create 25 traceable extraction records with exact PDF page references.
+- [x] Apply initial knowledge audits, decision-point maps and what-if probes to all three sources; label analytical probes separately from source statements.
+- [x] Compare technical/tooling, policy/governance and defensive operations levels while preserving their differences.
 - [x] Keep catalogue-only observations clearly separated from document-derived knowledge.
-- [ ] Inspect additional justified sources (e.g. operations/monitoring, forensics or a formal standard) to test which patterns recur across the wider collection.
+- [ ] Inspect additional justified sources (e.g. forensics, cryptography, web security or a formal standard) to test which patterns recur across the wider collection.
 
 Do not invent page references or infer expert reasoning from filenames or catalogue metadata. A source counts as inspected only to the extent its actual pages have been read; retain partial-inspection status where appropriate.
 
@@ -144,8 +145,8 @@ No majority vote is permitted. The P1 disagreement remains visible in the audit 
 ## 5. Blockers and unresolved questions
 
 1. **P1 cognitive-content disagreement — RESOLVED BY USER FOR PHASE TRANSITION:** the live report remains Traceability PASS, Cognitive Content FAIL, Domain Relevance PASS. The user explicitly admitted the Source Map into P2. Do not alter the judge artifacts or describe P1 as unanimous PASS.
-2. **PDF retrieval:** selective Git LFS retrieval and encrypted transfer were verified for two PDFs (runs `47846516770` and `47847994613`). Both temporary workflows were removed; encrypted artifacts have one-day retention. This does not prove every catalogue PDF is accessible.
-3. **Licence status:** the catalogue README states no licence is specified. Both inspected PDFs state copyright and all rights reserved, with reproduction limited by the publisher's terms and applicable law. No redistribution permission is established. Keep further work to limited internal analysis unless rights are clarified; do not publish source text or bulk-retrieve the collection.
+2. **PDF retrieval:** selective Git LFS retrieval and encrypted transfer were verified for three PDFs (runs `47846516770`, `47847994613` and `47849239370`). Temporary workflows were removed; encrypted artifacts have one-day retention. A filename containing commas required a scoped wildcard include because commas separate Git LFS include patterns. This does not prove every catalogue PDF is accessible.
+3. **Licence status:** the catalogue README states no licence is specified. All three inspected PDFs state copyright and all rights reserved, with reproduction limited by publisher terms and applicable law. No redistribution permission is established. Keep further work to limited internal analysis unless rights are clarified; do not publish source text or bulk-retrieve the collection.
 4. **Catalogue anomalies:** 6 manifest entries lack LFS OIDs (two metadata files and four PDFs); one PDF is recorded as zero bytes. There are 645 LFS references and 627 distinct OIDs. Verify anomalies and duplicate references against upstream before extraction.
 5. **Agent integration:** no Cybersecurity agent definition, skills or routing instructions were found beneath `cybersecurity/`. Whether the agent runtime exists elsewhere remains unresolved.
 6. **Taxonomy semantics:** category labels are not formally defined in the catalogue README. Treat them as filing labels until document contents establish stronger meaning.
@@ -164,7 +165,8 @@ No majority vote is permitted. The P1 disagreement remains visible in the audit 
 | 8 | 2026-12-07 | Created `P2-EXTRACTION-LOG.md` with extraction rules, traceability fields, and a clear record that no PDFs have yet been read. P2 is now IN PROGRESS; document-level extraction remains pending because PDF retrieval and licensing constraints are unresolved | P2 extraction framework initialized; no document-derived knowledge claimed | Establish a permitted, reliable way to retrieve and read a justified initial subset of upstream PDFs |
 | 9 | 2026-12-07 | Read the uploaded Git LFS access note; verified the successful selective retrieval test (run `47842680471`); recorded `blackhat/BlackHat_Python.pdf` as a provisional first-source candidate based on its small size and already verified LFS object; explicitly retained `NOT YET INSPECTED` status and added the safe content-inspection handoff as the next blocker | Selective LFS retrieval verified for one PDF; no document pages read and no extraction records yet | Establish a safe, permitted way to inspect selected PDF pages without exposing full-book text in public Actions logs or artifacts; then confirm or replace the provisional source |
 | 10 | 2026-12-07 | Retrieved `blackhat/BlackHat_Python.pdf` through Git LFS, verified the SHA-256, encrypted the file before uploading a one-day Actions artifact, decrypted it in the analysis workspace, and removed the temporary workflow. Inspected selected pages only; recorded copyright limitations, eight extraction records, an initial knowledge audit, a decision-point map and six what-if probes in `P2-EXTRACTION-LOG.md` | P2 has one partially inspected specialist source and eight page-traceable records; no full-document or cross-source synthesis claimed | Select a second justified source from a different knowledge area; inspect it and compare only source-supported overlaps and differences |
-| 11 | 2026-12-07 | Selected `cybersecurity/Cyber Security Policy Guidebook.pdf` as a provisional contrast source; retrieved it selectively through Git LFS in run `47847994613`, verified its SHA-256, encrypted it before artifact transfer, decrypted and inspected selected pages, then removed the temporary workflow. Added EX-009–EX-017, a governance knowledge audit, decision-point map, policy what-if probes and an initial comparison with `Black Hat Python` | P2 now has two partially inspected sources from different knowledge areas and 17 page-referenced extraction records; neither source is read cover to cover | Inspect a third justified source in operations/monitoring, forensics or a formal standard; test which reasoning patterns recur across source types
+| 11 | 2026-12-07 | Selected `cybersecurity/Cyber Security Policy Guidebook.pdf` as a provisional contrast source; retrieved it selectively through Git LFS in run `47847994613`, verified its SHA-256, encrypted it before artifact transfer, decrypted and inspected selected pages, then removed the temporary workflow. Added EX-009–EX-017, a governance knowledge audit, decision-point map, policy what-if probes and an initial comparison with `Black Hat Python` | P2 now has two partially inspected sources from different knowledge areas and 17 page-referenced extraction records; neither source is read cover to cover | Inspect a third justified source in operations/monitoring, forensics or a formal standard; test which reasoning patterns recur across source types |
+| 12 | 2026-12-07 | Retrieved `cybersecurity/Applied Network Security Monitoring Collection, Detection, and Analysis.pdf` through selective Git LFS in run `47849239370`; after resolving a comma-containing filename include-pattern issue, verified the LFS hash, encrypted the file for transfer, inspected selected pages, and removed the temporary workflow and local source files. Added EX-018–EX-025, the NSM/ACF knowledge audit and decision map, seven what-if probes, and a three-source comparison | P2 now has three partially inspected sources from technical/tooling, policy/governance and defensive operations domains, with 25 page-referenced extraction records | Inspect a further source type such as forensics, cryptography, web security or a formal standard; test whether current patterns recur
 
 ## 7. Stop/resume checkpoint
 

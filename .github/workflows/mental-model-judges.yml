@@ -1,5 +1,5 @@
 name: Mental Model Independent Judges
-run-name: "Mental Model Judges: ${{ inputs.check_id || 'p1-source-map' }}"
+run-name: "Mental Model Judges: ${{ inputs.check_id || (github.event_name == 'push' && 'p2-extraction') || 'p1-source-map' }}"
 
 on:
   push:

@@ -7,6 +7,7 @@ on:
     paths:
       - "cybersecurity/mental-model/judge-requests/p2-extraction-retry.json"
       - "cybersecurity/mental-model/judge-requests/p3-analysis.json"
+      - "cybersecurity/mental-model/judge-requests/p4-final.json"
   workflow_dispatch:
     inputs:
       check_id:
@@ -75,7 +76,11 @@ jobs:
         run: |
           if [[ "${GITHUB_EVENT_NAME}" == "push" ]]; then
             changed_files="$(git diff --name-only "${{ github.event.before }}" "${GITHUB_SHA}")"
-            if grep -Fxq "cybersecurity/mental-model/judge-requests/p3-analysis.json" <<< "$changed_files"; then
+            if grep -Fxq "cybersecurity/mental-model/judge-requests/p4-final.json" <<< "$changed_files"; then
+              echo "check_id=p4-final" >> "$GITHUB_OUTPUT"
+              echo "request_file=cybersecurity/mental-model/judge-requests/p4-final.json" >> "$GITHUB_OUTPUT"
+              echo "reuse_p2=false" >> "$GITHUB_OUTPUT"
+            elif grep -Fxq "cybersecurity/mental-model/judge-requests/p3-analysis.json" <<< "$changed_files"; then
               echo "check_id=p3-analysis" >> "$GITHUB_OUTPUT"
               echo "request_file=cybersecurity/mental-model/judge-requests/p3-analysis.json" >> "$GITHUB_OUTPUT"
               echo "reuse_p2=false" >> "$GITHUB_OUTPUT"

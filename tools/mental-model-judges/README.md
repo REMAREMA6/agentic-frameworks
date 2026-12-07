@@ -11,9 +11,9 @@ It is an execution adapter, not a replacement for the judge definitions or the M
 - Endpoint: POST /chat/completions
 - GitHub Actions secret: KILOCODE_MODEL_FOR_JUDGES
 
-The secret is read only by the three judge jobs. It is never written to files, artifacts, or logs.
+The Kilo secret is read only by the three judge jobs. It is never written to files, artifacts, or logs.
 
-The local dispatcher requires a separate GitHub token in GH_TOKEN or GITHUB_TOKEN. The Kilo model key cannot authenticate a GitHub Actions dispatch.
+The local dispatcher also needs a separate GitHub credential with Actions read/write permission. It looks for GH_TOKEN or GITHUB_TOKEN first, then tries the token from an authenticated GitHub CLI session (gh auth token). The Kilo model key cannot authenticate a GitHub Actions dispatch.
 
 ## Judge input contracts
 
@@ -81,7 +81,13 @@ The request is limited to 65,000 JSON characters by the dispatcher because it is
 The workflow must first be present on the repository's default branch. Then, from the workspace:
 
 ~~~bash
-export GH_TOKEN="<repo-scoped GitHub token with Actions: write and Actions: read>"
+node tools/mental-model-judges/dispatch.mjs path/to/request.json main
+~~~
+
+If GitHub CLI is not authenticated, set a token with repository Actions read/write permission:
+
+~~~bash
+export GH_TOKEN="<repo-scoped GitHub token>"
 node tools/mental-model-judges/dispatch.mjs path/to/request.json main
 ~~~
 

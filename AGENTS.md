@@ -30,7 +30,7 @@ When the Mental Model Agent reaches a phase gate in this repository, use the Git
 - Follow the user-approved individual judge contracts: Traceability receives basis, declaration, work report and source pointers; Cognitive Content receives basis, declaration and work report; Domain Relevance receives declaration, caller instruction and work report.
 - Each judge runs in its own GitHub Actions job and receives only its own input package. Never pass another judge's verdict to a judge.
 - Tinsel Alpha (stealth/tinsel-alpha) is the required model. The workflow reads its API credential from the KILOCODE_MODEL_FOR_JUDGES Actions secret.
-- The host running the Mental Model Agent needs a separate GH_TOKEN or GITHUB_TOKEN with GitHub Actions read/write permission to dispatch the workflow and retrieve its artifact.
+- The host running the Mental Model Agent needs a separate GitHub credential with Actions read/write permission. The dispatcher checks GH_TOKEN or GITHUB_TOKEN, then falls back to an authenticated GitHub CLI session (gh auth token).
 - The workflow must exist on the repository's default branch before workflow_dispatch can be used.
 - Treat missing or invalid judge results as BLOCKED. Only three PASS verdicts produce a PASS gate. Any disagreement goes to the user; never use majority voting.
 - Do not proceed to the next Mental Model phase until the consolidated gate report says PASS.

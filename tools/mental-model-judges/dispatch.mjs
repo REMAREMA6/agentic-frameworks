@@ -6,14 +6,21 @@ import { execFileSync } from "node:child_process";
 const [requestFile, refArg, outputArg] = process.argv.slice(2);
 const repo = process.env.MM_JUDGE_REPOSITORY ?? "REMAREMA6/agentic-frameworks";
 const ref = refArg ?? process.env.MM_JUDGE_REF ?? "main";
-const token = process.env.GH_TOKEN ?? process.env.GITHUB_TOKEN;
+let token = process.env.GH_TOKEN ?? process.env.GITHUB_TOKEN;
 
 function fail(message) {
   console.error(message);
   process.exit(1);
 }
 if (!requestFile) fail("Usage: node tools/mental-model-judges/dispatch.mjs <request.json> [ref] [output-directory]");
-if (!token) fail("Set GH_TOKEN or GITHUB_TOKEN for GitHub Actions dispatch. KILOCODE_MODEL_FOR_JUDGES is a separate model credential and cannot dispatch workflows.");
+if (!token) {
+  try {
+    token = execFileSync("gh", ["auth", "token"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+  } catch {
+    token = "";
+  }
+}
+if (!token) fail("Provide GH_TOKEN/GITHUB_TOKEN or authenticate the GitHub CLI with gh auth login. This GitHub credential is separate from KILOCODE_MODEL_FOR_JUDGES.");
 
 const request = JSON.parse(fs.readFileSync(requestFile, "utf8"));
 const checkId = request.check_id;

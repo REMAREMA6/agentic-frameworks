@@ -28,7 +28,7 @@ The Mental Model output is kept separate from the source catalogue. All reconstr
 | Build Report | NOT STARTED |
 | Final review | NOT STARTED |
 
-P1's judge disagreement remains in the record. The user explicitly resolved the disagreement by approving admission of the P1 Source Map into P2. This is a user-authorized phase transition, not a retroactive PASS from the Cognitive Content judge. P2 has moved into limited document-level extraction: five PDFs have been retrieved and hash-verified, selected pages have been read, and 40 page-referenced extraction records have been created. Neither source was read cover to cover; their different scopes are recorded, and neither is treated as representative of the full collection.
+P1's judge disagreement remains in the record. The user explicitly resolved the disagreement by approving admission of the P1 Source Map into P2. This is a user-authorized phase transition, not a retroactive PASS from the Cognitive Content judge. P2 has moved into limited document-level extraction: five PDFs have been retrieved and hash-verified, selected pages have been read, and 40 page-referenced extraction records have been created. None of the five sources was read cover to cover; their different scopes are recorded, and none is treated as representative of the full collection.
 
 ## 2. Source inventory
 

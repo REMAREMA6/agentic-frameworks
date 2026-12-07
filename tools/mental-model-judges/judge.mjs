@@ -79,7 +79,7 @@ async function callModel() {
           { role: "user", content: userPrompt }
         ],
         temperature: 0,
-        max_tokens: 1200,
+        max_tokens: 6000,
         stream: false
       }),
       signal: AbortSignal.timeout(120000)
@@ -98,6 +98,8 @@ async function callModel() {
           messageKeys: first?.message && typeof first.message === "object" ? Object.keys(first.message) : [],
           contentType: typeof first?.message?.content,
           contentIsArray: Array.isArray(first?.message?.content),
+          contentLength: typeof first?.message?.content === "string" ? first.message.content.length : null,
+          usage: body?.usage ?? null,
           finishReason: first?.finish_reason ?? null
         }));
         fail("Tinsel Alpha returned no judge response.");

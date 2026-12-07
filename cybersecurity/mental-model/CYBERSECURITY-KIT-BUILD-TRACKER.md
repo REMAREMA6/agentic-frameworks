@@ -39,11 +39,11 @@ P1's judge disagreement remains in the record. The user explicitly resolved the 
 | `(root)` | 2 | 2 | Metadata inspected | README and `.gitattributes`; both read |
 | `blackhat` | 2 | 1 | Partial inspection | `BlackHat_Python.pdf` selected pages read; second PDF not inspected |
 | `comptia` | 2 | 0 | Not started | Two catalogue entries share an LFS OID |
-| `cryptography` | 34 | 0 | Not started | Catalogue titles only |
+| `cryptography` | 34 | 1 | Partial inspection | `A Graduate Course in Applied Cryptography.pdf` selected pages read; 33 other entries not inspected |
 | `cybersecurity` | 327 | 2 | Partial inspection | `Cyber Security Policy Guidebook.pdf` and `Applied Network Security Monitoring...pdf` selected pages read; 325 other entries not inspected |
 | `darknet` | 78 | 0 | Not started | Catalogue titles only |
 | `ethical-hacking` | 42 | 0 | Not started | Catalogue titles only |
-| `forensics` | 11 | 0 | Not started | Catalogue titles only |
+| `forensics` | 11 | 1 | Partial inspection | `The Basics of Digital Forensics` selected pages read; 10 other entries not inspected |
 | `linux` | 57 | 0 | Not started | Catalogue titles only |
 | `network` | 51 | 0 | Not started | Catalogue titles only |
 | `pentesting` | 3 | 0 | Not started | Catalogue titles only |

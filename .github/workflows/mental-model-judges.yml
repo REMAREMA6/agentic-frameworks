@@ -139,7 +139,7 @@ jobs:
         env:
           JUDGE_ID: ${{ matrix.judge }}
           KILOCODE_MODEL_FOR_JUDGES: ${{ secrets.KILOCODE_MODEL_FOR_JUDGES }}
-          CHECK_ID: ${{ inputs.check_id || 'p1-source-map' }}
+          CHECK_ID: ${{ inputs.check_id || (github.event_name == 'push' && 'p2-extraction') || 'p1-source-map' }}
         run: node tools/mental-model-judges/judge.mjs
       - name: Upload this judge's verdict only
         if: always()

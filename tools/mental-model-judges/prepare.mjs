@@ -21,7 +21,7 @@ try {
 }
 
 if (!safeCheckId(expectedCheckId)) fail("check_id must contain 1-80 letters, numbers, dots, underscores, or hyphens.");
-if (request.check_id !== expectedCheckId) fail("The request check_id does not match the workflow check_id.");
+if (!request || request.check_id !== expectedCheckId) fail("The request check_id does not match the workflow check_id.");
 
 const optionalValue = (value, label) => {
   if (value !== undefined && value !== null && !["string", "object"].includes(typeof value)) {
@@ -30,11 +30,22 @@ const optionalValue = (value, label) => {
   return value ?? null;
 };
 
+let brainContext = null;
+if (request.brain_context !== undefined && request.brain_context !== null) {
+  if (typeof request.brain_context !== "object" || Array.isArray(request.brain_context)) {
+    fail("brain_context must be an object or null.");
+  }
+  brainContext = {
+    acting_agent_brain: optionalValue(request.brain_context.acting_agent_brain, "brain_context.acting_agent_brain"),
+    workspace_brain: optionalValue(request.brain_context.workspace_brain, "brain_context.workspace_brain")
+  };
+}
+
 const common = {
   check_id: expectedCheckId,
   declaration: optionalValue(request.declaration, "declaration"),
   work_report: optionalValue(request.work_report, "work_report"),
-  brain_context: optionalValue(request.brain_context, "brain_context")
+  brain_context: brainContext
 };
 
 const packages = {

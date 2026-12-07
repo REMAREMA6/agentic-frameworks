@@ -3,7 +3,8 @@ import path from "node:path";
 
 const inputRoot = process.argv[2] ?? "downloaded";
 const outputRoot = process.argv[3] ?? "out";
-const checkId = process.env.CHECK_ID ?? "unknown-check";
+const requestedCheckId = process.env.CHECK_ID ?? "unknown-check";
+const checkId = /^[A-Za-z0-9._-]{1,80}$/.test(requestedCheckId) ? requestedCheckId : "invalid-check-id";
 const judges = ["judge-traceability", "judge-cognitive-content", "judge-domain-relevance"];
 
 function readResult(judge) {

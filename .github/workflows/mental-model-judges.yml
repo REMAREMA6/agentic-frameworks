@@ -112,6 +112,7 @@ jobs:
       - name: Checkout judge definitions and runner
         uses: actions/checkout@v4
       - name: Download available independent verdicts
+        continue-on-error: true
         uses: actions/download-artifact@v4
         with:
           pattern: judge-result-*

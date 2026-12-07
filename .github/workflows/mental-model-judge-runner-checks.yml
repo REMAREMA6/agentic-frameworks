@@ -1,0 +1,41 @@
+name: Mental Model Judge Runner Checks
+
+on:
+  push:
+    branches:
+      - main
+      - cybersecurity-mental-model-*
+    paths:
+      - ".github/workflows/mental-model-judges.yml"
+      - ".github/workflows/mental-model-judge-runner-checks.yml"
+      - "tools/mental-model-judges/**"
+  pull_request:
+    paths:
+      - ".github/workflows/mental-model-judges.yml"
+      - ".github/workflows/mental-model-judge-runner-checks.yml"
+      - "tools/mental-model-judges/**"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          node --check tools/mental-model-judges/prepare.mjs
+          node --check tools/mental-model-judges/judge.mjs
+          node --check tools/mental-model-judges/aggregate.mjs
+          node --check tools/mental-model-judges/assert-pass.mjs
+          node --check tools/mental-model-judges/dispatch.mjs
+          node --check tools/mental-model-judges/test.mjs
+      - name: Test judge input isolation and gate aggregation
+        run: node tools/mental-model-judges/test.mjs

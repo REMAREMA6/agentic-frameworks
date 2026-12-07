@@ -20,7 +20,7 @@ The Mental Model output is kept separate from the source catalogue. All reconstr
 | P1 validation gate | USER-RESOLVED: ADMITTED DESPITE COGNITIVE CONTENT FAIL |
 | GitHub Actions judge runner | IMPLEMENTED; LIVE EXECUTION VERIFIED |
 | P2 — Extract | IN PROGRESS — 5 PDFs PARTIALLY INSPECTED; 40 EXTRACTION RECORDS CREATED |
-| P2 validation gate | NOT STARTED |
+| P2 validation gate | BLOCKED — TRACEABILITY RETURNED NO VALID RESULT IN RUN `47854161503`; CORRECTED RUN PENDING |
 | P3 — Analyze | NOT STARTED |
 | P3 validation gate | NOT STARTED |
 | P4 — Represent | NOT STARTED |
@@ -86,7 +86,7 @@ Completed:
 
 ### P2 — Extract
 
-**Status:** IN PROGRESS — five PDFs partially inspected; 40 page-referenced extraction records created
+**Status:** IN PROGRESS — five PDFs partially inspected; 40 page-referenced extraction records created; independent gate retry pending
 
 **Working artifact:** `P2-EXTRACTION-LOG.md`
 
@@ -110,6 +110,16 @@ P2 start conditions and work:
 - [ ] Inspect additional justified sources (e.g. web security, Linux/network security or a formal standard) to test which patterns recur across the wider collection.
 
 Do not invent page references or infer expert reasoning from filenames or catalogue metadata. A source counts as inspected only to the extent its actual pages have been read; retain partial-inspection status where appropriate.
+
+### P2 judge execution incident — run `47854161503`
+
+The P2 judge workflow prepared all three isolated input packages. Cognitive Content returned PASS and Domain Relevance returned PASS. Traceability received HTTP 200 from Kilo but returned an empty completion (`contentLength: 0`, `completion_tokens: 0`, `finish_reason: length`). No Traceability verdict artifact was produced. The consolidator correctly marked the gate BLOCKED / NO_VALID_RESULT. This is an execution failure, not a Traceability FAIL.
+
+The leading cause was the 4,096-token response cap against a large Traceability request (about 19,762 input tokens, with a 66,741-character basis). The API does not expose internal reasoning-token allocation, so this is a supported diagnosis, not a claim about hidden token accounting.
+
+**Correction:** the runner now starts with an 8,192-token response budget and makes one bounded retry at 12,288 tokens only when the API reports `finish_reason: length`. The complete evidence is preserved. The retry workflow reconstructs the original request from the three isolated input artifacts of run `47854161503`, verifies shared evidence consistency, and re-runs all three judges independently. Judge criteria, prompts and isolation are unchanged. See [P2-JUDGE-EXECUTION-INCIDENT.md](P2-JUDGE-EXECUTION-INCIDENT.md).
+
+**P2 gate status:** BLOCKED pending the fresh run. Do not start P3 until the retry produces three valid verdicts and the gate outcome is resolved under the existing no-majority-vote rule.
 
 ### P3 — Analyze
 
@@ -137,7 +147,7 @@ Represent the actual knowledge architecture, relationships, decision logic, reas
 | Gate | Traceability judge | Cognitive-content judge | Domain-relevance judge | Recorded outcome |
 |---|---|---|---|---|
 | P1 Source Map (run `47839877628`) | PASS | FAIL | PASS | USER RESOLVED: ADMITTED TO P2 |
-| P2 Extraction Log | NOT RUN | NOT RUN | NOT RUN | NOT STARTED |
+| P2 Extraction Log (run `47854161503`) | NO_VALID_RESULT (execution failure) | PASS | PASS | BLOCKED — fresh three-judge retry pending |
 | P3 Analysis Models | NOT RUN | NOT RUN | NOT RUN | NOT STARTED |
 | P4 Final Mental Model | NOT RUN | NOT RUN | NOT RUN | NOT STARTED |
 
@@ -173,6 +183,7 @@ No majority vote is permitted. The P1 disagreement remains visible in the audit 
 | 13 | 2026-12-07 | Retrieved `forensics/Syngress.The.Basics.Of_Digital.Forensics.Mar.2012.ISBN.1597496618.pdf` through selective Git LFS in run `47850361459`; verified the manifest SHA-256, encrypted the source for transfer, inspected selected pages covering evidence preservation, custody, acquisition, tool validation, hashing, reporting and legal boundaries, then removed the temporary workflow and local source files. Added EX-026–EX-034 and the fourth-source knowledge audit, decision map and what-if probes | P2 now has four partially inspected sources across technical/tooling, policy/governance, defensive operations and forensics, with 34 page-referenced extraction records | Inspect a further source type such as cryptography, web security or a formal standard; test whether current patterns recur |
 | 14 | 2026-12-07 | Retrieved `cryptography/A Graduate Course in Applied Cryptography.pdf` through selective Git LFS in run `47851342020`; verified the manifest SHA-256, encrypted the source for transfer, inspected selected pages on security definitions, attacker models, authenticated encryption and key exchange, then removed the temporary workflow and local source files. Added EX-035–EX-040, the cryptographic knowledge audit, decision map, what-if probes and cross-source connections | P2 now has five partially inspected sources across technical/tooling, policy/governance, defensive operations, forensics and cryptographic foundations, with 40 page-referenced extraction records | Inspect a further source type such as web security, Linux/network security or a formal standard; test whether current patterns recur |
 | 15 | 2026-12-07 | Added §4.14 to `P2-EXTRACTION-LOG.md` to record cross-source tensions, scope differences and unresolved boundaries: risk scoring versus security measurement, prevention versus detection, continuous monitoring versus case-based forensics, speed versus defensibility, live-versus-dead acquisition, proof versus operational validation, jurisdiction and source age/draft completeness | P2 records both common patterns and material differences without forcing a single reconciled model; 40 extraction records remain page-traceable | Inspect a further justified source type, then assess whether the current patterns recur before preparing the P2 basis for independent judges
+| 16 | 2026-12-07 | Ran the P2 three-judge gate (`47854161503`). Cognitive Content PASS and Domain Relevance PASS; Traceability received HTTP 200 but returned an empty completion with `finish_reason: length`, so no valid Traceability verdict was produced. Investigated the job logs and isolated input artifact; documented the execution incident; raised the output budget to 8,192 with one bounded 12,288-token retry on length termination; added exact input-artifact reconstruction and consistency checks; added a contract test for reconstruction | P2 validation remains BLOCKED; the corrected independent rerun is queued from the original three judge input artifacts | Verify the retry workflow, inspect all three new verdict artifacts and update the gate record without majority voting
 
 ## 7. Stop/resume checkpoint
 

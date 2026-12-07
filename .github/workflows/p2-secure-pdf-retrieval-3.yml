@@ -35,8 +35,7 @@ jobs:
           git -C upstream lfs version
           git -C upstream lfs install --local
           git -C upstream lfs ls-files --long | grep -F "$SOURCE_PATH"
-          git -C upstream lfs fetch --verbose origin master --include="$SOURCE_PATH" --exclude=""
-          git -C upstream lfs checkout "$SOURCE_PATH"
+          git -C upstream lfs pull --include="cybersecurity/Applied Network Security Monitoring Collection*" --exclude=""
           test -s "upstream/$SOURCE_PATH"
           file "upstream/$SOURCE_PATH"
           ACTUAL_SHA256="$(sha256sum "upstream/$SOURCE_PATH" | awk '{print $1}')"

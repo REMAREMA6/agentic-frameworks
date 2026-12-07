@@ -79,7 +79,7 @@ async function callModel() {
           { role: "user", content: userPrompt }
         ],
         temperature: 0,
-        max_tokens: 6000,
+        max_tokens: 512,
         stream: false
       }),
       signal: AbortSignal.timeout(120000)

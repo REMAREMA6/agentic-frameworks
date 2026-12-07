@@ -4,7 +4,7 @@
 - **Affected gate:** P2 — Extract
 - **Affected run:** [47854161503](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47854161503)
 - **Source commit:** `6246f6818e999aa989a752b51f0335c89fa9f840`
-- **Status:** FIX IMPLEMENTED; RETRY QUEUED
+- **Status:** RESOLVED — CORRECTED RETRY PASSED; P2 GATE UNANIMOUS PASS
 
 ## What happened
 
@@ -47,7 +47,7 @@ The retry is complete only when the Actions run has:
 - a consolidated report with no missing judges; and
 - an outcome of unanimous PASS, a recorded disagreement requiring user decision, or a fail-closed BLOCKED result.
 
-Until then, P2 validation remains blocked and P3 must not start.
+At the time this incident note was first written, P2 validation remained blocked and P3 had not started. The final successful retry is recorded below.
 
 ## Retry wiring check — run 47868448786
 

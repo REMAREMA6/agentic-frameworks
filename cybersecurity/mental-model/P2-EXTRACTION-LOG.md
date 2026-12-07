@@ -2,7 +2,7 @@
 
 - **Subject:** Cybersecurity Kit Knowledge Base
 - **Phase:** P2 — Extract
-- **Status:** IN PROGRESS — 2 PDFs partially inspected; 17 page-traceable extraction records created
+- **Status:** IN PROGRESS — 3 PDFs partially inspected; 26 page-traceable extraction records created
 - **Authorized by:** User approval on 2026-12-07 to admit the P1 Source Map into P2 despite the Cognitive Content judge's FAIL
 - **P1 judge run:** `47839877628`
 - **P1 disposition:** User-admitted to P2. Original judge verdicts remain unchanged: Traceability PASS, Cognitive Content FAIL, Domain Relevance PASS.
@@ -46,11 +46,11 @@ The P1 inventory identifies 651 manifest entries and 5,140,895,519 declared byte
 
 The upstream catalogue README says no licence is specified. The first inspected PDF itself carries a 2015 copyright notice and states that all rights are reserved and reproduction requires prior written permission (PDF p. 6). The current work therefore retains only short derived summaries and page references; it does not copy the book's full text into the repository. This is not a legal determination that broader reuse is permitted.
 
-- Two PDFs have been retrieved, hash-verified and partially inspected.
-- Selected sections from both books have page-traceable extraction records below; neither book has been read cover to cover.
-- Both books state copyright and all rights reserved; no permission to reproduce or redistribute either book has been established.
+- Three PDFs have been retrieved, hash-verified and partially inspected.
+- Selected sections from all three books have page-traceable extraction records below; none has been read cover to cover.
+- All three books state copyright and all rights reserved; no permission to reproduce or redistribute any of them has been established.
 - The retrieval handoff used encrypted transfer; each temporary retrieval workflow was removed after its successful run, and the encrypted artifacts have one-day retention.
-- The first book is a narrow offensive-tooling / penetration-testing source. The second adds an enterprise policy/governance perspective. Neither alone represents the entire Cybersecurity Kit.
+- The sample now covers offensive tool-building, enterprise policy/governance, and defensive network security monitoring. It remains a small, non-exhaustive sample of the Cybersecurity Kit.
 
 ### 3.1 Verified selective retrieval test
 
@@ -105,6 +105,20 @@ The retrieval test alone verified bytes and file type; it did not inspect pages 
 **Scope assessment:** this source explicitly addresses enterprise and public-sector cyber security policy, decision-maker responsibilities, security goals/metrics, management processes and policy issue classification. Its catalogue groups policy issues under governance, user, conflict, management and infrastructure domains (PDF pp. 101–109; printed pp. 83–91). It complements, but does not replace, technical/security-operation sources.
 
 **Copyright boundary:** the copyright page states © 2012 John Wiley & Sons, Inc., all rights reserved, and limits reproduction without permission or applicable statutory exception (PDF p. 6). No permission to reproduce or redistribute the book has been established. This log contains derived summaries and page pointers only.
+
+### 3.5 Third document inspection — partial
+
+**Source:** Chris Sanders, Jason Smith, David J. Bianco and contributing author Liam Randall, *Applied Network Security Monitoring: Collection, Detection, and Analysis*, Syngress/Elsevier, 2014. The PDF has 672 pages.
+
+**Selection rationale:** the manifest title indicated defensive network monitoring and an operational process. This provides a third perspective between the first book's technical tool-building and the second book's policy/governance focus. The title-based expectation was confirmed by the inspected preface, Chapter 1 and Chapter 2.
+
+**Retrieval and integrity:** GitHub Actions run [47849239370](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47849239370) selectively retrieved `cybersecurity/Applied Network Security Monitoring Collection, Detection, and Analysis.pdf`. The exact filename contains commas; Git LFS include lists also use commas as separators, so the exact-path include did not match. A scoped prefix wildcard was used instead and retrieved the intended single object. The file was encrypted before upload, decrypted in the analysis workspace, and its SHA-256 matched the manifest LFS OID `bc47ce2d0ed3522df8bdf8e40bbc0de2cb04f426d707b033653854058a490847`. Temporary workflows were removed after the run. The encrypted artifact has one-day retention.
+
+**Inspection coverage:** copyright page, preface, NSM concepts and cycle, analyst role and success measures, Applied Collection Framework (ACF), threat definition, risk prioritization, data-feed selection and collection refinement. Exact PDF pages inspected: 10, 21–25, 35, 37–47, 50–60, 75–89. The book was not read cover to cover.
+
+**Scope assessment:** the book focuses on the defensive practice of network security monitoring, organized around collection, detection and analysis. It treats NSM as part of the Detect domain of computer network defense and describes how it supports response and other defense functions. Its ACF links organizational threats and risk to data-feed selection and refinement.
+
+**Copyright boundary:** the copyright page states © 2014 Elsevier Inc., all rights reserved, and requires written publisher permission for reproduction (PDF p. 10). It also warns that knowledge and best practice in the field change over time. No permission to reproduce or redistribute the book has been established. This log contains derived summaries and page pointers only.
 
 ## 4. Extraction records
 
@@ -431,6 +445,147 @@ This comparison is based only on the inspected pages of these two books. It is n
 6. **What if the organization begins with a compliance checklist rather than its own business process and mission?** The authors caution that this can produce a mismatch; they recommend starting from business processes and then checking regulatory coverage.
 7. **What if a policy decision in one domain affects another domain, such as user privacy affecting conflict-related policy?** The source says the taxonomy's domains are interdependent; the decision should be assessed for downstream and unintended consequences rather than treated as isolated.
 
+### EX-018 — NSM scope and threat-centric defense
+
+- **Source:** `cybersecurity/Applied Network Security Monitoring Collection, Detection, and Analysis.pdf`, *Applied Network Security Monitoring*, Sanders et al.
+- **Location:** PDF pp. 37–47 (Chapter 1; selected pages).
+- **Knowledge type:** Defensive philosophy; concept distinction; decision orientation.
+- **Source content:** The author defines network security monitoring (NSM) as collection, detection and analysis of network security data. He places NSM primarily in the Detect domain of computer network defense, alongside Protect, Respond and Sustain. He distinguishes traditional vulnerability-centric intrusion detection from threat-centric defense and argues that prevention eventually fails, so defenders need visibility, collection, detection and response capability. The threat-centric perspective asks who may target the organization and why, rather than focusing only on how a known vulnerability is exploited.
+- **Context:** Defensive network security and detection program design.
+- **Decision / action:** Do not rely exclusively on prevention or known-vulnerability signatures; build visibility and detection/response capability around relevant threats.
+- **Rationale:** The author argues that motivated attackers may bypass preventive controls and that organizations need to detect and respond to compromises.
+- **Boundaries:** This is the author's stated NSM philosophy. The source does not claim that prevention is useless; it argues against relying on prevention alone.
+- **Evidence status:** Directly stated.
+- **Cross-references:** EX-019, EX-021, EX-022.
+
+### EX-019 — Collection, detection and analysis as a feedback cycle
+
+- **Source:** `cybersecurity/Applied Network Security Monitoring Collection, Detection, and Analysis.pdf`.
+- **Location:** PDF pp. 50–52.
+- **Knowledge type:** Process model; feedback loop; data categories; human/tool roles.
+- **Source content:** The NSM cycle has three phases: collection, detection and analysis. Collection generates, organizes and stores data for detection and analysis; the author identifies full-content, session, statistical, packet-string and alert data. Detection examines collected data and generates alerts through signature-, anomaly- or statistical-based methods, with some manual retrospective detection. Analysis is performed by a human who interprets alerts, investigates related data and may use OSINT, packet analysis, network/host forensics or malware analysis. Lessons from detection and analysis feed back into collection strategy.
+- **Context:** Operating an NSM capability.
+- **Decision / action:** Treat the phases as a continuous loop; use analysis findings to refine what data is collected.
+- **Rationale:** The feedback loop builds organizational intelligence and improves later detection.
+- **Boundaries:** The source says analysis is the most time-consuming phase; it does not imply that automated detection replaces human analysis.
+- **Evidence status:** Directly stated.
+- **Cross-references:** EX-018, EX-020, EX-025.
+
+### EX-020 — Analyst responsibility and NSM success criteria
+
+- **Source:** `cybersecurity/Applied Network Security Monitoring Collection, Detection, and Analysis.pdf`.
+- **Location:** PDF pp. 55, 58–60.
+- **Knowledge type:** Human judgment; role progression; performance criterion; organizational capability.
+- **Source content:** The analyst interprets alert data, investigates it with related evidence and decides whether an event is a false positive or requires further investigation. The book describes L1, L2 and L3 analyst levels with increasing baseline skills, specialization, mentoring, manual investigation, complex-case guidance and capability development. It argues that NSM success should be judged by how effectively compromises are detected, analyzed and escalated, not simply by whether a compromise occurs. It also emphasizes analyst experience, training, teamwork and a learning culture.
+- **Context:** Staffing, developing and evaluating an NSM team.
+- **Decision / action:** Match responsibility to analyst capability; empower human analysis; assess detection-to-escalation performance rather than treating every compromise as proof that NSM failed.
+- **Rationale:** The author considers the human analyst central to interpreting evidence and making sound decisions.
+- **Boundaries:** The L1–L3 model is presented as a useful starting point, not a model that necessarily fits every organization.
+- **Evidence status:** Directly stated.
+- **Cross-references:** EX-019, EX-025.
+
+### EX-021 — Applied Collection Framework (ACF)
+
+- **Source:** `cybersecurity/Applied Network Security Monitoring Collection, Detection, and Analysis.pdf`.
+- **Location:** PDF p. 75.
+- **Knowledge type:** Procedure; framework; collaboration requirement.
+- **Source content:** The ACF is described as four phases: identify organizational threats, quantify risk, identify relevant data feeds, and refine the useful elements. The author says it should not be performed in isolation and requires senior-leadership collaboration from the start.
+- **Context:** Designing data collection for an NSM program.
+- **Decision / action:** Use the four ACF phases to decide what data to collect and at what level of detail.
+- **Rationale:** A structured collection plan reduces irrelevant data, complexity, storage pressure and analyst/tool overload.
+- **Boundaries:** The author describes the ACF as a loose set of steps, not a rigid universal standard.
+- **Evidence status:** Directly stated.
+- **Cross-references:** EX-022–EX-025.
+
+### EX-022 — Define threats from organizational goals and survivability
+
+- **Source:** `cybersecurity/Applied Network Security Monitoring Collection, Detection, and Analysis.pdf`.
+- **Location:** PDF pp. 76–77.
+- **Knowledge type:** Knowledge audit; threat scoping; stakeholder decision.
+- **Source content:** The author says to define threats specific to organizational goals rather than starting with generic threat-actor labels. He recommends beginning with the worst-case scenario for organizational survivability, with the answer coming from senior leadership. Threats can be framed around confidentiality, integrity and availability. The analyst then maps the business threat to underlying technology, assets, access, data paths and stakeholders.
+- **Context:** First phase of ACF and collection planning.
+- **Decision / action:** Ask what outcome would most threaten the organization's ability to survive or meet its goals; prioritize those organizational threats before selecting technical data sources.
+- **Rationale:** Threats differ by organization; the same technical event may have different business consequences in different environments.
+- **Boundaries:** The book's examples are illustrative and do not form a complete enterprise threat taxonomy.
+- **Evidence status:** Directly stated.
+- **Cross-references:** EX-015, EX-021, EX-023.
+
+### EX-023 — Risk prioritization using impact and probability
+
+- **Source:** `cybersecurity/Applied Network Security Monitoring Collection, Detection, and Analysis.pdf`.
+- **Location:** PDF pp. 78–79.
+- **Knowledge type:** Decision criterion; prioritization method; uncertainty caveat.
+- **Source content:** The author describes risk weight as impact multiplied by probability. In the example, each is rated on a 1–5 scale, producing a 1–25 score with low/medium/high bands. Impact includes potential financial loss, data recovery and time to resume operations; probability considers exposure, attack surface and access conditions. The author says the ratings are subjective, should be generated by a committee using the same group for all threats, and should be revisited because probability rankings are time-dependent.
+- **Context:** Prioritizing organizational threats before identifying collection sources.
+- **Decision / action:** Rank threats using agreed impact and probability criteria, apply the same assessment group consistently, and revisit rankings as conditions change.
+- **Rationale:** Collection effort should be prioritized around the threats posing the greatest risk to business goals.
+- **Boundaries:** The numeric scale is an example method from this book, not a universal risk standard. The authors explicitly acknowledge subjectivity.
+- **Evidence status:** Directly stated.
+- **Cross-references:** EX-012, EX-021, EX-022.
+
+### EX-024 — Select data feeds from the highest-priority threat
+
+- **Source:** `cybersecurity/Applied Network Security Monitoring Collection, Detection, and Analysis.pdf`.
+- **Location:** PDF pp. 79 and 83–89.
+- **Knowledge type:** Decision point; evidence mapping; sensor/data-source selection.
+- **Source content:** After threats are prioritized, the author recommends starting with the highest-risk threat and identifying where evidence of its manifestation would be visible. The examples consider network-based and host-based feeds, application and system logs, firewall data, packet/session data and detection alerts. Sensor placement follows the relevant assets and network paths that need visibility.
+- **Context:** Third phase of ACF and the book's online-retailer case study.
+- **Decision / action:** Map each prioritized threat to the systems, paths and data sources that could reveal it; select feeds that provide visibility into those points.
+- **Rationale:** Data collection should be justified by the evidence needed to detect and investigate the organization's highest-priority threats.
+- **Boundaries:** The example lists are scenario-specific and are not universal collection requirements.
+- **Evidence status:** Directly stated.
+- **Cross-references:** EX-019, EX-021–EX-023.
+
+### EX-025 — Narrow collection by value, cost and operational need
+
+- **Source:** `cybersecurity/Applied Network Security Monitoring Collection, Detection, and Analysis.pdf`.
+- **Location:** PDF pp. 80–82.
+- **Knowledge type:** Trade-off; cost-benefit criterion; retention planning; feedback.
+- **Source content:** The author recommends reviewing each data source for investigative value against storage, processing, management, hardware, software and staffing costs. He distinguishes an operational minimum needed for near-real-time detection from an operational ideal preferred for retrospective detection and analysis. Where budget limits prevent ideal collection, the organization should document what can be sacrificed and why. Collection plans should be revisited as detection, analysis and the network evolve.
+- **Context:** Fourth phase of ACF and ongoing NSM operations.
+- **Decision / action:** Retain data sources and detail levels whose value justifies their operational cost; define minimum and ideal collection/retention levels; maintain a documented sacrifice plan.
+- **Rationale:** Indiscriminate collection can create complexity and cost without providing useful detection or analysis value.
+- **Boundaries:** The book does not prescribe one fixed retention duration or universal cost threshold.
+- **Evidence status:** Directly stated.
+- **Cross-references:** EX-019–EX-024.
+
+| Extraction ID | Source | Location | Status |
+|---|---|---|---|
+| EX-018 | `cybersecurity/Applied Network Security Monitoring Collection, Detection, and Analysis.pdf` | PDF pp. 37–47 | Recorded |
+| EX-019 | `cybersecurity/Applied Network Security Monitoring Collection, Detection, and Analysis.pdf` | PDF pp. 50–52 | Recorded |
+| EX-020 | `cybersecurity/Applied Network Security Monitoring Collection, Detection, and Analysis.pdf` | PDF pp. 55, 58–60 | Recorded |
+| EX-021 | `cybersecurity/Applied Network Security Monitoring Collection, Detection, and Analysis.pdf` | PDF p. 75 | Recorded |
+| EX-022 | `cybersecurity/Applied Network Security Monitoring Collection, Detection, and Analysis.pdf` | PDF pp. 76–77 | Recorded |
+| EX-023 | `cybersecurity/Applied Network Security Monitoring Collection, Detection, and Analysis.pdf` | PDF pp. 78–79 | Recorded |
+| EX-024 | `cybersecurity/Applied Network Security Monitoring Collection, Detection, and Analysis.pdf` | PDF pp. 79, 83–89 | Recorded |
+| EX-025 | `cybersecurity/Applied Network Security Monitoring Collection, Detection, and Analysis.pdf` | PDF pp. 80–82 | Recorded |\n\n### 4.6 Third-source knowledge audit and decision map
+
+The NSM source adds an operational bridge between the policy/governance layer and technical collection work:
+
+- **Strategic input:** organizational goals and survivability define which threats matter (EX-022).
+- **Prioritization:** impact and probability rank threats, with the author explicitly acknowledging subjectivity and requiring consistent committee participation (EX-023).
+- **Evidence planning:** the highest-priority threat determines which network, host, application and infrastructure data feeds may reveal it (EX-024).
+- **Operational refinement:** collection is narrowed according to investigative value, cost, storage, processing, staffing and minimum/ideal retention needs (EX-025).
+- **Operational feedback:** detection and analysis findings feed back into collection strategy (EX-019).
+
+Additional decision points:
+- **DP-018 — Prevention-only or threat-centric posture:** the source argues for detection/response capability because prevention eventually fails (EX-018).
+- **DP-019 — What data enters the NSM cycle:** select full-content, session, statistical, packet-string or alert data according to organizational need, architecture and resources (EX-019).
+- **DP-020 — Which threat gets collection priority:** start with organizational survivability and business goals, then rank by impact and probability (EX-022, EX-023).
+- **DP-021 — Where to collect evidence:** map the highest-priority threat to the network paths, hosts, applications and logs where evidence would be visible (EX-024).
+- **DP-022 — How much data to retain:** compare value against storage, processing and staffing costs; set operational minimum and ideal levels and document sacrifices (EX-025).
+- **DP-023 — How to assess NSM success:** evaluate detection, analysis and escalation effectiveness rather than treating the existence of a compromise as automatic program failure (EX-020).
+
+### 4.7 Third-source what-if probes (analysis, not source statements)
+
+1. **What if the collection plan starts from whatever tools or logs are already available?** The ACF warns against ad-hoc collection; first map organizational threats and risk, then select evidence sources.
+2. **What if a threat is technically likely but has little impact on the organization's goals, while another is less likely but could stop the business?** The source's impact/probability method is intended to compare both dimensions; its ratings remain subjective and require consistent stakeholder judgment.
+3. **What if the highest-risk threat has no visibility in the currently collected data?** The ACF points to identifying relevant data feeds and sensor visibility; the source does not promise that existing feeds will be sufficient.
+4. **What if the organization cannot afford its ideal collection plan?** The author recommends documenting operational minimums and a playbook for what can be sacrificed, tied to business goals and continuity.
+5. **What if analysis repeatedly needs a data source that is not being collected?** The NSM feedback loop implies revisiting collection strategy based on investigative lessons.
+6. **What if an alert is generated but the analyst cannot distinguish a false positive from a real event?** The source assigns that interpretation to the human analyst and expects escalation when evidence supports an incident; it does not treat alerts as incidents automatically.
+7. **What if a compromise occurs despite preventive controls?** The source says NSM success should be evaluated by detection, analysis and escalation effectiveness, not only by whether compromise occurred.
+
 ## 5. P2 work queue
 
 - [x] Establish a reliable selective Git LFS retrieval method and verify it against one actual PDF.
@@ -443,11 +598,14 @@ This comparison is based only on the inspected pages of these two books. It is n
 - [x] Inspect a second justified source from a different knowledge area; confirm its enterprise policy/governance scope from actual contents.
 - [x] Add cross-source comparison between the technical/offensive-tooling source and the enterprise policy/governance source, keeping their different levels of analysis distinct.
 - [x] Apply what-if probing to the policy/governance source and label probes as analysis, not source statements.
-- [ ] Inspect additional sources (e.g. operations/monitoring, forensics or a formal standard) to test which patterns recur across the wider collection.
+- [x] Inspect a third source from defensive operations/monitoring and add its collection–detection–analysis model and Applied Collection Framework.
+- [x] Extend the cross-source comparison to technical/tooling, governance and defensive operations levels.
+- [x] Apply what-if probing to the third source and keep probes separate from source statements.
+- [ ] Inspect additional sources (e.g. forensics, cryptography, web security or a formal standard) to test which patterns recur across the wider collection.
 - [x] Apply initial what-if probing to test stated conditions and boundaries; label probes as analysis, not source quotations.
 - [ ] Record contradictions, missing information, and cross-source relationships without silently resolving them.
 - [ ] Prepare the P2 basis and source pointers for the three independent judges.
 
 ## 6. Stop / resume checkpoint
 
-P2 is authorized by the user. Two PDFs have been retrieved, hash-verified and partially inspected. EX-001–EX-008 cover selected pages from the offensive-tooling book; EX-009–EX-017 cover selected pages from the enterprise policy/governance book. Both have initial knowledge audits, decision maps and what-if probes; neither book has been read cover to cover. Both state all rights reserved. Initial cross-source comparison shows complementary technical and governance levels, not a single unified model. On resume, inspect further justified source types, preserve page-level traceability, and do not generalize these two books into the entire Cybersecurity Kit. Keep the source catalogue read-only.
+P2 is authorized by the user. Three PDFs have been retrieved, hash-verified and partially inspected. EX-001–EX-008 cover selected pages from the offensive-tooling book; EX-009–EX-017 cover selected pages from the enterprise policy/governance book; EX-018–EX-025 cover selected pages from the defensive NSM book. None has been read cover to cover. All three state all rights reserved. The third source connects organizational threat/risk prioritization to evidence collection, detection and analysis. Initial cross-source comparison is still provisional and does not represent the entire Cybersecurity Kit. On resume, inspect further justified source types, preserve page-level traceability and keep the source catalogue read-only.

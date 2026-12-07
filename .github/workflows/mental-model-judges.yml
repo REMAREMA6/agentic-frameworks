@@ -1,5 +1,5 @@
 name: Mental Model Independent Judges
-run-name: "Mental Model Judges: ${{ inputs.check_id || (github.event_name == 'push' && contains(github.event.head_commit.modified, 'cybersecurity/mental-model/judge-requests/p3-analysis.json') && 'p3-analysis' || github.event_name == 'push' && 'p2-extraction') || 'p1-source-map' }}"
+run-name: "Mental Model Judges: ${{ inputs.check_id || github.event.head_commit.message || 'manual-dispatch' }}"
 
 on:
   push:
@@ -57,13 +57,41 @@ concurrency:
 
 jobs:
   prepare:
+    outputs:
+      check_id: ${{ steps.detect.outputs.check_id }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - name: Checkout judge definitions and runner
         uses: actions/checkout@v4
+      - name: Identify gate request from the actual commit diff
+        id: detect
+        env:
+          INPUT_CHECK_ID: ${{ inputs.check_id }}
+          INPUT_REQUEST_FILE: ${{ inputs.request_file }}
+        shell: bash
+        run: |
+          if [[ "${GITHUB_EVENT_NAME}" == "push" ]]; then
+            changed_files="$(git diff --name-only "${{ github.event.before }}" "${GITHUB_SHA}")"
+            if grep -Fxq "cybersecurity/mental-model/judge-requests/p3-analysis.json" <<< "$changed_files"; then
+              echo "check_id=p3-analysis" >> "$GITHUB_OUTPUT"
+              echo "request_file=cybersecurity/mental-model/judge-requests/p3-analysis.json" >> "$GITHUB_OUTPUT"
+              echo "reuse_p2=false" >> "$GITHUB_OUTPUT"
+            elif grep -Fxq "cybersecurity/mental-model/judge-requests/p2-extraction-retry.json" <<< "$changed_files"; then
+              echo "check_id=p2-extraction" >> "$GITHUB_OUTPUT"
+              echo "request_file=cybersecurity/mental-model/judge-requests/p2-extraction-retry.json" >> "$GITHUB_OUTPUT"
+              echo "reuse_p2=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "No recognized judge request changed in this push." >&2
+              exit 1
+            fi
+          else
+            echo "check_id=${INPUT_CHECK_ID}" >> "$GITHUB_OUTPUT"
+            echo "request_file=${INPUT_REQUEST_FILE}" >> "$GITHUB_OUTPUT"
+            echo "reuse_p2=false" >> "$GITHUB_OUTPUT"
+          fi
       - name: Download original P2 judge inputs for a retry
-        if: (github.event_name == 'push' && contains(github.event.head_commit.modified, 'cybersecurity/mental-model/judge-requests/p2-extraction-retry.json')) || inputs.source_run_id != ''
+        if: steps.detect.outputs.reuse_p2 == 'true' || inputs.source_run_id != ''
         uses: actions/download-artifact@v4
         with:
           name: judge-input-judge-traceability
@@ -72,7 +100,7 @@ jobs:
           repository: ${{ github.repository }}
           path: source-inputs/traceability
       - name: Download original P2 cognitive input for a retry
-        if: (github.event_name == 'push' && contains(github.event.head_commit.modified, 'cybersecurity/mental-model/judge-requests/p2-extraction-retry.json')) || inputs.source_run_id != ''
+        if: steps.detect.outputs.reuse_p2 == 'true' || inputs.source_run_id != ''
         uses: actions/download-artifact@v4
         with:
           name: judge-input-judge-cognitive-content
@@ -81,7 +109,7 @@ jobs:
           repository: ${{ github.repository }}
           path: source-inputs/cognitive
       - name: Download original P2 domain input for a retry
-        if: (github.event_name == 'push' && contains(github.event.head_commit.modified, 'cybersecurity/mental-model/judge-requests/p2-extraction-retry.json')) || inputs.source_run_id != ''
+        if: steps.detect.outputs.reuse_p2 == 'true' || inputs.source_run_id != ''
         uses: actions/download-artifact@v4
         with:
           name: judge-input-judge-domain-relevance
@@ -92,8 +120,8 @@ jobs:
       - name: Prepare isolated judge input packages
         env:
           REQUEST_JSON: ${{ inputs.request_json }}
-          REQUEST_FILE: ${{ inputs.request_file || (github.event_name == 'push' && contains(github.event.head_commit.modified, 'cybersecurity/mental-model/judge-requests/p3-analysis.json') && 'cybersecurity/mental-model/judge-requests/p3-analysis.json') || (github.event_name == 'push' && 'cybersecurity/mental-model/judge-requests/p2-extraction-retry.json') || 'cybersecurity/mental-model/judge-requests/p1-source-map.json' }}
-          EXPECTED_CHECK_ID: ${{ inputs.check_id || (github.event_name == 'push' && contains(github.event.head_commit.modified, 'cybersecurity/mental-model/judge-requests/p3-analysis.json') && 'p3-analysis') || (github.event_name == 'push' && 'p2-extraction') || 'p1-source-map' }}
+          REQUEST_FILE: ${{ inputs.request_file || steps.detect.outputs.request_file || 'cybersecurity/mental-model/judge-requests/p1-source-map.json' }}
+          EXPECTED_CHECK_ID: ${{ inputs.check_id || steps.detect.outputs.check_id || 'p1-source-map' }}
         run: node tools/mental-model-judges/prepare.mjs
       - name: Upload traceability input only
         uses: actions/upload-artifact@v4
@@ -140,7 +168,7 @@ jobs:
         env:
           JUDGE_ID: ${{ matrix.judge }}
           KILOCODE_MODEL_FOR_JUDGES: ${{ secrets.KILOCODE_MODEL_FOR_JUDGES }}
-          CHECK_ID: ${{ inputs.check_id || (github.event_name == 'push' && contains(github.event.head_commit.modified, 'cybersecurity/mental-model/judge-requests/p3-analysis.json') && 'p3-analysis') || (github.event_name == 'push' && 'p2-extraction') || 'p1-source-map' }}
+          CHECK_ID: ${{ needs.prepare.outputs.check_id || inputs.check_id || 'p1-source-map' }}
         run: node tools/mental-model-judges/judge.mjs
       - name: Upload this judge's verdict only
         if: always()
@@ -170,7 +198,7 @@ jobs:
           merge-multiple: true
       - name: Build consolidated gate report
         env:
-          CHECK_ID: ${{ inputs.check_id || (github.event_name == 'push' && contains(github.event.head_commit.modified, 'cybersecurity/mental-model/judge-requests/p3-analysis.json') && 'p3-analysis') || (github.event_name == 'push' && 'p2-extraction') || 'p1-source-map' }}
+          CHECK_ID: ${{ needs.prepare.outputs.check_id || inputs.check_id || 'p1-source-map' }}
         run: node tools/mental-model-judges/aggregate.mjs downloaded out
       - name: Upload verdicts and gate report
         if: always()

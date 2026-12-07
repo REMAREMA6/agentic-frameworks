@@ -18,6 +18,7 @@ The Mental Model output is kept separate from the source catalogue. All reconstr
 | Establish source boundaries | COMPLETED |
 | P1 — Understand | IN PROGRESS |
 | P1 validation gate | BLOCKED |
+| GitHub Actions judge runner | IMPLEMENTED; OFFLINE TESTS PASS; LIVE EXECUTION NOT VERIFIED |
 | P2 — Extract | NOT STARTED |
 | P2 validation gate | NOT STARTED |
 | P3 — Analyze | NOT STARTED |
@@ -69,12 +70,16 @@ Completed:
 - [x] Identify scope exclusions and distinguish the knowledge-base catalogue from unrelated repository tooling/agent areas.
 - [x] Inspect the Mental Model Agent identity, methodology and gate skill.
 - [x] Inspect the three judge agent definitions in the target repository.
+- [x] Implement reusable GitHub Actions judge runner using Tinsel Alpha, with three isolated judge jobs and judge-specific input packages.
+- [x] Add dispatcher, independent verdict artifacts, consolidated gate report, and fail-closed gate aggregation.
+- [x] Pass GitHub Actions Node syntax checks and offline runner contract tests (workflow run `47834433034`, conclusion SUCCESS).
 - [x] Record document access, licensing and agent-integration gaps.
 - [ ] Obtain document-level access strategy for selected source PDFs.
-- [ ] Run the Source Map through the three independent judges.
+- [ ] Run the Source Map through the three independent judges using the live Tinsel Alpha workflow.
+- [ ] Verify the repository secret is available to the judge jobs and the API route/model ID works end to end.
 - [ ] Resolve any judge disagreement with the user.
 
-**P1 validation gate:** BLOCKED — this session has GitHub read tools but no OpenCode task/sub-agent execution interface. The three judge kits exist in the repository, but their independent live agents have not been spawned. No judge verdict is claimed.
+**P1 validation gate:** BLOCKED — the GitHub Actions runner is implemented on branch `cybersecurity-mental-model-p1`, and its offline contract tests pass. The live judge workflow has not yet been invoked, so no independent verdict artifacts exist and no judge result is claimed. The runner uses Tinsel Alpha (`stealth/tinsel-alpha`) and the `KILOCODE_MODEL_FOR_JUDGES` Actions secret. The workflow must be present on the default branch before `workflow_dispatch` can be used; the Mental Model Agent host also needs a separate `GH_TOKEN` or `GITHUB_TOKEN` with Actions read/write permission to dispatch and retrieve the run.
 
 **Completion condition:** Source Map sufficiently describes the source scope and limitations, and its required gate passes. Do not start P2 before that gate passes.
 
@@ -116,9 +121,11 @@ Represent the actual knowledge architecture, relationships, decision logic, reas
 
 No majority vote is permitted. Any disagreement must be shown to the user with the judge reasons and source evidence.
 
+**Input-contract decision:** the user explicitly selected individual judge contracts (option B). The runner therefore supplies Traceability with basis/declaration/work/source pointers, Cognitive Content with basis/declaration/work, and Domain Relevance with declaration/instruction/work. Each runs separately and receives no other judge's verdict. This is an execution adapter decision; the separate Mental Model Agent source repository and its judge definitions were not modified.
+
 ## 5. Blockers and unresolved questions
 
-1. **Judge execution environment:** The ChatGPT session cannot spawn the OpenCode judge sub-agents. This blocks the P1 gate and therefore blocks P2. Required resolution: continue this run in the intended OpenCode environment or provide an equivalent way to invoke the actual three independent judge agents.
+1. **Live judge execution:** The reusable GitHub Actions runner is implemented on `cybersecurity-mental-model-p1`; offline tests pass, but no live Tinsel Alpha judge run has been completed. The workflow must be available on the repository's default branch before dispatch. The host running the Mental Model Agent needs a separate `GH_TOKEN` or `GITHUB_TOKEN` with Actions read/write permission; `KILOCODE_MODEL_FOR_JUDGES` is only the model API credential. Verify that the user-added Actions secret is available to the judge jobs, that the `stealth/tinsel-alpha` model ID and Kilo Gateway endpoint respond, and that all three verdict artifacts plus the consolidated report are returned. P1 remains blocked until this succeeds and the actual verdicts are evaluated.
 2. **PDF retrieval:** The knowledge-base README says the collection is 5.14 GB and instructs retrieving only needed documents from `Mr-Infect/cyber-security-books`. GitHub fetch in this session does not return binary PDF contents. Required resolution: select and retrieve specific documents in a suitable environment.
 3. **Licence status:** The source README says no licence is stated in the upstream repository. Resolve permitted use before bulk retrieval or redistribution.
 4. **Catalogue anomalies:** 6 manifest entries lack LFS OIDs (two metadata files and four PDFs); one PDF is recorded as zero bytes. There are 645 LFS references and 627 distinct OIDs. Verify anomalies and duplicate references against upstream before extraction.
@@ -130,18 +137,21 @@ No majority vote is permitted. Any disagreement must be shown to the user with t
 | Session | Date | Work completed | Current position | Next action |
 |---|---|---|---|---|
 | 1 | 2026-12-07 | Read brief and tracker; inspected both repositories' methodology/source structures; mapped the knowledge-base boundary; read catalogue README and LFS attributes; parsed manifest; drafted Source Map; identified judge execution and PDF access constraints | P1 working Source Map drafted; P1 gate BLOCKED | Run P1 Source Map through the actual three independent judges in OpenCode; resolve any disagreement; only then proceed to P2 |
-| 2 | 2026-12-07 | Re-read corrected reconstruction context and current tracker; verified target `main` still points to `4f0253903adc7a967904b5a495c7249388958716`; confirmed `cybersecurity/mental-model/` does not yet exist; checked available session capabilities and confirmed no independent agent/sub-agent execution tool is exposed | P1 remains IN PROGRESS; gate remains BLOCKED; output directory is ready to be added on a dedicated branch | Store the Source Map and tracker in `cybersecurity/mental-model/`; arrange actual judge execution in OpenCode before P2 |
+| 2 | 2026-12-07 | Re-read corrected reconstruction context and current tracker; verified target `main` still points to `4f0253903adc7a967904b5a495c7249388958716`; confirmed the source boundary and lack of an in-session sub-agent execution interface | P1 working Source Map drafted; P1 gate BLOCKED | Store the Source Map and tracker in the dedicated mental-model output directory |
+| 3 | 2026-12-07 | Implemented reusable GitHub Actions judge runner and dispatcher on `cybersecurity-mental-model-p1`; selected Tinsel Alpha; added per-judge packages, independent jobs, verdict artifacts, gate aggregation and offline tests; verified GitHub Actions Node syntax checks and contract tests passed in run `47834433034` | Runner implementation is present on the working branch; live model invocation and actual judge verdicts are NOT VERIFIED; P1 gate remains BLOCKED | Make the workflow available on the default branch, configure separate host-side GitHub Actions dispatch credentials, then run the P1 Source Map through all three judges and inspect the real verdict artifacts |
 
 ## 7. Stop/resume checkpoint
 
 **Repository destination:** `REMAREMA6/agentic-frameworks/cybersecurity/mental-model/`. The source catalogue at `cybersecurity/intent/knowledge-base/` remains unchanged and must not be edited as part of reconstruction.
 
 On resume:
-1. Read this tracker and `Source-Map.md`.
-2. Verify the target repository still points to the recorded branch/tree before relying on the catalogue.
-3. Do not assume the P1 gate passed; verify all three actual verdict artifacts.
-4. If verdicts disagree, present each reason and source pointer to the user; do not use majority voting.
-5. Do not start P2 until the P1 gate is passed.
+1. Read this tracker, `Source-Map.md`, and `tools/mental-model-judges/README.md`.
+2. Verify the target branch and runner files on GitHub before relying on them.
+3. Confirm the workflow is present on the default branch before using `workflow_dispatch`.
+4. Ensure the Mental Model Agent host has a separate `GH_TOKEN` or `GITHUB_TOKEN` with Actions read/write permission; do not confuse it with `KILOCODE_MODEL_FOR_JUDGES`.
+5. Run the P1 Source Map through the three judges and verify all three actual verdict artifacts plus the consolidated gate report.
+6. If verdicts disagree, present each reason and source pointer to the user; do not use majority voting.
+7. Do not start P2 until the P1 gate is passed.
 
 ## 8. Final completion
 

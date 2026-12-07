@@ -47,6 +47,42 @@ assert.equal("source_pointer" in cognitive, false);
 assert.deepEqual(Object.keys(trace.brain_context).sort(), ["acting_agent_brain", "workspace_brain"]);
 assert.equal("unrelated_verdict" in trace.brain_context, false);
 
+// Verify a retry rebuilds the original request from three independently stored input packages.
+const sourceInputs = path.join(temp, "source-inputs");
+for (const [folder, filename, payload] of [
+  ["traceability", "judge-traceability.json", {
+    check_id: checkId, declaration: request.declaration, work_report: request.work_report,
+    brain_context: { acting_agent_brain: null, workspace_brain: null }, basis: request.basis,
+    source_pointer: request.source_pointer, source_material: request.source_material
+  }],
+  ["cognitive", "judge-cognitive-content.json", {
+    check_id: checkId, declaration: request.declaration, work_report: request.work_report,
+    brain_context: { acting_agent_brain: null, workspace_brain: null }, basis: request.basis,
+    source_material: request.source_material
+  }],
+  ["domain", "judge-domain-relevance.json", {
+    check_id: checkId, declaration: request.declaration, work_report: request.work_report,
+    brain_context: { acting_agent_brain: null, workspace_brain: null }, instruction: request.instruction
+  }]
+]) {
+  const dir = path.join(sourceInputs, folder);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, filename), JSON.stringify(payload));
+}
+const rebuilt = run("prepare.mjs", [], {
+  REQUEST_JSON: JSON.stringify({ check_id: checkId, source_run_id: 12345 }),
+  EXPECTED_CHECK_ID: checkId
+});
+assert.equal(rebuilt.status, 0, rebuilt.stderr || rebuilt.stdout);
+const rebuiltTrace = JSON.parse(fs.readFileSync(path.join(temp, "judge-inputs/judge-traceability.json"), "utf8"));
+const rebuiltCognitive = JSON.parse(fs.readFileSync(path.join(temp, "judge-inputs/judge-cognitive-content.json"), "utf8"));
+const rebuiltDomain = JSON.parse(fs.readFileSync(path.join(temp, "judge-inputs/judge-domain-relevance.json"), "utf8"));
+assert.deepEqual(rebuiltTrace.basis, request.basis);
+assert.deepEqual(rebuiltCognitive.basis, request.basis);
+assert.equal(rebuiltTrace.source_pointer.path, "source.md");
+assert.equal(rebuiltDomain.instruction, request.instruction);
+assert.equal("basis" in rebuiltDomain, false);
+
 const inputRoot = path.join(temp, "downloaded");
 const outputRoot = path.join(temp, "report");
 const judges = ["judge-traceability", "judge-cognitive-content", "judge-domain-relevance"];

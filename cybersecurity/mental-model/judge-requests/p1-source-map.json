@@ -1,25 +1,22 @@
 {
   "check_id": "p1-source-map",
   "basis": {
-    "content": "P1 Source Map under evaluation: cybersecurity/mental-model/Source-Map.md (full 183-line artifact in repository).\nCore claims made by the artifact:\n1. Source boundary is cybersecurity/intent/knowledge-base/; reconstruction outputs are separate under cybersecurity/mental-model/; catalogue is read-only.\n2. Catalogue: 651 manifest rows/files; 645 LFS references; declared size 5,140,895,519 bytes; category counts are reproduced from README; full manifest audit found 651 unique paths, 627 distinct LFS OIDs, 18 repeated references beyond distinct OIDs, six rows without OIDs and one zero-byte PDF.\n3. Source limits: README and manifest metadata were inspected; PDF binaries were not read. Category names and filenames are only classification signals, not proof of document contents or domain relevance. Upstream README states no licence. No Cybersecurity runtime/prompt/skills were found in the inspected subtree.\n4. P1 remains a working draft and gate BLOCKED; P2 must not start until the three independent judges pass. Unresolved items include PDF retrieval, licence, catalogue anomalies, taxonomy meaning and agent integration.\nTraceability targets: Source-Map.md sections 1-9 (lines 12-171); source catalogue README.md lines 1-26; manifest.tsv lines 1-652. The exact README and selected manifest rows plus a full-manifest audit summary are supplied in source_material.",
+    "content": "P1 Source Map artifact: cybersecurity/mental-model/Source-Map.md. It maps the Cybersecurity Kit knowledge-base boundary, 651-entry catalogue, category/LFS structure, inspection limits, licence and PDF-access constraints, repository/runtime gaps, unresolved questions, and P1 BLOCKED status. Evaluate whether these claims are traceable to the cited catalogue sources; do not infer PDF contents.",
     "citations": [
       {
         "path": "cybersecurity/mental-model/Source-Map.md",
         "line_start": 12,
-        "line_end": 171,
-        "excerpt": "P1 Source Map sections covering scope, catalogue facts, execution context, source access, gaps and completion assessment."
+        "line_end": 171
       },
       {
         "path": "cybersecurity/intent/knowledge-base/README.md",
         "line_start": 1,
-        "line_end": 26,
-        "excerpt": "Catalogue date, upstream source, file count, total size, category counts, retrieval method and no-licence statement."
+        "line_end": 26
       },
       {
         "path": "cybersecurity/intent/knowledge-base/manifest.tsv",
         "line_start": 1,
-        "line_end": 652,
-        "excerpt": "Full inventory of 651 manifest entries; selected exact rows and complete-manifest audit summary are supplied."
+        "line_end": 652
       }
     ]
   },
@@ -37,7 +34,7 @@
     ]
   },
   "instruction": "Evaluate the supplied P1 Source Map using your own judge contract and the supplied source evidence. Assess only the question assigned to your judge. Do not infer PDF contents from filenames. Do not treat missing evidence as proof. Return the required verdict format and cite exact supplied source paths/lines where possible. Do not consult or reveal another judge's result.",
-  "work_report": "The acting agent inspected the target repository tree; read the knowledge-base README and .gitattributes; parsed all 651 manifest rows; calculated category counts, LFS OID counts, declared byte total, and catalogue anomalies; inspected the Mental Model Agent methodology and three judge definitions; drafted Source-Map.md. No PDF binary contents were read. The source catalogue was not modified. The Source Map is a working P1 artifact and has not previously been independently judged.",
+  "work_report": "Inspected repository tree, README, .gitattributes and all 651 manifest rows; computed category/OID/size anomalies; drafted Source-Map.md. No PDF binaries were read and the source catalogue was not changed.",
   "source_pointer": {
     "path": "cybersecurity/mental-model/Source-Map.md",
     "line_start": 1,
@@ -47,14 +44,14 @@
     {
       "path": "cybersecurity/intent/knowledge-base/README.md",
       "line_start": 1,
-      "line_end": 35,
-      "excerpt": "# Cybersecurity knowledge base\n\nCatalogue of all materials collected on 2026-12-07 from the source repository:\n\n- Source: https://github.com/Mr-Infect/cyber-security-books (branch `master`)\n- Files catalogued: 651 (645 Git LFS PDFs)\n- Total size of source materials: 5140895519 bytes (5.14 GB)\n- Full inventory: `manifest.tsv` (category, path, size, LFS oid for every file)\n\n## Categories\n\n| Category | Files |\n|---|---|\n| (root) | 2 |\n| blackhat | 2 |\n| comptia | 2 |\n| cryptography | 34 |\n| cybersecurity | 327 |\n| darknet | 78 |\n| ethical-hacking | 42 |\n| forensics | 11 |\n| linux | 57 |\n| network | 51 |\n| pentesting | 3 |\n| python | 32 |\n| web | 10 |\n\n## How this knowledge base is used\n\n1. Check `manifest.tsv` for the material needed.\n2. Retrieve only that specific item from the source repository above.\n3. The PDF contents are not copied into this repo: they are Git LFS files\n   (5.14 GB total, no licence stated in the source repo), so this catalogue\n   is the collected knowledge-base index for the cybersecurity agent.\n"
+      "line_end": 26,
+      "excerpt": "Catalogue collected 2026-12-07 from Mr-Infect/cyber-security-books master. 651 files; 645 Git LFS PDFs; total 5,140,895,519 bytes. Category counts: root 2; blackhat 2; comptia 2; cryptography 34; cybersecurity 327; darknet 78; ethical-hacking 42; forensics 11; linux 57; network 51; pentesting 3; python 32; web 10. Retrieve only needed items; PDFs are not copied into this repo; no licence stated upstream."
     },
     {
       "path": "cybersecurity/intent/knowledge-base/manifest.tsv",
       "line_start": 1,
       "line_end": 652,
-      "excerpt": "Manifest audit summary calculated from the complete manifest.tsv (all 651 data rows were parsed by the acting agent):\n- Data rows: 651; unique paths: 651.\n- Rows with LFS OID: 645; distinct OIDs: 627; repeated OID references beyond distinct count: 18.\n- Category counts: (root)=2; blackhat=2; comptia=2; cryptography=34; cybersecurity=327; darknet=78; ethical-hacking=42; forensics=11; linux=57; network=51; pentesting=3; python=32; web=10.\n- Rows without LFS OID (6): line 2 .gitattributes; line 3 README.md; line 104 cybersecurity/CTR_NSA_NETWORK_INFRASTRUCTURE_SECURITY_GUIDANCE_20220301.PDF; line 267 cybersecurity/Office 365 for Healthcare Professionals by Nidhish Dhru (z-lib.org).pdf; line 277 cybersecurity/POLICING_THE_CYBERCRIME_SCRIPT_OF_DARKNET.PDF; line 363 cybersecurity/iCloud_Private_Relay_Overview_Dec2021.PDF.\n- Zero-byte rows (1): line 267 cybersecurity/Office 365 for Healthcare Professionals by Nidhish Dhru (z-lib.org).pdf\nSelected exact manifest rows (original line numbers preserved):\nline\tcategory\tpath\tsize_bytes\tlfs_oid\n2\t(root)\t.gitattributes\t42\t-\n3\t(root)\tREADME.md\t4061\t-\n4\tblackhat\tblackhat/BlackHat_Python.pdf\t6812973\tf6ee0ec804b9099649ffcab065507e5b978f6a2a7f5a56c36a16210097e909a3\n5\tblackhat\tblackhat/Rootkits and Bootkits Reversing Modern Malware and Next Generation Threats.pdf\t16006720\tcebbe5c29bf3387699f4c120aec9d1d93e36389cc3b75f6b2f831adb7884914a\n6\tcomptia\tcomptia/Comptia Pentest+ Study Guide Exam Pt0-001 (1).pdf\t34870650\t7d56f582f2bcc39b681358b532e9db588da19ab48cf4e4b76318d22f4d6013ab\n7\tcomptia\tcomptia/Comptia Pentest+ Study Guide Exam Pt0-001.pdf\t34870650\t7d56f582f2bcc39b681358b532e9db588da19ab48cf4e4b76318d22f4d6013ab\n8\tcryptography\tcryptography/A Deep Learning-Based Action Recommendation Model for Cryptocurrency Profit Maximization.pdf\t2934600\t3bcf1a1458144e5d8a991217d8307574b6ed86e414f7525c3fac80d99078dc3c\n9\tcryptography\tcryptography/A Graduate Course in Applied Cryptography.pdf\t6709004\tcebc99ee158adbaac81902fa0e633f62ee7928d402ba3d0ef6fac8f9100e9e5e\n104\tcybersecurity\tcybersecurity/CTR_NSA_NETWORK_INFRASTRUCTURE_SECURITY_GUIDANCE_20220301.PDF\t928391\t-\n267\tcybersecurity\tcybersecurity/Office 365 for Healthcare Professionals by Nidhish Dhru (z-lib.org).pdf\t0\t-\n277\tcybersecurity\tcybersecurity/POLICING_THE_CYBERCRIME_SCRIPT_OF_DARKNET.PDF\t815146\t-\n363\tcybersecurity\tcybersecurity/iCloud_Private_Relay_Overview_Dec2021.PDF\t1251488\t-"
+      "excerpt": "Complete manifest parsed: 651 rows, 651 unique paths; 645 rows with LFS OIDs; 627 distinct OIDs; 18 repeated OID references beyond distinct count; six rows lack OIDs (lines 2-3 are metadata, plus four PDF rows); one PDF row is zero bytes. Category counts match README. Selected exact anomaly rows were separately enumerated in the earlier full-manifest audit package."
     }
   ],
   "brain_context": {

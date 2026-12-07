@@ -25,7 +25,7 @@ copy, and do not recreate a full local clone unless the owner asks.
 
 When the Mental Model Agent reaches a phase gate in this repository, use the GitHub Actions judge runner documented in tools/mental-model-judges/README.md.
 
-- Prepare a request JSON for the specific check and invoke: node tools/mental-model-judges/dispatch.mjs <request.json> <ref>.
+- Prepare a request JSON for the specific check and invoke: node tools/mental-model-judges/dispatch.mjs path/to/request.json branch-name.
 - Use the three existing judge definitions and their brain-precedence skills from this repository; do not rewrite their questions.
 - Follow the user-approved individual judge contracts: Traceability receives basis, declaration, work report and source pointers; Cognitive Content receives basis, declaration and work report; Domain Relevance receives declaration, caller instruction and work report.
 - Each judge runs in its own GitHub Actions job and receives only its own input package. Never pass another judge's verdict to a judge.

@@ -54,3 +54,9 @@ Until then, P2 validation remains blocked and P3 must not start.
 The first retry workflow successfully downloaded all three original input artifacts and rebuilt the isolated packages. However, the judge-job environment still defaulted `CHECK_ID` to `p1-source-map` on push events while the prepared packages correctly used `p2-extraction`. All three judge jobs rejected the mismatch before calling the model. No judge verdicts were produced in this attempt, and it did not evaluate the P2 evidence.
 
 The workflow mapping has now been corrected so the judge jobs receive `p2-extraction` on the retry push event. This was a separate workflow-wiring defect, not a model or evidence issue. The next retry will again rebuild from the original P2 input artifacts and execute all three judges.
+
+## Consolidation wiring check — run 47868734712
+
+After correcting the judge-job check ID, all three independent judge jobs completed successfully and produced verdict artifacts. However, the consolidation job still defaulted its `CHECK_ID` to `p1-source-map`. It therefore searched the wrong result directory and emitted a misleading P1-labelled BLOCKED report with all judges marked missing. The judge artifacts themselves were successfully produced; the consolidation report was invalid for this P2 run.
+
+The consolidator's check-ID mapping has now been corrected as well. A further fresh P2 run is required so the final report is generated from the three new P2 verdict artifacts. Until that report is inspected, no gate outcome is claimed.

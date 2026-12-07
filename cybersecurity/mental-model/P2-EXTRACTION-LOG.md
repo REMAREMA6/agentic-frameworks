@@ -2,7 +2,7 @@
 
 - **Subject:** Cybersecurity Kit Knowledge Base
 - **Phase:** P2 — Extract
-- **Status:** IN PROGRESS — 4 PDFs partially inspected; 34 page-traceable extraction records created
+- **Status:** IN PROGRESS — 5 PDFs partially inspected; 40 page-traceable extraction records created
 - **Authorized by:** User approval on 2026-12-07 to admit the P1 Source Map into P2 despite the Cognitive Content judge's FAIL
 - **P1 judge run:** `47839877628`
 - **P1 disposition:** User-admitted to P2. Original judge verdicts remain unchanged: Traceability PASS, Cognitive Content FAIL, Domain Relevance PASS.
@@ -46,11 +46,11 @@ The P1 inventory identifies 651 manifest entries and 5,140,895,519 declared byte
 
 The upstream catalogue README says no licence is specified. The first inspected PDF itself carries a 2015 copyright notice and states that all rights are reserved and reproduction requires prior written permission (PDF p. 6). The current work therefore retains only short derived summaries and page references; it does not copy the book's full text into the repository. This is not a legal determination that broader reuse is permitted.
 
-- Four PDFs have been retrieved, hash-verified and partially inspected.
-- Selected sections from all four books have page-traceable extraction records below; none has been read cover to cover.
-- All four books state copyright and all rights reserved; no permission to reproduce or redistribute any of them has been established.
+- Five PDFs have been retrieved, hash-verified and partially inspected.
+- Selected sections from all five books have page-traceable extraction records below; none has been read cover to cover.
+- Four books state copyright and all rights reserved. The fifth is a versioned academic draft with no licence identified in the inspected front matter; no redistribution permission has been established for any source.
 - The retrieval handoff used encrypted transfer; each temporary retrieval workflow was removed after its successful run, and the encrypted artifacts have one-day retention.
-- The sample now covers offensive tool-building, enterprise policy/governance, defensive network security monitoring, and digital forensics. It remains a small, non-exhaustive sample of the Cybersecurity Kit.
+- The sample now covers offensive tool-building, enterprise policy/governance, defensive network security monitoring, digital forensics, and cryptographic foundations. It remains a small, non-exhaustive sample of the Cybersecurity Kit.
 
 ### 3.1 Verified selective retrieval test
 
@@ -133,6 +133,20 @@ The retrieval test alone verified bytes and file type; it did not inspect pages 
 **Scope assessment:** this is an introductory, case-oriented digital-forensics source. It connects evidence recognition, lawful authority, scene preservation, acquisition, integrity verification, analysis and reporting. Its legal discussion is primarily U.S.-focused (for example, the Fourth Amendment) and must not be treated as a statement of Nigerian or other jurisdictions' law.
 
 **Copyright boundary:** the copyright page states © 2012 Elsevier, Inc., all rights reserved, and requires written permission for reproduction (PDF p. 4). The book also cautions that knowledge and best practice change over time. No permission to reproduce or redistribute the book has been established. This log contains derived summaries and page pointers only.
+
+### 3.7 Fifth document inspection — partial
+
+**Source:** Dan Boneh and Victor Shoup, *A Graduate Course in Applied Cryptography*, Version 0.5, January 2020. The PDF has 900 pages.
+
+**Selection rationale:** the manifest title indicates a foundational cryptography course. This adds mathematical security definitions and proof-based reasoning, which are distinct from the operational and policy sources already sampled. The preface and selected chapters confirmed this scope.
+
+**Retrieval and integrity:** GitHub Actions run [47851342020](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47851342020) selectively retrieved `cryptography/A Graduate Course in Applied Cryptography.pdf`. The file was encrypted before upload, decrypted in the analysis workspace, and its SHA-256 matched the manifest LFS OID `cebc99ee158adbaac81902fa0e633f62ee7928d402ba3d0ef6fac8f9100e9e5e`. The temporary workflow was removed after the run. The encrypted artifact has one-day retention.
+
+**Inspection coverage:** preface and draft status; basic encryption scope and assumptions; semantic-security definition and adversary game; stream-cipher reuse/malleability; authenticated encryption and generic composition; authenticated key exchange, ephemeral-data erasure and forward-secrecy definition. Exact PDF pages inspected: 1–3, 18–19, 29–34, 67–68, 366–369, 376–378, 809–816 and 846. The book was not read cover to cover.
+
+**Scope assessment:** this source develops cryptographic constructions by defining precise security goals and proving them under stated assumptions. It covers symmetric encryption, message integrity, authenticated encryption, public-key encryption, signatures and key exchange. The preface says the draft is Version 0.5, that the final two chapters were forthcoming, and that citations/references were not yet complete. Treat completeness and references as limitations of this draft.
+
+**Rights boundary:** no explicit copyright or licence statement was identified in the inspected front matter. This absence does not establish public-domain status or permission to redistribute. Retain only derived summaries and page references unless rights are clarified.
 
 ## 4. Extraction records
 
@@ -776,6 +790,129 @@ These approaches share a concern for reliable evidence, but their purposes and c
 
 The four-source sample now supports a provisional sequence across levels: organizational purpose and policy (EX-009–EX-017), operational threat/risk and monitoring (EX-018–EX-025), case-based evidence preservation and examination (EX-026–EX-034), and task-level technical tooling (EX-001–EX-008). This is a cross-source synthesis, not a sequence explicitly prescribed by any single book.
 
+### EX-035 — Cryptographic security claims require precise goals and assumptions
+
+- **Source:** `cryptography/A Graduate Course in Applied Cryptography.pdf`, *A Graduate Course in Applied Cryptography*, Dan Boneh and Victor Shoup.
+- **Location:** PDF pp. 1–3.
+- **Knowledge type:** Principle; reasoning method; proof boundary.
+- **Source content:** The authors describe cryptography as brittle: a single specification or programming error can undermine a system. They say that unit testing alone cannot establish cryptographic security. Instead, security claims are based on mathematical models and proofs showing that a construction satisfies a precise security goal under plausible assumptions.
+- **Context:** Designing or evaluating cryptographic constructions.
+- **Decision / action:** State the security goal and assumptions explicitly, then analyze whether the construction meets that goal; do not equate passing ordinary tests with a proof of security.
+- **Rationale:** A cryptosystem can fail because of subtle design/specification errors that ordinary testing may not expose.
+- **Boundaries:** The authors' proof framework depends on the assumptions and model chosen; a proof is not a claim of security outside those assumptions.
+- **Evidence status:** Directly stated.
+- **Cross-references:** EX-036, EX-039, EX-040.
+
+### EX-036 — Model an attacker and define a security game
+
+- **Source:** `cryptography/A Graduate Course in Applied Cryptography.pdf`.
+- **Location:** PDF pp. 29–34.
+- **Knowledge type:** Formal method; decision criterion; adversary model.
+- **Source content:** The authors define semantic security through an attack game between a challenger and an adversary. The adversary selects two messages of the same length, receives an encryption of one selected by the challenger, and tries to distinguish which message was encrypted. Security requires that every efficient adversary's distinguishing advantage be negligible. The text uses the model to make the security claim precise and to discuss what information, such as message length, may still be revealed.
+- **Context:** Evaluating confidentiality of an encryption scheme against a specified class of attackers.
+- **Decision / action:** Define the attacker's capabilities, allowed queries, message constraints and success condition before claiming that an encryption scheme is secure.
+- **Rationale:** A precise game turns an informal security claim into a property that can be analyzed and proved.
+- **Boundaries:** Semantic security is a particular confidentiality goal; it does not automatically establish integrity, authentication or key establishment.
+- **Evidence status:** Directly stated.
+- **Cross-references:** EX-035, EX-037, EX-039.
+
+### EX-037 — Encryption alone has a limited security scope
+
+- **Source:** `cryptography/A Graduate Course in Applied Cryptography.pdf`.
+- **Location:** PDF pp. 18–19.
+- **Knowledge type:** Scope boundary; concept relationship; failure mode.
+- **Source content:** The authors explicitly state that the basic single-message encryption techniques in the chapter do not solve all secure-communication problems. They provide secrecy but do not by themselves provide integrity against ciphertext modification, support multiple messages under the same key, or establish a shared key between parties.
+- **Context:** Choosing cryptographic components for a communication system.
+- **Decision / action:** Identify which properties the application needs; add appropriate integrity, multi-message and key-establishment mechanisms rather than treating encryption as a complete secure channel.
+- **Rationale:** Confidentiality, integrity and key establishment are distinct requirements.
+- **Boundaries:** The chapter deliberately introduces a simplified starting point; later chapters develop the additional properties.
+- **Evidence status:** Directly stated.
+- **Cross-references:** EX-036, EX-038, EX-039, EX-040.
+
+### EX-038 — Reuse and malleability risks in stream encryption
+
+- **Source:** `cryptography/A Graduate Course in Applied Cryptography.pdf`.
+- **Location:** PDF pp. 67–68.
+- **Knowledge type:** Failure mode; design constraint; security property.
+- **Source content:** The stream-cipher chapter shows that reusing the same keystream for multiple messages leaks a relationship between the plaintexts. It also explains that encryption without an integrity mechanism can be malleable: an attacker may alter ciphertext so that the decrypted plaintext changes in a predictable way without detection.
+- **Context:** Using stream ciphers and evaluating what encryption does or does not protect.
+- **Decision / action:** Do not reuse a keystream across messages; separately require integrity/authentication when ciphertext modification must be detected.
+- **Rationale:** Confidentiality alone does not prevent an adversary from exploiting repeated keystream or modifying ciphertext.
+- **Boundaries:** This record captures the conceptual failure modes, not a complete stream-cipher implementation guide.
+- **Evidence status:** Directly stated.
+- **Cross-references:** EX-037, EX-039.
+
+### EX-039 — Authenticated encryption and composition choice
+
+- **Source:** `cryptography/A Graduate Course in Applied Cryptography.pdf`.
+- **Location:** PDF pp. 366–369 and 376–378.
+- **Knowledge type:** Security definition; design decision; implementation failure modes.
+- **Source content:** The authors define authenticated encryption as requiring both confidentiality (CPA security) and ciphertext integrity. They show that CPA security alone does not prevent ciphertext tampering. In generic composition, encrypt-then-MAC is secure for every CPA-secure cipher and secure MAC under the stated assumptions, while MAC-then-encrypt is not generally secure. The text identifies implementation mistakes including reusing the same key for encryption and MAC, failing to authenticate all ciphertext components, and releasing plaintext before verifying the integrity tag. It recommends using authenticated-encryption modes provided by cryptographic libraries rather than implementing the combination independently.
+- **Context:** Selecting or implementing symmetric encryption for real applications.
+- **Decision / action:** Prefer a vetted authenticated-encryption construction; if composing primitives, preserve the required independent keys, authenticate the full ciphertext and verify integrity before releasing plaintext.
+- **Rationale:** Confidentiality without ciphertext integrity permits active tampering and chosen-ciphertext attacks.
+- **Boundaries:** The proof applies under the assumptions stated for the underlying cipher and MAC; the text's protocol/version examples are historical.
+- **Evidence status:** Directly stated.
+- **Cross-references:** EX-035–EX-038.
+
+### EX-040 — Authenticated key exchange and ephemeral-state protection
+
+- **Source:** `cryptography/A Graduate Course in Applied Cryptography.pdf`.
+- **Location:** PDF pp. 809–816 and 846.
+- **Knowledge type:** Protocol design; authentication; forward-secrecy criterion; key-management boundary.
+- **Source content:** The authors describe authenticated key exchange as a way for parties to establish a secure channel over an insecure network. Their protocol analysis binds identities and protocol messages to keys, uses CCA-secure encryption and secure signatures under stated assumptions, and discusses attacks caused by weak protocol variations. They stress securely erasing ephemeral data because later exposure of ephemeral values may reveal session keys or even long-term signing keys. They define forward-secret key exchange through a formal adversary game that considers later compromise of long-term keys.
+- **Context:** Designing and evaluating authenticated session-key establishment.
+- **Decision / action:** Evaluate the complete protocol and attacker model, bind identities to the exchange, protect ephemeral secrets, and assess forward secrecy rather than judging only the underlying encryption primitive.
+- **Rationale:** Secure communication depends on protocol composition, identity binding, key lifecycle and compromise behavior, not encryption alone.
+- **Boundaries:** The protocols and assumptions are specific to the constructions analyzed in the draft; they do not establish that every deployed key-exchange protocol is secure.
+- **Evidence status:** Directly stated.
+- **Cross-references:** EX-035–EX-039.
+
+| Extraction ID | Source | Location | Status |
+|---|---|---|---|
+| EX-035 | `cryptography/A Graduate Course in Applied Cryptography.pdf` | PDF pp. 1–3 | Recorded |
+| EX-036 | `cryptography/A Graduate Course in Applied Cryptography.pdf` | PDF pp. 29–34 | Recorded |
+| EX-037 | `cryptography/A Graduate Course in Applied Cryptography.pdf` | PDF pp. 18–19 | Recorded |
+| EX-038 | `cryptography/A Graduate Course in Applied Cryptography.pdf` | PDF pp. 67–68 | Recorded |
+| EX-039 | `cryptography/A Graduate Course in Applied Cryptography.pdf` | PDF pp. 366–369, 376–378 | Recorded |
+| EX-040 | `cryptography/A Graduate Course in Applied Cryptography.pdf` | PDF pp. 809–816, 846 | Recorded |\n\n### 4.11 Fifth-source knowledge audit and decision map
+
+The cryptography source adds a formal security-analysis layer:
+
+- **State the property:** identify whether the application needs confidentiality, integrity, authentication or key establishment (EX-036, EX-037).
+- **Model the adversary:** specify what the attacker can observe, modify, query or compromise, and how success is measured (EX-036, EX-039, EX-040).
+- **Prove under assumptions:** use mathematical definitions and reductions to show the construction meets the stated property under explicit assumptions (EX-035, EX-036).
+- **Check composition:** verify that the combination of encryption, MAC, signatures and key exchange preserves the required properties (EX-039, EX-040).
+- **Protect key lifecycle:** consider key reuse, nonce/keystream reuse, ephemeral-state exposure and later long-term key compromise (EX-038–EX-040).
+
+Additional decision points:
+- **DP-031 — Define the required security property:** determine whether confidentiality alone is sufficient or whether integrity, authentication and key establishment are also required (EX-037).
+- **DP-032 — Define the attacker model:** specify adversary capabilities and success conditions before evaluating the scheme (EX-036).
+- **DP-033 — Select a construction based on the model:** compare the scheme's proven properties and assumptions with the application's required security goal (EX-035, EX-036).
+- **DP-034 — Choose an authenticated-encryption composition:** prefer a vetted AE mode or a composition with a proof under the stated assumptions; do not assume all encryption/MAC orderings are secure (EX-039).
+- **DP-035 — Evaluate protocol-level security:** include identity binding, session-key establishment, ephemeral secrets and later compromise in the analysis (EX-040).
+
+### 4.12 Fifth-source what-if probes (analysis, not source statements)
+
+1. **What if a system is confidential but accepts modified ciphertext without detection?** The source says confidentiality alone is insufficient for secure communication; integrity must be modeled separately.
+2. **What if the attacker can distinguish which of two equal-length messages was encrypted?** Under the source's semantic-security game, that is evidence against the stated confidentiality property.
+3. **What if a design passes unit tests but has no formal argument for its cryptographic security?** The authors say testing alone cannot establish the security of a cryptosystem; the precise goal and assumptions still need analysis.
+4. **What if a stream-cipher keystream is reused?** The source demonstrates that the relationship between plaintexts can leak; the reuse condition must be prevented.
+5. **What if a MAC is applied to only part of the ciphertext, or plaintext is released before verification?** The source identifies these as implementation pitfalls that can undermine authenticated encryption.
+6. **What if a long-term key is later compromised but ephemeral secrets were retained?** The source's key-exchange discussion warns that retained ephemeral state may expose session keys; secure erasure is part of the protocol's security boundary.
+7. **What if the encryption primitive is secure but the protocol fails to bind the peer identity to the exchanged key?** The source's protocol examples show that protocol-level composition and identity binding must be analyzed, not inferred from primitive security alone.
+
+### 4.13 Fifth-source cross-source connection
+
+The cryptography source provides a formal foundation for several ideas appearing in earlier sources:
+
+- The forensics book uses hashes as evidence-integrity checks (EX-031, EX-033); the cryptography book explains that cryptographic security properties must be defined precisely and that a primitive's intended property cannot be assumed to imply another property (EX-035–EX-039).
+- The policy guidebook's distinction between implementation verification and outcome validation (EX-012) is analogous in structure—not identical in content—to the cryptography book's distinction between informal claims and formally defined security games (EX-036).
+- The NSM and forensics sources rely on collection, analysis and human judgment; the cryptography source adds formal attacker models and proof obligations for the cryptographic components used by those systems.
+- The cryptography draft's formal security claims are explicitly conditional on assumptions. This reinforces the need to record assumptions and scope rather than label a component simply “secure.”
+
+These connections are analytical synthesis across the inspected sources, not claims that the authors cite or endorse one another.
+
 ## 5. P2 work queue
 
 - [x] Establish a reliable selective Git LFS retrieval method and verify it against one actual PDF.
@@ -794,11 +931,14 @@ The four-source sample now supports a provisional sequence across levels: organi
 - [x] Inspect a fourth source from the forensics category and add its evidence-preservation, chain-of-custody, acquisition, validation and reporting material.
 - [x] Extend the cross-source comparison to distinguish continuous NSM collection from case-based forensic acquisition.
 - [x] Apply what-if probing to the fourth source and label probes as analysis.
-- [ ] Inspect additional sources (e.g. cryptography, web security or a formal standard) to test which patterns recur across the wider collection.
+- [x] Inspect a fifth source from the cryptography category and add its security-goal, adversary-model, proof and composition reasoning.
+- [x] Extend the cross-source connection to cryptographic assumptions, integrity and protocol-level security.
+- [x] Apply what-if probing to the fifth source and label probes as analysis.
+- [ ] Inspect additional sources (e.g. web security, Linux/network security or a formal standard) to test which patterns recur across the wider collection.
 - [x] Apply initial what-if probing to test stated conditions and boundaries; label probes as analysis, not source quotations.
 - [ ] Record contradictions, missing information, and cross-source relationships without silently resolving them.
 - [ ] Prepare the P2 basis and source pointers for the three independent judges.
 
 ## 6. Stop / resume checkpoint
 
-P2 is authorized by the user. Four PDFs have been retrieved, hash-verified and partially inspected. EX-001–EX-008 cover selected pages from the offensive-tooling book; EX-009–EX-017 cover selected pages from the enterprise policy/governance book; EX-018–EX-025 cover selected pages from the defensive NSM book; EX-026–EX-034 cover selected pages from the digital-forensics book. None has been read cover to cover. All four state all rights reserved. The four-source synthesis remains provisional and does not represent the entire Cybersecurity Kit. On resume, inspect further justified source types, preserve page-level traceability and keep the source catalogue read-only.
+P2 is authorized by the user. Five PDFs have been retrieved, hash-verified and partially inspected. EX-001–EX-008 cover selected pages from the offensive-tooling book; EX-009–EX-017 cover selected pages from the enterprise policy/governance book; EX-018–EX-025 cover selected pages from the defensive NSM book; EX-026–EX-034 cover selected pages from the digital-forensics book; EX-035–EX-040 cover selected pages from the cryptography draft. None has been read cover to cover. Four state all rights reserved; no redistribution permission is established for any source, including the draft with no licence identified. The five-source synthesis remains provisional and does not represent the entire Cybersecurity Kit. On resume, inspect further justified source types, preserve page-level traceability and keep the source catalogue read-only.

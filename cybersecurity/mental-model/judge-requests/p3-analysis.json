@@ -53,5 +53,6 @@
   "brain_context": {
     "acting_agent_brain": null,
     "workspace_brain": null
-  }
+  },
+  "workflow_trigger_revision": 2
 }

@@ -19,9 +19,9 @@ The Mental Model output is kept separate from the source catalogue. All reconstr
 | P1 — Understand | ACCEPTED FOR P2 BY USER |
 | P1 validation gate | USER-RESOLVED: ADMITTED DESPITE COGNITIVE CONTENT FAIL |
 | GitHub Actions judge runner | IMPLEMENTED; LIVE EXECUTION VERIFIED |
-| P2 — Extract | IN PROGRESS — 5 PDFs PARTIALLY INSPECTED; 40 EXTRACTION RECORDS CREATED |
+| P2 — Extract | GATE PASSED FOR LIMITED SAMPLE — 5 PDFs PARTIALLY INSPECTED; 40 EXTRACTION RECORDS; NOT EXHAUSTIVE |
 | P2 validation gate | PASS — UNANIMOUS THREE-JUDGE RESULT IN RUN `47869065249` |
-| P3 — Analyze | NOT STARTED |
+| P3 — Analyze | IN PROGRESS — THREE REQUIRED MODELS DRAFTED; INDEPENDENT GATE PENDING |
 | P3 validation gate | NOT STARTED |
 | P4 — Represent | NOT STARTED |
 | Final validation gate | NOT STARTED |
@@ -123,14 +123,19 @@ The leading cause was the 4,096-token response cap against a large Traceability 
 
 ### P3 — Analyze
 
-**Status:** NOT STARTED
+**Status:** IN PROGRESS — three required models drafted; independent gate pending
 
-Required outputs:
-- Cue/Strategy Model
-- Decision Model
-- Judgment Criteria Model
+**Input:** P2 Extraction Log, EX-001–EX-040; P2 gate run `47869065249` (unanimous PASS).
 
-Patterns must be supported by the extraction evidence and retain source traceability.
+**Working artifacts:**
+- `P3-CUE-STRATEGY-MODEL.md`
+- `P3-DECISION-MODEL.md`
+- `P3-JUDGMENT-CRITERIA-MODEL.md`
+- `P3-ANALYSIS-WORK-REPORT.md`
+
+The models group the 40 accepted extractions while preserving five source-specific branches and the sample's limitations. No universal lifecycle, risk scale, control hierarchy or agent-routing behavior is inferred. The three independent P3 judges are being run against the complete models and the exact P2 extraction-record excerpts.
+
+P3 is complete only when the consolidated gate reports unanimous PASS. Any disagreement must be presented to the user; missing results remain BLOCKED. P4 must not start before P3 passes.
 
 ### P4 — Represent
 
@@ -148,7 +153,7 @@ Represent the actual knowledge architecture, relationships, decision logic, reas
 |---|---|---|---|---|
 | P1 Source Map (run `47839877628`) | PASS | FAIL | PASS | USER RESOLVED: ADMITTED TO P2 |
 | P2 Extraction Log (run `47869065249`) | PASS | PASS | PASS | PASS — no missing judges; no majority vote |
-| P3 Analysis Models | NOT RUN | NOT RUN | NOT RUN | NOT STARTED |
+| P3 Analysis Models | PENDING | PENDING | PENDING | IN PROGRESS — draft models prepared; gate run pending |
 | P4 Final Mental Model | NOT RUN | NOT RUN | NOT RUN | NOT STARTED |
 
 No majority vote is permitted. The P1 disagreement remains visible in the audit record. The user's explicit decision resolves whether this artifact may proceed; it does not rewrite the judges' findings.
@@ -184,13 +189,14 @@ No majority vote is permitted. The P1 disagreement remains visible in the audit 
 | 14 | 2026-12-07 | Retrieved `cryptography/A Graduate Course in Applied Cryptography.pdf` through selective Git LFS in run `47851342020`; verified the manifest SHA-256, encrypted the source for transfer, inspected selected pages on security definitions, attacker models, authenticated encryption and key exchange, then removed the temporary workflow and local source files. Added EX-035–EX-040, the cryptographic knowledge audit, decision map, what-if probes and cross-source connections | P2 now has five partially inspected sources across technical/tooling, policy/governance, defensive operations, forensics and cryptographic foundations, with 40 page-referenced extraction records | Inspect a further source type such as web security, Linux/network security or a formal standard; test whether current patterns recur |
 | 15 | 2026-12-07 | Added §4.14 to `P2-EXTRACTION-LOG.md` to record cross-source tensions, scope differences and unresolved boundaries: risk scoring versus security measurement, prevention versus detection, continuous monitoring versus case-based forensics, speed versus defensibility, live-versus-dead acquisition, proof versus operational validation, jurisdiction and source age/draft completeness | P2 records both common patterns and material differences without forcing a single reconciled model; 40 extraction records remain page-traceable | Inspect a further justified source type, then assess whether the current patterns recur before preparing the P2 basis for independent judges
 | 16 | 2026-12-07 | P2 gate run `47854161503` exposed an empty Traceability completion at the 4,096-token output cap. Documented the incident; raised the response budget to 8,192 with one bounded 12,288-token retry on explicit length termination; added original-artifact reconstruction and consistency tests. Two workflow wiring defects were then caught and documented: the judge jobs and consolidator initially defaulted to the P1 check ID on push events. After both mappings were fixed, full run `47869065249` completed with Traceability PASS, Cognitive Content PASS, Domain Relevance PASS, no missing judges and consolidated PASS | P2 validation gate PASSED; five sources remain partially inspected and 40 extraction records remain page-traceable | P3 — Analyze is now eligible to begin; no P3 work has been started in this session
+| 17 | 2026-12-07 | Began P3 after the unanimous P2 gate. Read the Mental Model Agent's P3 specification and gate skill; analyzed all 40 P2 records; drafted Cue/Strategy, Decision and Judgment Criteria models plus a P3 work report. Preserved the five source domains, source/page/line traceability, unresolved trade-offs and the explicit five-source sampling boundary. Generalized the judge workflow to accept a P3 request without reusing P2 retry artifacts; prepared the P3 request from exact P2 extraction-record excerpts | Three P3 model drafts are in the repository; independent P3 validation is pending | Inspect P3 judge results; resolve any disagreement with the user; do not begin P4 until unanimous PASS
 
 ## 7. Stop/resume checkpoint
 
 **Repository destination:** `REMAREMA6/agentic-frameworks/cybersecurity/mental-model/`. The source catalogue at `cybersecurity/intent/knowledge-base/` remains unchanged and must not be edited as part of reconstruction.
 
 On resume:
-1. Read this tracker, `Source-Map.md`, `P2-EXTRACTION-LOG.md`, and `tools/mental-model-judges/README.md`.
+1. Read this tracker, `Source-Map.md`, `P2-EXTRACTION-LOG.md`, the three P3 model files and `tools/mental-model-judges/README.md`.
 2. Verify the target branch and runner files on GitHub before relying on them.
 3. Preserve the P1 judge report and the user's explicit approval to admit the Source Map into P2.
 4. Use the approved selective Git LFS procedure and encrypted handoff; never publish plaintext PDFs or full extracted book text in Actions artifacts/logs.
@@ -200,6 +206,7 @@ On resume:
 8. Compare source types carefully; do not assume two books establish a collection-wide rule.
 8. Run the P2 gate when the Extraction Log is ready; preserve independent judge inputs and verdicts.
 9. Do not use majority voting. If a later gate disagrees, present the reasons and evidence to the user.
+10. Complete and gate the three P3 models before starting P4; keep the P3 sampling boundary explicit.
 
 ## 8. Final completion
 

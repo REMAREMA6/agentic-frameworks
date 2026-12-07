@@ -3,7 +3,7 @@
 - **Subject:** Cybersecurity Kit knowledge base
 - **Subject slug:** cybersecurity-kit
 - **Phase:** P4 — Represent
-- **Status:** Assembled; final independent gate pending
+- **Status:** ACCEPTED — final P4 gate PASS (run 47877330625)
 - **Evidence boundary:** 40 page-traceable extraction records from five partially inspected PDFs
 - **Coverage boundary:** provisional model of the inspected sample; not a model of all 651 catalogue entries or one unified cybersecurity expert.
 

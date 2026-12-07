@@ -6,6 +6,8 @@ on:
     branches: [main]
     paths:
       - "cybersecurity/mental-model/judge-requests/p1-source-map.json"
+      - "tools/mental-model-judges/judge.mjs"
+      - ".github/workflows/mental-model-judges.yml"
   workflow_dispatch:
     inputs:
       check_id:

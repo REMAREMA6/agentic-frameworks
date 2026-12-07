@@ -2,7 +2,7 @@
 
 - **Subject:** Cybersecurity Kit Knowledge Base
 - **Phase:** P2 — Extract
-- **Status:** IN PROGRESS — first PDF partially inspected; 8 page-traceable extraction records created
+- **Status:** IN PROGRESS — 2 PDFs partially inspected; 17 page-traceable extraction records created
 - **Authorized by:** User approval on 2026-12-07 to admit the P1 Source Map into P2 despite the Cognitive Content judge's FAIL
 - **P1 judge run:** `47839877628`
 - **P1 disposition:** User-admitted to P2. Original judge verdicts remain unchanged: Traceability PASS, Cognitive Content FAIL, Domain Relevance PASS.
@@ -399,7 +399,39 @@ These probes test the conditions and limits of the source's stated reasoning. Th
 | EX-014 | `cybersecurity/Cyber Security Policy Guidebook.pdf` | PDF pp. 90–91 | Recorded |
 | EX-015 | `cybersecurity/Cyber Security Policy Guidebook.pdf` | PDF pp. 92–94 | Recorded |
 | EX-016 | `cybersecurity/Cyber Security Policy Guidebook.pdf` | PDF pp. 94–96 | Recorded |
-| EX-017 | `cybersecurity/Cyber Security Policy Guidebook.pdf` | PDF pp. 101–109 | Recorded |\n\n## 5. P2 work queue
+| EX-017 | `cybersecurity/Cyber Security Policy Guidebook.pdf` | PDF pp. 101–109 | Recorded |\n\n### 4.4 Cross-source comparison — initial and provisional
+
+This comparison is based only on the inspected pages of these two books. It is not yet a model of the full Cybersecurity Kit.
+
+| Dimension | *Black Hat Python* (EX-001–EX-008) | *Cyber Security Policy Guidebook* (EX-009–EX-017) |
+|---|---|---|
+| Primary level | Practitioner/tool-building | Enterprise/public-sector policy and governance |
+| Main decision context | Immediate technical task, protocol, operating system, privileges, tool/runtime assumptions | Mission, business process, governing body, constituency, risk, stakeholders, feasibility and enforcement |
+| Main reasoning emphasis | Select a technical method that fits the environment and task; recognize assumptions and failure signals | Define goals, align policy with strategy, assess trade-offs, validate outcomes and maintain feedback |
+| Treatment of outcomes | Rapid execution is prioritized for quick penetration-testing tools; examples may omit robustness | Security goals should be measurable and monitored; implementation evidence must be distinguished from outcome validation |
+| Boundaries | Narrow offensive-security/tool-building source; dated Python 2.7 examples | Broad policy/governance guidebook; dated 2012 context and representative, non-exhaustive taxonomy |
+
+**Shared patterns visible in both sources:**
+- Decisions depend on context and constraints; neither source presents a single method that fits every situation.
+- Technical or policy choices require prerequisites to be checked (platform/privilege/runtime in the first book; scope/stakeholders/authority/feasibility in the second).
+- Feedback and observation matter: the first book uses monitoring and tool output to guide technical investigation; the second describes monitoring policy implementation and validating goals.
+- A method's stated purpose is not proof that it works; the first book identifies assumptions and failure conditions, while the second explicitly distinguishes implementation verification from outcome validation.
+
+**Important distinction:** the first author's willingness to trade stability for speed applies to quick penetration-testing scripts in that book. The second book's enterprise policy process emphasizes measurable outcomes, governance and enforcement. These are different operating contexts, not a demonstrated contradiction. Do not generalize the first book's quick-tool philosophy to enterprise security operations.
+
+**Current synthesis boundary:** the two sources support a layered view in which technical execution choices sit within broader organizational goals and governance constraints. They do not establish how the Cybersecurity Kit's own agent combines these layers; no agent-routing/runtime instructions have yet been found.
+
+### 4.5 Additional what-if probes for the policy/governance source (analysis, not source statements)
+
+1. **What if an executive's only goal is “be secure”?** The guidebook argues that this is too vague for meaningful policy. The analytical follow-up is to identify critical assets, business processes, information requirements and acceptable operational impact before deriving measurable goals.
+2. **What if a program reports that every required control is deployed, but the intended security outcome is still not achieved?** The source's verification/validation distinction says deployment evidence and outcome evidence answer different questions; the inspected pages do not offer one universal outcome metric.
+3. **What if a policy is restrictive but does not reduce the relevant risk and creates workarounds?** The guidebook's security-theater discussion suggests testing actual protective value, business usability and consistency with defined risk-based policy.
+4. **What if a supplier is expected to comply with an enterprise policy but has no binding contractual relationship?** The source says policy scope cannot simply be presumed to extend to that supplier; authority and obligation must be established.
+5. **What if a policy's expected benefits depend on an implementation or enforcement capability the organization does not have?** The source warns that expected benefits are unlikely without feasible implementation and enforcement. The policy's assumptions must therefore be tested before adoption.
+6. **What if the organization begins with a compliance checklist rather than its own business process and mission?** The authors caution that this can produce a mismatch; they recommend starting from business processes and then checking regulatory coverage.
+7. **What if a policy decision in one domain affects another domain, such as user privacy affecting conflict-related policy?** The source says the taxonomy's domains are interdependent; the decision should be assessed for downstream and unintended consequences rather than treated as isolated.
+
+## 5. P2 work queue
 
 - [x] Establish a reliable selective Git LFS retrieval method and verify it against one actual PDF.
 - [x] Establish a safe content-inspection handoff for one selected PDF using encrypted transfer; no plaintext PDF or extracted full text was uploaded as an Actions artifact.
@@ -410,6 +442,7 @@ These probes test the conditions and limits of the source's stated reasoning. Th
 - [x] Perform an initial knowledge audit and map source-supported decision points, cues, environment constraints and failure signals.
 - [x] Inspect a second justified source from a different knowledge area; confirm its enterprise policy/governance scope from actual contents.
 - [x] Add cross-source comparison between the technical/offensive-tooling source and the enterprise policy/governance source, keeping their different levels of analysis distinct.
+- [x] Apply what-if probing to the policy/governance source and label probes as analysis, not source statements.
 - [ ] Inspect additional sources (e.g. operations/monitoring, forensics or a formal standard) to test which patterns recur across the wider collection.
 - [x] Apply initial what-if probing to test stated conditions and boundaries; label probes as analysis, not source quotations.
 - [ ] Record contradictions, missing information, and cross-source relationships without silently resolving them.
@@ -417,4 +450,4 @@ These probes test the conditions and limits of the source's stated reasoning. Th
 
 ## 6. Stop / resume checkpoint
 
-P2 is authorized by the user. Two PDFs have been retrieved, hash-verified and partially inspected. EX-001–EX-008 cover selected pages from the offensive-tooling book; EX-009–EX-017 cover selected pages from the enterprise policy/governance book. Neither book has been read cover to cover. Both state all rights reserved. Initial cross-source comparison shows complementary technical and governance levels, not a single unified model. On resume, inspect further justified source types, preserve page-level traceability, and do not generalize these two books into the entire Cybersecurity Kit. Keep the source catalogue read-only.
+P2 is authorized by the user. Two PDFs have been retrieved, hash-verified and partially inspected. EX-001–EX-008 cover selected pages from the offensive-tooling book; EX-009–EX-017 cover selected pages from the enterprise policy/governance book. Both have initial knowledge audits, decision maps and what-if probes; neither book has been read cover to cover. Both state all rights reserved. Initial cross-source comparison shows complementary technical and governance levels, not a single unified model. On resume, inspect further justified source types, preserve page-level traceability, and do not generalize these two books into the entire Cybersecurity Kit. Keep the source catalogue read-only.

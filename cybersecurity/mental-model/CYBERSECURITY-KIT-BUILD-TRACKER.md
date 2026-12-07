@@ -17,7 +17,7 @@ The Mental Model output is kept separate from the source catalogue. All reconstr
 | Locate Cybersecurity Kit in target repository | COMPLETED |
 | Establish source boundaries | COMPLETED |
 | P1 — Understand | IN PROGRESS |
-| P1 validation gate | BLOCKED |
+| P1 validation gate | USER_DECISION_REQUIRED |
 | GitHub Actions judge runner | IMPLEMENTED; OFFLINE TESTS PASS; LIVE EXECUTION NOT VERIFIED |
 | P2 — Extract | NOT STARTED |
 | P2 validation gate | NOT STARTED |
@@ -126,7 +126,7 @@ No majority vote is permitted. Any disagreement must be shown to the user with t
 
 ## 5. Blockers and unresolved questions
 
-1. **Live judge execution:** The reusable GitHub Actions runner is implemented on `cybersecurity-mental-model-p1`; offline tests pass, but no live Tinsel Alpha judge run has been completed. The workflow must be available on the repository's default branch before dispatch. The host running the Mental Model Agent needs a separate GitHub credential with Actions read/write permission; the dispatcher checks `GH_TOKEN` or `GITHUB_TOKEN`, then falls back to `gh auth token`. `KILOCODE_MODEL_FOR_JUDGES` is only the model API credential. Verify that the user-added Actions secret is available to the judge jobs, that the `stealth/tinsel-alpha` model ID and Kilo Gateway endpoint respond, and that all three verdict artifacts plus the consolidated report are returned. P1 remains blocked until this succeeds and the actual verdicts are evaluated.
+1. **P1 judge disagreement:** Live execution is now confirmed on `main` in run `47839877628`. All three judges returned valid verdicts; the consolidated result is `USER_DECISION_REQUIRED` (Traceability PASS, Cognitive Content FAIL, Domain Relevance PASS). The Cognitive Content judge found no expert decision, precedence, conflict-resolution, or trade-off reasoning in the P1 Source Map basis. This is a substantive disagreement, not a runner/API failure. The user must decide whether this P1 Source Map item should be admitted to P2 despite the Cognitive Content FAIL, under the gate protocol. Do not use majority voting or start P2 before the user resolves it.
 2. **PDF retrieval:** The knowledge-base README says the collection is 5.14 GB and instructs retrieving only needed documents from `Mr-Infect/cyber-security-books`. GitHub fetch in this session does not return binary PDF contents. Required resolution: select and retrieve specific documents in a suitable environment.
 3. **Licence status:** The source README says no licence is stated in the upstream repository. Resolve permitted use before bulk retrieval or redistribution.
 4. **Catalogue anomalies:** 6 manifest entries lack LFS OIDs (two metadata files and four PDFs); one PDF is recorded as zero bytes. There are 645 LFS references and 627 distinct OIDs. Verify anomalies and duplicate references against upstream before extraction.

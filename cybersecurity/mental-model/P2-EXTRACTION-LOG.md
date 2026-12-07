@@ -415,25 +415,32 @@ These probes test the conditions and limits of the source's stated reasoning. Th
 | EX-016 | `cybersecurity/Cyber Security Policy Guidebook.pdf` | PDF pp. 94–96 | Recorded |
 | EX-017 | `cybersecurity/Cyber Security Policy Guidebook.pdf` | PDF pp. 101–109 | Recorded |\n\n### 4.4 Cross-source comparison — initial and provisional
 
-This comparison is based only on the inspected pages of these two books. It is not yet a model of the full Cybersecurity Kit.
+This comparison is based only on the inspected pages of these three books. It is not yet a model of the full Cybersecurity Kit.
 
-| Dimension | *Black Hat Python* (EX-001–EX-008) | *Cyber Security Policy Guidebook* (EX-009–EX-017) |
-|---|---|---|
-| Primary level | Practitioner/tool-building | Enterprise/public-sector policy and governance |
-| Main decision context | Immediate technical task, protocol, operating system, privileges, tool/runtime assumptions | Mission, business process, governing body, constituency, risk, stakeholders, feasibility and enforcement |
-| Main reasoning emphasis | Select a technical method that fits the environment and task; recognize assumptions and failure signals | Define goals, align policy with strategy, assess trade-offs, validate outcomes and maintain feedback |
-| Treatment of outcomes | Rapid execution is prioritized for quick penetration-testing tools; examples may omit robustness | Security goals should be measurable and monitored; implementation evidence must be distinguished from outcome validation |
-| Boundaries | Narrow offensive-security/tool-building source; dated Python 2.7 examples | Broad policy/governance guidebook; dated 2012 context and representative, non-exhaustive taxonomy |
+| Dimension | *Black Hat Python* (EX-001–EX-008) | *Cyber Security Policy Guidebook* (EX-009–EX-017) | *Applied Network Security Monitoring* (EX-018–EX-025) |
+|---|---|---|---|
+| Primary level | Practitioner/tool-building | Enterprise/public-sector policy and governance | Defensive security operations and network monitoring |
+| Main decision context | Immediate technical task, protocol, operating system, privileges and runtime assumptions | Mission, business process, governing body, constituency, risk, stakeholders, feasibility and enforcement | Organizational threats, impact/probability, visibility, evidence sources, collection cost and analyst capacity |
+| Main reasoning emphasis | Select a technical method that fits the environment and task; recognize assumptions and failure signals | Define goals, align policy with strategy, assess trade-offs, validate outcomes and maintain feedback | Prioritize organizational threats, map them to evidence, refine collection and feed analysis lessons back into operations |
+| Treatment of outcomes | Rapid execution is prioritized for quick penetration-testing tools; examples may omit robustness | Security goals should be monitored; implementation evidence must be distinguished from outcome validation | NSM success is assessed through detection, analysis and escalation; collection is refined through feedback |
+| Boundaries | Narrow offensive-security/tool-building source; dated Python 2.7 examples | Broad policy/governance guidebook; dated 2012 context and representative, non-exhaustive taxonomy | Defensive NSM source; dated 2014 tooling and practice context; ACF is described as a loose framework |
 
-**Shared patterns visible in both sources:**
-- Decisions depend on context and constraints; neither source presents a single method that fits every situation.
-- Technical or policy choices require prerequisites to be checked (platform/privilege/runtime in the first book; scope/stakeholders/authority/feasibility in the second).
-- Feedback and observation matter: the first book uses monitoring and tool output to guide technical investigation; the second describes monitoring policy implementation and validating goals.
-- A method's stated purpose is not proof that it works; the first book identifies assumptions and failure conditions, while the second explicitly distinguishes implementation verification from outcome validation.
+**Shared patterns visible in the three sources:**
+- Decisions depend on context and constraints; none presents one method that fits every situation.
+- Prerequisites and scope matter: platform/privilege/runtime for tool-building; authority/constituency/business goals for policy; threat priorities/data visibility/cost for NSM.
+- Feedback matters: tool output informs technical investigation; policy monitoring informs remediation; NSM analysis feeds back into collection.
+- Activity alone is not enough: the policy guidebook distinguishes implementation verification from outcome validation, while the NSM book emphasizes detection/analysis/escalation effectiveness and the Python book identifies assumptions that can cause quick scripts to fail.
 
-**Important distinction:** the first author's willingness to trade stability for speed applies to quick penetration-testing scripts in that book. The second book's enterprise policy process emphasizes measurable outcomes, governance and enforcement. These are different operating contexts, not a demonstrated contradiction. Do not generalize the first book's quick-tool philosophy to enterprise security operations.
+**Complementary levels visible in this sample:**
+- The policy guidebook starts from organizational purpose, risk, stakeholders and governance.
+- The NSM book translates organizational threats into prioritized collection, detection and analysis work through the ACF.
+- The Python book illustrates technical tool-building choices that may support particular tasks, but it is a narrow offensive-tooling source rather than the general operating model.
 
-**Current synthesis boundary:** the two sources support a layered view in which technical execution choices sit within broader organizational goals and governance constraints. They do not establish how the Cybersecurity Kit's own agent combines these layers; no agent-routing/runtime instructions have yet been found.
+**Apparent metric tension requiring care:** the policy guidebook warns that no universal metric directly measures security and that compliance metrics may not prove outcomes (EX-012). The NSM book gives an impact-times-probability score for prioritizing threats, while explicitly calling the ratings subjective and recommending committee agreement and periodic review (EX-023). These statements are not necessarily contradictory: the numeric score is presented as a local threat-prioritization aid, not as a universal measure of security effectiveness. This is a provisional interpretation to be tested against further sources.
+
+**Important context distinction:** the first author's willingness to trade stability for speed applies to quick penetration-testing scripts. The other two sources discuss enterprise policy and defensive monitoring programs with ongoing operational responsibilities. Do not generalize the quick-tool philosophy to enterprise security operations.
+
+**Current synthesis boundary:** these three sources support a provisional layered picture—organizational purpose and governance, operational threat/risk prioritization, and task-level technical execution. They do not establish how the Cybersecurity Kit's own agent combines these layers; no agent-routing/runtime instructions have yet been found.
 
 ### 4.5 Additional what-if probes for the policy/governance source (analysis, not source statements)
 

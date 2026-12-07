@@ -141,6 +141,7 @@ No majority vote is permitted. Any disagreement must be shown to the user with t
 | 2 | 2026-12-07 | Re-read corrected reconstruction context and current tracker; verified target `main` still points to `4f0253903adc7a967904b5a495c7249388958716`; confirmed the source boundary and lack of an in-session sub-agent execution interface | P1 working Source Map drafted; P1 gate BLOCKED | Store the Source Map and tracker in the dedicated mental-model output directory |
 | 3 | 2026-12-07 | Implemented reusable GitHub Actions judge runner and dispatcher on `cybersecurity-mental-model-p1`; selected Tinsel Alpha; added per-judge packages, independent jobs, verdict artifacts, gate aggregation and offline tests; verified GitHub Actions Node syntax checks and contract tests passed in run `47834433034` | Runner implementation is present on the working branch; live model invocation and actual judge verdicts are NOT VERIFIED; P1 gate remains BLOCKED | Add repository-level instructions for the Mental Model Agent to use the runner |
 | 4 | 2026-12-07 | Added the Mental Model judge execution procedure to the target repository's `AGENTS.md`; documented the separate GitHub dispatch token requirement and default-branch requirement | The project-level instructions now point the agent to the runner; the runner is still only on the working branch and has not made a live model call | Make the workflow available on the default branch, ensure host-side GitHub CLI authentication or configure a separate GitHub Actions dispatch token, then run the P1 Source Map through all three judges and inspect the real verdict artifacts |
+| 5 | 2026-12-07 | Updated the dispatcher to use GH_TOKEN/GITHUB_TOKEN or fall back to an authenticated GitHub CLI token; re-verified runner files and documentation; latest GitHub Actions push check `47834816835` completed SUCCESS with Node syntax checks and offline contract tests passing | Runner and project instructions are verified on the working branch; live Tinsel Alpha invocation remains untested; P1 gate remains BLOCKED | Make the workflow available on the default branch, confirm the host has Actions read/write authentication, and execute the real P1 gate |
 
 ## 7. Stop/resume checkpoint
 
@@ -150,7 +151,7 @@ On resume:
 1. Read this tracker, `Source-Map.md`, and `tools/mental-model-judges/README.md`.
 2. Verify the target branch and runner files on GitHub before relying on them.
 3. Confirm the workflow is present on the default branch before using `workflow_dispatch`.
-4. Ensure the Mental Model Agent host has a separate `GH_TOKEN` or `GITHUB_TOKEN` with Actions read/write permission; do not confuse it with `KILOCODE_MODEL_FOR_JUDGES`.
+4. Ensure the Mental Model Agent host has a GitHub credential with Actions read/write permission, available as `GH_TOKEN`/`GITHUB_TOKEN` or through `gh auth token`; do not confuse it with `KILOCODE_MODEL_FOR_JUDGES`.
 5. Run the P1 Source Map through the three judges and verify all three actual verdict artifacts plus the consolidated gate report.
 6. If verdicts disagree, present each reason and source pointer to the user; do not use majority voting.
 7. Do not start P2 until the P1 gate is passed.

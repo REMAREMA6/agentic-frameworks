@@ -913,6 +913,21 @@ The cryptography source provides a formal foundation for several ideas appearing
 
 These connections are analytical synthesis across the inspected sources, not claims that the authors cite or endorse one another.
 
+### 4.14 Cross-source tensions, boundaries and unresolved points
+
+These are not silently resolved. They record where the inspected sources differ in purpose, assumptions or stated limits.
+
+1. **Risk scoring versus security measurement:** the policy guidebook says there is no universal measure of security and warns that compliance measures do not prove outcomes (EX-012). The NSM book uses an impact-times-probability score to prioritize threats, but calls the ratings subjective and recommends consistent committee assessment (EX-023). The current interpretation is that one is a local prioritization aid and the other concerns outcome measurement; additional sources should test whether this distinction holds.
+2. **Prevention and detection:** the NSM source argues that prevention eventually fails and that detection/analysis/escalation must be measured (EX-018, EX-020). The policy guidebook emphasizes governance, risk-based controls and policy enforcement (EX-011–EX-016). These are complementary layers in the inspected material, not evidence that prevention and detection are alternatives.
+3. **Continuous monitoring versus forensic acquisition:** NSM collects data continuously to detect and investigate threats (EX-019–EX-025); digital forensics preserves and examines specific evidence under chain-of-custody and legal constraints (EX-028–EX-034). Their collection methods cannot be collapsed into one generic procedure.
+4. **Speed versus defensibility:** *Black Hat Python* prioritizes rapid execution for short penetration-testing scripts and explicitly accepts limited robustness in that context (EX-001, EX-002). The forensics source requires validated tools, documentation, repeatability and evidence integrity (EX-027, EX-031, EX-033). These apply to different tasks; do not transfer the quick-script trade-off into forensic or enterprise production work.
+5. **Live versus dead forensic acquisition:** the forensics book itself records a lack of consensus and competing risks: interaction changes a live system, while powering it off may destroy volatile evidence or access to encrypted data (EX-032). No universal choice is inferred.
+6. **Cryptographic proof versus operational validation:** the cryptography draft requires precise security definitions and proofs under assumptions (EX-035, EX-036); the forensic source requires tool validation, QA and reproducible case procedures (EX-027, EX-033). These are different assurance activities, not substitutes for each other.
+7. **Jurisdiction and date:** the forensics book's legal discussion is U.S.-focused and dates from 2012 (EX-034). It is not a statement of Nigerian law. The other technical books also contain dated tools, versions and standards. Current practice and legal requirements remain to be verified independently before operational use.
+8. **Draft completeness:** the cryptography source is a Version 0.5 draft and its preface says the final two chapters and references were forthcoming (EX-035). The absence of material in the draft must not be treated as proof that the subject is unimportant or absent from the wider knowledge base.
+
+These points are provisional cross-source analysis. They are not additional statements attributed to any one source.
+
 ## 5. P2 work queue
 
 - [x] Establish a reliable selective Git LFS retrieval method and verify it against one actual PDF.
@@ -936,9 +951,10 @@ These connections are analytical synthesis across the inspected sources, not cla
 - [x] Apply what-if probing to the fifth source and label probes as analysis.
 - [ ] Inspect additional sources (e.g. web security, Linux/network security or a formal standard) to test which patterns recur across the wider collection.
 - [x] Apply initial what-if probing to test stated conditions and boundaries; label probes as analysis, not source quotations.
-- [ ] Record contradictions, missing information, and cross-source relationships without silently resolving them.
+- [x] Record observed cross-source tensions, differing scopes and unresolved boundaries without silently resolving them.
+- [ ] Continue searching for additional sources that can confirm, qualify or contradict these provisional patterns.
 - [ ] Prepare the P2 basis and source pointers for the three independent judges.
 
 ## 6. Stop / resume checkpoint
 
-P2 is authorized by the user. Five PDFs have been retrieved, hash-verified and partially inspected. EX-001–EX-008 cover selected pages from the offensive-tooling book; EX-009–EX-017 cover selected pages from the enterprise policy/governance book; EX-018–EX-025 cover selected pages from the defensive NSM book; EX-026–EX-034 cover selected pages from the digital-forensics book; EX-035–EX-040 cover selected pages from the cryptography draft. None has been read cover to cover. Four state all rights reserved; no redistribution permission is established for any source, including the draft with no licence identified. The five-source synthesis remains provisional and does not represent the entire Cybersecurity Kit. On resume, inspect further justified source types, preserve page-level traceability and keep the source catalogue read-only.
+P2 is authorized by the user. Five PDFs have been retrieved, hash-verified and partially inspected. EX-001–EX-008 cover selected pages from the offensive-tooling book; EX-009–EX-017 cover selected pages from the enterprise policy/governance book; EX-018–EX-025 cover selected pages from the defensive NSM book; EX-026–EX-034 cover selected pages from the digital-forensics book; EX-035–EX-040 cover selected pages from the cryptography draft. None has been read cover to cover. Four state all rights reserved; no redistribution permission is established for any source, including the draft with no licence identified. Cross-source tensions and limits are recorded in §4.14. The five-source synthesis remains provisional and does not represent the entire Cybersecurity Kit. On resume, inspect further justified source types, preserve page-level traceability and keep the source catalogue read-only.

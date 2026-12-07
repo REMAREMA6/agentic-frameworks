@@ -1,0 +1,50 @@
+# P2 Judge Execution Incident — Empty Traceability Completion
+
+- **Date:** 2026-12-07
+- **Affected gate:** P2 — Extract
+- **Affected run:** [47854161503](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47854161503)
+- **Source commit:** `6246f6818e999aa989a752b51f0335c89fa9f840`
+- **Status:** FIX IMPLEMENTED; RETRY QUEUED
+
+## What happened
+
+The three independent judge jobs received their isolated input packages. Cognitive Content returned a valid PASS and Domain Relevance returned a valid PASS. Traceability reached the Kilo API, received HTTP 200, but did not receive usable model content:
+
+- `contentLength: 0`
+- `completion_tokens: 0`
+- `finish_reason: length`
+
+The runner treated the empty completion as a fatal execution error. It did not create a Traceability verdict artifact. The consolidator correctly recorded `BLOCKED` with Traceability `NO_VALID_RESULT`; it did not convert the execution failure into a judge FAIL or infer a verdict.
+
+## Root cause and limits of the diagnosis
+
+The runner had a fixed `max_tokens: 4096` output budget. The Traceability request contained the full P2 basis (about 66,741 characters; the isolated request package was about 71.8 KB and the request was estimated at about 19,762 input tokens), plus the judge contract, precedence skill and execution adapter.
+
+The API's `finish_reason: length` shows that generation stopped at a length limit. The low output budget is the leading actionable cause. The API does not expose its internal reasoning-token allocation, so we cannot prove exactly how the model consumed its generation budget. This incident is therefore recorded as a model-output truncation / empty-completion execution failure, not as a failure of the P2 evidence or the Traceability criteria.
+
+## Correction implemented
+
+1. Raise the normal judge response budget from 4,096 to 8,192 tokens.
+2. If the API explicitly reports `finish_reason: length`, retry that same judge once with a 12,288-token budget.
+3. Keep the complete basis and source material; do not truncate or summarize the evidence to force a response.
+4. Keep fail-closed behavior. If the bounded retry still returns no usable content, the job remains an execution failure and no verdict is fabricated.
+5. Rebuild the retry inputs from the three original isolated input artifacts uploaded by run `47854161503`. The preparation step verifies that the shared declaration, work report, brain context, basis and source material agree before creating the three new judge-specific packages.
+6. Re-run all three judges independently against that same original P2 evidence package. Do not reuse the two earlier PASS verdicts as substitutes for fresh results.
+
+## What was deliberately not changed
+
+- No judge question, contract, scoring criterion, precedence skill or prompt was relaxed.
+- No source evidence, extraction record, page citation or P2 basis was rewritten to obtain a PASS.
+- No judge sees another judge's verdict.
+- No majority voting is used.
+- The earlier Cognitive Content PASS and Domain Relevance PASS remain part of run `47854161503` only; the new gate report must be based on the retry's three results.
+
+## Verification required
+
+The retry is complete only when the Actions run has:
+- three successful judge execution jobs;
+- three valid, separately uploaded verdict artifacts;
+- a consolidated report with no missing judges; and
+- an outcome of unanimous PASS, a recorded disagreement requiring user decision, or a fail-closed BLOCKED result.
+
+Until then, P2 validation remains blocked and P3 must not start.

@@ -1,0 +1,92 @@
+name: P2 Secure PDF Retrieval 4
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/p2-secure-pdf-retrieval-4.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: p2-secure-pdf-retrieval-4
+  cancel-in-progress: false
+
+jobs:
+  retrieve-and-encrypt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out upstream catalogue without LFS downloads
+        uses: actions/checkout@v4
+        with:
+          repository: Mr-Infect/cyber-security-books
+          ref: master
+          path: upstream
+          lfs: false
+
+      - name: Retrieve and verify the selected PDF
+        shell: bash
+        run: |
+          set -euo pipefail
+          SOURCE_PATH="forensics/Syngress.The.Basics.Of.Digital.Forensics.Mar.2012.ISBN.1597496618.pdf"
+          EXPECTED_SHA256="e53601b3ad8f785a1313981d4d82ea5a6175965d1bbf72f97957f06bc0c52ede"
+          git -C upstream lfs version
+          git -C upstream lfs install --local
+          git -C upstream lfs pull --include="$SOURCE_PATH" --exclude=""
+          test -s "upstream/$SOURCE_PATH"
+          file "upstream/$SOURCE_PATH"
+          ACTUAL_SHA256="$(sha256sum "upstream/$SOURCE_PATH" | awk '{print $1}')"
+          test "$ACTUAL_SHA256" = "$EXPECTED_SHA256"
+          printf 'Verified selected PDF bytes; SHA-256 matches manifest LFS OID.\n'
+
+      - name: Encrypt PDF to the session-held public key
+        shell: bash
+        env:
+          SESSION_PUBLIC_KEY: |
+            -----BEGIN PUBLIC KEY-----
+            MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEApUvnqc6CgIcZmhI8lHDH
+            feDH9xTwU4hxHwAhO2FVUzsARWiWnJcD0ZJizDPgPB54ug6IFtpYjOQ4dyzq4FIW
+            vFfGOTDwPRfDSmYpc4oIjvl6bCxL667vAy6R2vq9LEqSpmLqSbMuEdprffzXMyZq
+            0KWTBYtR/7txhqBZxZ2NgG/BJrpfkXgYgwzl2d22GpAVWM0TtYKSU/qC2SzMy+LY
+            9U83wDYqy5s9Imp4PGqjgEVyNwxG6K6LLkH9k0eXEYkbOGUmzxDfjPoxSakBR3/O
+            UC7n9N37EN6PwJIcEF+5DsCG6n3GshiCHc0MJVZgfo6BsVWd6xpoCKTc2Sv8augc
+            sQ0MMgy++4GTh2H6zXBin8NU0s8onqzGO7cTtohHPUVeoTe8jKoQ44f+SkURS9pl
+            8PmORcGvRNrPZBEe2xqtwBoQsR0yvW7uZFjSzXfgJ30ceWmFMUnMCyhKI/M6iTLE
+            hT7XEWwn3/oM/CY1Dud/BW4440cq4AKyC8C3hJaW/aETAgMBAAE=
+            -----END PUBLIC KEY-----
+        run: |
+          set -euo pipefail
+          mkdir -p secure-output
+          printf '%s\n' "$SESSION_PUBLIC_KEY" > secure-output/session-public.pem
+          openssl rand -hex 32 > secure-output/aes.key
+          openssl enc -aes-256-cbc -salt -pbkdf2 -iter 200000 \
+            -pass file:secure-output/aes.key \
+            -in "upstream/forensics/Syngress.The.Basics.Of.Digital.Forensics.Mar.2012.ISBN.1597496618.pdf" \
+            -out secure-output/source.pdf.enc
+          openssl pkeyutl -encrypt -pubin \
+            -inkey secure-output/session-public.pem \
+            -in secure-output/aes.key \
+            -out secure-output/aes.key.enc \
+            -pkeyopt rsa_padding_mode:oaep \
+            -pkeyopt rsa_oaep_md:sha256
+          {
+            printf 'source_path=%s\n' 'forensics/Syngress.The.Basics.Of.Digital.Forensics.Mar.2012.ISBN.1597496618.pdf'
+            printf 'sha256=%s\n' 'e53601b3ad8f785a1313981d4d82ea5a6175965d1bbf72f97957f06bc0c52ede'
+            printf 'encryption=AES-256-CBC-PBKDF2; RSA-OAEP-SHA256 wrapped key\n'
+          } > secure-output/source-metadata.txt
+          rm -rf upstream secure-output/aes.key secure-output/session-public.pem
+          test -s secure-output/source.pdf.enc
+          test -s secure-output/aes.key.enc
+
+      - name: Upload encrypted source only
+        uses: actions/upload-artifact@v4
+        with:
+          name: p2-secure-pdf-4-${{ github.run_id }}
+          path: |
+            secure-output/source.pdf.enc
+            secure-output/aes.key.enc
+            secure-output/source-metadata.txt
+          if-no-files-found: error
+          retention-days: 1

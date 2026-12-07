@@ -1,7 +1,11 @@
 name: Mental Model Independent Judges
-run-name: "Mental Model Judges: ${{ inputs.check_id }}"
+run-name: "Mental Model Judges: ${{ inputs.check_id || 'p1-source-map' }}"
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "cybersecurity/mental-model/judge-requests/p1-source-map.json"
   workflow_dispatch:
     inputs:
       check_id:
@@ -43,7 +47,8 @@ jobs:
       - name: Prepare isolated judge input packages
         env:
           REQUEST_JSON: ${{ inputs.request_json }}
-          EXPECTED_CHECK_ID: ${{ inputs.check_id }}
+          REQUEST_FILE: cybersecurity/mental-model/judge-requests/p1-source-map.json
+          EXPECTED_CHECK_ID: ${{ inputs.check_id || 'p1-source-map' }}
         run: node tools/mental-model-judges/prepare.mjs
       - name: Upload traceability input only
         uses: actions/upload-artifact@v4
@@ -90,7 +95,7 @@ jobs:
         env:
           JUDGE_ID: ${{ matrix.judge }}
           KILOCODE_MODEL_FOR_JUDGES: ${{ secrets.KILOCODE_MODEL_FOR_JUDGES }}
-          CHECK_ID: ${{ inputs.check_id }}
+          CHECK_ID: ${{ inputs.check_id || 'p1-source-map' }}
         run: node tools/mental-model-judges/judge.mjs
       - name: Upload this judge's verdict only
         if: always()
@@ -120,7 +125,7 @@ jobs:
           merge-multiple: true
       - name: Build consolidated gate report
         env:
-          CHECK_ID: ${{ inputs.check_id }}
+          CHECK_ID: ${{ inputs.check_id || 'p1-source-map' }}
         run: node tools/mental-model-judges/aggregate.mjs downloaded out
       - name: Upload verdicts and gate report
         if: always()

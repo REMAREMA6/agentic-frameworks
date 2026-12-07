@@ -54,7 +54,7 @@ jobs:
             awnY79YMI7gsevR/drc3B2b3lJLtT+LQvJaR3f9fgwwKW8o0jY65+5eBFTUJXiXp
             5+Z7zHs1glWBXoAfRANu545E3z2aOeuWC9iL/hy7PRgsDwmKsHoNDNfFqGXkY9ej
             VOdGfxsY3IIDedoFclz7O7WR3AhwUylk6+5Hlmy/81y9oaEX9i04URR0V94snt0O
-            HMh0QVjtfKSRO5l6QlbmptjdrlKFkeKP54YXXCJP6F6H6HAgMBAAE=
+            HMh0QVjtfKSRO5l6QlbmptjdrlKFkeKP54YXXCJP6F6HAgMBAAE=
             -----END PUBLIC KEY-----
         run: |
           set -euo pipefail

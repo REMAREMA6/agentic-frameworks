@@ -160,7 +160,7 @@ The following are initial records from the selected pages only. They are not cla
 - **Knowledge type:** Working philosophy; learning-path decision.
 - **Analyst synthesis (not source wording):** Treat tool rigor as task-dependent; do not transfer this shortcut to production or forensic work.
 - **Boundary:** Author's book-specific approach, not a universal engineering rule.
-- **Cross-references:** 002, 007.
+- **Cross-references:** EX-002, EX-007.
 
 
 ### EX-002 — Transport choice and assumptions in quick network scripts
@@ -171,7 +171,7 @@ The following are initial records from the selected pages only. They are not cla
 - **Knowledge type:** Protocol distinction; assumptions.
 - **Analyst synthesis (not source wording):** Choose transport behavior from the service interaction; make omitted failure handling explicit.
 - **Boundary:** The example is intentionally simplified for quick scripts.
-- **Cross-references:** 001, 003.
+- **Cross-references:** EX-001, EX-003.
 
 
 ### EX-003 — Packet-inspection layer, platform and privilege constraints
@@ -182,7 +182,7 @@ The following are initial records from the selected pages only. They are not cla
 - **Knowledge type:** Environment constraint; decision cue.
 - **Analyst synthesis (not source wording):** Select capture depth and environment from the evidence required and available privileges.
 - **Boundary:** 2015 platform examples; not a current compatibility survey.
-- **Cross-references:** 002, 004.
+- **Cross-references:** EX-002, EX-004.
 
 
 ### EX-004 — Scapy operating environment and capture controls
@@ -193,7 +193,7 @@ The following are initial records from the selected pages only. They are not cla
 - **Knowledge type:** Tool choice; environment dependency.
 - **Analyst synthesis (not source wording):** Constrain collection to the task and validate platform compatibility before use.
 - **Boundary:** Version-specific guidance from the 2015 edition.
-- **Cross-references:** 003, 007.
+- **Cross-references:** EX-003, EX-007.
 
 
 ### EX-005 — Process-monitoring design trade-off
@@ -204,7 +204,7 @@ The following are initial records from the selected pages only. They are not cla
 - **Knowledge type:** Design trade-off; monitoring method.
 - **Analyst synthesis (not source wording):** Prefer the lower-conflict monitoring mechanism when hook interactions threaten stability.
 - **Boundary:** The sampled pages do not compare coverage or blind spots.
-- **Cross-references:** 006.
+- **Cross-references:** EX-006.
 
 
 ### EX-006 — Process context and enabled-privilege visibility
@@ -215,7 +215,7 @@ The following are initial records from the selected pages only. They are not cla
 - **Knowledge type:** Observability; evidence fields.
 - **Analyst synthesis (not source wording):** Combine process context fields rather than judging by executable name alone.
 - **Boundary:** Extracted here as defensive observability, not privilege-abuse instructions.
-- **Cross-references:** 005.
+- **Cross-references:** EX-005.
 
 
 ### EX-007 — Tool/version and operating-system compatibility boundary
@@ -226,7 +226,7 @@ The following are initial records from the selected pages only. They are not cla
 - **Knowledge type:** Assumption; environment dependency.
 - **Analyst synthesis (not source wording):** Check runtime and platform assumptions before reusing examples.
 - **Boundary:** Dated 2015 environment; current compatibility not established.
-- **Cross-references:** 001, 003, 004.
+- **Cross-references:** EX-001, EX-003, EX-004.
 
 
 ### EX-008 — Memory-forensics profile selection
@@ -237,7 +237,7 @@ The following are initial records from the selected pages only. They are not cla
 - **Knowledge type:** Prerequisite; failure signal.
 - **Analyst synthesis (not source wording):** Establish the analysis profile before interpreting profile-dependent output.
 - **Boundary:** The sampled section does not explain what to do if all candidates fail.
-- **Cross-references:** 007.
+- **Cross-references:** EX-007.
 
 
 | Extraction ID | Source | Location | Status |
@@ -306,7 +306,7 @@ These probes test the conditions and limits of the source's stated reasoning. Th
 - **Knowledge type:** Concept; professional remit.
 - **Analyst synthesis (not source wording):** Define the security problem in terms of both protection and consequence readiness.
 - **Boundary:** Broad introductory framing, not a complete technical definition.
-- **Cross-references:** 010, 013.
+- **Cross-references:** EX-010, EX-013.
 
 
 ### EX-010 — Policy scope, governing body and constituency
@@ -317,7 +317,7 @@ These probes test the conditions and limits of the source's stated reasoning. Th
 - **Knowledge type:** Scope rule; governance decision.
 - **Analyst synthesis (not source wording):** Establish authority, audience and binding relationship before enforcing a policy.
 - **Boundary:** The book distinguishes enterprise policy from technical configuration rules.
-- **Cross-references:** 011, 016.
+- **Cross-references:** EX-011, EX-016.
 
 
 ### EX-011 — Strategy, policy and the management cycle
@@ -328,7 +328,7 @@ These probes test the conditions and limits of the source's stated reasoning. Th
 - **Knowledge type:** Relationship model; process.
 - **Analyst synthesis (not source wording):** Treat policy as one part of a managed program, not the whole security program.
 - **Boundary:** A governance model, not a universal incident-response procedure.
-- **Cross-references:** 014, 016.
+- **Cross-references:** EX-014, EX-016.
 
 
 ### EX-012 — Security goals, metrics and outcome validation
@@ -339,7 +339,7 @@ These probes test the conditions and limits of the source's stated reasoning. Th
 - **Knowledge type:** Judgment criteria; metric classification.
 - **Analyst synthesis (not source wording):** Choose measures that match the goal; distinguish deployed controls from achieved outcomes.
 - **Boundary:** The authors do not provide one universal security metric.
-- **Cross-references:** 013, 015.
+- **Cross-references:** EX-013, EX-015.
 
 
 ### EX-013 — Executive commitment, business alignment and security theater
@@ -350,7 +350,7 @@ These probes test the conditions and limits of the source's stated reasoning. Th
 - **Knowledge type:** Leadership; judgment criteria; failure mode.
 - **Analyst synthesis (not source wording):** Evaluate controls by protective value and business fit, not visible restrictiveness.
 - **Boundary:** No single leadership style is prescribed.
-- **Cross-references:** 011, 014, 015.
+- **Cross-references:** EX-011, EX-014, EX-015.
 
 
 ### EX-014 — Treating policy development as a managed project
@@ -361,7 +361,7 @@ These probes test the conditions and limits of the source's stated reasoning. Th
 - **Knowledge type:** Procedure; feedback loop.
 - **Analyst synthesis (not source wording):** Assign roles, articulate risk, review drafts, validate measures, approve and monitor.
 - **Boundary:** Role titles and project timing are examples, not mandatory templates.
-- **Cross-references:** 011, 013, 016.
+- **Cross-references:** EX-011, EX-013, EX-016.
 
 
 ### EX-015 — Establishing goals from assets, business processes and risk
@@ -372,7 +372,7 @@ These probes test the conditions and limits of the source's stated reasoning. Th
 - **Knowledge type:** Knowledge audit; scoping questions.
 - **Analyst synthesis (not source wording):** Start with mission and business processes, then check regulatory coverage.
 - **Boundary:** The questions are prompts, not a complete risk-assessment standard.
-- **Cross-references:** 012, 014.
+- **Cross-references:** EX-012, EX-014.
 
 
 ### EX-016 — Distinguishing policy outcomes from implementation detail
@@ -383,7 +383,7 @@ These probes test the conditions and limits of the source's stated reasoning. Th
 - **Knowledge type:** Documentation hierarchy; role boundary.
 - **Analyst synthesis (not source wording):** Keep outcome requirements separate from implementation choices and assign ownership clearly.
 - **Boundary:** Organizations may draw document boundaries differently.
-- **Cross-references:** 010, 011, 014, 015.
+- **Cross-references:** EX-010, EX-011, EX-014, EX-015.
 
 
 ### EX-017 — Policy issue taxonomy and context-dependent evaluation
@@ -394,7 +394,7 @@ These probes test the conditions and limits of the source's stated reasoning. Th
 - **Knowledge type:** Taxonomy; context dependency.
 - **Analyst synthesis (not source wording):** Classify the issue, identify dependencies and test feasibility and enforcement.
 - **Boundary:** The catalogue is representative, not exhaustive.
-- **Cross-references:** 010, 013, 015.
+- **Cross-references:** EX-010, EX-013, EX-015.
 
 
 | Extraction ID | Source | Location | Status |
@@ -454,7 +454,7 @@ This comparison is based only on the inspected pages of these three books. It is
 - **Knowledge type:** Defensive philosophy; concept distinction.
 - **Analyst synthesis (not source wording):** Build visibility and response capability around relevant threats, not only known vulnerabilities.
 - **Boundary:** The source argues against prevention-only reliance, not against prevention.
-- **Cross-references:** 019, 021, 022.
+- **Cross-references:** EX-019, EX-021, EX-022.
 
 
 ### EX-019 — Collection, detection and analysis as a feedback cycle
@@ -465,7 +465,7 @@ This comparison is based only on the inspected pages of these three books. It is
 - **Knowledge type:** Process model; feedback loop.
 - **Analyst synthesis (not source wording):** Use investigation lessons to refine later collection and detection.
 - **Boundary:** The author keeps human analysis central.
-- **Cross-references:** 018, 020, 025.
+- **Cross-references:** EX-018, EX-020, EX-025.
 
 
 ### EX-020 — Analyst responsibility and NSM success criteria
@@ -476,7 +476,7 @@ This comparison is based only on the inspected pages of these three books. It is
 - **Knowledge type:** Human judgment; role progression.
 - **Analyst synthesis (not source wording):** Match investigation responsibility to analyst capability; measure detection-to-escalation effectiveness.
 - **Boundary:** The L1–L3 role model is a starting point, not universal staffing law.
-- **Cross-references:** 019.
+- **Cross-references:** EX-019.
 
 
 ### EX-021 — Applied Collection Framework (ACF)
@@ -487,7 +487,7 @@ This comparison is based only on the inspected pages of these three books. It is
 - **Knowledge type:** Procedure; framework.
 - **Analyst synthesis (not source wording):** Use the four stages to justify what data is collected and why.
 - **Boundary:** The author calls it a loose framework, not a rigid standard.
-- **Cross-references:** 022–025.
+- **Cross-references:** EX-022–EX-025.
 
 
 ### EX-022 — Define threats from organizational goals and survivability
@@ -498,7 +498,7 @@ This comparison is based only on the inspected pages of these three books. It is
 - **Knowledge type:** Threat scoping; stakeholder decision.
 - **Analyst synthesis (not source wording):** Start with business-critical outcomes, then map them to technical assets and evidence.
 - **Boundary:** Examples are illustrative, not a complete threat taxonomy.
-- **Cross-references:** 015, 021, 023.
+- **Cross-references:** EX-015, EX-021, EX-023.
 
 
 ### EX-023 — Risk prioritization using impact and probability
@@ -509,7 +509,7 @@ This comparison is based only on the inspected pages of these three books. It is
 - **Knowledge type:** Decision criterion; prioritization.
 - **Analyst synthesis (not source wording):** Use consistent stakeholder ratings and revisit rankings as conditions change.
 - **Boundary:** The numeric scale is local and explicitly subjective, not universal.
-- **Cross-references:** 012, 021, 022.
+- **Cross-references:** EX-012, EX-021, EX-022.
 
 
 ### EX-024 — Select data feeds from the highest-priority threat
@@ -520,7 +520,7 @@ This comparison is based only on the inspected pages of these three books. It is
 - **Knowledge type:** Evidence mapping; sensor/data-source choice.
 - **Analyst synthesis (not source wording):** Map priority threats to systems and paths, then choose relevant network and host data.
 - **Boundary:** Feed examples depend on the scenario.
-- **Cross-references:** 019, 021–023.
+- **Cross-references:** EX-019, EX-021–EX-023.
 
 
 ### EX-025 — Narrow collection by value, cost and operational need
@@ -531,7 +531,7 @@ This comparison is based only on the inspected pages of these three books. It is
 - **Knowledge type:** Trade-off; retention planning.
 - **Analyst synthesis (not source wording):** Define operational minimum and ideal collection levels; document sacrifices and revisit.
 - **Boundary:** No fixed retention duration or universal cost threshold is prescribed.
-- **Cross-references:** 019–024.
+- **Cross-references:** EX-019–EX-024.
 
 
 | Extraction ID | Source | Location | Status |
@@ -579,7 +579,7 @@ Additional decision points:
 - **Knowledge type:** Principle; evidence interpretation.
 - **Analyst synthesis (not source wording):** Follow evidence rather than preconceived conclusions; make findings explainable and repeatable.
 - **Boundary:** Introductory 2012 account of a developing discipline.
-- **Cross-references:** 027, 033, 034.
+- **Cross-references:** EX-027, EX-033, EX-034.
 
 
 ### EX-027 — Laboratory security, SOPs and quality assurance
@@ -590,7 +590,7 @@ Additional decision points:
 - **Knowledge type:** Governance control; quality gate.
 - **Analyst synthesis (not source wording):** Require controlled access, documented procedures, validation and review before case work.
 - **Boundary:** Current accreditation requirements need separate verification.
-- **Cross-references:** 030, 031, 033.
+- **Cross-references:** EX-030, EX-031, EX-033.
 
 
 ### EX-028 — Secure and document the scene before examination
@@ -601,7 +601,7 @@ Additional decision points:
 - **Knowledge type:** Procedure; evidence preservation.
 - **Analyst synthesis (not source wording):** Record device state, connections and observations before taking action; separate observation from interpretation.
 - **Boundary:** Legal authority and case context affect the process.
-- **Cross-references:** 029, 030, 034.
+- **Cross-references:** EX-029, EX-030, EX-034.
 
 
 ### EX-029 — Order of volatility and collection priority
@@ -612,7 +612,7 @@ Additional decision points:
 - **Knowledge type:** Prioritization rule; time sensitivity.
 - **Analyst synthesis (not source wording):** Prioritize evidence likely to disappear, while adapting to the actual system and case.
 - **Boundary:** The order is the book's 2012 presentation; current practice needs validation.
-- **Cross-references:** 028, 032.
+- **Cross-references:** EX-028, EX-032.
 
 
 ### EX-030 — Chain of custody and evidence identity
@@ -623,7 +623,7 @@ Additional decision points:
 - **Knowledge type:** Integrity control; recordkeeping.
 - **Analyst synthesis (not source wording):** Maintain an auditable evidence history from collection through examination.
 - **Boundary:** Forms and legal requirements depend on jurisdiction and organization.
-- **Cross-references:** 027, 028, 031.
+- **Cross-references:** EX-027, EX-028, EX-031.
 
 
 ### EX-031 — Forensic cloning, write blocking and integrity verification
@@ -634,7 +634,7 @@ Additional decision points:
 - **Knowledge type:** Procedure; preservation control.
 - **Analyst synthesis (not source wording):** Protect the source, examine a verified copy where possible and confirm image compatibility.
 - **Boundary:** Legacy algorithms/tools in the book are not current recommendations.
-- **Cross-references:** 027, 029, 030, 032, 033.
+- **Cross-references:** EX-027, EX-029, EX-030, EX-032, EX-033.
 
 
 ### EX-032 — Live-versus-dead acquisition as a trade-off
@@ -645,7 +645,7 @@ Additional decision points:
 - **Knowledge type:** Decision point; trade-off.
 - **Analyst synthesis (not source wording):** Choose using evidence value, alteration risk, tools, training and examiner competence.
 - **Boundary:** The author reports no consensus in the 2012 discussion.
-- **Cross-references:** 028, 029, 031.
+- **Cross-references:** EX-028, EX-029, EX-031.
 
 
 ### EX-033 — Hashing, reporting and reproducibility
@@ -656,7 +656,7 @@ Additional decision points:
 - **Knowledge type:** Integrity verification; documentation.
 - **Analyst synthesis (not source wording):** Record integrity checks and explain actions/findings for technical and nontechnical readers.
 - **Boundary:** Algorithm names in the book are dated.
-- **Cross-references:** 026, 027, 031.
+- **Cross-references:** EX-026, EX-027, EX-031.
 
 
 ### EX-034 — Legal authority and jurisdiction boundary
@@ -667,7 +667,7 @@ Additional decision points:
 - **Knowledge type:** Legal prerequisite; boundary.
 - **Analyst synthesis (not source wording):** Confirm authority and scope before acquisition; escalate legal uncertainty.
 - **Boundary:** The book's discussion is U.S.-focused and not Nigerian legal guidance.
-- **Cross-references:** 026, 028, 030.
+- **Cross-references:** EX-026, EX-028, EX-030.
 
 
 | Extraction ID | Source | Location | Status |
@@ -730,7 +730,7 @@ The four-source sample now supports a provisional sequence across levels: organi
 - **Knowledge type:** Principle; proof boundary.
 - **Analyst synthesis (not source wording):** Do not equate ordinary testing with a security proof; record assumptions and scope.
 - **Boundary:** Version 0.5 draft; completeness and references are limited.
-- **Cross-references:** 036, 039, 040.
+- **Cross-references:** EX-036, EX-039, EX-040.
 
 
 ### EX-036 — Model an attacker and define a security game
@@ -741,7 +741,7 @@ The four-source sample now supports a provisional sequence across levels: organi
 - **Knowledge type:** Formal method; adversary model.
 - **Analyst synthesis (not source wording):** Specify attacker capabilities, queries, message constraints and success before evaluating security.
 - **Boundary:** Semantic security is confidentiality, not every security property.
-- **Cross-references:** 035, 037, 039.
+- **Cross-references:** EX-035, EX-037, EX-039.
 
 
 ### EX-037 — Encryption alone has a limited security scope
@@ -752,7 +752,7 @@ The four-source sample now supports a provisional sequence across levels: organi
 - **Knowledge type:** Scope boundary; concept relationship.
 - **Analyst synthesis (not source wording):** List confidentiality, integrity, authentication and key establishment as distinct requirements.
 - **Boundary:** The chapter deliberately presents a simplified starting point.
-- **Cross-references:** 036, 038–040.
+- **Cross-references:** EX-036, EX-038–EX-040.
 
 
 ### EX-038 — Reuse and malleability risks in stream encryption
@@ -763,7 +763,7 @@ The four-source sample now supports a provisional sequence across levels: organi
 - **Knowledge type:** Failure mode; design constraint.
 - **Analyst synthesis (not source wording):** Prevent keystream reuse and require integrity when modifications must be detected.
 - **Boundary:** Conceptual failure modes only; not an implementation guide.
-- **Cross-references:** 037, 039.
+- **Cross-references:** EX-037, EX-039.
 
 
 ### EX-039 — Authenticated encryption and composition choice
@@ -774,7 +774,7 @@ The four-source sample now supports a provisional sequence across levels: organi
 - **Knowledge type:** Security definition; design decision.
 - **Analyst synthesis (not source wording):** Prefer vetted AE; if composing primitives, preserve key separation, full-ciphertext authentication and verify-before-release.
 - **Boundary:** Proofs depend on the stated assumptions; historical protocol examples are dated.
-- **Cross-references:** 035–038.
+- **Cross-references:** EX-035–EX-038.
 
 
 ### EX-040 — Authenticated key exchange and ephemeral-state protection
@@ -785,7 +785,7 @@ The four-source sample now supports a provisional sequence across levels: organi
 - **Knowledge type:** Protocol design; forward secrecy.
 - **Analyst synthesis (not source wording):** Evaluate identity binding, session-key establishment, ephemeral secrets and later compromise together.
 - **Boundary:** Claims apply to the analyzed constructions and assumptions.
-- **Cross-references:** 035–039.
+- **Cross-references:** EX-035–EX-039.
 
 
 | Extraction ID | Source | Location | Status |

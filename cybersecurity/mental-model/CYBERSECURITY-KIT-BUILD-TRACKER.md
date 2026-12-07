@@ -20,7 +20,7 @@ The Mental Model output is kept separate from the source catalogue. All reconstr
 | P1 validation gate | USER-RESOLVED: ADMITTED DESPITE COGNITIVE CONTENT FAIL |
 | GitHub Actions judge runner | IMPLEMENTED; LIVE EXECUTION VERIFIED |
 | P2 — Extract | IN PROGRESS — 5 PDFs PARTIALLY INSPECTED; 40 EXTRACTION RECORDS CREATED |
-| P2 validation gate | BLOCKED — TRACEABILITY RETURNED NO VALID RESULT IN RUN `47854161503`; CORRECTED RUN PENDING |
+| P2 validation gate | PASS — UNANIMOUS THREE-JUDGE RESULT IN RUN `47869065249` |
 | P3 — Analyze | NOT STARTED |
 | P3 validation gate | NOT STARTED |
 | P4 — Represent | NOT STARTED |
@@ -119,7 +119,7 @@ The leading cause was the 4,096-token response cap against a large Traceability 
 
 **Correction:** the runner now starts with an 8,192-token response budget and makes one bounded retry at 12,288 tokens only when the API reports `finish_reason: length`. The complete evidence is preserved. The retry workflow reconstructs the original request from the three isolated input artifacts of run `47854161503` and verifies shared evidence consistency. First retry attempt `47868448786` stopped before model execution because the judge-job environment still passed the P1 check ID; all three jobs rejected the mismatch. The judge-job mapping was corrected. In run `47868734712`, all three judge jobs then completed and produced verdict artifacts, but the consolidator still used the P1 check ID and generated an invalid P1-labelled BLOCKED report. The consolidator mapping has now been corrected; another fresh P2 run is required. These were workflow wiring defects, not changes to judge criteria or P2 evidence. Judge criteria, prompts and isolation are unchanged. See [P2-JUDGE-EXECUTION-INCIDENT.md](P2-JUDGE-EXECUTION-INCIDENT.md).
 
-**P2 gate status:** BLOCKED pending the fresh run. Do not start P3 until the retry produces three valid verdicts and the gate outcome is resolved under the existing no-majority-vote rule.
+**P2 gate status:** PASS. The corrected run `47869065249` returned valid PASS verdicts from all three judges and the consolidator completed successfully. P2 may proceed to P3. The five sources remain partially inspected; 40 extraction records are page-traceable, and the limited sampling scope must remain explicit.
 
 ### P3 — Analyze
 
@@ -147,7 +147,7 @@ Represent the actual knowledge architecture, relationships, decision logic, reas
 | Gate | Traceability judge | Cognitive-content judge | Domain-relevance judge | Recorded outcome |
 |---|---|---|---|---|
 | P1 Source Map (run `47839877628`) | PASS | FAIL | PASS | USER RESOLVED: ADMITTED TO P2 |
-| P2 Extraction Log (run `47854161503`) | NO_VALID_RESULT (execution failure) | PASS | PASS | BLOCKED — fresh three-judge retry pending |
+| P2 Extraction Log (run `47869065249`) | PASS | PASS | PASS | PASS — no missing judges; no majority vote |
 | P3 Analysis Models | NOT RUN | NOT RUN | NOT RUN | NOT STARTED |
 | P4 Final Mental Model | NOT RUN | NOT RUN | NOT RUN | NOT STARTED |
 
@@ -183,7 +183,7 @@ No majority vote is permitted. The P1 disagreement remains visible in the audit 
 | 13 | 2026-12-07 | Retrieved `forensics/Syngress.The.Basics.Of_Digital.Forensics.Mar.2012.ISBN.1597496618.pdf` through selective Git LFS in run `47850361459`; verified the manifest SHA-256, encrypted the source for transfer, inspected selected pages covering evidence preservation, custody, acquisition, tool validation, hashing, reporting and legal boundaries, then removed the temporary workflow and local source files. Added EX-026–EX-034 and the fourth-source knowledge audit, decision map and what-if probes | P2 now has four partially inspected sources across technical/tooling, policy/governance, defensive operations and forensics, with 34 page-referenced extraction records | Inspect a further source type such as cryptography, web security or a formal standard; test whether current patterns recur |
 | 14 | 2026-12-07 | Retrieved `cryptography/A Graduate Course in Applied Cryptography.pdf` through selective Git LFS in run `47851342020`; verified the manifest SHA-256, encrypted the source for transfer, inspected selected pages on security definitions, attacker models, authenticated encryption and key exchange, then removed the temporary workflow and local source files. Added EX-035–EX-040, the cryptographic knowledge audit, decision map, what-if probes and cross-source connections | P2 now has five partially inspected sources across technical/tooling, policy/governance, defensive operations, forensics and cryptographic foundations, with 40 page-referenced extraction records | Inspect a further source type such as web security, Linux/network security or a formal standard; test whether current patterns recur |
 | 15 | 2026-12-07 | Added §4.14 to `P2-EXTRACTION-LOG.md` to record cross-source tensions, scope differences and unresolved boundaries: risk scoring versus security measurement, prevention versus detection, continuous monitoring versus case-based forensics, speed versus defensibility, live-versus-dead acquisition, proof versus operational validation, jurisdiction and source age/draft completeness | P2 records both common patterns and material differences without forcing a single reconciled model; 40 extraction records remain page-traceable | Inspect a further justified source type, then assess whether the current patterns recur before preparing the P2 basis for independent judges
-| 16 | 2026-12-07 | Ran the P2 three-judge gate (`47854161503`). Cognitive Content PASS and Domain Relevance PASS; Traceability received HTTP 200 but returned an empty completion with `finish_reason: length`, so no valid Traceability verdict was produced. Investigated the job logs and isolated input artifact; documented the execution incident; raised the output budget to 8,192 with one bounded 12,288-token retry on length termination; added exact input-artifact reconstruction and consistency checks; added a contract test for reconstruction | P2 validation remains BLOCKED; the next independent rerun is queued from the original three judge input artifacts after fixing the P1/P2 check-ID mapping in both judge execution and consolidation | Verify the retry workflow, inspect all three new verdict artifacts and update the gate record without majority voting
+| 16 | 2026-12-07 | P2 gate run `47854161503` exposed an empty Traceability completion at the 4,096-token output cap. Documented the incident; raised the response budget to 8,192 with one bounded 12,288-token retry on explicit length termination; added original-artifact reconstruction and consistency tests. Two workflow wiring defects were then caught and documented: the judge jobs and consolidator initially defaulted to the P1 check ID on push events. After both mappings were fixed, full run `47869065249` completed with Traceability PASS, Cognitive Content PASS, Domain Relevance PASS, no missing judges and consolidated PASS | P2 validation gate PASSED; five sources remain partially inspected and 40 extraction records remain page-traceable | P3 — Analyze is now eligible to begin; no P3 work has been started in this session
 
 ## 7. Stop/resume checkpoint
 

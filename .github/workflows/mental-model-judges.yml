@@ -72,7 +72,7 @@ jobs:
           repository: ${{ github.repository }}
           path: source-inputs/traceability
       - name: Download original P2 cognitive input for a retry
-        if: github.event_name == 'push' || inputs.source_run_id != ''
+        if: (github.event_name == 'push' && contains(github.event.head_commit.modified, 'cybersecurity/mental-model/judge-requests/p2-extraction-retry.json')) || inputs.source_run_id != ''
         uses: actions/download-artifact@v4
         with:
           name: judge-input-judge-cognitive-content
@@ -140,7 +140,7 @@ jobs:
         env:
           JUDGE_ID: ${{ matrix.judge }}
           KILOCODE_MODEL_FOR_JUDGES: ${{ secrets.KILOCODE_MODEL_FOR_JUDGES }}
-          CHECK_ID: ${{ inputs.check_id || (github.event_name == 'push' && 'p2-extraction') || 'p1-source-map' }}
+          CHECK_ID: ${{ inputs.check_id || (github.event_name == 'push' && contains(github.event.head_commit.modified, 'cybersecurity/mental-model/judge-requests/p3-analysis.json') && 'p3-analysis') || (github.event_name == 'push' && 'p2-extraction') || 'p1-source-map' }}
         run: node tools/mental-model-judges/judge.mjs
       - name: Upload this judge's verdict only
         if: always()

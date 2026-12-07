@@ -2,7 +2,7 @@
 
 - **Subject:** Cybersecurity Kit Knowledge Base
 - **Phase:** P2 — Extract
-- **Status:** IN PROGRESS — source acquisition pending
+- **Status:** IN PROGRESS — first source selected provisionally; safe content-inspection handoff pending
 - **Authorized by:** User approval on 2026-12-07 to admit the P1 Source Map into P2 despite the Cognitive Content judge's FAIL
 - **P1 judge run:** `47839877628`
 - **P1 disposition:** User-admitted to P2. Original judge verdicts remain unchanged: Traceability PASS, Cognitive Content FAIL, Domain Relevance PASS.
@@ -49,7 +49,36 @@ The upstream catalogue README identifies `https://github.com/Mr-Infect/cyber-sec
 - No PDF content has yet been read.
 - No expert knowledge, procedure, decision rule, or judgment criterion has yet been extracted.
 - No PDF page references are available yet.
-- Source selection and document-level extraction are pending a reliable, permitted retrieval and reading method.
+- The retrieval mechanism has been verified for one selected PDF through GitHub Actions, but a safe way to make inspected page content available to the analysis process is still required.
+- Source selection is provisional and document-level extraction remains pending.
+
+### 3.1 Verified selective retrieval test
+
+The approved retrieval procedure is documented in the project-context note **CYBERSECURITY KIT — ACCESSING PDF FILES THROUGH GIT LFS**. The successful test was GitHub Actions run [47842680471](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47842680471).
+
+- Upstream repository: `Mr-Infect/cyber-security-books`
+- Branch: `master`
+- Retrieved path: `blackhat/BlackHat_Python.pdf`
+- Manifest LFS OID / verified SHA-256: `f6ee0ec804b9099649ffcab065507e5b978f6a2a7f5a56c36a16210097e909a3`
+- Result: actual non-empty PDF bytes retrieved; `file` identified a PDF and the hash matched the manifest LFS object ID.
+- Scope: one PDF only. This verifies the retrieval route, not the availability or validity of every catalogue entry.
+
+The temporary test workflow was removed after the test. The upstream knowledge base was not changed.
+
+### 3.2 Provisional first-source candidate
+
+| Field | Value |
+|---|---|
+| Candidate ID | `SRC-P2-001` |
+| Exact manifest path | `blackhat/BlackHat_Python.pdf` |
+| Manifest size | 6,812,973 bytes |
+| LFS OID | `f6ee0ec804b9099649ffcab065507e5b978f6a2a7f5a56c36a16210097e909a3` |
+| Retrieval status | Actual PDF retrieval verified in run `47842680471` |
+| Content inspection | NOT YET DONE |
+| Selection rationale | It is a small catalogue item and the exact LFS object has already been retrieved and hash-verified, making it a low-cost first candidate for validating the page-level extraction workflow. This is an operational selection reason only; it does not establish that the book is representative of the whole Cybersecurity Kit. |
+| Selection status | PROVISIONAL — confirm or replace after inspecting the document's title pages, contents and scope. |
+
+Do not mark `SRC-P2-001` as inspected based on the retrieval test. The test verified bytes and file type only; it did not inspect the PDF's pages or extract knowledge from it.
 
 ## 4. Extraction records
 
@@ -61,10 +90,11 @@ The upstream catalogue README identifies `https://github.com/Mr-Infect/cyber-sec
 
 ## 5. P2 work queue
 
-- [ ] Establish permitted source-use conditions for selected upstream documents.
-- [ ] Establish a reliable way to retrieve and read selected PDF content without downloading the entire collection.
+- [x] Establish a reliable selective Git LFS retrieval method and verify it against one actual PDF.
+- [ ] Establish a safe, permitted way to inspect selected PDF pages in the analysis process without publishing full-book text in public logs or artifacts.
+- [ ] Confirm source-use conditions before any bulk retrieval or redistribution; the current verified test is one selective retrieval for internal analysis only.
 - [ ] Verify selected manifest paths and LFS objects against upstream.
-- [ ] Select an initial source subset with explicit reasons.
+- [ ] Inspect the provisional first source and confirm or replace its selection.
 - [ ] Read selected documents and record exact page references.
 - [ ] Perform knowledge audit on the inspected material.
 - [ ] Map source-supported decision points, cues, procedures, and criteria.
@@ -74,4 +104,4 @@ The upstream catalogue README identifies `https://github.com/Mr-Infect/cyber-sec
 
 ## 6. Stop / resume checkpoint
 
-P2 is authorized by the user, but content extraction has not begun because source PDFs are not yet accessible in the current execution environment. On resume, read this log and `CYBERSECURITY-KIT-BUILD-TRACKER.md`, then solve the source-access constraint before recording document-derived knowledge. Keep the source catalogue read-only.
+P2 is authorized by the user. Selective Git LFS retrieval has been verified for `blackhat/BlackHat_Python.pdf`, but no PDF content has yet been read and no extraction records exist. On resume, read this log and `CYBERSECURITY-KIT-BUILD-TRACKER.md`, then establish the safe content-inspection handoff before recording document-derived knowledge. Keep the source catalogue read-only.

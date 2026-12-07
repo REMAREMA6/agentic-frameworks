@@ -623,7 +623,7 @@ Additional decision points:
 
 ### EX-026 — Forensic reasoning, scientific method and examiner impartiality
 
-- **Source:** `forensics/Syngress.The.Basics.Of_Digital_Forensics.Mar.2012.ISBN.1597496618.pdf`, *The Basics of Digital Forensics*, John Sammons.
+- **Source:** `forensics/Syngress.The.Basics.Of_Digital.Forensics.Mar.2012.ISBN.1597496618.pdf`, *The Basics of Digital Forensics*, John Sammons.
 - **Location:** PDF pp. 32–35 (printed pp. 7–10).
 - **Knowledge type:** Principle; evidence interpretation; professional judgment.
 - **Source content:** The author relates Locard's exchange principle to digital artifacts such as registry keys and log files. The book presents digital forensics as a developing scientific discipline whose methods require standards, testing and refinement. It describes the examiner's responsibility to work without bias, follow the evidence rather than preconceived conclusions, and explain findings clearly to a judge or jury.
@@ -636,7 +636,7 @@ Additional decision points:
 
 ### EX-027 — Laboratory security, SOPs and quality assurance
 
-- **Source:** `forensics/Syngress.The.Basics.Of_Digital_Forensics.Mar.2012.ISBN.1597496618.pdf`.
+- **Source:** `forensics/Syngress.The.Basics.Of_Digital.Forensics.Mar.2012.ISBN.1597496618.pdf`.
 - **Location:** PDF pp. 56–59 (printed pp. 31–34).
 - **Knowledge type:** Governance control; process; quality gate; evidence-integrity criterion.
 - **Source content:** The author recommends restricting examination and evidence-storage areas to authorized, vetted personnel and maintaining access/check-in/check-out audit trails. Laboratory evidence should be securely stored and protected from unauthorized access and environmental hazards. Policies and standard operating procedures should govern evidence handling, examinations, records and facility security; SOPs must balance consistency with flexibility for unusual cases. The book describes quality assurance through documented protocols, technical and administrative reviews, personnel competency checks and validation of each tool before case use.
@@ -649,7 +649,7 @@ Additional decision points:
 
 ### EX-028 — Secure and document the scene before examination
 
-- **Source:** `forensics/Syngress.The.Basics.Of_Digital_Forensics.Mar.2012.ISBN.1597496618.pdf`.
+- **Source:** `forensics/Syngress.The.Basics.Of_Digital.Forensics.Mar.2012.ISBN.1597496618.pdf`.
 - **Location:** PDF pp. 70–77 (printed pp. 45–52).
 - **Knowledge type:** Procedure; evidence preservation; observation discipline.
 - **Source content:** The author says to secure the scene and evidence against accidental or intentional compromise, survey the devices and resources present, and document the scene with photographs, notes, video or sketches. Device type, make/model, serial number, power state and connections should be recorded. The author recommends photographing the scene before disturbing it and keeping notes focused on actions and observations rather than early interpretations or speculation.
@@ -662,7 +662,7 @@ Additional decision points:
 
 ### EX-029 — Order of volatility and collection priority
 
-- **Source:** `forensics/Syngress.The.Basics.Of_Digital_Forensics.Mar.2012.ISBN.1597496618.pdf`.
+- **Source:** `forensics/Syngress.The.Basics.Of_Digital.Forensics.Mar.2012.ISBN.1597496618.pdf`.
 - **Location:** PDF p. 74 (printed p. 49).
 - **Knowledge type:** Prioritization rule; sequence; time-sensitivity.
 - **Source content:** The author presents an order of volatility from the most transient data (CPU/cache/registers, routing and process information, and memory) through temporary file systems/swap, hard-disk data, remotely logged data and archival media.
@@ -675,7 +675,7 @@ Additional decision points:
 
 ### EX-030 — Chain of custody and evidence identity
 
-- **Source:** `forensics/Syngress.The.Basics.Of_Digital_Forensics.Mar.2012.ISBN.1597496618.pdf`.
+- **Source:** `forensics/Syngress.The.Basics.Of_Digital.Forensics.Mar.2012.ISBN.1597496618.pdf`.
 - **Location:** PDF pp. 56–57 and 77 (printed pp. 31–32 and 52).
 - **Knowledge type:** Integrity control; recordkeeping; admissibility criterion.
 - **Source content:** The author says every transfer of evidence between people, locations and storage/examination stages should be documented. Evidence should be marked with identifying details and collection information; suitable items should be sealed, with the seal initialed and dated. Laboratory access and evidence-storage check-in/check-out records continue the chain of custody.
@@ -688,7 +688,7 @@ Additional decision points:
 
 ### EX-031 — Forensic cloning, write blocking and integrity verification
 
-- **Source:** `forensics/Syngress.The.Basics.Of_Digital_Forensics.Mar.2012.ISBN.1597496618.pdf`.
+- **Source:** `forensics/Syngress.The.Basics.Of_Digital.Forensics.Mar.2012.ISBN.1597496618.pdf`.
 - **Location:** PDF pp. 77–81 (printed pp. 52–56).
 - **Knowledge type:** Procedure; preservation control; compatibility trade-off.
 - **Source content:** The author defines a forensic clone as a bit-for-bit copy and explains that ordinary file copying does not preserve unallocated space and other non-active data. The source drive should be protected from writes during acquisition, and examinations should normally be performed on a clone rather than the original. The destination media must be adequate, the imaging format must be readable by the intended tools, and source/clone hashes should match to verify successful cloning.
@@ -701,7 +701,7 @@ Additional decision points:
 
 ### EX-032 — Live-versus-dead acquisition as a trade-off
 
-- **Source:** `forensics/Syngress.The.Basics.Of_Digital_Forensics.Mar.2012.ISBN.1597496618.pdf`.
+- **Source:** `forensics/Syngress.The.Basics.Of_Digital.Forensics.Mar.2012.ISBN.1597496618.pdf`.
 - **Location:** PDF pp. 81–84 (printed pp. 56–59).
 - **Knowledge type:** Decision point; trade-off; escalation criterion.
 - **Source content:** The author describes disagreement about whether to power off a running system or perform live acquisition. Powering off avoids further interaction but can destroy volatile RAM evidence, remove access to data available only while the system is running, or damage data. Live acquisition can preserve volatile evidence but changes the system and requires tools and training. The author says to assess whether the volatile evidence is valuable, whether resources and expertise are available, use the least invasive approach, document every interaction and seek help when necessary.
@@ -714,7 +714,7 @@ Additional decision points:
 
 ### EX-033 — Hashing, reporting and reproducibility
 
-- **Source:** `forensics/Syngress.The.Basics.Of_Digital_Forensics.Mar.2012.ISBN.1597496618.pdf`.
+- **Source:** `forensics/Syngress.The.Basics.Of_Digital.Forensics.Mar.2012.ISBN.1597496618.pdf`.
 - **Location:** PDF pp. 84–87 (printed pp. 59–62).
 - **Knowledge type:** Integrity verification; documentation; communication criterion.
 - **Source content:** The author explains that matching hash values can verify that a clone matches the source and can provide an integrity check during evidence exchange. Hash values should be recorded and included in the final report. The final report should explain what was done, what was found and what conclusions were reached; it should include a narrative detailed enough for another examiner to reproduce the procedure and should be understandable to nontechnical readers. Tool-generated reports alone are not considered sufficient.
@@ -727,7 +727,7 @@ Additional decision points:
 
 ### EX-034 — Legal authority and jurisdiction boundary
 
-- **Source:** `forensics/Syngress.The.Basics.Of_Digital_Forensics.Mar.2012.ISBN.1597496618.pdf`.
+- **Source:** `forensics/Syngress.The.Basics.Of_Digital.Forensics.Mar.2012.ISBN.1597496618.pdf`.
 - **Location:** PDF pp. 78 and 128–140 (printed pp. 53 and 103–115).
 - **Knowledge type:** Legal prerequisite; boundary; escalation criterion.
 - **Source content:** The author states that legal authority is required before searching or removing a computer from its premises and discusses search/seizure rules, the U.S. Fourth Amendment, warrants, privacy expectations and eDiscovery. The book advises consulting appropriate legal counsel before searching or seizing digital evidence when questions arise.
@@ -740,15 +740,15 @@ Additional decision points:
 
 | Extraction ID | Source | Location | Status |
 |---|---|---|---|
-| EX-026 | `forensics/Syngress.The.Basics.Of_Digital_Forensics.Mar.2012.ISBN.1597496618.pdf` | PDF pp. 32–35 | Recorded |
-| EX-027 | `forensics/Syngress.The.Basics.Of_Digital_Forensics.Mar.2012.ISBN.1597496618.pdf` | PDF pp. 56–59 | Recorded |
-| EX-028 | `forensics/Syngress.The.Basics.Of_Digital_Forensics.Mar.2012.ISBN.1597496618.pdf` | PDF pp. 70–77 | Recorded |
-| EX-029 | `forensics/Syngress.The.Basics.Of_Digital_Forensics.Mar.2012.ISBN.1597496618.pdf` | PDF p. 74 | Recorded |
-| EX-030 | `forensics/Syngress.The.Basics.Of_Digital_Forensics.Mar.2012.ISBN.1597496618.pdf` | PDF pp. 56–57, 77 | Recorded |
-| EX-031 | `forensics/Syngress.The.Basics.Of_Digital_Forensics.Mar.2012.ISBN.1597496618.pdf` | PDF pp. 77–81 | Recorded |
-| EX-032 | `forensics/Syngress.The.Basics.Of_Digital_Forensics.Mar.2012.ISBN.1597496618.pdf` | PDF pp. 81–84 | Recorded |
-| EX-033 | `forensics/Syngress.The.Basics.Of_Digital_Forensics.Mar.2012.ISBN.1597496618.pdf` | PDF pp. 84–87 | Recorded |
-| EX-034 | `forensics/Syngress.The.Basics.Of_Digital_Forensics.Mar.2012.ISBN.1597496618.pdf` | PDF pp. 78, 128–140 | Recorded |\n\n### 4.8 Fourth-source knowledge audit and decision map
+| EX-026 | `forensics/Syngress.The.Basics.Of_Digital.Forensics.Mar.2012.ISBN.1597496618.pdf` | PDF pp. 32–35 | Recorded |
+| EX-027 | `forensics/Syngress.The.Basics.Of_Digital.Forensics.Mar.2012.ISBN.1597496618.pdf` | PDF pp. 56–59 | Recorded |
+| EX-028 | `forensics/Syngress.The.Basics.Of_Digital.Forensics.Mar.2012.ISBN.1597496618.pdf` | PDF pp. 70–77 | Recorded |
+| EX-029 | `forensics/Syngress.The.Basics.Of_Digital.Forensics.Mar.2012.ISBN.1597496618.pdf` | PDF p. 74 | Recorded |
+| EX-030 | `forensics/Syngress.The.Basics.Of_Digital.Forensics.Mar.2012.ISBN.1597496618.pdf` | PDF pp. 56–57, 77 | Recorded |
+| EX-031 | `forensics/Syngress.The.Basics.Of_Digital.Forensics.Mar.2012.ISBN.1597496618.pdf` | PDF pp. 77–81 | Recorded |
+| EX-032 | `forensics/Syngress.The.Basics.Of_Digital.Forensics.Mar.2012.ISBN.1597496618.pdf` | PDF pp. 81–84 | Recorded |
+| EX-033 | `forensics/Syngress.The.Basics.Of_Digital.Forensics.Mar.2012.ISBN.1597496618.pdf` | PDF pp. 84–87 | Recorded |
+| EX-034 | `forensics/Syngress.The.Basics.Of_Digital.Forensics.Mar.2012.ISBN.1597496618.pdf` | PDF pp. 78, 128–140 | Recorded |\n\n### 4.8 Fourth-source knowledge audit and decision map
 
 The digital-forensics source adds a case-based evidence-integrity workflow:
 

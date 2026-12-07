@@ -890,3 +890,6 @@ The corrected runner starts at 8,192 output tokens and makes one bounded retry a
 
 
 The first retry workflow attempt [47868448786](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47868448786) downloaded and rebuilt all three original packages successfully, but all judge jobs stopped before model execution because the workflow passed `p1-source-map` as `CHECK_ID` while the P2 packages correctly declared `p2-extraction`. The job-level mapping has been corrected. This attempt produced no judge verdicts and does not change the P2 gate record. Details are in [P2-JUDGE-EXECUTION-INCIDENT.md](P2-JUDGE-EXECUTION-INCIDENT.md).
+
+
+The second retry attempt [47868734712](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47868734712) successfully executed all three independent judges and uploaded all three verdict artifacts. Its consolidation job nevertheless used the P1 check ID and searched the wrong output directory, producing an invalid P1-labelled BLOCKED report. The judge job artifacts are distinct from that invalid consolidated report. The consolidator's check-ID mapping has been corrected; a further full P2 run is required before recording the gate outcome. See [P2-JUDGE-EXECUTION-INCIDENT.md](P2-JUDGE-EXECUTION-INCIDENT.md).

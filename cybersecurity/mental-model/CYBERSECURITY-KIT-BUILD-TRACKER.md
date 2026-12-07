@@ -5,7 +5,7 @@
 **Target repository:** `REMAREMA6/agentic-frameworks`  
 **Execution agent:** `mental-model-agent`  
 **Repository output path:** `cybersecurity/mental-model/`  
-**Tracker status:** IN PROGRESS  
+**Tracker status:** COMPLETE FOR THE DECLARED LIMITED SAMPLE — P4 FINAL GATE PASS  
 **Last updated:** 2026-12-07
 
 ## 1. Overall progress
@@ -21,14 +21,14 @@ The Mental Model output is kept separate from the source catalogue. All reconstr
 | GitHub Actions judge runner | IMPLEMENTED; LIVE EXECUTION VERIFIED |
 | P2 — Extract | GATE PASSED FOR LIMITED SAMPLE — 5 PDFs PARTIALLY INSPECTED; 40 EXTRACTION RECORDS; NOT EXHAUSTIVE |
 | P2 validation gate | PASS — UNANIMOUS THREE-JUDGE RESULT IN RUN `47869065249` |
-| P3 — Analyze | IN PROGRESS — THREE REQUIRED MODELS DRAFTED; INDEPENDENT GATE PENDING |
-| P3 validation gate | NOT STARTED |
-| P4 — Represent | NOT STARTED |
-| Final validation gate | NOT STARTED |
-| Build Report | NOT STARTED |
-| Final review | NOT STARTED |
+| P3 — Analyze | GATE PASSED — THREE REQUIRED MODELS; UNANIMOUS RUN 47876527768 |
+| P3 validation gate | PASS — UNANIMOUS THREE-JUDGE RESULT IN RUN 47876527768 |
+| P4 — Represent | GATE PASSED — MENTAL MODEL AND BUILD REPORT ACCEPTED |
+| Final validation gate | PASS — UNANIMOUS THREE-JUDGE RESULT IN RUN 47877330625 |
+| Build Report | COMPLETED — BUILD-REPORT.md |
+| Final review | COMPLETED — ARTIFACTS, GATE REPORTS AND LIMITATIONS RECORDED |
 
-P1's judge disagreement remains in the record. The user explicitly resolved the disagreement by approving admission of the P1 Source Map into P2. This is a user-authorized phase transition, not a retroactive PASS from the Cognitive Content judge. P2 has moved into limited document-level extraction: five PDFs have been retrieved and hash-verified, selected pages have been read, and 40 page-referenced extraction records have been created. None of the five sources was read cover to cover; their different scopes are recorded, and none is treated as representative of the full collection.
+P1's judge disagreement remains in the record. The user explicitly resolved the disagreement by approving admission of the P1 Source Map into P2. This is a user-authorized phase transition, not a retroactive PASS from the Cognitive Content judge. P2's limited document-level extraction was accepted by its unanimous gate. Five PDFs were retrieved and hash-verified, selected pages were read, and 40 page-referenced extraction records were created. None of the five sources was read cover to cover; their different scopes are recorded, and none is treated as representative of the full collection. P3 and P4 subsequently passed their unanimous gates; this build is complete for the declared sample.
 
 ## 2. Source inventory
 
@@ -51,7 +51,7 @@ P1's judge disagreement remains in the record. The user explicitly resolved the 
 | `web` | 10 | 0 | Not started | Catalogue titles only |
 | **Total** | **651** | **7** | **Partial document-level extraction** | Two root metadata files plus selected pages from five PDFs; no other PDF inspected |
 
-The grouped table does not replace the manifest's exact path-level inventory. No PDF has been marked inspected.
+The grouped table does not replace the manifest's exact path-level inventory. No PDF has been marked fully inspected; five PDFs remain partially inspected.
 
 ## 3. Phase progress
 
@@ -86,7 +86,7 @@ Completed:
 
 ### P2 — Extract
 
-**Status:** IN PROGRESS — five PDFs partially inspected; 40 page-referenced extraction records created; independent gate retry pending
+**Status:** GATE PASSED FOR THE LIMITED SAMPLE — five PDFs partially inspected; 40 page-referenced extraction records; not exhaustive
 
 **Working artifact:** `P2-EXTRACTION-LOG.md`
 
@@ -117,13 +117,13 @@ The P2 judge workflow prepared all three isolated input packages. Cognitive Cont
 
 The leading cause was the 4,096-token response cap against a large Traceability request (about 19,762 input tokens, with a 66,741-character basis). The API does not expose internal reasoning-token allocation, so this is a supported diagnosis, not a claim about hidden token accounting.
 
-**Correction:** the runner now starts with an 8,192-token response budget and makes one bounded retry at 12,288 tokens only when the API reports `finish_reason: length`. The complete evidence is preserved. The retry workflow reconstructs the original request from the three isolated input artifacts of run `47854161503` and verifies shared evidence consistency. First retry attempt `47868448786` stopped before model execution because the judge-job environment still passed the P1 check ID; all three jobs rejected the mismatch. The judge-job mapping was corrected. In run `47868734712`, all three judge jobs then completed and produced verdict artifacts, but the consolidator still used the P1 check ID and generated an invalid P1-labelled BLOCKED report. The consolidator mapping has now been corrected; another fresh P2 run is required. These were workflow wiring defects, not changes to judge criteria or P2 evidence. Judge criteria, prompts and isolation are unchanged. See [P2-JUDGE-EXECUTION-INCIDENT.md](P2-JUDGE-EXECUTION-INCIDENT.md).
+**Correction:** the runner now starts with an 8,192-token response budget and makes one bounded retry at 12,288 tokens only when the API reports `finish_reason: length`. The complete evidence is preserved. The retry workflow reconstructs the original request from the three isolated input artifacts of run `47854161503` and verifies shared evidence consistency. First retry attempt `47868448786` stopped before model execution because the judge-job environment still passed the P1 check ID; all three jobs rejected the mismatch. The judge-job mapping was corrected. In run `47868734712`, all three judge jobs then completed and produced verdict artifacts, but the consolidator still used the P1 check ID and generated an invalid P1-labelled BLOCKED report. At the time this incident entry was written, another fresh P2 run was required. The final corrected P2 gate result is recorded below. These were workflow wiring defects, not changes to judge criteria or P2 evidence. Judge criteria, prompts and isolation are unchanged. See [P2-JUDGE-EXECUTION-INCIDENT.md](P2-JUDGE-EXECUTION-INCIDENT.md).
 
 **P2 gate status:** PASS. The corrected run `47869065249` returned valid PASS verdicts from all three judges and the consolidator completed successfully. P2 may proceed to P3. The five sources remain partially inspected; 40 extraction records are page-traceable, and the limited sampling scope must remain explicit.
 
 ### P3 — Analyze
 
-**Status:** IN PROGRESS — three required models drafted; independent gate pending
+**Status:** GATE PASSED — unanimous three-judge result in run 47876527768
 
 **Input:** P2 Extraction Log, EX-001–EX-040; P2 gate run `47869065249` (unanimous PASS).
 
@@ -133,19 +133,17 @@ The leading cause was the 4,096-token response cap against a large Traceability 
 - `P3-JUDGMENT-CRITERIA-MODEL.md`
 - `P3-ANALYSIS-WORK-REPORT.md`
 
-The models group the 40 accepted extractions while preserving five source-specific branches and the sample's limitations. No universal lifecycle, risk scale, control hierarchy or agent-routing behavior is inferred. The three independent P3 judges are being run against the complete models and the exact P2 extraction-record excerpts.
+The models group the 40 accepted extractions while preserving five source-specific branches and the sample's limitations. No universal lifecycle, risk scale, control hierarchy or agent-routing behavior is inferred. The three independent P3 judges ran against the complete models and exact P2 extraction-record excerpts. All three returned PASS; no judge was missing and no majority voting was used.
 
-P3 is complete only when the consolidated gate reports unanimous PASS. Any disagreement must be presented to the user; missing results remain BLOCKED. P4 must not start before P3 passes.
+P3 gate outcome: PASS. Corrected run 47876527768 completed with Traceability PASS, Cognitive Content PASS, Domain Relevance PASS and consolidated PASS. The first P3 attempt (47874675724) was a workflow-routing failure and was not treated as a judge verdict.
 
 ### P4 — Represent
 
-**Status:** NOT STARTED
+**Status:** COMPLETE — final P4 gate PASS in run 47877330625.
 
-Required outputs:
-- Mental Model
-- Build Report
+**Accepted outputs:** P4-MENTAL-MODEL.md and BUILD-REPORT.md.
 
-Represent the actual knowledge architecture, relationships, decision logic, reasoning patterns, agent application (only where source-supported), boundaries and gaps.
+The P4 model uses an ACTA-style cognitive demands table, preserves five source-specific branches, labels inferred failure modes, and explicitly records that no direct SME interview or simulation was conducted. The final independent gate returned Traceability PASS, Cognitive Content PASS, Domain Relevance PASS and consolidated PASS. No missing judges; majority voting prohibited.
 
 ## 4. Gate and approval record
 
@@ -153,8 +151,8 @@ Represent the actual knowledge architecture, relationships, decision logic, reas
 |---|---|---|---|---|
 | P1 Source Map (run `47839877628`) | PASS | FAIL | PASS | USER RESOLVED: ADMITTED TO P2 |
 | P2 Extraction Log (run `47869065249`) | PASS | PASS | PASS | PASS — no missing judges; no majority vote |
-| P3 Analysis Models | PENDING | PENDING | PENDING | IN PROGRESS — draft models prepared; gate run pending |
-| P4 Final Mental Model | NOT RUN | NOT RUN | NOT RUN | NOT STARTED |
+| P3 Analysis Models (run 47876527768) | PASS | PASS | PASS | PASS — no missing judges; no majority vote |
+| P4 Final Mental Model (run 47877330625) | PASS | PASS | PASS | PASS — no missing judges; no majority vote |
 
 No majority vote is permitted. The P1 disagreement remains visible in the audit record. The user's explicit decision resolves whether this artifact may proceed; it does not rewrite the judges' findings.
 
@@ -189,11 +187,14 @@ No majority vote is permitted. The P1 disagreement remains visible in the audit 
 | 14 | 2026-12-07 | Retrieved `cryptography/A Graduate Course in Applied Cryptography.pdf` through selective Git LFS in run `47851342020`; verified the manifest SHA-256, encrypted the source for transfer, inspected selected pages on security definitions, attacker models, authenticated encryption and key exchange, then removed the temporary workflow and local source files. Added EX-035–EX-040, the cryptographic knowledge audit, decision map, what-if probes and cross-source connections | P2 now has five partially inspected sources across technical/tooling, policy/governance, defensive operations, forensics and cryptographic foundations, with 40 page-referenced extraction records | Inspect a further source type such as web security, Linux/network security or a formal standard; test whether current patterns recur |
 | 15 | 2026-12-07 | Added §4.14 to `P2-EXTRACTION-LOG.md` to record cross-source tensions, scope differences and unresolved boundaries: risk scoring versus security measurement, prevention versus detection, continuous monitoring versus case-based forensics, speed versus defensibility, live-versus-dead acquisition, proof versus operational validation, jurisdiction and source age/draft completeness | P2 records both common patterns and material differences without forcing a single reconciled model; 40 extraction records remain page-traceable | Inspect a further justified source type, then assess whether the current patterns recur before preparing the P2 basis for independent judges
 | 16 | 2026-12-07 | P2 gate run `47854161503` exposed an empty Traceability completion at the 4,096-token output cap. Documented the incident; raised the response budget to 8,192 with one bounded 12,288-token retry on explicit length termination; added original-artifact reconstruction and consistency tests. Two workflow wiring defects were then caught and documented: the judge jobs and consolidator initially defaulted to the P1 check ID on push events. After both mappings were fixed, full run `47869065249` completed with Traceability PASS, Cognitive Content PASS, Domain Relevance PASS, no missing judges and consolidated PASS | P2 validation gate PASSED; five sources remain partially inspected and 40 extraction records remain page-traceable | P3 — Analyze is now eligible to begin; no P3 work has been started in this session
-| 17 | 2026-12-07 | Began P3 after the unanimous P2 gate. Read the Mental Model Agent's P3 specification and gate skill; analyzed all 40 P2 records; drafted Cue/Strategy, Decision and Judgment Criteria models plus a P3 work report. Preserved the five source domains, source/page/line traceability, unresolved trade-offs and the explicit five-source sampling boundary. Generalized the judge workflow to accept a P3 request without reusing P2 retry artifacts; prepared the P3 request from exact P2 extraction-record excerpts | Three P3 model drafts are in the repository; independent P3 validation is pending | Inspect P3 judge results; resolve any disagreement with the user; do not begin P4 until unanimous PASS
+| 17 | 2026-12-07 | Began P3 after the unanimous P2 gate. Read the Mental Model Agent's P3 specification and gate skill; analyzed all 40 P2 records; drafted Cue/Strategy, Decision and Judgment Criteria models plus a P3 work report. Preserved the five source domains, source/page/line traceability, unresolved trade-offs and the explicit five-source sampling boundary. Corrected the initial P3 workflow request-routing defect; final run 47876527768 passed all three independent judges | P3 accepted; eligible for P4 | Build the P4 cognitive demands representation and Build Report, then run the final three-judge gate
+| 18 | 2026-12-07 | Built the P4 ACTA-style cognitive demands table and Build Report from the accepted P3 models. Explicitly marked common-error entries as analytical inferences, recorded the absence of direct SME interviews/simulations, preserved five source branches and 40-record traceability, and documented the limited sample. Final run 47877330625 returned Traceability PASS, Cognitive Content PASS, Domain Relevance PASS and consolidated PASS. Corrected request detection using the actual commit diff and verified runner contract tests | P1 user-admitted; P2 PASS; P3 PASS; P4 final gate PASS; build complete for the declared sample | No further phase is pending. Any broader collection coverage requires a separately scoped extension with additional source inspection and new gates
 
 ## 7. Stop/resume checkpoint
 
-**Repository destination:** `REMAREMA6/agentic-frameworks/cybersecurity/mental-model/`. The source catalogue at `cybersecurity/intent/knowledge-base/` remains unchanged and must not be edited as part of reconstruction.
+**Repository destination:** `REMAREMA6/agentic-frameworks/cybersecurity/mental-model/`. The source catalogue at `cybersecurity/intent/knowledge-base/` remains unchanged and was not edited as part of reconstruction.
+
+Current result: P1 admitted by user decision; P2 PASS; P3 PASS; P4 final gate PASS. The build is complete for the explicitly limited five-PDF/40-record sample.
 
 On resume:
 1. Read this tracker, `Source-Map.md`, `P2-EXTRACTION-LOG.md`, the three P3 model files and `tools/mental-model-judges/README.md`.
@@ -204,10 +205,10 @@ On resume:
 6. Extend the P2 Extraction Log with exact source paths and page references; preserve partial-inspection status.
 7. Apply knowledge-audit, decision-point mapping and what-if probing from the Mental Model Agent methodology, clearly separating analysis probes from source statements.
 8. Compare source types carefully; do not assume two books establish a collection-wide rule.
-8. Run the P2 gate when the Extraction Log is ready; preserve independent judge inputs and verdicts.
-9. Do not use majority voting. If a later gate disagrees, present the reasons and evidence to the user.
-10. Complete and gate the three P3 models before starting P4; keep the P3 sampling boundary explicit.
+8. Preserve the P1, P2, P3 and P4 gate reports and the user's explicit P1 admission decision.
+9. Do not use majority voting. If a future extension gate disagrees, present the reasons and evidence to the user.
+10. The current limited-sample build is complete. Any expansion to additional catalogue sources is a new scoped extension; inspect additional source material and run the relevant gates before changing the model.
 
 ## 8. Final completion
 
-The tracker must remain `IN PROGRESS` until all phases and gates are complete. No phase or final validation may be marked complete based solely on a draft artifact.
+Build status: COMPLETE FOR THE DECLARED LIMITED SAMPLE. P1 was admitted to P2 by explicit user decision after a mixed gate. P2, P3 and P4 each passed their applicable three-judge gates unanimously. The final P4 run is 47877330625. The Build Report and final gate result are recorded in the repository. Catalogue-wide coverage, SME-evidence, current operational-validation and licensing gaps remain open; they do not invalidate the completed limited-sample build.

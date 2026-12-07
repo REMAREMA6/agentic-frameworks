@@ -3,7 +3,7 @@
 - Phase: P3 — Analyze
 - Input: P2 Extraction Log, EX-001–EX-040
 - Evidence scope: selected pages from five partially inspected PDFs
-- Status: Draft for independent P3 gate
+- Status: ACCEPTED — independent P3 gate PASS (run 47876527768)
 - Boundary: source-grounded decision points and conditional branches, not one universal workflow.
 
 ## 1. Organizational and problem-framing decisions

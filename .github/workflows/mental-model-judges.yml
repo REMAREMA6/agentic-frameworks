@@ -1,11 +1,12 @@
 name: Mental Model Independent Judges
-run-name: "Mental Model Judges: ${{ inputs.check_id || (github.event_name == 'push' && 'p2-extraction') || 'p1-source-map' }}"
+run-name: "Mental Model Judges: ${{ inputs.check_id || (github.event_name == 'push' && contains(github.event.head_commit.modified, 'cybersecurity/mental-model/judge-requests/p3-analysis.json') && 'p3-analysis' || github.event_name == 'push' && 'p2-extraction') || 'p1-source-map' }}"
 
 on:
   push:
     branches: [main]
     paths:
       - "cybersecurity/mental-model/judge-requests/p2-extraction-retry.json"
+      - "cybersecurity/mental-model/judge-requests/p3-analysis.json"
   workflow_dispatch:
     inputs:
       check_id:
@@ -62,7 +63,7 @@ jobs:
       - name: Checkout judge definitions and runner
         uses: actions/checkout@v4
       - name: Download original P2 judge inputs for a retry
-        if: github.event_name == 'push' || inputs.source_run_id != ''
+        if: (github.event_name == 'push' && contains(github.event.head_commit.modified, 'cybersecurity/mental-model/judge-requests/p2-extraction-retry.json')) || inputs.source_run_id != ''
         uses: actions/download-artifact@v4
         with:
           name: judge-input-judge-traceability
@@ -91,8 +92,8 @@ jobs:
       - name: Prepare isolated judge input packages
         env:
           REQUEST_JSON: ${{ inputs.request_json }}
-          REQUEST_FILE: ${{ inputs.request_file || (github.event_name == 'push' && 'cybersecurity/mental-model/judge-requests/p2-extraction-retry.json') || 'cybersecurity/mental-model/judge-requests/p1-source-map.json' }}
-          EXPECTED_CHECK_ID: ${{ inputs.check_id || (github.event_name == 'push' && 'p2-extraction') || 'p1-source-map' }}
+          REQUEST_FILE: ${{ inputs.request_file || (github.event_name == 'push' && contains(github.event.head_commit.modified, 'cybersecurity/mental-model/judge-requests/p3-analysis.json') && 'cybersecurity/mental-model/judge-requests/p3-analysis.json') || (github.event_name == 'push' && 'cybersecurity/mental-model/judge-requests/p2-extraction-retry.json') || 'cybersecurity/mental-model/judge-requests/p1-source-map.json' }}
+          EXPECTED_CHECK_ID: ${{ inputs.check_id || (github.event_name == 'push' && contains(github.event.head_commit.modified, 'cybersecurity/mental-model/judge-requests/p3-analysis.json') && 'p3-analysis') || (github.event_name == 'push' && 'p2-extraction') || 'p1-source-map' }}
         run: node tools/mental-model-judges/prepare.mjs
       - name: Upload traceability input only
         uses: actions/upload-artifact@v4

@@ -60,3 +60,17 @@ The workflow mapping has now been corrected so the judge jobs receive `p2-extrac
 After correcting the judge-job check ID, all three independent judge jobs completed successfully and produced verdict artifacts. However, the consolidation job still defaulted its `CHECK_ID` to `p1-source-map`. It therefore searched the wrong result directory and emitted a misleading P1-labelled BLOCKED report with all judges marked missing. The judge artifacts themselves were successfully produced; the consolidation report was invalid for this P2 run.
 
 The consolidator's check-ID mapping has now been corrected as well. A further fresh P2 run is required so the final report is generated from the three new P2 verdict artifacts. Until that report is inspected, no gate outcome is claimed.
+
+## Final retry result — run 47869065249
+
+The corrected full P2 run completed successfully:
+
+- Traceability: **PASS**
+- Cognitive Content: **PASS**
+- Domain Relevance: **PASS**
+- Missing judges: none
+- Consolidated gate status: **PASS**
+- Consolidation job: success
+- [GitHub Actions run 47869065249](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47869065249)
+
+The Traceability judge completed within the 8,192-token first response budget; the larger retry was not needed. All three verdicts were generated independently from the original P2 evidence, and the consolidator used the correct `p2-extraction` identifier. P2 validation is now passed. This does not mean all five PDFs were read cover to cover; the accepted evidence remains 40 page-traceable records from selected pages of five partially inspected sources.

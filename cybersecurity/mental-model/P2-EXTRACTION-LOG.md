@@ -2,7 +2,7 @@
 
 - **Subject:** Cybersecurity Kit Knowledge Base
 - **Phase:** P2 — Extract
-- **Status:** IN PROGRESS — 5 PDFs partially inspected; 40 page-traceable extraction records created
+- **Status:** P2 GATE PASSED FOR THE CURRENT LIMITED SAMPLE — 5 PDFs partially inspected; 40 page-traceable extraction records created; not exhaustive
 - **Authorized by:** User approval on 2026-12-07 to admit the P1 Source Map into P2 despite the Cognitive Content judge's FAIL
 - **P1 judge run:** `47839877628`
 - **P1 disposition:** User-admitted to P2. Original judge verdicts remain unchanged: Traceability PASS, Cognitive Content FAIL, Domain Relevance PASS.
@@ -886,13 +886,13 @@ The first P2 gate attempt was GitHub Actions run [47854161503](https://github.co
 
 The runner's 4,096-token output cap was too low for this large Traceability request (about 19,762 input tokens and a 66,741-character basis). The API does not expose internal reasoning-token allocation, so the exact internal cause cannot be proven beyond the reported length termination. The execution correction and retry procedure are recorded in [P2-JUDGE-EXECUTION-INCIDENT.md](P2-JUDGE-EXECUTION-INCIDENT.md).
 
-The corrected runner starts at 8,192 output tokens and makes one bounded retry at 12,288 only when the API reports `finish_reason: length`. It preserves the complete evidence, reconstructs the same three judge-specific packages from the original run's isolated input artifacts, checks that their shared evidence agrees, and reruns all three judges independently. No judge criteria or source evidence are changed. **P2 validation remains blocked until the new run produces three valid verdicts.**
+The corrected runner starts at 8,192 output tokens and makes one bounded retry at 12,288 only when the API reports `finish_reason: length`. It preserves the complete evidence, reconstructs the same three judge-specific packages from the original run's isolated input artifacts, checks that their shared evidence agrees, and reruns all three judges independently. No judge criteria or source evidence are changed. At the time this incident entry was first written, P2 validation remained blocked. The final corrected run and accepted gate result are recorded in §5 below.
 
 
 The first retry workflow attempt [47868448786](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47868448786) downloaded and rebuilt all three original packages successfully, but all judge jobs stopped before model execution because the workflow passed `p1-source-map` as `CHECK_ID` while the P2 packages correctly declared `p2-extraction`. The job-level mapping has been corrected. This attempt produced no judge verdicts and does not change the P2 gate record. Details are in [P2-JUDGE-EXECUTION-INCIDENT.md](P2-JUDGE-EXECUTION-INCIDENT.md).
 
 
-The second retry attempt [47868734712](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47868734712) successfully executed all three independent judges and uploaded all three verdict artifacts. Its consolidation job nevertheless used the P1 check ID and searched the wrong output directory, producing an invalid P1-labelled BLOCKED report. The judge job artifacts are distinct from that invalid consolidated report. The consolidator's check-ID mapping has been corrected; a further full P2 run is required before recording the gate outcome. See [P2-JUDGE-EXECUTION-INCIDENT.md](P2-JUDGE-EXECUTION-INCIDENT.md).
+The second retry attempt [47868734712](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47868734712) successfully executed all three independent judges and uploaded all three verdict artifacts. Its consolidation job nevertheless used the P1 check ID and searched the wrong output directory, producing an invalid P1-labelled BLOCKED report. The judge job artifacts are distinct from that invalid consolidated report. The consolidator's check-ID mapping was corrected; the required full rerun and its final gate outcome are recorded in §5 below. See [P2-JUDGE-EXECUTION-INCIDENT.md](P2-JUDGE-EXECUTION-INCIDENT.md).
 
 
 ### Final P2 gate result — run 47869065249

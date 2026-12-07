@@ -1,8 +1,12 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const requestText = process.env.REQUEST_JSON ?? "";
-const expectedCheckId = process.env.EXPECTED_CHECK_ID ?? "";
+const requestFile = process.env.REQUEST_FILE ?? "";
+let requestText = process.env.REQUEST_JSON ?? "";
+if (!requestText && requestFile && fs.existsSync(requestFile)) {
+  requestText = fs.readFileSync(requestFile, "utf8");
+}
+let expectedCheckId = process.env.EXPECTED_CHECK_ID ?? "";
 
 function fail(message) {
   console.error(message);
@@ -20,6 +24,7 @@ try {
   fail("request_json is not valid JSON.");
 }
 
+if (!expectedCheckId) expectedCheckId = request?.check_id ?? "";
 if (!safeCheckId(expectedCheckId)) fail("check_id must contain 1-80 letters, numbers, dots, underscores, or hyphens.");
 if (!request || request.check_id !== expectedCheckId) fail("The request check_id does not match the workflow check_id.");
 

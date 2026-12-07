@@ -19,7 +19,7 @@ The Mental Model output is kept separate from the source catalogue. All reconstr
 | P1 — Understand | ACCEPTED FOR P2 BY USER |
 | P1 validation gate | USER-RESOLVED: ADMITTED DESPITE COGNITIVE CONTENT FAIL |
 | GitHub Actions judge runner | IMPLEMENTED; LIVE EXECUTION VERIFIED |
-| P2 — Extract | IN PROGRESS — EXTRACTION LOG INITIALIZED; SOURCE ACCESS PENDING |
+| P2 — Extract | IN PROGRESS — SELECTIVE LFS RETRIEVAL VERIFIED; CONTENT INSPECTION PENDING |
 | P2 validation gate | NOT STARTED |
 | P3 — Analyze | NOT STARTED |
 | P3 validation gate | NOT STARTED |
@@ -93,10 +93,12 @@ Completed:
 Required output: Extraction Log. Required methods from the Mental Model Agent methodology: knowledge audit, decision-point mapping and what-if probing (ACTA/CDM techniques). Every extracted item must carry a specific source path and line/page reference.
 
 P2 start conditions and work:
-- [ ] Establish a reliable way to retrieve and read selected source PDFs from the upstream Git LFS repository.
+- [x] Establish and verify selective Git LFS retrieval for one PDF through GitHub Actions (run `47842680471`).
+- [ ] Establish a safe, permitted handoff for inspecting selected PDF pages without publishing full-book text in public logs or artifacts.
 - [ ] Resolve practical source-use/licensing constraints before bulk retrieval or redistribution.
 - [ ] Verify catalogue anomalies and duplicate LFS references before relying on affected entries.
-- [ ] Select an initial, justified source set from the 651-entry manifest; do not assume every file is equally relevant.
+- [x] Record a provisional first-source candidate: `blackhat/BlackHat_Python.pdf` (6,812,973 bytes; LFS OID `f6ee0ec804b9099649ffcab065507e5b978f6a2a7f5a56c36a16210097e909a3`), selected for the already verified retrieval route and small size only.
+- [ ] Inspect its title pages, contents and scope; confirm or replace the provisional selection. Do not count it as inspected yet.
 - [ ] Read actual source content and create traceable extraction records with exact page references.
 - [ ] Apply knowledge-audit, decision-point mapping and what-if probing to the source material.
 - [ ] Keep catalogue-only observations clearly separated from document-derived knowledge.
@@ -158,6 +160,7 @@ No majority vote is permitted. The P1 disagreement remains visible in the audit 
 | 6 | 2026-12-07 | Increased judge response budget to 4096 tokens; updated workflow trigger; live run `47839877628` returned valid independent verdicts: Traceability PASS, Cognitive Content FAIL, Domain Relevance PASS. Consolidated report recorded disagreement without majority voting | P1 user decision required | Present judge reasons and ask user to resolve disagreement |
 | 7 | 2026-12-07 | User explicitly approved admitting P1 Source Map into P2 despite Cognitive Content FAIL. Recorded the decision and preserved the original judge verdicts | P1 admitted to P2 by user | Initialize the P2 Extraction Log and establish source retrieval/access |
 | 8 | 2026-12-07 | Created `P2-EXTRACTION-LOG.md` with extraction rules, traceability fields, and a clear record that no PDFs have yet been read. P2 is now IN PROGRESS; document-level extraction remains pending because PDF retrieval and licensing constraints are unresolved | P2 extraction framework initialized; no document-derived knowledge claimed | Establish a permitted, reliable way to retrieve and read a justified initial subset of upstream PDFs |
+| 9 | 2026-12-07 | Read the uploaded Git LFS access note; verified the successful selective retrieval test (run `47842680471`); recorded `blackhat/BlackHat_Python.pdf` as a provisional first-source candidate based on its small size and already verified LFS object; explicitly retained `NOT YET INSPECTED` status and added the safe content-inspection handoff as the next blocker | Selective LFS retrieval verified for one PDF; no document pages read and no extraction records yet | Establish a safe, permitted way to inspect selected PDF pages without exposing full-book text in public Actions logs or artifacts; then confirm or replace the provisional source
 
 ## 7. Stop/resume checkpoint
 
@@ -167,7 +170,7 @@ On resume:
 1. Read this tracker, `Source-Map.md`, `P2-EXTRACTION-LOG.md`, and `tools/mental-model-judges/README.md`.
 2. Verify the target branch and runner files on GitHub before relying on them.
 3. Preserve the P1 judge report and the user's explicit approval to admit the Source Map into P2.
-4. Establish a safe, reliable way to retrieve and read selected upstream PDF documents. Do not claim content extraction from filenames or manifest metadata.
+4. Use the approved selective Git LFS procedure. Retrieval is verified for one PDF, but establish a safe content-inspection handoff before claiming any PDF content extraction. Do not claim content extraction from filenames or manifest metadata.
 5. Select an initial source set with reasons grounded in the Source Map and manifest; keep selection provisional until actual content is inspected.
 6. Create the P2 Extraction Log with exact source paths and page references.
 7. Apply knowledge-audit, decision-point mapping and what-if probing from the Mental Model Agent methodology.

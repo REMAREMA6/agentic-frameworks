@@ -19,7 +19,7 @@ This is an analytical synthesis across different source domains. It is not a seq
 
 ## 2. Cognitive demands table
 
-The table follows the ACTA cognitive-demands representation: difficult cognitive element, why difficult, common errors, and cues/strategies. Cues and strategies are separated for readability. Because this reconstruction is based on written sources rather than direct SME interviews, “why difficult” is an evidence-grounded analytical explanation, not a measured statement about a particular expert's subjective experience. Common errors marked **inferred** are analyst-derived risks, not reported novice observations.
+The table follows the ACTA cognitive-demands representation: difficult cognitive element, why difficult, common errors, and cues/strategies. Cues and strategies are separated for readability. Because this reconstruction is based on written sources rather than direct SME interviews, “why difficult” is an evidence-grounded analytical explanation, not a measured statement about a particular expert's subjective experience. All entries in the common-error column are analyst-inferred failure modes derived from the source constraints and P3 judgment criteria; they are not reported novice observations.
 
 | Cognitive demand | Why difficult / cognitive pressure | Common errors or failure modes | Critical cues | Strategies represented in the sources | Evidence |
 |---|---|---|---|---|---|

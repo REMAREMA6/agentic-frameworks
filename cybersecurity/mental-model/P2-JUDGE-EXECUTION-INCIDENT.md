@@ -48,3 +48,9 @@ The retry is complete only when the Actions run has:
 - an outcome of unanimous PASS, a recorded disagreement requiring user decision, or a fail-closed BLOCKED result.
 
 Until then, P2 validation remains blocked and P3 must not start.
+
+## Retry wiring check — run 47868448786
+
+The first retry workflow successfully downloaded all three original input artifacts and rebuilt the isolated packages. However, the judge-job environment still defaulted `CHECK_ID` to `p1-source-map` on push events while the prepared packages correctly used `p2-extraction`. All three judge jobs rejected the mismatch before calling the model. No judge verdicts were produced in this attempt, and it did not evaluate the P2 evidence.
+
+The workflow mapping has now been corrected so the judge jobs receive `p2-extraction` on the retry push event. This was a separate workflow-wiring defect, not a model or evidence issue. The next retry will again rebuild from the original P2 input artifacts and execute all three judges.

@@ -2,7 +2,7 @@
 
 - **Subject:** Cybersecurity Kit Knowledge Base
 - **Phase:** P2 — Extract
-- **Status:** IN PROGRESS — 3 PDFs partially inspected; 25 page-traceable extraction records created
+- **Status:** IN PROGRESS — 4 PDFs partially inspected; 34 page-traceable extraction records created
 - **Authorized by:** User approval on 2026-12-07 to admit the P1 Source Map into P2 despite the Cognitive Content judge's FAIL
 - **P1 judge run:** `47839877628`
 - **P1 disposition:** User-admitted to P2. Original judge verdicts remain unchanged: Traceability PASS, Cognitive Content FAIL, Domain Relevance PASS.
@@ -46,11 +46,11 @@ The P1 inventory identifies 651 manifest entries and 5,140,895,519 declared byte
 
 The upstream catalogue README says no licence is specified. The first inspected PDF itself carries a 2015 copyright notice and states that all rights are reserved and reproduction requires prior written permission (PDF p. 6). The current work therefore retains only short derived summaries and page references; it does not copy the book's full text into the repository. This is not a legal determination that broader reuse is permitted.
 
-- Three PDFs have been retrieved, hash-verified and partially inspected.
-- Selected sections from all three books have page-traceable extraction records below; none has been read cover to cover.
-- All three books state copyright and all rights reserved; no permission to reproduce or redistribute any of them has been established.
+- Four PDFs have been retrieved, hash-verified and partially inspected.
+- Selected sections from all four books have page-traceable extraction records below; none has been read cover to cover.
+- All four books state copyright and all rights reserved; no permission to reproduce or redistribute any of them has been established.
 - The retrieval handoff used encrypted transfer; each temporary retrieval workflow was removed after its successful run, and the encrypted artifacts have one-day retention.
-- The sample now covers offensive tool-building, enterprise policy/governance, and defensive network security monitoring. It remains a small, non-exhaustive sample of the Cybersecurity Kit.
+- The sample now covers offensive tool-building, enterprise policy/governance, defensive network security monitoring, and digital forensics. It remains a small, non-exhaustive sample of the Cybersecurity Kit.
 
 ### 3.1 Verified selective retrieval test
 
@@ -119,6 +119,20 @@ The retrieval test alone verified bytes and file type; it did not inspect pages 
 **Scope assessment:** the book focuses on the defensive practice of network security monitoring, organized around collection, detection and analysis. It treats NSM as part of the Detect domain of computer network defense and describes how it supports response and other defense functions. Its ACF links organizational threats and risk to data-feed selection and refinement.
 
 **Copyright boundary:** the copyright page states © 2014 Elsevier Inc., all rights reserved, and requires written publisher permission for reproduction (PDF p. 10). It also warns that knowledge and best practice in the field change over time. No permission to reproduce or redistribute the book has been established. This log contains derived summaries and page pointers only.
+
+### 3.6 Fourth document inspection — partial
+
+**Source:** John Sammons, *The Basics of Digital Forensics: The Primer for Getting Started in Digital Forensics*, Syngress/Elsevier, 2012. Technical editor: Jonathan Rajewski. The PDF has 209 pages.
+
+**Selection rationale:** the manifest's `forensics` category includes a general introductory digital-forensics title. This adds an evidence-preservation and investigation perspective that is distinct from continuous network monitoring and offensive tool-building. The source's title, contents and inspected chapters confirm this scope.
+
+**Retrieval and integrity:** GitHub Actions run [47850361459](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47850361459) selectively retrieved `forensics/Syngress.The.Basics.Of.Digital.Forensics.Mar.2012.ISBN.1597496618.pdf`. The file was encrypted before upload, decrypted in the analysis workspace, and its SHA-256 matched the manifest LFS OID `e53601b3ad8f785a1313981d4d82ea5a6175965d1bbf72f97957f06bc0c52ede`. The temporary workflow was removed after the run. The encrypted artifact has one-day retention.
+
+**Inspection coverage:** copyright and front matter; introductory forensic concepts, Locard's exchange principle, scientific method and examiner role; laboratory security, policies, quality assurance, tool validation and documentation; scene collection, order of volatility, chain of custody, cloning/write blocking, live-versus-dead acquisition, hashing and reporting. Exact PDF pages inspected: 10, 26–35, 56–66, 70–87, 128–129 and 140. The book was not read cover to cover.
+
+**Scope assessment:** this is an introductory, case-oriented digital-forensics source. It connects evidence recognition, lawful authority, scene preservation, acquisition, integrity verification, analysis and reporting. Its legal discussion is primarily U.S.-focused (for example, the Fourth Amendment) and must not be treated as a statement of Nigerian or other jurisdictions' law.
+
+**Copyright boundary:** the copyright page states © 2012 Elsevier, Inc., all rights reserved, and requires written permission for reproduction (PDF p. 4). The book also cautions that knowledge and best practice change over time. No permission to reproduce or redistribute the book has been established. This log contains derived summaries and page pointers only.
 
 ## 4. Extraction records
 
@@ -593,6 +607,175 @@ Additional decision points:
 6. **What if an alert is generated but the analyst cannot distinguish a false positive from a real event?** The source assigns that interpretation to the human analyst and expects escalation when evidence supports an incident; it does not treat alerts as incidents automatically.
 7. **What if a compromise occurs despite preventive controls?** The source says NSM success should be evaluated by detection, analysis and escalation effectiveness, not only by whether compromise occurred.
 
+### EX-026 — Forensic reasoning, scientific method and examiner impartiality
+
+- **Source:** `forensics/Syngress.The.Basics.Of_Digital_Forensics.Mar.2012.ISBN.1597496618.pdf`, *The Basics of Digital Forensics*, John Sammons.
+- **Location:** PDF pp. 32–35 (printed pp. 7–10).
+- **Knowledge type:** Principle; evidence interpretation; professional judgment.
+- **Source content:** The author relates Locard's exchange principle to digital artifacts such as registry keys and log files. The book presents digital forensics as a developing scientific discipline whose methods require standards, testing and refinement. It describes the examiner's responsibility to work without bias, follow the evidence rather than preconceived conclusions, and explain findings clearly to a judge or jury.
+- **Context:** Digital evidence examination and expert communication.
+- **Decision / action:** Treat artifacts as potential evidence to be interpreted through a disciplined process; avoid assumptions about what the evidence will show.
+- **Rationale:** The author connects reliability and admissibility to scientific methods, validation, repeatability, reporting and impartial interpretation.
+- **Boundaries:** The author notes that digital forensics was still developing and lacked the long track record of older forensic sciences in the book's 2012 context.
+- **Evidence status:** Directly stated.
+- **Cross-references:** EX-027, EX-033, EX-034.
+
+### EX-027 — Laboratory security, SOPs and quality assurance
+
+- **Source:** `forensics/Syngress.The.Basics.Of_Digital_Forensics.Mar.2012.ISBN.1597496618.pdf`.
+- **Location:** PDF pp. 56–59 (printed pp. 31–34).
+- **Knowledge type:** Governance control; process; quality gate; evidence-integrity criterion.
+- **Source content:** The author recommends restricting examination and evidence-storage areas to authorized, vetted personnel and maintaining access/check-in/check-out audit trails. Laboratory evidence should be securely stored and protected from unauthorized access and environmental hazards. Policies and standard operating procedures should govern evidence handling, examinations, records and facility security; SOPs must balance consistency with flexibility for unusual cases. The book describes quality assurance through documented protocols, technical and administrative reviews, personnel competency checks and validation of each tool before case use.
+- **Context:** Operating a digital-forensics laboratory.
+- **Decision / action:** Use controlled access, audit trails, documented SOPs, quality assurance and tool validation as prerequisites for reliable case work.
+- **Rationale:** These controls support the integrity, accuracy and defensibility of the examination.
+- **Boundaries:** The examples and tool environment are from 2012; current laboratory standards and accreditation requirements require separate verification.
+- **Evidence status:** Directly stated.
+- **Cross-references:** EX-030, EX-031, EX-033.
+
+### EX-028 — Secure and document the scene before examination
+
+- **Source:** `forensics/Syngress.The.Basics.Of_Digital_Forensics.Mar.2012.ISBN.1597496618.pdf`.
+- **Location:** PDF pp. 70–77 (printed pp. 45–52).
+- **Knowledge type:** Procedure; evidence preservation; observation discipline.
+- **Source content:** The author says to secure the scene and evidence against accidental or intentional compromise, survey the devices and resources present, and document the scene with photographs, notes, video or sketches. Device type, make/model, serial number, power state and connections should be recorded. The author recommends photographing the scene before disturbing it and keeping notes focused on actions and observations rather than early interpretations or speculation.
+- **Context:** Initial response to a scene containing digital evidence.
+- **Decision / action:** Secure first, survey, document before disturbance, and separate observed facts from later analysis.
+- **Rationale:** The scene may not be available again, and accurate documentation supports later reconstruction and testimony.
+- **Boundaries:** The author notes that the intensity of scene handling may differ by criminal, civil or administrative context; legal authority must be established.
+- **Evidence status:** Directly stated.
+- **Cross-references:** EX-029, EX-030, EX-034.
+
+### EX-029 — Order of volatility and collection priority
+
+- **Source:** `forensics/Syngress.The.Basics.Of_Digital_Forensics.Mar.2012.ISBN.1597496618.pdf`.
+- **Location:** PDF p. 74 (printed p. 49).
+- **Knowledge type:** Prioritization rule; sequence; time-sensitivity.
+- **Source content:** The author presents an order of volatility from the most transient data (CPU/cache/registers, routing and process information, and memory) through temporary file systems/swap, hard-disk data, remotely logged data and archival media.
+- **Context:** Deciding what evidence to collect first when multiple sources may be available.
+- **Decision / action:** Prioritize evidence that is most likely to disappear or change before less volatile evidence.
+- **Rationale:** Digital evidence can be lost through power changes, device activity or time.
+- **Boundaries:** The listed order is the book's 2012 presentation; the correct acquisition plan still depends on the device, incident and current validated practice.
+- **Evidence status:** Directly stated.
+- **Cross-references:** EX-028, EX-032.
+
+### EX-030 — Chain of custody and evidence identity
+
+- **Source:** `forensics/Syngress.The.Basics.Of_Digital_Forensics.Mar.2012.ISBN.1597496618.pdf`.
+- **Location:** PDF pp. 56–57 and 77 (printed pp. 31–32 and 52).
+- **Knowledge type:** Integrity control; recordkeeping; admissibility criterion.
+- **Source content:** The author says every transfer of evidence between people, locations and storage/examination stages should be documented. Evidence should be marked with identifying details and collection information; suitable items should be sealed, with the seal initialed and dated. Laboratory access and evidence-storage check-in/check-out records continue the chain of custody.
+- **Context:** Handling evidence from initial collection through laboratory examination and court.
+- **Decision / action:** Maintain an auditable record of identity, custody, movement, access and sealing throughout the evidence lifecycle.
+- **Rationale:** The record supports proof that the item presented is the same item that was collected and that its handling is accountable.
+- **Boundaries:** The exact forms and legal requirements depend on the jurisdiction and organization.
+- **Evidence status:** Directly stated.
+- **Cross-references:** EX-027, EX-028, EX-031.
+
+### EX-031 — Forensic cloning, write blocking and integrity verification
+
+- **Source:** `forensics/Syngress.The.Basics.Of_Digital_Forensics.Mar.2012.ISBN.1597496618.pdf`.
+- **Location:** PDF pp. 77–81 (printed pp. 52–56).
+- **Knowledge type:** Procedure; preservation control; compatibility trade-off.
+- **Source content:** The author defines a forensic clone as a bit-for-bit copy and explains that ordinary file copying does not preserve unallocated space and other non-active data. The source drive should be protected from writes during acquisition, and examinations should normally be performed on a clone rather than the original. The destination media must be adequate, the imaging format must be readable by the intended tools, and source/clone hashes should match to verify successful cloning.
+- **Context:** Acquiring and preserving digital storage evidence.
+- **Decision / action:** Prefer a verified forensic image/clone and protect the source from modification; check image-format compatibility with the analysis tools.
+- **Rationale:** Altering the original can compromise integrity; a clone allows examination while preserving the original as a reference.
+- **Boundaries:** The author acknowledges exceptional cases where examination of the original may be unavoidable. The source's named hash algorithms and tools reflect its 2012 context and are not a current algorithm recommendation.
+- **Evidence status:** Directly stated.
+- **Cross-references:** EX-027, EX-029, EX-030, EX-032, EX-033.
+
+### EX-032 — Live-versus-dead acquisition as a trade-off
+
+- **Source:** `forensics/Syngress.The.Basics.Of_Digital_Forensics.Mar.2012.ISBN.1597496618.pdf`.
+- **Location:** PDF pp. 81–84 (printed pp. 56–59).
+- **Knowledge type:** Decision point; trade-off; escalation criterion.
+- **Source content:** The author describes disagreement about whether to power off a running system or perform live acquisition. Powering off avoids further interaction but can destroy volatile RAM evidence, remove access to data available only while the system is running, or damage data. Live acquisition can preserve volatile evidence but changes the system and requires tools and training. The author says to assess whether the volatile evidence is valuable, whether resources and expertise are available, use the least invasive approach, document every interaction and seek help when necessary.
+- **Context:** A running computer is encountered during evidence collection.
+- **Decision / action:** Choose between live and dead acquisition based on evidentiary value, volatility, alteration risk, available validated tools and examiner competence.
+- **Rationale:** Neither option is universally safe; the choice balances potential evidence loss against changes caused by interaction.
+- **Boundaries:** The author explicitly says there was no consensus in the community at the time of writing. This 2012 discussion must not be treated as a current universal rule.
+- **Evidence status:** Directly stated.
+- **Cross-references:** EX-028, EX-029, EX-031.
+
+### EX-033 — Hashing, reporting and reproducibility
+
+- **Source:** `forensics/Syngress.The.Basics.Of_Digital_Forensics.Mar.2012.ISBN.1597496618.pdf`.
+- **Location:** PDF pp. 84–87 (printed pp. 59–62).
+- **Knowledge type:** Integrity verification; documentation; communication criterion.
+- **Source content:** The author explains that matching hash values can verify that a clone matches the source and can provide an integrity check during evidence exchange. Hash values should be recorded and included in the final report. The final report should explain what was done, what was found and what conclusions were reached; it should include a narrative detailed enough for another examiner to reproduce the procedure and should be understandable to nontechnical readers. Tool-generated reports alone are not considered sufficient.
+- **Context:** Evidence verification and communicating forensic findings.
+- **Decision / action:** Record integrity checks and produce a clear, reproducible narrative report for the intended audience.
+- **Rationale:** Evidence must be both technically defensible and understandable to decision-makers.
+- **Boundaries:** The specific hash algorithms named are dated; this extraction records the integrity role, not an endorsement of legacy algorithms.
+- **Evidence status:** Directly stated.
+- **Cross-references:** EX-026, EX-027, EX-031.
+
+### EX-034 — Legal authority and jurisdiction boundary
+
+- **Source:** `forensics/Syngress.The.Basics.Of_Digital_Forensics.Mar.2012.ISBN.1597496618.pdf`.
+- **Location:** PDF pp. 78 and 128–140 (printed pp. 53 and 103–115).
+- **Knowledge type:** Legal prerequisite; boundary; escalation criterion.
+- **Source content:** The author states that legal authority is required before searching or removing a computer from its premises and discusses search/seizure rules, the U.S. Fourth Amendment, warrants, privacy expectations and eDiscovery. The book advises consulting appropriate legal counsel before searching or seizing digital evidence when questions arise.
+- **Context:** Forensic investigations and evidence collection within the U.S. legal framework described by the book.
+- **Decision / action:** Establish appropriate legal authority before search, seizure or off-site acquisition; obtain legal advice where authority or scope is uncertain.
+- **Rationale:** Evidence gathered outside applicable legal authority may be challenged or excluded.
+- **Boundaries:** This is a 2012 U.S.-law discussion. It must not be applied as a statement of Nigerian law or current law in another jurisdiction.
+- **Evidence status:** Directly stated.
+- **Cross-references:** EX-026, EX-028, EX-030.
+
+| Extraction ID | Source | Location | Status |
+|---|---|---|---|
+| EX-026 | `forensics/Syngress.The.Basics.Of_Digital_Forensics.Mar.2012.ISBN.1597496618.pdf` | PDF pp. 32–35 | Recorded |
+| EX-027 | `forensics/Syngress.The.Basics.Of_Digital_Forensics.Mar.2012.ISBN.1597496618.pdf` | PDF pp. 56–59 | Recorded |
+| EX-028 | `forensics/Syngress.The.Basics.Of_Digital_Forensics.Mar.2012.ISBN.1597496618.pdf` | PDF pp. 70–77 | Recorded |
+| EX-029 | `forensics/Syngress.The.Basics.Of_Digital_Forensics.Mar.2012.ISBN.1597496618.pdf` | PDF p. 74 | Recorded |
+| EX-030 | `forensics/Syngress.The.Basics.Of_Digital_Forensics.Mar.2012.ISBN.1597496618.pdf` | PDF pp. 56–57, 77 | Recorded |
+| EX-031 | `forensics/Syngress.The.Basics.Of_Digital_Forensics.Mar.2012.ISBN.1597496618.pdf` | PDF pp. 77–81 | Recorded |
+| EX-032 | `forensics/Syngress.The.Basics.Of_Digital_Forensics.Mar.2012.ISBN.1597496618.pdf` | PDF pp. 81–84 | Recorded |
+| EX-033 | `forensics/Syngress.The.Basics.Of_Digital_Forensics.Mar.2012.ISBN.1597496618.pdf` | PDF pp. 84–87 | Recorded |
+| EX-034 | `forensics/Syngress.The.Basics.Of_Digital_Forensics.Mar.2012.ISBN.1597496618.pdf` | PDF pp. 78, 128–140 | Recorded |\n\n### 4.8 Fourth-source knowledge audit and decision map
+
+The digital-forensics source adds a case-based evidence-integrity workflow:
+
+- **Authority and scope:** establish legal authority and the investigation context before search or seizure (EX-034).
+- **Scene preservation:** secure the scene and document devices, state and connections before disturbing them (EX-028).
+- **Acquisition priority:** use volatility and evidentiary value to decide what must be collected first (EX-029, EX-032).
+- **Custody and integrity:** maintain identity and transfer records; use write protection, forensic cloning and hash verification where applicable (EX-030, EX-031, EX-033).
+- **Quality and repeatability:** use documented SOPs, validated tools, technical review and reproducible reporting (EX-027, EX-033).
+- **Human judgment:** choose live or dead acquisition based on evidence value, risk of alteration, resources and competence; do not force one answer for every scene (EX-032).
+
+Additional decision points:
+- **DP-024 — Establish authority and scope:** determine whether the examiner has legal authority for the intended search, seizure and off-site work (EX-034).
+- **DP-025 — Secure and document the scene:** determine device state, connections, available expertise and resources before acting (EX-028).
+- **DP-026 — Order collection:** prioritize the most volatile evidence while considering the value and risk of each source (EX-029, EX-032).
+- **DP-027 — Live or dead acquisition:** balance potential volatile evidence loss against alteration caused by interacting with a live system (EX-032).
+- **DP-028 — Clone or examine original:** prefer a verified clone and write protection, except where the source describes exceptional circumstances (EX-031).
+- **DP-029 — Accept the tool and result:** require validation, documentation, technical review and hash checks as relevant to the procedure (EX-027, EX-031, EX-033).
+- **DP-030 — Report findings:** choose the level of technical detail and explanation needed for a reproducible report that the intended audience can understand (EX-033).
+
+### 4.9 Fourth-source what-if probes (analysis, not source statements)
+
+1. **What if legal authority or scope is unclear?** The source treats authority as a prerequisite and recommends consulting legal counsel; the U.S. legal discussion is not a substitute for the applicable jurisdiction's law.
+2. **What if investigators interact with the scene before documenting it?** The source warns that the scene may not be available again and that actions/observations should be recorded before disturbance.
+3. **What if the evidence item changes hands without a custody record?** The chain-of-custody rationale is weakened because identity, movement and access can no longer be fully accounted for.
+4. **What if the examiner powers off a running system without considering volatile evidence?** Potential RAM and running-state evidence may be lost; the source requires weighing evidentiary value and live-acquisition capability.
+5. **What if an examiner performs live acquisition without adequate tools or training?** The source warns that interaction changes the system and recommends least-invasive action, preparation and escalation when competence/resources are insufficient.
+6. **What if the source drive is modified during cloning?** The book treats writes to the source as a threat to integrity and admissibility; write blocking and hash comparison are the relevant controls.
+7. **What if the examiner relies only on a tool-generated report?** The source says this is insufficient; a narrative should explain actions, findings and conclusions in reproducible language for the intended audience.
+8. **What if the evidence points away from the investigator's initial theory?** The examiner should follow the evidence without preconceived conclusions, as recorded in EX-026.
+
+### 4.10 Cross-source comparison update — four sources
+
+The fourth source makes a useful distinction between two kinds of collection:
+
+- **Continuous operational collection (NSM):** collect data to detect threats, investigate alerts and improve future visibility; analysis feeds back into the collection strategy (EX-019–EX-025).
+- **Case-based forensic acquisition:** preserve a particular scene and evidence item, maintain custody, acquire a defensible copy, analyze it and report reproducible findings (EX-027–EX-034).
+
+These approaches share a concern for reliable evidence, but their purposes and constraints differ. NSM optimizes ongoing visibility and operational detection; digital forensics emphasizes preservation, provenance, lawful authority and defensible examination of specific evidence. Do not collapse them into one undifferentiated collection procedure.
+
+The four-source sample now supports a provisional sequence across levels: organizational purpose and policy (EX-009–EX-017), operational threat/risk and monitoring (EX-018–EX-025), case-based evidence preservation and examination (EX-026–EX-034), and task-level technical tooling (EX-001–EX-008). This is a cross-source synthesis, not a sequence explicitly prescribed by any single book.
+
 ## 5. P2 work queue
 
 - [x] Establish a reliable selective Git LFS retrieval method and verify it against one actual PDF.
@@ -608,11 +791,14 @@ Additional decision points:
 - [x] Inspect a third source from defensive operations/monitoring and add its collection–detection–analysis model and Applied Collection Framework.
 - [x] Extend the cross-source comparison to technical/tooling, governance and defensive operations levels.
 - [x] Apply what-if probing to the third source and keep probes separate from source statements.
-- [ ] Inspect additional sources (e.g. forensics, cryptography, web security or a formal standard) to test which patterns recur across the wider collection.
+- [x] Inspect a fourth source from the forensics category and add its evidence-preservation, chain-of-custody, acquisition, validation and reporting material.
+- [x] Extend the cross-source comparison to distinguish continuous NSM collection from case-based forensic acquisition.
+- [x] Apply what-if probing to the fourth source and label probes as analysis.
+- [ ] Inspect additional sources (e.g. cryptography, web security or a formal standard) to test which patterns recur across the wider collection.
 - [x] Apply initial what-if probing to test stated conditions and boundaries; label probes as analysis, not source quotations.
 - [ ] Record contradictions, missing information, and cross-source relationships without silently resolving them.
 - [ ] Prepare the P2 basis and source pointers for the three independent judges.
 
 ## 6. Stop / resume checkpoint
 
-P2 is authorized by the user. Three PDFs have been retrieved, hash-verified and partially inspected. EX-001–EX-008 cover selected pages from the offensive-tooling book; EX-009–EX-017 cover selected pages from the enterprise policy/governance book; EX-018–EX-025 cover selected pages from the defensive NSM book. None has been read cover to cover. All three state all rights reserved. The third source connects organizational threat/risk prioritization to evidence collection, detection and analysis. Initial cross-source comparison is still provisional and does not represent the entire Cybersecurity Kit. On resume, inspect further justified source types, preserve page-level traceability and keep the source catalogue read-only.
+P2 is authorized by the user. Four PDFs have been retrieved, hash-verified and partially inspected. EX-001–EX-008 cover selected pages from the offensive-tooling book; EX-009–EX-017 cover selected pages from the enterprise policy/governance book; EX-018–EX-025 cover selected pages from the defensive NSM book; EX-026–EX-034 cover selected pages from the digital-forensics book. None has been read cover to cover. All four state all rights reserved. The four-source synthesis remains provisional and does not represent the entire Cybersecurity Kit. On resume, inspect further justified source types, preserve page-level traceability and keep the source catalogue read-only.

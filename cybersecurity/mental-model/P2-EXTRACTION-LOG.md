@@ -2,7 +2,7 @@
 
 - **Subject:** Cybersecurity Kit Knowledge Base
 - **Phase:** P2 — Extract
-- **Status:** IN PROGRESS — first source selected provisionally; safe content-inspection handoff pending
+- **Status:** IN PROGRESS — first PDF partially inspected; 8 page-traceable extraction records created
 - **Authorized by:** User approval on 2026-12-07 to admit the P1 Source Map into P2 despite the Cognitive Content judge's FAIL
 - **P1 judge run:** `47839877628`
 - **P1 disposition:** User-admitted to P2. Original judge verdicts remain unchanged: Traceability PASS, Cognitive Content FAIL, Domain Relevance PASS.
@@ -65,7 +65,7 @@ The approved retrieval procedure is documented in the project-context note **CYB
 
 The temporary test workflow was removed after the test. The upstream knowledge base was not changed.
 
-### 3.2 Provisional first-source candidate
+### 3.2 First-source selection and disposition
 
 | Field | Value |
 |---|---|
@@ -74,11 +74,11 @@ The temporary test workflow was removed after the test. The upstream knowledge b
 | Manifest size | 6,812,973 bytes |
 | LFS OID | `f6ee0ec804b9099649ffcab065507e5b978f6a2a7f5a56c36a16210097e909a3` |
 | Retrieval status | Actual PDF retrieval verified in run `47842680471` |
-| Content inspection | NOT YET DONE |
+| Content inspection | PARTIAL — selected sections inspected as documented in §3.3 |
 | Selection rationale | It is a small catalogue item and the exact LFS object has already been retrieved and hash-verified, making it a low-cost first candidate for validating the page-level extraction workflow. This is an operational selection reason only; it does not establish that the book is representative of the whole Cybersecurity Kit. |
 | Selection status | CONFIRMED AS A NARROW FIRST CASE STUDY after partial content inspection; not representative of the whole kit. |
 
-Do not mark `SRC-P2-001` as inspected based on the retrieval test. The test verified bytes and file type only; it did not inspect the PDF's pages or extract knowledge from it.
+The retrieval test alone verified bytes and file type; it did not inspect pages or extract knowledge. The separate partial content inspection is documented in §3.3 and is the basis for the eight extraction records.
 
 ### 3.3 First document inspection — partial
 
@@ -211,6 +211,53 @@ The following are initial records from the selected pages only. They are not cla
 | EX-007 | `blackhat/BlackHat_Python.pdf` | PDF p. 25 | Recorded |
 | EX-008 | `blackhat/BlackHat_Python.pdf` | PDF p. 174 | Recorded |
 
+### 4.1 Initial knowledge audit
+
+This audit is limited to the pages listed in §3.3.
+
+| Knowledge area | What the inspected pages support | Evidence |
+|---|---|---|
+| Network communication | TCP and UDP differ in connection behavior; the author identifies assumptions in a simplified TCP client | EX-002 |
+| Packet visibility | Raw sockets expose lower-level packet information; capture approach depends on layer, OS and privileges | EX-003 |
+| Packet tooling | Scapy capture is shaped by filters, interface, callback and count; the author gives a Linux preference for the version discussed | EX-004 |
+| Process monitoring | Process creation context and token privileges are observable fields; WMI callbacks are presented as an alternative to injected hooks where AV hooks create conflict | EX-005, EX-006 |
+| Memory analysis | Volatility profile choice is a prerequisite for profile-dependent interpretation; incorrect profiles produce failure signals | EX-008 |
+| Tool/runtime constraints | The book's examples depend on Python 2.7-era tooling and sometimes Windows-specific behavior | EX-007 |
+| Author's method | The book prioritizes rapid, task-oriented penetration-testing scripts and deliberately provides limited depth | EX-001 |
+
+**Reasoning patterns evidenced in this sample:**
+- Match the technical abstraction to the information required (transport-level interaction versus raw packet/header inspection).
+- Check platform and privilege prerequisites before selecting a capture approach.
+- Prefer a monitoring mechanism that avoids a known conflict with another system component (the WMI-versus-hook example).
+- Establish environment/profile assumptions before interpreting tool output.
+- Adjust the learning path to the reader's existing experience.
+
+These are patterns visible in this book's sampled passages, not a validated general cybersecurity mental model.
+
+**Knowledge not established by this sample:** a comprehensive security lifecycle, risk-prioritization framework, incident-response model, governance model, universal threat model, or general rule hierarchy. Their absence from the sampled pages must not be interpreted as proof that no such material exists elsewhere in the book or collection.
+
+### 4.2 Decision-point map
+
+| Decision point | Source cue / condition | Source-supported choice or action | Boundary |
+|---|---|---|---|
+| DP-001: Choose transport behavior | The service interaction uses TCP stream or UDP datagrams | Match the socket behavior to the protocol; account for connectionless UDP and the TCP example's assumptions | The sample omits robust timeout and exception handling |
+| DP-002: Choose packet-inspection layer | Only IP/ICMP information is required versus Ethernet-frame information | Use the IP-level example for IP-and-above visibility; study Ethernet frames when the task requires them | The source does not provide a modern platform compatibility matrix |
+| DP-003: Choose capture environment | OS and privilege context differ | Account for Windows/Linux behavior and admin/root requirements; the book recommends Linux for its Scapy examples | Version-specific 2015 guidance |
+| DP-004: Choose process-monitoring mechanism | Existing API hooks may conflict with antivirus hooks or cause instability | The book's example uses WMI event callbacks rather than injected hooks | No comparative coverage/performance analysis is supplied |
+| DP-005: Select memory profile | OS version is uncertain and profile-dependent plugins are needed | Use the suggested profile information as the starting point; an incorrect profile is signaled by plugin or address-mapping failures | The inspected section does not resolve the case where no suggested profile works |
+| DP-006: Choose learning path | Reader is novice/intermediate or more experienced | Read sequentially for foundational building blocks, or select relevant chapters if experienced | This is the author's recommendation for this book |
+
+### 4.3 What-if probes (analysis, not source statements)
+
+These probes test the conditions and limits of the source's stated reasoning. They are not quotations or additional facts attributed to the author.
+
+1. **What if a TCP connection fails, the peer sends first, or the response is delayed?** The author explicitly identifies these as assumptions in the simplified example and says error/blocking handling is omitted. The inspected pages do not supply a complete fallback strategy.
+2. **What if a UDP probe receives no ICMP response because the response is filtered, lost or otherwise absent?** The source's heuristic treats no response as evidence that no host is present. The inspected passage does not examine alternative explanations, so this inference should be recorded as a limitation rather than a dependable universal rule.
+3. **What if the investigation requires Ethernet-layer information?** The author says the IP-only example does not decode Ethernet and that Ethernet-frame knowledge is needed for certain lower-level tasks. The IP-level sample would therefore be insufficient for that requirement.
+4. **What if antivirus software hooks the same process-creation API?** The author describes possible malware classification or instability with the injected-hook design and presents WMI callbacks as the alternative in this example. The text does not quantify the relative visibility or performance of the two approaches.
+5. **What if all suggested Volatility profiles fail?** The author says a wrong profile produces plugin or address-mapping errors, but the inspected passage does not specify a next diagnostic path.
+6. **What if the reader runs the examples under a different Python version?** The author warns that a version other than Python 2.7 may break examples. Compatibility must be revalidated rather than assumed.
+
 ## 5. P2 work queue
 
 - [x] Establish a reliable selective Git LFS retrieval method and verify it against one actual PDF.
@@ -221,10 +268,10 @@ The following are initial records from the selected pages only. They are not cla
 - [x] Record initial page-referenced extraction items (EX-001 to EX-008).
 - [x] Perform an initial knowledge audit and map source-supported decision points, cues, environment constraints and failure signals.
 - [ ] Inspect further justified sources to test whether these patterns recur beyond this specialist book.
-- [ ] Apply what-if probing to test stated conditions and boundaries; label probes as analysis, not source quotations.
+- [x] Apply initial what-if probing to test stated conditions and boundaries; label probes as analysis, not source quotations.
 - [ ] Record contradictions, missing information, and cross-source relationships without silently resolving them.
 - [ ] Prepare the P2 basis and source pointers for the three independent judges.
 
 ## 6. Stop / resume checkpoint
 
-P2 is authorized by the user. One PDF, `blackhat/BlackHat_Python.pdf`, has been retrieved, hash-verified and partially inspected. Eight initial extraction records cover only the specified pages; the book has not been read cover to cover. The source's own copyright page states all rights reserved. On resume, preserve this limitation, select additional sources only with explicit reasons, and do not generalize this offensive-tooling book into the entire Cybersecurity Kit. Keep the source catalogue read-only.
+P2 is authorized by the user. One PDF, `blackhat/BlackHat_Python.pdf`, has been retrieved, hash-verified and partially inspected. Eight initial extraction records, a limited knowledge audit, a decision-point map and six what-if probes cover only the specified pages; the book has not been read cover to cover. The source's own copyright page states all rights reserved. On resume, preserve this limitation, select additional sources only with explicit reasons, test whether patterns recur in other source types, and do not generalize this offensive-tooling book into the entire Cybersecurity Kit. Keep the source catalogue read-only.

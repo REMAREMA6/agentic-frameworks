@@ -169,7 +169,7 @@ jobs:
           merge-multiple: true
       - name: Build consolidated gate report
         env:
-          CHECK_ID: ${{ inputs.check_id || 'p1-source-map' }}
+          CHECK_ID: ${{ inputs.check_id || (github.event_name == 'push' && 'p2-extraction') || 'p1-source-map' }}
         run: node tools/mental-model-judges/aggregate.mjs downloaded out
       - name: Upload verdicts and gate report
         if: always()

@@ -878,3 +878,12 @@ These points are provisional cross-source analysis. They are not additional stat
 ## 6. Stop / resume checkpoint
 
 P2 is authorized by the user. Five PDFs have been retrieved, hash-verified and partially inspected. EX-001–EX-008 cover selected pages from the offensive-tooling book; EX-009–EX-017 cover selected pages from the enterprise policy/governance book; EX-018–EX-025 cover selected pages from the defensive NSM book; EX-026–EX-034 cover selected pages from the digital-forensics book; EX-035–EX-040 cover selected pages from the cryptography draft. None has been read cover to cover. Four state all rights reserved; no redistribution permission is established for any source, including the draft with no licence identified. Cross-source tensions and limits are recorded in §4.14. The five-source synthesis remains provisional and does not represent the entire Cybersecurity Kit. On resume, inspect further justified source types, preserve page-level traceability and keep the source catalogue read-only.
+
+
+## 5. P2 independent judge execution record
+
+The first P2 gate attempt was GitHub Actions run [47854161503](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47854161503). Cognitive Content returned PASS and Domain Relevance returned PASS. Traceability's Kilo API request returned HTTP 200 but an empty completion (`contentLength: 0`, `completion_tokens: 0`, `finish_reason: length`); no valid Traceability verdict artifact was created. The consolidator correctly recorded `BLOCKED` / `NO_VALID_RESULT`. This is an execution failure, not a Traceability FAIL and not evidence against the P2 extraction content.
+
+The runner's 4,096-token output cap was too low for this large Traceability request (about 19,762 input tokens and a 66,741-character basis). The API does not expose internal reasoning-token allocation, so the exact internal cause cannot be proven beyond the reported length termination. The execution correction and retry procedure are recorded in [P2-JUDGE-EXECUTION-INCIDENT.md](P2-JUDGE-EXECUTION-INCIDENT.md).
+
+The corrected runner starts at 8,192 output tokens and makes one bounded retry at 12,288 only when the API reports `finish_reason: length`. It preserves the complete evidence, reconstructs the same three judge-specific packages from the original run's isolated input artifacts, checks that their shared evidence agrees, and reruns all three judges independently. No judge criteria or source evidence are changed. **P2 validation remains blocked until the new run produces three valid verdicts.**

@@ -46,11 +46,11 @@ The P1 inventory identifies 651 manifest entries and 5,140,895,519 declared byte
 
 The upstream catalogue README says no licence is specified. The first inspected PDF itself carries a 2015 copyright notice and states that all rights are reserved and reproduction requires prior written permission (PDF p. 6). The current work therefore retains only short derived summaries and page references; it does not copy the book's full text into the repository. This is not a legal determination that broader reuse is permitted.
 
-- One PDF has been retrieved, hash-verified, and partially inspected.
-- Selected sections have been read and initial page-traceable extraction records have been added below.
-- The book has not been read cover to cover; its remaining pages are not marked inspected.
-- The retrieval handoff used encrypted transfer; the temporary retrieval workflow was removed after the successful run.
-- This book is a narrow offensive-tooling / penetration-testing source, not a representative sample of the entire Cybersecurity Kit.
+- Two PDFs have been retrieved, hash-verified and partially inspected.
+- Selected sections from both books have page-traceable extraction records below; neither book has been read cover to cover.
+- Both books state copyright and all rights reserved; no permission to reproduce or redistribute either book has been established.
+- The retrieval handoff used encrypted transfer; each temporary retrieval workflow was removed after its successful run, and the encrypted artifacts have one-day retention.
+- The first book is a narrow offensive-tooling / penetration-testing source. The second adds an enterprise policy/governance perspective. Neither alone represents the entire Cybersecurity Kit.
 
 ### 3.1 Verified selective retrieval test
 
@@ -91,6 +91,20 @@ The retrieval test alone verified bytes and file type; it did not inspect pages 
 **Scope assessment:** the author frames the book around rapid Python tool development for penetration testing. Its contents include network tooling, web application testing, Windows trojan-related techniques, privilege escalation, and offensive memory forensics (PDF pp. 18–20; contents pp. 11–13). Treat it as a specialist offensive-security/tool-building source. Do not generalize its approach into a universal cybersecurity method.
 
 **Copyright boundary:** the book's copyright page states © 2015 Justin Seitz, “All rights reserved,” and says reproduction or transmission requires prior written permission (PDF p. 6). No permission to reproduce or redistribute the book has been established. This log contains derived summaries and source pointers only, not copied chapters or full extracted text.
+
+### 3.4 Second document inspection — partial
+
+**Source:** Jennifer L. Bayuk, Jason Healey, Paul Rohmeyer, Marcus H. Sachs, Jeffrey Schmidt and Joseph Weiss, *Cyber Security Policy Guidebook*, John Wiley & Sons, 2012. The PDF has 288 pages. The title/author page and copyright notice are at PDF pp. 5–6.
+
+**Selection rationale:** the manifest title suggested a policy/governance perspective, which is materially different from the first source's offensive Python tooling. This was a provisional title-based selection; its contents were then inspected and confirmed that scope.
+
+**Retrieval and integrity:** GitHub Actions run [47847994613](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47847994613) selectively retrieved `cybersecurity/Cyber Security Policy Guidebook.pdf`. The file was encrypted before upload; the encrypted artifact was downloaded and decrypted in the analysis workspace. Its SHA-256 matched the manifest LFS OID `deb42d686ef84c1184f3730b35f0cee08839b0a4fb016a30cf5c47c145d3d6e1`. The temporary workflow was removed after the run. The encrypted artifact has one-day retention.
+
+**Inspection coverage:** front matter, definitions and policy scope, strategy-versus-policy discussion, security objectives and metrics, decision-maker guidance, policy-project workflow, goal-setting, policy documentation, and the catalogue taxonomy. Exact PDF pages inspected: 5–6, 19, 22, 25, 29–31, 63–64, 67–68, 87–96, and 101–109. The book was not read cover to cover.
+
+**Scope assessment:** this source explicitly addresses enterprise and public-sector cyber security policy, decision-maker responsibilities, security goals/metrics, management processes and policy issue classification. Its catalogue groups policy issues under governance, user, conflict, management and infrastructure domains (PDF pp. 101–109; printed pp. 83–91). It complements, but does not replace, technical/security-operation sources.
+
+**Copyright boundary:** the copyright page states © 2012 John Wiley & Sons, Inc., all rights reserved, and limits reproduction without permission or applicable statutory exception (PDF p. 6). No permission to reproduce or redistribute the book has been established. This log contains derived summaries and page pointers only.
 
 ## 4. Extraction records
 
@@ -258,7 +272,134 @@ These probes test the conditions and limits of the source's stated reasoning. Th
 5. **What if all suggested Volatility profiles fail?** The author says a wrong profile produces plugin or address-mapping errors, but the inspected passage does not specify a next diagnostic path.
 6. **What if the reader runs the examples under a different Python version?** The author warns that a version other than Python 2.7 may break examples. Compatibility must be revalidated rather than assumed.
 
-## 5. P2 work queue
+### EX-009 — Cyber security definition and security-professional remit
+
+- **Source:** `cybersecurity/Cyber Security Policy Guidebook.pdf`, *Cyber Security Policy Guidebook*, Bayuk et al.
+- **Location:** PDF p. 19 (printed p. 1).
+- **Knowledge type:** Concept; objective; professional remit.
+- **Source content:** The authors describe cyber security generally in terms of controlling access to networked systems and the information they contain. They frame the security professional's role as planning for potential attacks and preparing for their consequences.
+- **Context:** The guidebook's introductory framing of cyber security.
+- **Decision / action:** Consider both access control and preparation for attack consequences when defining the security problem.
+- **Rationale:** Effective controls contribute to reliable, resilient and trustworthy digital infrastructure.
+- **Boundaries:** The authors acknowledge that people view cyber security differently depending on which parts of cyberspace they interact with; this is a broad framing, not a complete technical definition.
+- **Evidence status:** Directly stated.
+- **Cross-references:** EX-010, EX-013.
+
+### EX-010 — Policy scope, governing body and constituency
+
+- **Source:** `cybersecurity/Cyber Security Policy Guidebook.pdf`.
+- **Location:** PDF pp. 22 and 25 (printed pp. 4 and 7).
+- **Knowledge type:** Concept; scope rule; governance decision.
+- **Source content:** The book uses cyber security policy for directives intended to maintain cyber security and notes that the phrase is also used for laws/regulations, enterprise information-protection objectives, operational methods and device-configuration variables. It states that policy is adopted by a governing body and formally applies to the corresponding governance domain and constituency. The authors note that suppliers cannot simply be assumed to follow a customer's policy without an appropriate contractual obligation.
+- **Context:** Defining a policy and deciding who is expected to comply.
+- **Decision / action:** Identify the governing body, domain, stakeholders/constituents and binding relationship before treating a policy as applicable.
+- **Rationale:** Policy goals, content, approval and enforcement differ with the governing body and constituency.
+- **Boundaries:** The text distinguishes several uses of the word policy; technical configuration rules should not be confused with high-level management directives.
+- **Evidence status:** Directly stated.
+- **Cross-references:** EX-011, EX-017.
+
+### EX-011 — Strategy, policy and the management cycle
+
+- **Source:** `cybersecurity/Cyber Security Policy Guidebook.pdf`.
+- **Location:** PDF pp. 29–31 (printed pp. 11–13).
+- **Knowledge type:** Relationship model; process; accountability/monitoring criterion.
+- **Source content:** The authors distinguish strategy as the high-level means of achieving security goals from policy as the directive communicating desired outcomes. Policy is one part of a broader program that also needs rules, enforcement, awareness and monitoring. They describe a management cycle linking strategy, policy, awareness, control/containment, metrics, monitoring and remediation. Monitoring of whether goals are met is described as outside the enforcement process.
+- **Context:** Enterprise or government security management.
+- **Decision / action:** Do not treat a policy document or a technical standard as the whole security program; pair policy with implementation, enforcement, independent monitoring and remediation.
+- **Rationale:** Policy statements alone do not ensure behavior or demonstrate that security goals have been achieved.
+- **Boundaries:** The cycle is a management model in this guidebook; it is not presented in the inspected pages as a universal technical incident-response procedure.
+- **Evidence status:** Directly stated, with the connected cycle summarized from the text and figure.
+- **Cross-references:** EX-014, EX-017.
+
+### EX-012 — Security goals, metrics and outcome validation
+
+- **Source:** `cybersecurity/Cyber Security Policy Guidebook.pdf`.
+- **Location:** PDF pp. 63–64 and 67–68 (printed pp. 45–46 and 49–50).
+- **Knowledge type:** Judgment criteria; metric classification; verification/validation distinction.
+- **Source content:** The authors argue that security goals should be explicit and monitored. They distinguish verifying that a plan was executed from validating that it achieved its security objectives; failure in either should trigger remediation. They distinguish leading, concurrent and lagging indicators and note that concurrent measures would be relevant to current-state questions, while also stating that no agreed universal concurrent security metric exists. They caution that compliance-oriented metrics can demonstrate due diligence without showing that threats were actually thwarted.
+- **Context:** Evaluating security programs and the effectiveness of controls.
+- **Decision / action:** Choose measures that correspond to the stated goal and distinguish deployment/compliance evidence from outcome evidence.
+- **Rationale:** Technology implementation and standards compliance do not by themselves establish that the intended security outcome was achieved.
+- **Boundaries:** The authors state that a generally accepted measure of security itself is not available in the discussion; the guidebook does not provide one universal metric.
+- **Evidence status:** Directly stated.
+- **Cross-references:** EX-013, EX-016.
+
+### EX-013 — Executive commitment, business alignment and security theater
+
+- **Source:** `cybersecurity/Cyber Security Policy Guidebook.pdf`.
+- **Location:** PDF pp. 87–89 (printed pp. 69–71).
+- **Knowledge type:** Judgment criteria; leadership responsibility; failure mode; trade-off.
+- **Source content:** The authors distinguish formal policy from management's commitment to it. They warn that security decisions made within individual business units can have unintended organization-wide consequences and that crisis-driven policies may conflict with enterprise strategy. They argue that security strategy belongs within business, system or mission planning rather than being isolated as an IT-only function. They describe security theater as visible activity that does not produce the intended protective outcome, and say risk-based judgments should remain consistent with defined policy.
+- **Context:** Executive oversight and enterprise security decision-making.
+- **Decision / action:** Evaluate controls by their actual intended outcome and fit with business risk, not by how restrictive or visible they appear; keep local decisions aligned with enterprise policy and strategy.
+- **Rationale:** Ineffective or disruptive controls can undermine business operations, invite workarounds and damage management credibility.
+- **Boundaries:** The book does not prescribe one universal leadership style or one single correct way to communicate policy.
+- **Evidence status:** Directly stated.
+- **Cross-references:** EX-011, EX-014, EX-016.
+
+### EX-014 — Treating policy development as a managed project
+
+- **Source:** `cybersecurity/Cyber Security Policy Guidebook.pdf`.
+- **Location:** PDF pp. 90–91 (printed pp. 72–73).
+- **Knowledge type:** Procedure; decision sequence; feedback loop; role assignment.
+- **Source content:** The authors connect security management to an observe–orient–decide–act–observe cycle. They say policy creation should be managed as a project, begin with goals/objectives and follow business or enterprise strategy. Their example sequence assigns work across executive decision-makers, CISO, stakeholder review team and operations: articulate strategy and risks, assemble reviewers, draft policy, review risks and the draft, specify verification/validation metrics, iterate, accept and approve the policy, then monitor implementation and changing risks.
+- **Context:** Establishing or revising an enterprise cyber security policy.
+- **Decision / action:** Treat policy creation as a coordinated, iterative project with named roles, risk articulation, metrics, stakeholder review, executive approval and ongoing monitoring.
+- **Rationale:** Policy must communicate desired outcomes and be integrated with the organization's broader program and mission.
+- **Boundaries:** The figure is an example project sequence; the authors do not state that every organization must use identical role titles or durations.
+- **Evidence status:** Directly stated.
+- **Cross-references:** EX-011, EX-013, EX-017.
+
+### EX-015 — Establishing goals from assets, business processes and risk
+
+- **Source:** `cybersecurity/Cyber Security Policy Guidebook.pdf`.
+- **Location:** PDF pp. 92–94 (printed pp. 74–76).
+- **Knowledge type:** Knowledge audit; decision criteria; scoping questions.
+- **Source content:** The authors recommend identifying assets required for operations, critical infrastructure, information that must be restricted, internal/external release criteria, threat exposure, legal liabilities, vendor/third-party dependencies, business continuity and crisis-communication needs. They recommend involving operations, financial and technology staff. They caution against beginning with regulation as the foundation for strategy; instead, strategy should protect the business process and then be checked against regulatory needs. They also state that security goals are guideposts rather than expectations of 100% achievement.
+- **Context:** Executive goal-setting and enterprise policy design.
+- **Decision / action:** Start with the organization's mission, critical assets and business processes; involve stakeholders who understand operations; then verify regulatory coverage.
+- **Rationale:** Business processes differ, and regulations may not keep pace with industry change; a process-focused strategy may cover regulatory requirements more efficiently.
+- **Boundaries:** The listed questions are prompts, not a complete risk-assessment standard. The authors do not claim that regulation can be ignored.
+- **Evidence status:** Directly stated.
+- **Cross-references:** EX-010, EX-012, EX-014.
+
+### EX-016 — Distinguishing policy outcomes from implementation detail
+
+- **Source:** `cybersecurity/Cyber Security Policy Guidebook.pdf`.
+- **Location:** PDF pp. 94–96 (printed pp. 76–78).
+- **Knowledge type:** Design principle; documentation hierarchy; role boundary.
+- **Source content:** The authors say policy should state measurable outcomes without dictating every implementation mechanism. They distinguish policy statements (higher-level management objectives), standards (technology-specific implementation details), procedures (step-by-step instructions) and guidelines (awareness, advice and options). They describe security specialists as technical advisors who can translate executive goals into policy, while executive decision-makers own and approve the policy and its impact on organizational strategy.
+- **Context:** Writing policy and related implementation documents.
+- **Decision / action:** Put outcome requirements in policy and implementation details at the appropriate lower document level; involve executive and operational stakeholders in setting goals and specialists in translating them.
+- **Rationale:** Multiple technical methods may achieve the same policy outcome; separating levels allows suitable implementation choices while maintaining accountability.
+- **Boundaries:** Organizations may draw the line between policy and standards differently; the book describes common distinctions rather than a mandatory universal template.
+- **Evidence status:** Directly stated.
+- **Cross-references:** EX-011, EX-014, EX-015.
+
+### EX-017 — Policy issue taxonomy and context-dependent evaluation
+
+- **Source:** `cybersecurity/Cyber Security Policy Guidebook.pdf`.
+- **Location:** PDF pp. 101–109 (printed pp. 83–91).
+- **Knowledge type:** Taxonomy; decision framework; context dependency; limitation.
+- **Source content:** The authors explain that the catalogue is intended to classify recurring policy issues and decision criteria, not to provide a complete permanent list. They focus on conditions that allow cyber events to become security issues, rather than only on unpredictable events. The catalogue groups issues into governance, user, conflict, management and infrastructure domains. They warn that the domains are interconnected, that organizational requirements differ, and that a position viewed as beneficial by one organization may be harmful to another. They also state that expected benefits depend on feasible strategy implementation and enforcement.
+- **Context:** Examining policy alternatives and understanding how decisions in one domain affect others.
+- **Decision / action:** Classify the issue, identify relevant stakeholders and dependencies, examine pros and cons in the organization's context, and test whether the proposed policy can actually be implemented and enforced.
+- **Rationale:** The taxonomy helps decision-makers see broader conditions and consequences rather than reacting only to the latest incident.
+- **Boundaries:** The authors state that the lists are representative, not exhaustive; the domains are not independent silos.
+- **Evidence status:** Directly stated.
+- **Cross-references:** EX-010, EX-013, EX-015.
+
+| Extraction ID | Source | Location | Status |
+|---|---|---|---|
+| EX-009 | `cybersecurity/Cyber Security Policy Guidebook.pdf` | PDF p. 19 | Recorded |
+| EX-010 | `cybersecurity/Cyber Security Policy Guidebook.pdf` | PDF pp. 22, 25 | Recorded |
+| EX-011 | `cybersecurity/Cyber Security Policy Guidebook.pdf` | PDF pp. 29–31 | Recorded |
+| EX-012 | `cybersecurity/Cyber Security Policy Guidebook.pdf` | PDF pp. 63–64, 67–68 | Recorded |
+| EX-013 | `cybersecurity/Cyber Security Policy Guidebook.pdf` | PDF pp. 87–89 | Recorded |
+| EX-014 | `cybersecurity/Cyber Security Policy Guidebook.pdf` | PDF pp. 90–91 | Recorded |
+| EX-015 | `cybersecurity/Cyber Security Policy Guidebook.pdf` | PDF pp. 92–94 | Recorded |
+| EX-016 | `cybersecurity/Cyber Security Policy Guidebook.pdf` | PDF pp. 94–96 | Recorded |
+| EX-017 | `cybersecurity/Cyber Security Policy Guidebook.pdf` | PDF pp. 101–109 | Recorded |\n\n## 5. P2 work queue
 
 - [x] Establish a reliable selective Git LFS retrieval method and verify it against one actual PDF.
 - [x] Establish a safe content-inspection handoff for one selected PDF using encrypted transfer; no plaintext PDF or extracted full text was uploaded as an Actions artifact.
@@ -267,11 +408,13 @@ These probes test the conditions and limits of the source's stated reasoning. Th
 - [x] Inspect selected sections of the first source and confirm its narrow offensive-tooling / penetration-testing scope.
 - [x] Record initial page-referenced extraction items (EX-001 to EX-008).
 - [x] Perform an initial knowledge audit and map source-supported decision points, cues, environment constraints and failure signals.
-- [ ] Inspect further justified sources to test whether these patterns recur beyond this specialist book.
+- [x] Inspect a second justified source from a different knowledge area; confirm its enterprise policy/governance scope from actual contents.
+- [x] Add cross-source comparison between the technical/offensive-tooling source and the enterprise policy/governance source, keeping their different levels of analysis distinct.
+- [ ] Inspect additional sources (e.g. operations/monitoring, forensics or a formal standard) to test which patterns recur across the wider collection.
 - [x] Apply initial what-if probing to test stated conditions and boundaries; label probes as analysis, not source quotations.
 - [ ] Record contradictions, missing information, and cross-source relationships without silently resolving them.
 - [ ] Prepare the P2 basis and source pointers for the three independent judges.
 
 ## 6. Stop / resume checkpoint
 
-P2 is authorized by the user. One PDF, `blackhat/BlackHat_Python.pdf`, has been retrieved, hash-verified and partially inspected. Eight initial extraction records, a limited knowledge audit, a decision-point map and six what-if probes cover only the specified pages; the book has not been read cover to cover. The source's own copyright page states all rights reserved. On resume, preserve this limitation, select additional sources only with explicit reasons, test whether patterns recur in other source types, and do not generalize this offensive-tooling book into the entire Cybersecurity Kit. Keep the source catalogue read-only.
+P2 is authorized by the user. Two PDFs have been retrieved, hash-verified and partially inspected. EX-001–EX-008 cover selected pages from the offensive-tooling book; EX-009–EX-017 cover selected pages from the enterprise policy/governance book. Neither book has been read cover to cover. Both state all rights reserved. Initial cross-source comparison shows complementary technical and governance levels, not a single unified model. On resume, inspect further justified source types, preserve page-level traceability, and do not generalize these two books into the entire Cybersecurity Kit. Keep the source catalogue read-only.

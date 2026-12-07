@@ -1,0 +1,46 @@
+name: Test selective Git LFS access
+
+on:
+  push:
+    paths:
+      - ".github/workflows/test-lfs-access.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-lfs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout workflow repository
+        uses: actions/checkout@v4
+
+      - name: Checkout upstream source without downloading LFS objects
+        uses: actions/checkout@v4
+        with:
+          repository: Mr-Infect/cyber-security-books
+          ref: master
+          path: upstream
+          lfs: false
+
+      - name: Download only the selected LFS PDF
+        working-directory: upstream
+        run: |
+          git lfs version
+          git lfs install --local
+          git lfs pull --include="blackhat/BlackHat_Python.pdf" --exclude=""
+          test -s blackhat/BlackHat_Python.pdf
+          file blackhat/BlackHat_Python.pdf
+          sha256sum blackhat/BlackHat_Python.pdf
+          if command -v pdfinfo >/dev/null 2>&1; then
+            pdfinfo blackhat/BlackHat_Python.pdf | grep -E '^(Pages|Page size|PDF version):'
+          else
+            echo "pdfinfo is not installed; PDF bytes were still verified."
+          fi
+          if head -c 5 blackhat/BlackHat_Python.pdf | grep -q '%PDF-'; then
+            echo "LFS_RESULT=PASS: actual PDF bytes retrieved"
+          else
+            echo "LFS_RESULT=FAIL: retrieved file is not a PDF"
+            exit 1
+          fi

@@ -162,18 +162,6 @@ The following are initial records from the selected pages only. They are not cla
 - **Boundary:** Author's book-specific approach, not a universal engineering rule.
 - **Cross-references:** 002, 007.
 
- Author's working philosophy and intended reader path
-
-- **Source:** `blackhat/BlackHat_Python.pdf`, *Black Hat Python*, Justin Seitz.
-- **Location:** PDF pp. 19–20 (printed pp. xvii–xviii).
-- **Knowledge type:** Working philosophy; learning-path decision; scope boundary.
-- **Source content:** The author describes his penetration-testing code as optimized for rapid development, execution and delivery of results rather than polish, optimization or stability. He says the book intentionally avoids deep treatment of individual topics and instead provides foundational knowledge. He recommends that novice-to-intermediate Python programmers read from the beginning, while readers with more experience may select chapters relevant to their work.
-- **Context:** Practical penetration-testing tool development and readers with different levels of Python/security experience.
-- **Decision / action:** Select a sequential learning path for novice/intermediate readers; select relevant chapters for experienced readers.
-- **Rationale:** Sequential reading provides building blocks; the book is intentionally a starting point rather than an exhaustive treatment.
-- **Boundaries:** This is the author's stated approach for this book, not a universal software-engineering or security principle. The author explicitly deprioritizes stability and optimization in the quick-tool context.
-- **Evidence status:** Directly stated.
-- **Cross-references:** EX-007.
 
 ### EX-002 — Transport choice and assumptions in quick network scripts
 
@@ -185,18 +173,6 @@ The following are initial records from the selected pages only. They are not cla
 - **Boundary:** The example is intentionally simplified for quick scripts.
 - **Cross-references:** 001, 003.
 
- Transport choice and assumptions in quick network scripts
-
-- **Source:** `blackhat/BlackHat_Python.pdf`.
-- **Location:** PDF pp. 32–33 (printed pp. 10–11).
-- **Knowledge type:** Concept; procedure distinction; assumptions; decision cue.
-- **Source content:** The text distinguishes TCP stream sockets from UDP datagram sockets. It describes UDP as connectionless, unlike the TCP example's connect/send/receive sequence. The TCP example assumes that connection succeeds, the peer expects the client to send first, and the peer responds in a timely manner. The author says blocking-socket handling and exception handling are omitted for simplicity in quick reconnaissance/exploitation tools.
-- **Context:** Writing short network clients for penetration-testing tasks when full networking tools or compilers may not be available.
-- **Decision / action:** Choose the transport/socket behavior according to the service protocol and expected interaction pattern; do not mistake the simplified TCP example for a robust general-purpose client.
-- **Rationale:** The socket module exposes the core networking operations needed for the author's quick scripts.
-- **Boundaries:** The example deliberately omits failure handling and timing robustness. The text does not provide a complete production-grade connection strategy in these pages.
-- **Evidence status:** Directly stated, with the decision cue summarized from the stated protocol distinction.
-- **Cross-references:** EX-003.
 
 ### EX-003 — Packet-inspection layer, platform and privilege constraints
 
@@ -208,18 +184,6 @@ The following are initial records from the selected pages only. They are not cla
 - **Boundary:** 2015 platform examples; not a current compatibility survey.
 - **Cross-references:** 002, 004.
 
- Packet-inspection layer, platform and privilege constraints
-
-- **Source:** `blackhat/BlackHat_Python.pdf`.
-- **Location:** PDF pp. 58–60 (printed pp. 36–38).
-- **Knowledge type:** Concept; environment constraint; decision cue; limitation.
-- **Source content:** The author introduces raw sockets as a way to access lower-level packet information such as IP and ICMP headers. The example focuses on the IP layer and above and does not decode Ethernet frames; the text says Ethernet-frame knowledge becomes necessary for lower-level work such as ARP-related or wireless assessment. The example also describes different raw-socket capture behavior on Windows and Linux. Promiscuous mode requires administrative privileges on Windows or root on Linux and allows capture of packets seen by the network interface beyond those addressed to the local host.
-- **Context:** Building packet inspection/sniffing tools across Windows and Linux.
-- **Decision / action:** Decide which packet layer must be inspected; account for operating-system differences and required privileges before choosing the capture approach.
-- **Rationale:** The required information determines whether IP-level parsing is sufficient or Ethernet-frame knowledge is needed.
-- **Boundaries:** The statements describe the book's 2015 examples and assumptions. The inspected pages do not provide a modern cross-platform compatibility survey.
-- **Evidence status:** Directly stated.
-- **Cross-references:** EX-004, EX-007.
 
 ### EX-004 — Scapy operating environment and capture controls
 
@@ -231,18 +195,6 @@ The following are initial records from the selected pages only. They are not cla
 - **Boundary:** Version-specific guidance from the 2015 edition.
 - **Cross-references:** 003, 007.
 
- Scapy operating environment and capture controls
-
-- **Source:** `blackhat/BlackHat_Python.pdf`.
-- **Location:** PDF pp. 70–71 (printed pp. 48–49).
-- **Knowledge type:** Tool choice; environment dependency; parameter roles.
-- **Source content:** The author recommends using Scapy under Linux because it was designed with Linux in mind, while noting that the version discussed also supports Windows. The text describes capture controls for packet filtering, interface selection, per-packet callback handling, and packet count.
-- **Context:** Packet inspection and network-tool development in the chapter's Kali/Linux environment.
-- **Decision / action:** Choose the operating environment with the tool's design assumptions in mind; narrow capture by filter/interface and choose whether capture should stop after a specified count.
-- **Rationale:** The capture controls let the user specify which traffic/interface is observed and how each matching packet is handled.
-- **Boundaries:** The recommendation is tied to the edition and tool versions discussed; it is not a current compatibility guarantee.
-- **Evidence status:** Directly stated.
-- **Cross-references:** EX-003, EX-007.
 
 ### EX-005 — Process-monitoring design trade-off
 
@@ -254,18 +206,6 @@ The following are initial records from the selected pages only. They are not cla
 - **Boundary:** The sampled pages do not compare coverage or blind spots.
 - **Cross-references:** 006.
 
- Process-monitoring design trade-off
-
-- **Source:** `blackhat/BlackHat_Python.pdf`.
-- **Location:** PDF p. 161 (printed p. 139).
-- **Knowledge type:** Design trade-off; monitoring method; failure/compatibility concern.
-- **Source content:** The author describes an earlier process-monitoring design that used DLL injection to intercept process-creation calls. The text identifies a compatibility problem: antivirus products may hook the same calls, causing the monitor to be treated as malware or creating system instability. The author then presents Windows Management Instrumentation (WMI) event callbacks as a hook-less way to observe process creation and collect process metadata.
-- **Context:** Monitoring Windows process creation in an environment where antivirus software is active.
-- **Decision / action:** The text chooses a WMI event-callback approach rather than relying on injected hooks for this monitoring example.
-- **Rationale:** Avoid conflict with antivirus hooks and reduce the stated system-stability problem.
-- **Boundaries:** The inspected passage does not compare detection coverage, performance, or blind spots between the two approaches. It also states that the chapter's implementation is oriented toward offensive techniques rather than purely defensive monitoring.
-- **Evidence status:** Directly stated; the design trade-off is a source-derived synthesis of the stated problem and chosen alternative.
-- **Cross-references:** EX-006.
 
 ### EX-006 — Process context and enabled-privilege visibility
 
@@ -277,18 +217,6 @@ The following are initial records from the selected pages only. They are not cla
 - **Boundary:** Extracted here as defensive observability, not privilege-abuse instructions.
 - **Cross-references:** 005.
 
- Process context and enabled-privilege visibility
-
-- **Source:** `blackhat/BlackHat_Python.pdf`.
-- **Location:** PDF pp. 161 and 164–166 (printed pp. 139 and 142–144).
-- **Knowledge type:** Observability; evidence fields; decision cue.
-- **Source content:** The process-monitoring example records process creation time, account/user, executable, command-line arguments, process ID and parent process ID, then adds enabled process-token privileges. The author explains that this context can reveal processes running under higher-privilege accounts and processes invoking external scripts or files.
-- **Context:** Windows process monitoring and investigation of process execution context.
-- **Decision / action:** Examine process identity, ancestry, command-line context and enabled token privileges together rather than relying only on the executable name.
-- **Rationale:** The author uses these fields to identify potentially insecure process/file-handling situations and unusual privilege assignments.
-- **Boundaries:** The book moves from monitoring into offensive privilege-escalation use cases. This extraction records the observability concepts only; it does not reproduce exploit procedures or privilege-abuse steps.
-- **Evidence status:** Directly stated, with the combined-field decision cue summarized from the example.
-- **Cross-references:** EX-005.
 
 ### EX-007 — Tool/version and operating-system compatibility boundary
 
@@ -300,18 +228,6 @@ The following are initial records from the selected pages only. They are not cla
 - **Boundary:** Dated 2015 environment; current compatibility not established.
 - **Cross-references:** 001, 003, 004.
 
- Tool/version and operating-system compatibility boundary
-
-- **Source:** `blackhat/BlackHat_Python.pdf`.
-- **Location:** PDF p. 25 (printed p. 3).
-- **Knowledge type:** Assumption; environment dependency; limitation.
-- **Source content:** The setup chapter uses Python 2.7 and warns that using a different Python version may break code examples. It also says most examples can be developed across Mac, Linux and Windows, while some chapters are Windows-specific.
-- **Context:** Reproducing the book's code examples and following its environment setup.
-- **Decision / action:** Check the runtime and operating-system assumptions of the relevant chapter before expecting its examples to work unchanged.
-- **Rationale:** The author explicitly ties example compatibility to the described Python version and chapter-specific platform.
-- **Boundaries:** This is a 2015 book using Python 2.7-era examples; it cannot be treated as current-version guidance without separate verification.
-- **Evidence status:** Directly stated.
-- **Cross-references:** EX-001, EX-003, EX-004.
 
 ### EX-008 — Memory-forensics profile selection
 
@@ -323,18 +239,6 @@ The following are initial records from the selected pages only. They are not cla
 - **Boundary:** The sampled section does not explain what to do if all candidates fail.
 - **Cross-references:** 007.
 
- Memory-forensics profile selection
-
-- **Source:** `blackhat/BlackHat_Python.pdf`.
-- **Location:** PDF p. 174 (printed p. 152).
-- **Knowledge type:** Decision point; prerequisite; failure signal.
-- **Source content:** The Volatility section explains that profiles determine how signatures and offsets are applied to memory images. When the operating-system version is unknown, the text describes using the `imageinfo` plugin to suggest candidate profiles. It says an incorrect profile can cause plugins to fail or produce address-mapping errors.
-- **Context:** Interpreting a Windows memory image with the Volatility version described in the book.
-- **Decision / action:** Establish a plausible operating-system profile before running profile-dependent analysis.
-- **Rationale:** Profile selection determines how the tool interprets memory structures and offsets.
-- **Boundaries:** The inspected example is tied to an older Volatility/Python environment. The pages inspected do not explain how to proceed if all suggested profiles fail.
-- **Evidence status:** Directly stated.
-- **Cross-references:** EX-007.
 
 | Extraction ID | Source | Location | Status |
 |---|---|---|---|
@@ -404,18 +308,6 @@ These probes test the conditions and limits of the source's stated reasoning. Th
 - **Boundary:** Broad introductory framing, not a complete technical definition.
 - **Cross-references:** 010, 013.
 
- Cyber security definition and security-professional remit
-
-- **Source:** `cybersecurity/Cyber Security Policy Guidebook.pdf`, *Cyber Security Policy Guidebook*, Bayuk et al.
-- **Location:** PDF p. 19 (printed p. 1).
-- **Knowledge type:** Concept; objective; professional remit.
-- **Source content:** The authors describe cyber security generally in terms of controlling access to networked systems and the information they contain. They frame the security professional's role as planning for potential attacks and preparing for their consequences.
-- **Context:** The guidebook's introductory framing of cyber security.
-- **Decision / action:** Consider both access control and preparation for attack consequences when defining the security problem.
-- **Rationale:** Effective controls contribute to reliable, resilient and trustworthy digital infrastructure.
-- **Boundaries:** The authors acknowledge that people view cyber security differently depending on which parts of cyberspace they interact with; this is a broad framing, not a complete technical definition.
-- **Evidence status:** Directly stated.
-- **Cross-references:** EX-010, EX-013.
 
 ### EX-010 — Policy scope, governing body and constituency
 
@@ -427,18 +319,6 @@ These probes test the conditions and limits of the source's stated reasoning. Th
 - **Boundary:** The book distinguishes enterprise policy from technical configuration rules.
 - **Cross-references:** 011, 016.
 
- Policy scope, governing body and constituency
-
-- **Source:** `cybersecurity/Cyber Security Policy Guidebook.pdf`.
-- **Location:** PDF pp. 22 and 25 (printed pp. 4 and 7).
-- **Knowledge type:** Concept; scope rule; governance decision.
-- **Source content:** The book uses cyber security policy for directives intended to maintain cyber security and notes that the phrase is also used for laws/regulations, enterprise information-protection objectives, operational methods and device-configuration variables. It states that policy is adopted by a governing body and formally applies to the corresponding governance domain and constituency. The authors note that suppliers cannot simply be assumed to follow a customer's policy without an appropriate contractual obligation.
-- **Context:** Defining a policy and deciding who is expected to comply.
-- **Decision / action:** Identify the governing body, domain, stakeholders/constituents and binding relationship before treating a policy as applicable.
-- **Rationale:** Policy goals, content, approval and enforcement differ with the governing body and constituency.
-- **Boundaries:** The text distinguishes several uses of the word policy; technical configuration rules should not be confused with high-level management directives.
-- **Evidence status:** Directly stated.
-- **Cross-references:** EX-011, EX-017.
 
 ### EX-011 — Strategy, policy and the management cycle
 
@@ -450,18 +330,6 @@ These probes test the conditions and limits of the source's stated reasoning. Th
 - **Boundary:** A governance model, not a universal incident-response procedure.
 - **Cross-references:** 014, 016.
 
- Strategy, policy and the management cycle
-
-- **Source:** `cybersecurity/Cyber Security Policy Guidebook.pdf`.
-- **Location:** PDF pp. 29–31 (printed pp. 11–13).
-- **Knowledge type:** Relationship model; process; accountability/monitoring criterion.
-- **Source content:** The authors distinguish strategy as the high-level means of achieving security goals from policy as the directive communicating desired outcomes. Policy is one part of a broader program that also needs rules, enforcement, awareness and monitoring. They describe a management cycle linking strategy, policy, awareness, control/containment, metrics, monitoring and remediation. Monitoring of whether goals are met is described as outside the enforcement process.
-- **Context:** Enterprise or government security management.
-- **Decision / action:** Do not treat a policy document or a technical standard as the whole security program; pair policy with implementation, enforcement, independent monitoring and remediation.
-- **Rationale:** Policy statements alone do not ensure behavior or demonstrate that security goals have been achieved.
-- **Boundaries:** The cycle is a management model in this guidebook; it is not presented in the inspected pages as a universal technical incident-response procedure.
-- **Evidence status:** Directly stated, with the connected cycle summarized from the text and figure.
-- **Cross-references:** EX-014, EX-017.
 
 ### EX-012 — Security goals, metrics and outcome validation
 
@@ -473,18 +341,6 @@ These probes test the conditions and limits of the source's stated reasoning. Th
 - **Boundary:** The authors do not provide one universal security metric.
 - **Cross-references:** 013, 015.
 
- Security goals, metrics and outcome validation
-
-- **Source:** `cybersecurity/Cyber Security Policy Guidebook.pdf`.
-- **Location:** PDF pp. 63–64 and 67–68 (printed pp. 45–46 and 49–50).
-- **Knowledge type:** Judgment criteria; metric classification; verification/validation distinction.
-- **Source content:** The authors argue that security goals should be explicit and monitored. They distinguish verifying that a plan was executed from validating that it achieved its security objectives; failure in either should trigger remediation. They distinguish leading, concurrent and lagging indicators and note that concurrent measures would be relevant to current-state questions, while also stating that no agreed universal concurrent security metric exists. They caution that compliance-oriented metrics can demonstrate due diligence without showing that threats were actually thwarted.
-- **Context:** Evaluating security programs and the effectiveness of controls.
-- **Decision / action:** Choose measures that correspond to the stated goal and distinguish deployment/compliance evidence from outcome evidence.
-- **Rationale:** Technology implementation and standards compliance do not by themselves establish that the intended security outcome was achieved.
-- **Boundaries:** The authors state that a generally accepted measure of security itself is not available in the discussion; the guidebook does not provide one universal metric.
-- **Evidence status:** Directly stated.
-- **Cross-references:** EX-013, EX-016.
 
 ### EX-013 — Executive commitment, business alignment and security theater
 
@@ -496,18 +352,6 @@ These probes test the conditions and limits of the source's stated reasoning. Th
 - **Boundary:** No single leadership style is prescribed.
 - **Cross-references:** 011, 014, 015.
 
- Executive commitment, business alignment and security theater
-
-- **Source:** `cybersecurity/Cyber Security Policy Guidebook.pdf`.
-- **Location:** PDF pp. 87–89 (printed pp. 69–71).
-- **Knowledge type:** Judgment criteria; leadership responsibility; failure mode; trade-off.
-- **Source content:** The authors distinguish formal policy from management's commitment to it. They warn that security decisions made within individual business units can have unintended organization-wide consequences and that crisis-driven policies may conflict with enterprise strategy. They argue that security strategy belongs within business, system or mission planning rather than being isolated as an IT-only function. They describe security theater as visible activity that does not produce the intended protective outcome, and say risk-based judgments should remain consistent with defined policy.
-- **Context:** Executive oversight and enterprise security decision-making.
-- **Decision / action:** Evaluate controls by their actual intended outcome and fit with business risk, not by how restrictive or visible they appear; keep local decisions aligned with enterprise policy and strategy.
-- **Rationale:** Ineffective or disruptive controls can undermine business operations, invite workarounds and damage management credibility.
-- **Boundaries:** The book does not prescribe one universal leadership style or one single correct way to communicate policy.
-- **Evidence status:** Directly stated.
-- **Cross-references:** EX-011, EX-014, EX-016.
 
 ### EX-014 — Treating policy development as a managed project
 
@@ -519,18 +363,6 @@ These probes test the conditions and limits of the source's stated reasoning. Th
 - **Boundary:** Role titles and project timing are examples, not mandatory templates.
 - **Cross-references:** 011, 013, 016.
 
- Treating policy development as a managed project
-
-- **Source:** `cybersecurity/Cyber Security Policy Guidebook.pdf`.
-- **Location:** PDF pp. 90–91 (printed pp. 72–73).
-- **Knowledge type:** Procedure; decision sequence; feedback loop; role assignment.
-- **Source content:** The authors connect security management to an observe–orient–decide–act–observe cycle. They say policy creation should be managed as a project, begin with goals/objectives and follow business or enterprise strategy. Their example sequence assigns work across executive decision-makers, CISO, stakeholder review team and operations: articulate strategy and risks, assemble reviewers, draft policy, review risks and the draft, specify verification/validation metrics, iterate, accept and approve the policy, then monitor implementation and changing risks.
-- **Context:** Establishing or revising an enterprise cyber security policy.
-- **Decision / action:** Treat policy creation as a coordinated, iterative project with named roles, risk articulation, metrics, stakeholder review, executive approval and ongoing monitoring.
-- **Rationale:** Policy must communicate desired outcomes and be integrated with the organization's broader program and mission.
-- **Boundaries:** The figure is an example project sequence; the authors do not state that every organization must use identical role titles or durations.
-- **Evidence status:** Directly stated.
-- **Cross-references:** EX-011, EX-013, EX-017.
 
 ### EX-015 — Establishing goals from assets, business processes and risk
 
@@ -542,18 +374,6 @@ These probes test the conditions and limits of the source's stated reasoning. Th
 - **Boundary:** The questions are prompts, not a complete risk-assessment standard.
 - **Cross-references:** 012, 014.
 
- Establishing goals from assets, business processes and risk
-
-- **Source:** `cybersecurity/Cyber Security Policy Guidebook.pdf`.
-- **Location:** PDF pp. 92–94 (printed pp. 74–76).
-- **Knowledge type:** Knowledge audit; decision criteria; scoping questions.
-- **Source content:** The authors recommend identifying assets required for operations, critical infrastructure, information that must be restricted, internal/external release criteria, threat exposure, legal liabilities, vendor/third-party dependencies, business continuity and crisis-communication needs. They recommend involving operations, financial and technology staff. They caution against beginning with regulation as the foundation for strategy; instead, strategy should protect the business process and then be checked against regulatory needs. They also state that security goals are guideposts rather than expectations of 100% achievement.
-- **Context:** Executive goal-setting and enterprise policy design.
-- **Decision / action:** Start with the organization's mission, critical assets and business processes; involve stakeholders who understand operations; then verify regulatory coverage.
-- **Rationale:** Business processes differ, and regulations may not keep pace with industry change; a process-focused strategy may cover regulatory requirements more efficiently.
-- **Boundaries:** The listed questions are prompts, not a complete risk-assessment standard. The authors do not claim that regulation can be ignored.
-- **Evidence status:** Directly stated.
-- **Cross-references:** EX-010, EX-012, EX-014.
 
 ### EX-016 — Distinguishing policy outcomes from implementation detail
 
@@ -565,18 +385,6 @@ These probes test the conditions and limits of the source's stated reasoning. Th
 - **Boundary:** Organizations may draw document boundaries differently.
 - **Cross-references:** 010, 011, 014, 015.
 
- Distinguishing policy outcomes from implementation detail
-
-- **Source:** `cybersecurity/Cyber Security Policy Guidebook.pdf`.
-- **Location:** PDF pp. 94–96 (printed pp. 76–78).
-- **Knowledge type:** Design principle; documentation hierarchy; role boundary.
-- **Source content:** The authors say policy should state measurable outcomes without dictating every implementation mechanism. They distinguish policy statements (higher-level management objectives), standards (technology-specific implementation details), procedures (step-by-step instructions) and guidelines (awareness, advice and options). They describe security specialists as technical advisors who can translate executive goals into policy, while executive decision-makers own and approve the policy and its impact on organizational strategy.
-- **Context:** Writing policy and related implementation documents.
-- **Decision / action:** Put outcome requirements in policy and implementation details at the appropriate lower document level; involve executive and operational stakeholders in setting goals and specialists in translating them.
-- **Rationale:** Multiple technical methods may achieve the same policy outcome; separating levels allows suitable implementation choices while maintaining accountability.
-- **Boundaries:** Organizations may draw the line between policy and standards differently; the book describes common distinctions rather than a mandatory universal template.
-- **Evidence status:** Directly stated.
-- **Cross-references:** EX-011, EX-014, EX-015.
 
 ### EX-017 — Policy issue taxonomy and context-dependent evaluation
 
@@ -588,18 +396,6 @@ These probes test the conditions and limits of the source's stated reasoning. Th
 - **Boundary:** The catalogue is representative, not exhaustive.
 - **Cross-references:** 010, 013, 015.
 
- Policy issue taxonomy and context-dependent evaluation
-
-- **Source:** `cybersecurity/Cyber Security Policy Guidebook.pdf`.
-- **Location:** PDF pp. 101–109 (printed pp. 83–91).
-- **Knowledge type:** Taxonomy; decision framework; context dependency; limitation.
-- **Source content:** The authors explain that the catalogue is intended to classify recurring policy issues and decision criteria, not to provide a complete permanent list. They focus on conditions that allow cyber events to become security issues, rather than only on unpredictable events. The catalogue groups issues into governance, user, conflict, management and infrastructure domains. They warn that the domains are interconnected, that organizational requirements differ, and that a position viewed as beneficial by one organization may be harmful to another. They also state that expected benefits depend on feasible strategy implementation and enforcement.
-- **Context:** Examining policy alternatives and understanding how decisions in one domain affect others.
-- **Decision / action:** Classify the issue, identify relevant stakeholders and dependencies, examine pros and cons in the organization's context, and test whether the proposed policy can actually be implemented and enforced.
-- **Rationale:** The taxonomy helps decision-makers see broader conditions and consequences rather than reacting only to the latest incident.
-- **Boundaries:** The authors state that the lists are representative, not exhaustive; the domains are not independent silos.
-- **Evidence status:** Directly stated.
-- **Cross-references:** EX-010, EX-013, EX-015.
 
 | Extraction ID | Source | Location | Status |
 |---|---|---|---|
@@ -660,18 +456,6 @@ This comparison is based only on the inspected pages of these three books. It is
 - **Boundary:** The source argues against prevention-only reliance, not against prevention.
 - **Cross-references:** 019, 021, 022.
 
- NSM scope and threat-centric defense
-
-- **Source:** `cybersecurity/Applied Network Security Monitoring Collection, Detection, and Analysis.pdf`, *Applied Network Security Monitoring*, Sanders et al.
-- **Location:** PDF pp. 37–47 (Chapter 1; selected pages).
-- **Knowledge type:** Defensive philosophy; concept distinction; decision orientation.
-- **Source content:** The author defines network security monitoring (NSM) as collection, detection and analysis of network security data. He places NSM primarily in the Detect domain of computer network defense, alongside Protect, Respond and Sustain. He distinguishes traditional vulnerability-centric intrusion detection from threat-centric defense and argues that prevention eventually fails, so defenders need visibility, collection, detection and response capability. The threat-centric perspective asks who may target the organization and why, rather than focusing only on how a known vulnerability is exploited.
-- **Context:** Defensive network security and detection program design.
-- **Decision / action:** Do not rely exclusively on prevention or known-vulnerability signatures; build visibility and detection/response capability around relevant threats.
-- **Rationale:** The author argues that motivated attackers may bypass preventive controls and that organizations need to detect and respond to compromises.
-- **Boundaries:** This is the author's stated NSM philosophy. The source does not claim that prevention is useless; it argues against relying on prevention alone.
-- **Evidence status:** Directly stated.
-- **Cross-references:** EX-019, EX-021, EX-022.
 
 ### EX-019 — Collection, detection and analysis as a feedback cycle
 
@@ -683,18 +467,6 @@ This comparison is based only on the inspected pages of these three books. It is
 - **Boundary:** The author keeps human analysis central.
 - **Cross-references:** 018, 020, 025.
 
- Collection, detection and analysis as a feedback cycle
-
-- **Source:** `cybersecurity/Applied Network Security Monitoring Collection, Detection, and Analysis.pdf`.
-- **Location:** PDF pp. 50–52.
-- **Knowledge type:** Process model; feedback loop; data categories; human/tool roles.
-- **Source content:** The NSM cycle has three phases: collection, detection and analysis. Collection generates, organizes and stores data for detection and analysis; the author identifies full-content, session, statistical, packet-string and alert data. Detection examines collected data and generates alerts through signature-, anomaly- or statistical-based methods, with some manual retrospective detection. Analysis is performed by a human who interprets alerts, investigates related data and may use OSINT, packet analysis, network/host forensics or malware analysis. Lessons from detection and analysis feed back into collection strategy.
-- **Context:** Operating an NSM capability.
-- **Decision / action:** Treat the phases as a continuous loop; use analysis findings to refine what data is collected.
-- **Rationale:** The feedback loop builds organizational intelligence and improves later detection.
-- **Boundaries:** The source says analysis is the most time-consuming phase; it does not imply that automated detection replaces human analysis.
-- **Evidence status:** Directly stated.
-- **Cross-references:** EX-018, EX-020, EX-025.
 
 ### EX-020 — Analyst responsibility and NSM success criteria
 
@@ -706,18 +478,6 @@ This comparison is based only on the inspected pages of these three books. It is
 - **Boundary:** The L1–L3 role model is a starting point, not universal staffing law.
 - **Cross-references:** 019.
 
- Analyst responsibility and NSM success criteria
-
-- **Source:** `cybersecurity/Applied Network Security Monitoring Collection, Detection, and Analysis.pdf`.
-- **Location:** PDF pp. 55, 58–60.
-- **Knowledge type:** Human judgment; role progression; performance criterion; organizational capability.
-- **Source content:** The analyst interprets alert data, investigates it with related evidence and decides whether an event is a false positive or requires further investigation. The book describes L1, L2 and L3 analyst levels with increasing baseline skills, specialization, mentoring, manual investigation, complex-case guidance and capability development. It argues that NSM success should be judged by how effectively compromises are detected, analyzed and escalated, not simply by whether a compromise occurs. It also emphasizes analyst experience, training, teamwork and a learning culture.
-- **Context:** Staffing, developing and evaluating an NSM team.
-- **Decision / action:** Match responsibility to analyst capability; empower human analysis; assess detection-to-escalation performance rather than treating every compromise as proof that NSM failed.
-- **Rationale:** The author considers the human analyst central to interpreting evidence and making sound decisions.
-- **Boundaries:** The L1–L3 model is presented as a useful starting point, not a model that necessarily fits every organization.
-- **Evidence status:** Directly stated.
-- **Cross-references:** EX-019, EX-025.
 
 ### EX-021 — Applied Collection Framework (ACF)
 
@@ -729,18 +489,6 @@ This comparison is based only on the inspected pages of these three books. It is
 - **Boundary:** The author calls it a loose framework, not a rigid standard.
 - **Cross-references:** 022–025.
 
- Applied Collection Framework (ACF)
-
-- **Source:** `cybersecurity/Applied Network Security Monitoring Collection, Detection, and Analysis.pdf`.
-- **Location:** PDF p. 75.
-- **Knowledge type:** Procedure; framework; collaboration requirement.
-- **Source content:** The ACF is described as four phases: identify organizational threats, quantify risk, identify relevant data feeds, and refine the useful elements. The author says it should not be performed in isolation and requires senior-leadership collaboration from the start.
-- **Context:** Designing data collection for an NSM program.
-- **Decision / action:** Use the four ACF phases to decide what data to collect and at what level of detail.
-- **Rationale:** A structured collection plan reduces irrelevant data, complexity, storage pressure and analyst/tool overload.
-- **Boundaries:** The author describes the ACF as a loose set of steps, not a rigid universal standard.
-- **Evidence status:** Directly stated.
-- **Cross-references:** EX-022–EX-025.
 
 ### EX-022 — Define threats from organizational goals and survivability
 
@@ -752,18 +500,6 @@ This comparison is based only on the inspected pages of these three books. It is
 - **Boundary:** Examples are illustrative, not a complete threat taxonomy.
 - **Cross-references:** 015, 021, 023.
 
- Define threats from organizational goals and survivability
-
-- **Source:** `cybersecurity/Applied Network Security Monitoring Collection, Detection, and Analysis.pdf`.
-- **Location:** PDF pp. 76–77.
-- **Knowledge type:** Knowledge audit; threat scoping; stakeholder decision.
-- **Source content:** The author says to define threats specific to organizational goals rather than starting with generic threat-actor labels. He recommends beginning with the worst-case scenario for organizational survivability, with the answer coming from senior leadership. Threats can be framed around confidentiality, integrity and availability. The analyst then maps the business threat to underlying technology, assets, access, data paths and stakeholders.
-- **Context:** First phase of ACF and collection planning.
-- **Decision / action:** Ask what outcome would most threaten the organization's ability to survive or meet its goals; prioritize those organizational threats before selecting technical data sources.
-- **Rationale:** Threats differ by organization; the same technical event may have different business consequences in different environments.
-- **Boundaries:** The book's examples are illustrative and do not form a complete enterprise threat taxonomy.
-- **Evidence status:** Directly stated.
-- **Cross-references:** EX-015, EX-021, EX-023.
 
 ### EX-023 — Risk prioritization using impact and probability
 
@@ -775,18 +511,6 @@ This comparison is based only on the inspected pages of these three books. It is
 - **Boundary:** The numeric scale is local and explicitly subjective, not universal.
 - **Cross-references:** 012, 021, 022.
 
- Risk prioritization using impact and probability
-
-- **Source:** `cybersecurity/Applied Network Security Monitoring Collection, Detection, and Analysis.pdf`.
-- **Location:** PDF pp. 78–79.
-- **Knowledge type:** Decision criterion; prioritization method; uncertainty caveat.
-- **Source content:** The author describes risk weight as impact multiplied by probability. In the example, each is rated on a 1–5 scale, producing a 1–25 score with low/medium/high bands. Impact includes potential financial loss, data recovery and time to resume operations; probability considers exposure, attack surface and access conditions. The author says the ratings are subjective, should be generated by a committee using the same group for all threats, and should be revisited because probability rankings are time-dependent.
-- **Context:** Prioritizing organizational threats before identifying collection sources.
-- **Decision / action:** Rank threats using agreed impact and probability criteria, apply the same assessment group consistently, and revisit rankings as conditions change.
-- **Rationale:** Collection effort should be prioritized around the threats posing the greatest risk to business goals.
-- **Boundaries:** The numeric scale is an example method from this book, not a universal risk standard. The authors explicitly acknowledge subjectivity.
-- **Evidence status:** Directly stated.
-- **Cross-references:** EX-012, EX-021, EX-022.
 
 ### EX-024 — Select data feeds from the highest-priority threat
 
@@ -798,18 +522,6 @@ This comparison is based only on the inspected pages of these three books. It is
 - **Boundary:** Feed examples depend on the scenario.
 - **Cross-references:** 019, 021–023.
 
- Select data feeds from the highest-priority threat
-
-- **Source:** `cybersecurity/Applied Network Security Monitoring Collection, Detection, and Analysis.pdf`.
-- **Location:** PDF pp. 79 and 83–89.
-- **Knowledge type:** Decision point; evidence mapping; sensor/data-source selection.
-- **Source content:** After threats are prioritized, the author recommends starting with the highest-risk threat and identifying where evidence of its manifestation would be visible. The examples consider network-based and host-based feeds, application and system logs, firewall data, packet/session data and detection alerts. Sensor placement follows the relevant assets and network paths that need visibility.
-- **Context:** Third phase of ACF and the book's online-retailer case study.
-- **Decision / action:** Map each prioritized threat to the systems, paths and data sources that could reveal it; select feeds that provide visibility into those points.
-- **Rationale:** Data collection should be justified by the evidence needed to detect and investigate the organization's highest-priority threats.
-- **Boundaries:** The example lists are scenario-specific and are not universal collection requirements.
-- **Evidence status:** Directly stated.
-- **Cross-references:** EX-019, EX-021–EX-023.
 
 ### EX-025 — Narrow collection by value, cost and operational need
 
@@ -821,18 +533,6 @@ This comparison is based only on the inspected pages of these three books. It is
 - **Boundary:** No fixed retention duration or universal cost threshold is prescribed.
 - **Cross-references:** 019–024.
 
- Narrow collection by value, cost and operational need
-
-- **Source:** `cybersecurity/Applied Network Security Monitoring Collection, Detection, and Analysis.pdf`.
-- **Location:** PDF pp. 80–82.
-- **Knowledge type:** Trade-off; cost-benefit criterion; retention planning; feedback.
-- **Source content:** The author recommends reviewing each data source for investigative value against storage, processing, management, hardware, software and staffing costs. He distinguishes an operational minimum needed for near-real-time detection from an operational ideal preferred for retrospective detection and analysis. Where budget limits prevent ideal collection, the organization should document what can be sacrificed and why. Collection plans should be revisited as detection, analysis and the network evolve.
-- **Context:** Fourth phase of ACF and ongoing NSM operations.
-- **Decision / action:** Retain data sources and detail levels whose value justifies their operational cost; define minimum and ideal collection/retention levels; maintain a documented sacrifice plan.
-- **Rationale:** Indiscriminate collection can create complexity and cost without providing useful detection or analysis value.
-- **Boundaries:** The book does not prescribe one fixed retention duration or universal cost threshold.
-- **Evidence status:** Directly stated.
-- **Cross-references:** EX-019–EX-024.
 
 | Extraction ID | Source | Location | Status |
 |---|---|---|---|
@@ -881,18 +581,6 @@ Additional decision points:
 - **Boundary:** Introductory 2012 account of a developing discipline.
 - **Cross-references:** 027, 033, 034.
 
- Forensic reasoning, scientific method and examiner impartiality
-
-- **Source:** `forensics/Syngress.The.Basics.Of_Digital.Forensics.Mar.2012.ISBN.1597496618.pdf`, *The Basics of Digital Forensics*, John Sammons.
-- **Location:** PDF pp. 32–35 (printed pp. 7–10).
-- **Knowledge type:** Principle; evidence interpretation; professional judgment.
-- **Source content:** The author relates Locard's exchange principle to digital artifacts such as registry keys and log files. The book presents digital forensics as a developing scientific discipline whose methods require standards, testing and refinement. It describes the examiner's responsibility to work without bias, follow the evidence rather than preconceived conclusions, and explain findings clearly to a judge or jury.
-- **Context:** Digital evidence examination and expert communication.
-- **Decision / action:** Treat artifacts as potential evidence to be interpreted through a disciplined process; avoid assumptions about what the evidence will show.
-- **Rationale:** The author connects reliability and admissibility to scientific methods, validation, repeatability, reporting and impartial interpretation.
-- **Boundaries:** The author notes that digital forensics was still developing and lacked the long track record of older forensic sciences in the book's 2012 context.
-- **Evidence status:** Directly stated.
-- **Cross-references:** EX-027, EX-033, EX-034.
 
 ### EX-027 — Laboratory security, SOPs and quality assurance
 
@@ -904,18 +592,6 @@ Additional decision points:
 - **Boundary:** Current accreditation requirements need separate verification.
 - **Cross-references:** 030, 031, 033.
 
- Laboratory security, SOPs and quality assurance
-
-- **Source:** `forensics/Syngress.The.Basics.Of_Digital.Forensics.Mar.2012.ISBN.1597496618.pdf`.
-- **Location:** PDF pp. 56–59 (printed pp. 31–34).
-- **Knowledge type:** Governance control; process; quality gate; evidence-integrity criterion.
-- **Source content:** The author recommends restricting examination and evidence-storage areas to authorized, vetted personnel and maintaining access/check-in/check-out audit trails. Laboratory evidence should be securely stored and protected from unauthorized access and environmental hazards. Policies and standard operating procedures should govern evidence handling, examinations, records and facility security; SOPs must balance consistency with flexibility for unusual cases. The book describes quality assurance through documented protocols, technical and administrative reviews, personnel competency checks and validation of each tool before case use.
-- **Context:** Operating a digital-forensics laboratory.
-- **Decision / action:** Use controlled access, audit trails, documented SOPs, quality assurance and tool validation as prerequisites for reliable case work.
-- **Rationale:** These controls support the integrity, accuracy and defensibility of the examination.
-- **Boundaries:** The examples and tool environment are from 2012; current laboratory standards and accreditation requirements require separate verification.
-- **Evidence status:** Directly stated.
-- **Cross-references:** EX-030, EX-031, EX-033.
 
 ### EX-028 — Secure and document the scene before examination
 
@@ -927,18 +603,6 @@ Additional decision points:
 - **Boundary:** Legal authority and case context affect the process.
 - **Cross-references:** 029, 030, 034.
 
- Secure and document the scene before examination
-
-- **Source:** `forensics/Syngress.The.Basics.Of_Digital.Forensics.Mar.2012.ISBN.1597496618.pdf`.
-- **Location:** PDF pp. 70–77 (printed pp. 45–52).
-- **Knowledge type:** Procedure; evidence preservation; observation discipline.
-- **Source content:** The author says to secure the scene and evidence against accidental or intentional compromise, survey the devices and resources present, and document the scene with photographs, notes, video or sketches. Device type, make/model, serial number, power state and connections should be recorded. The author recommends photographing the scene before disturbing it and keeping notes focused on actions and observations rather than early interpretations or speculation.
-- **Context:** Initial response to a scene containing digital evidence.
-- **Decision / action:** Secure first, survey, document before disturbance, and separate observed facts from later analysis.
-- **Rationale:** The scene may not be available again, and accurate documentation supports later reconstruction and testimony.
-- **Boundaries:** The author notes that the intensity of scene handling may differ by criminal, civil or administrative context; legal authority must be established.
-- **Evidence status:** Directly stated.
-- **Cross-references:** EX-029, EX-030, EX-034.
 
 ### EX-029 — Order of volatility and collection priority
 
@@ -950,18 +614,6 @@ Additional decision points:
 - **Boundary:** The order is the book's 2012 presentation; current practice needs validation.
 - **Cross-references:** 028, 032.
 
- Order of volatility and collection priority
-
-- **Source:** `forensics/Syngress.The.Basics.Of_Digital.Forensics.Mar.2012.ISBN.1597496618.pdf`.
-- **Location:** PDF p. 74 (printed p. 49).
-- **Knowledge type:** Prioritization rule; sequence; time-sensitivity.
-- **Source content:** The author presents an order of volatility from the most transient data (CPU/cache/registers, routing and process information, and memory) through temporary file systems/swap, hard-disk data, remotely logged data and archival media.
-- **Context:** Deciding what evidence to collect first when multiple sources may be available.
-- **Decision / action:** Prioritize evidence that is most likely to disappear or change before less volatile evidence.
-- **Rationale:** Digital evidence can be lost through power changes, device activity or time.
-- **Boundaries:** The listed order is the book's 2012 presentation; the correct acquisition plan still depends on the device, incident and current validated practice.
-- **Evidence status:** Directly stated.
-- **Cross-references:** EX-028, EX-032.
 
 ### EX-030 — Chain of custody and evidence identity
 
@@ -973,18 +625,6 @@ Additional decision points:
 - **Boundary:** Forms and legal requirements depend on jurisdiction and organization.
 - **Cross-references:** 027, 028, 031.
 
- Chain of custody and evidence identity
-
-- **Source:** `forensics/Syngress.The.Basics.Of_Digital.Forensics.Mar.2012.ISBN.1597496618.pdf`.
-- **Location:** PDF pp. 56–57 and 77 (printed pp. 31–32 and 52).
-- **Knowledge type:** Integrity control; recordkeeping; admissibility criterion.
-- **Source content:** The author says every transfer of evidence between people, locations and storage/examination stages should be documented. Evidence should be marked with identifying details and collection information; suitable items should be sealed, with the seal initialed and dated. Laboratory access and evidence-storage check-in/check-out records continue the chain of custody.
-- **Context:** Handling evidence from initial collection through laboratory examination and court.
-- **Decision / action:** Maintain an auditable record of identity, custody, movement, access and sealing throughout the evidence lifecycle.
-- **Rationale:** The record supports proof that the item presented is the same item that was collected and that its handling is accountable.
-- **Boundaries:** The exact forms and legal requirements depend on the jurisdiction and organization.
-- **Evidence status:** Directly stated.
-- **Cross-references:** EX-027, EX-028, EX-031.
 
 ### EX-031 — Forensic cloning, write blocking and integrity verification
 
@@ -996,18 +636,6 @@ Additional decision points:
 - **Boundary:** Legacy algorithms/tools in the book are not current recommendations.
 - **Cross-references:** 027, 029, 030, 032, 033.
 
- Forensic cloning, write blocking and integrity verification
-
-- **Source:** `forensics/Syngress.The.Basics.Of_Digital.Forensics.Mar.2012.ISBN.1597496618.pdf`.
-- **Location:** PDF pp. 77–81 (printed pp. 52–56).
-- **Knowledge type:** Procedure; preservation control; compatibility trade-off.
-- **Source content:** The author defines a forensic clone as a bit-for-bit copy and explains that ordinary file copying does not preserve unallocated space and other non-active data. The source drive should be protected from writes during acquisition, and examinations should normally be performed on a clone rather than the original. The destination media must be adequate, the imaging format must be readable by the intended tools, and source/clone hashes should match to verify successful cloning.
-- **Context:** Acquiring and preserving digital storage evidence.
-- **Decision / action:** Prefer a verified forensic image/clone and protect the source from modification; check image-format compatibility with the analysis tools.
-- **Rationale:** Altering the original can compromise integrity; a clone allows examination while preserving the original as a reference.
-- **Boundaries:** The author acknowledges exceptional cases where examination of the original may be unavoidable. The source's named hash algorithms and tools reflect its 2012 context and are not a current algorithm recommendation.
-- **Evidence status:** Directly stated.
-- **Cross-references:** EX-027, EX-029, EX-030, EX-032, EX-033.
 
 ### EX-032 — Live-versus-dead acquisition as a trade-off
 
@@ -1019,18 +647,6 @@ Additional decision points:
 - **Boundary:** The author reports no consensus in the 2012 discussion.
 - **Cross-references:** 028, 029, 031.
 
- Live-versus-dead acquisition as a trade-off
-
-- **Source:** `forensics/Syngress.The.Basics.Of_Digital.Forensics.Mar.2012.ISBN.1597496618.pdf`.
-- **Location:** PDF pp. 81–84 (printed pp. 56–59).
-- **Knowledge type:** Decision point; trade-off; escalation criterion.
-- **Source content:** The author describes disagreement about whether to power off a running system or perform live acquisition. Powering off avoids further interaction but can destroy volatile RAM evidence, remove access to data available only while the system is running, or damage data. Live acquisition can preserve volatile evidence but changes the system and requires tools and training. The author says to assess whether the volatile evidence is valuable, whether resources and expertise are available, use the least invasive approach, document every interaction and seek help when necessary.
-- **Context:** A running computer is encountered during evidence collection.
-- **Decision / action:** Choose between live and dead acquisition based on evidentiary value, volatility, alteration risk, available validated tools and examiner competence.
-- **Rationale:** Neither option is universally safe; the choice balances potential evidence loss against changes caused by interaction.
-- **Boundaries:** The author explicitly says there was no consensus in the community at the time of writing. This 2012 discussion must not be treated as a current universal rule.
-- **Evidence status:** Directly stated.
-- **Cross-references:** EX-028, EX-029, EX-031.
 
 ### EX-033 — Hashing, reporting and reproducibility
 
@@ -1042,18 +658,6 @@ Additional decision points:
 - **Boundary:** Algorithm names in the book are dated.
 - **Cross-references:** 026, 027, 031.
 
- Hashing, reporting and reproducibility
-
-- **Source:** `forensics/Syngress.The.Basics.Of_Digital.Forensics.Mar.2012.ISBN.1597496618.pdf`.
-- **Location:** PDF pp. 84–87 (printed pp. 59–62).
-- **Knowledge type:** Integrity verification; documentation; communication criterion.
-- **Source content:** The author explains that matching hash values can verify that a clone matches the source and can provide an integrity check during evidence exchange. Hash values should be recorded and included in the final report. The final report should explain what was done, what was found and what conclusions were reached; it should include a narrative detailed enough for another examiner to reproduce the procedure and should be understandable to nontechnical readers. Tool-generated reports alone are not considered sufficient.
-- **Context:** Evidence verification and communicating forensic findings.
-- **Decision / action:** Record integrity checks and produce a clear, reproducible narrative report for the intended audience.
-- **Rationale:** Evidence must be both technically defensible and understandable to decision-makers.
-- **Boundaries:** The specific hash algorithms named are dated; this extraction records the integrity role, not an endorsement of legacy algorithms.
-- **Evidence status:** Directly stated.
-- **Cross-references:** EX-026, EX-027, EX-031.
 
 ### EX-034 — Legal authority and jurisdiction boundary
 
@@ -1065,18 +669,6 @@ Additional decision points:
 - **Boundary:** The book's discussion is U.S.-focused and not Nigerian legal guidance.
 - **Cross-references:** 026, 028, 030.
 
- Legal authority and jurisdiction boundary
-
-- **Source:** `forensics/Syngress.The.Basics.Of_Digital.Forensics.Mar.2012.ISBN.1597496618.pdf`.
-- **Location:** PDF pp. 78 and 128–140 (printed pp. 53 and 103–115).
-- **Knowledge type:** Legal prerequisite; boundary; escalation criterion.
-- **Source content:** The author states that legal authority is required before searching or removing a computer from its premises and discusses search/seizure rules, the U.S. Fourth Amendment, warrants, privacy expectations and eDiscovery. The book advises consulting appropriate legal counsel before searching or seizing digital evidence when questions arise.
-- **Context:** Forensic investigations and evidence collection within the U.S. legal framework described by the book.
-- **Decision / action:** Establish appropriate legal authority before search, seizure or off-site acquisition; obtain legal advice where authority or scope is uncertain.
-- **Rationale:** Evidence gathered outside applicable legal authority may be challenged or excluded.
-- **Boundaries:** This is a 2012 U.S.-law discussion. It must not be applied as a statement of Nigerian law or current law in another jurisdiction.
-- **Evidence status:** Directly stated.
-- **Cross-references:** EX-026, EX-028, EX-030.
 
 | Extraction ID | Source | Location | Status |
 |---|---|---|---|
@@ -1140,18 +732,6 @@ The four-source sample now supports a provisional sequence across levels: organi
 - **Boundary:** Version 0.5 draft; completeness and references are limited.
 - **Cross-references:** 036, 039, 040.
 
- Cryptographic security claims require precise goals and assumptions
-
-- **Source:** `cryptography/A Graduate Course in Applied Cryptography.pdf`, *A Graduate Course in Applied Cryptography*, Dan Boneh and Victor Shoup.
-- **Location:** PDF pp. 1–3.
-- **Knowledge type:** Principle; reasoning method; proof boundary.
-- **Source content:** The authors describe cryptography as brittle: a single specification or programming error can undermine a system. They say that unit testing alone cannot establish cryptographic security. Instead, security claims are based on mathematical models and proofs showing that a construction satisfies a precise security goal under plausible assumptions.
-- **Context:** Designing or evaluating cryptographic constructions.
-- **Decision / action:** State the security goal and assumptions explicitly, then analyze whether the construction meets that goal; do not equate passing ordinary tests with a proof of security.
-- **Rationale:** A cryptosystem can fail because of subtle design/specification errors that ordinary testing may not expose.
-- **Boundaries:** The authors' proof framework depends on the assumptions and model chosen; a proof is not a claim of security outside those assumptions.
-- **Evidence status:** Directly stated.
-- **Cross-references:** EX-036, EX-039, EX-040.
 
 ### EX-036 — Model an attacker and define a security game
 
@@ -1163,18 +743,6 @@ The four-source sample now supports a provisional sequence across levels: organi
 - **Boundary:** Semantic security is confidentiality, not every security property.
 - **Cross-references:** 035, 037, 039.
 
- Model an attacker and define a security game
-
-- **Source:** `cryptography/A Graduate Course in Applied Cryptography.pdf`.
-- **Location:** PDF pp. 29–34.
-- **Knowledge type:** Formal method; decision criterion; adversary model.
-- **Source content:** The authors define semantic security through an attack game between a challenger and an adversary. The adversary selects two messages of the same length, receives an encryption of one selected by the challenger, and tries to distinguish which message was encrypted. Security requires that every efficient adversary's distinguishing advantage be negligible. The text uses the model to make the security claim precise and to discuss what information, such as message length, may still be revealed.
-- **Context:** Evaluating confidentiality of an encryption scheme against a specified class of attackers.
-- **Decision / action:** Define the attacker's capabilities, allowed queries, message constraints and success condition before claiming that an encryption scheme is secure.
-- **Rationale:** A precise game turns an informal security claim into a property that can be analyzed and proved.
-- **Boundaries:** Semantic security is a particular confidentiality goal; it does not automatically establish integrity, authentication or key establishment.
-- **Evidence status:** Directly stated.
-- **Cross-references:** EX-035, EX-037, EX-039.
 
 ### EX-037 — Encryption alone has a limited security scope
 
@@ -1186,18 +754,6 @@ The four-source sample now supports a provisional sequence across levels: organi
 - **Boundary:** The chapter deliberately presents a simplified starting point.
 - **Cross-references:** 036, 038–040.
 
- Encryption alone has a limited security scope
-
-- **Source:** `cryptography/A Graduate Course in Applied Cryptography.pdf`.
-- **Location:** PDF pp. 18–19.
-- **Knowledge type:** Scope boundary; concept relationship; failure mode.
-- **Source content:** The authors explicitly state that the basic single-message encryption techniques in the chapter do not solve all secure-communication problems. They provide secrecy but do not by themselves provide integrity against ciphertext modification, support multiple messages under the same key, or establish a shared key between parties.
-- **Context:** Choosing cryptographic components for a communication system.
-- **Decision / action:** Identify which properties the application needs; add appropriate integrity, multi-message and key-establishment mechanisms rather than treating encryption as a complete secure channel.
-- **Rationale:** Confidentiality, integrity and key establishment are distinct requirements.
-- **Boundaries:** The chapter deliberately introduces a simplified starting point; later chapters develop the additional properties.
-- **Evidence status:** Directly stated.
-- **Cross-references:** EX-036, EX-038, EX-039, EX-040.
 
 ### EX-038 — Reuse and malleability risks in stream encryption
 
@@ -1209,18 +765,6 @@ The four-source sample now supports a provisional sequence across levels: organi
 - **Boundary:** Conceptual failure modes only; not an implementation guide.
 - **Cross-references:** 037, 039.
 
- Reuse and malleability risks in stream encryption
-
-- **Source:** `cryptography/A Graduate Course in Applied Cryptography.pdf`.
-- **Location:** PDF pp. 67–68.
-- **Knowledge type:** Failure mode; design constraint; security property.
-- **Source content:** The stream-cipher chapter shows that reusing the same keystream for multiple messages leaks a relationship between the plaintexts. It also explains that encryption without an integrity mechanism can be malleable: an attacker may alter ciphertext so that the decrypted plaintext changes in a predictable way without detection.
-- **Context:** Using stream ciphers and evaluating what encryption does or does not protect.
-- **Decision / action:** Do not reuse a keystream across messages; separately require integrity/authentication when ciphertext modification must be detected.
-- **Rationale:** Confidentiality alone does not prevent an adversary from exploiting repeated keystream or modifying ciphertext.
-- **Boundaries:** This record captures the conceptual failure modes, not a complete stream-cipher implementation guide.
-- **Evidence status:** Directly stated.
-- **Cross-references:** EX-037, EX-039.
 
 ### EX-039 — Authenticated encryption and composition choice
 
@@ -1232,18 +776,6 @@ The four-source sample now supports a provisional sequence across levels: organi
 - **Boundary:** Proofs depend on the stated assumptions; historical protocol examples are dated.
 - **Cross-references:** 035–038.
 
- Authenticated encryption and composition choice
-
-- **Source:** `cryptography/A Graduate Course in Applied Cryptography.pdf`.
-- **Location:** PDF pp. 366–369 and 376–378.
-- **Knowledge type:** Security definition; design decision; implementation failure modes.
-- **Source content:** The authors define authenticated encryption as requiring both confidentiality (CPA security) and ciphertext integrity. They show that CPA security alone does not prevent ciphertext tampering. In generic composition, encrypt-then-MAC is secure for every CPA-secure cipher and secure MAC under the stated assumptions, while MAC-then-encrypt is not generally secure. The text identifies implementation mistakes including reusing the same key for encryption and MAC, failing to authenticate all ciphertext components, and releasing plaintext before verifying the integrity tag. It recommends using authenticated-encryption modes provided by cryptographic libraries rather than implementing the combination independently.
-- **Context:** Selecting or implementing symmetric encryption for real applications.
-- **Decision / action:** Prefer a vetted authenticated-encryption construction; if composing primitives, preserve the required independent keys, authenticate the full ciphertext and verify integrity before releasing plaintext.
-- **Rationale:** Confidentiality without ciphertext integrity permits active tampering and chosen-ciphertext attacks.
-- **Boundaries:** The proof applies under the assumptions stated for the underlying cipher and MAC; the text's protocol/version examples are historical.
-- **Evidence status:** Directly stated.
-- **Cross-references:** EX-035–EX-038.
 
 ### EX-040 — Authenticated key exchange and ephemeral-state protection
 
@@ -1255,18 +787,6 @@ The four-source sample now supports a provisional sequence across levels: organi
 - **Boundary:** Claims apply to the analyzed constructions and assumptions.
 - **Cross-references:** 035–039.
 
- Authenticated key exchange and ephemeral-state protection
-
-- **Source:** `cryptography/A Graduate Course in Applied Cryptography.pdf`.
-- **Location:** PDF pp. 809–816 and 846.
-- **Knowledge type:** Protocol design; authentication; forward-secrecy criterion; key-management boundary.
-- **Source content:** The authors describe authenticated key exchange as a way for parties to establish a secure channel over an insecure network. Their protocol analysis binds identities and protocol messages to keys, uses CCA-secure encryption and secure signatures under stated assumptions, and discusses attacks caused by weak protocol variations. They stress securely erasing ephemeral data because later exposure of ephemeral values may reveal session keys or even long-term signing keys. They define forward-secret key exchange through a formal adversary game that considers later compromise of long-term keys.
-- **Context:** Designing and evaluating authenticated session-key establishment.
-- **Decision / action:** Evaluate the complete protocol and attacker model, bind identities to the exchange, protect ephemeral secrets, and assess forward secrecy rather than judging only the underlying encryption primitive.
-- **Rationale:** Secure communication depends on protocol composition, identity binding, key lifecycle and compromise behavior, not encryption alone.
-- **Boundaries:** The protocols and assumptions are specific to the constructions analyzed in the draft; they do not establish that every deployed key-exchange protocol is secure.
-- **Evidence status:** Directly stated.
-- **Cross-references:** EX-035–EX-039.
 
 | Extraction ID | Source | Location | Status |
 |---|---|---|---|

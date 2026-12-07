@@ -893,3 +893,8 @@ The first retry workflow attempt [47868448786](https://github.com/REMAREMA6/agen
 
 
 The second retry attempt [47868734712](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47868734712) successfully executed all three independent judges and uploaded all three verdict artifacts. Its consolidation job nevertheless used the P1 check ID and searched the wrong output directory, producing an invalid P1-labelled BLOCKED report. The judge job artifacts are distinct from that invalid consolidated report. The consolidator's check-ID mapping has been corrected; a further full P2 run is required before recording the gate outcome. See [P2-JUDGE-EXECUTION-INCIDENT.md](P2-JUDGE-EXECUTION-INCIDENT.md).
+
+
+### Final P2 gate result — run 47869065249
+
+The corrected full independent-judge run [47869065249](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47869065249) completed successfully. The three verdicts were Traceability **PASS**, Cognitive Content **PASS**, and Domain Relevance **PASS**. The consolidated report records `gate_status: PASS`, `missing_judges: []`, and `majority_voting: PROHIBITED`. The consolidation job also completed successfully. The Traceability response completed within the 8,192-token first attempt; the 12,288-token fallback was not needed. P2 validation is accepted and P3 may begin. This gate result accepts the current limited sampling basis; it does not imply that any of the five PDFs was read cover to cover.

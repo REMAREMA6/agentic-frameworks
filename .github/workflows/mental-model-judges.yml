@@ -64,6 +64,8 @@ jobs:
     steps:
       - name: Checkout judge definitions and runner
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Identify gate request from the actual commit diff
         id: detect
         env:

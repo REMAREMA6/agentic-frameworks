@@ -88,7 +88,20 @@ async function callModel() {
     if (response.ok) {
       const body = await response.json();
       const content = body?.choices?.[0]?.message?.content;
-      if (typeof content !== "string" || !content.trim()) fail("Tinsel Alpha returned no judge response.");
+      if (typeof content !== "string" || !content.trim()) {
+        const first = body?.choices?.[0] ?? null;
+        console.error("Tinsel Alpha response shape:", JSON.stringify({
+          topLevelKeys: body && typeof body === "object" ? Object.keys(body) : [],
+          error: body?.error ? { message: body.error.message, type: body.error.type, code: body.error.code } : null,
+          choicesCount: Array.isArray(body?.choices) ? body.choices.length : null,
+          firstChoiceKeys: first && typeof first === "object" ? Object.keys(first) : [],
+          messageKeys: first?.message && typeof first.message === "object" ? Object.keys(first.message) : [],
+          contentType: typeof first?.message?.content,
+          contentIsArray: Array.isArray(first?.message?.content),
+          finishReason: first?.finish_reason ?? null
+        }));
+        fail("Tinsel Alpha returned no judge response.");
+      }
       return content.trim();
     }
 

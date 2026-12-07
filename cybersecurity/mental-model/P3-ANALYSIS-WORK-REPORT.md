@@ -4,7 +4,7 @@
 - **Date:** 2026-12-07
 - **Input artifact:** `cybersecurity/mental-model/P2-EXTRACTION-LOG.md`
 - **Accepted P2 gate:** run [47869065249](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47869065249), unanimous PASS
-- **Status:** Three analysis models drafted; awaiting independent P3 gate
+- **Status:** ACCEPTED — independent P3 gate PASS (run 47876527768)
 
 ## Work performed
 

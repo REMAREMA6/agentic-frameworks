@@ -1,0 +1,135 @@
+name: Mental Model Independent Judges
+run-name: "Mental Model Judges: ${{ inputs.check_id }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      check_id:
+        description: Stable identifier for this gate evaluation
+        required: true
+        type: string
+      request_json:
+        description: JSON request containing judge-specific evidence packages
+        required: true
+        type: string
+  workflow_call:
+    inputs:
+      check_id:
+        description: Stable identifier for this gate evaluation
+        required: true
+        type: string
+      request_json:
+        description: JSON request containing judge-specific evidence packages
+        required: true
+        type: string
+    secrets:
+      KILOCODE_MODEL_FOR_JUDGES:
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mental-model-judges-${{ inputs.check_id }}-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout judge definitions and runner
+        uses: actions/checkout@v4
+      - name: Prepare isolated judge input packages
+        env:
+          REQUEST_JSON: ${{ inputs.request_json }}
+          EXPECTED_CHECK_ID: ${{ inputs.check_id }}
+        run: node tools/mental-model-judges/prepare.mjs
+      - name: Upload traceability input only
+        uses: actions/upload-artifact@v4
+        with:
+          name: judge-input-judge-traceability
+          path: judge-inputs/judge-traceability.json
+          if-no-files-found: error
+          retention-days: 3
+      - name: Upload cognitive-content input only
+        uses: actions/upload-artifact@v4
+        with:
+          name: judge-input-judge-cognitive-content
+          path: judge-inputs/judge-cognitive-content.json
+          if-no-files-found: error
+          retention-days: 3
+      - name: Upload domain-relevance input only
+        uses: actions/upload-artifact@v4
+        with:
+          name: judge-input-judge-domain-relevance
+          path: judge-inputs/judge-domain-relevance.json
+          if-no-files-found: error
+          retention-days: 3
+
+  judges:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        judge:
+          - judge-traceability
+          - judge-cognitive-content
+          - judge-domain-relevance
+    steps:
+      - name: Checkout judge definitions and runner
+        uses: actions/checkout@v4
+      - name: Download this judge's isolated input
+        uses: actions/download-artifact@v4
+        with:
+          name: judge-input-${{ matrix.judge }}
+          path: judge-input
+      - name: Execute independent judge with Tinsel Alpha
+        env:
+          JUDGE_ID: ${{ matrix.judge }}
+          KILOCODE_MODEL_FOR_JUDGES: ${{ secrets.KILOCODE_MODEL_FOR_JUDGES }}
+          CHECK_ID: ${{ inputs.check_id }}
+        run: node tools/mental-model-judges/judge.mjs
+      - name: Upload this judge's verdict only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: judge-result-${{ matrix.judge }}
+          path: out/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  consolidate:
+    if: always()
+    needs:
+      - prepare
+      - judges
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout judge definitions and runner
+        uses: actions/checkout@v4
+      - name: Download available independent verdicts
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          pattern: judge-result-*
+          path: downloaded
+          merge-multiple: true
+      - name: Build consolidated gate report
+        env:
+          CHECK_ID: ${{ inputs.check_id }}
+        run: node tools/mental-model-judges/aggregate.mjs downloaded out
+      - name: Upload verdicts and gate report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mental-model-gate-report
+          path: out/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Fail unless the gate passed unanimously
+        if: always()
+        run: node tools/mental-model-judges/assert-pass.mjs out/gate-report.json

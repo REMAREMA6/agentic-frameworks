@@ -5,9 +5,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "cybersecurity/mental-model/judge-requests/p1-source-map.json"
-      - "tools/mental-model-judges/judge.mjs"
-      - ".github/workflows/mental-model-judges.yml"
+      - "cybersecurity/mental-model/judge-requests/p2-extraction-retry.json"
   workflow_dispatch:
     inputs:
       check_id:
@@ -16,7 +14,15 @@ on:
         type: string
       request_json:
         description: JSON request containing judge-specific evidence packages
-        required: true
+        required: false
+        type: string
+      request_file:
+        description: Repository path to a committed judge request JSON file
+        required: false
+        type: string
+      source_run_id:
+        description: Prior workflow run whose three isolated input artifacts should be reused
+        required: false
         type: string
   workflow_call:
     inputs:
@@ -26,7 +32,15 @@ on:
         type: string
       request_json:
         description: JSON request containing judge-specific evidence packages
-        required: true
+        required: false
+        type: string
+      request_file:
+        description: Repository path to a committed judge request JSON file
+        required: false
+        type: string
+      source_run_id:
+        description: Prior workflow run whose three isolated input artifacts should be reused
+        required: false
         type: string
     secrets:
       KILOCODE_MODEL_FOR_JUDGES:
@@ -34,6 +48,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: mental-model-judges-${{ inputs.check_id }}-${{ github.run_id }}
@@ -46,11 +61,38 @@ jobs:
     steps:
       - name: Checkout judge definitions and runner
         uses: actions/checkout@v4
+      - name: Download original P2 judge inputs for a retry
+        if: github.event_name == 'push' || inputs.source_run_id != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: judge-input-judge-traceability
+          run-id: ${{ inputs.source_run_id || '47854161503' }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          path: source-inputs/traceability
+      - name: Download original P2 cognitive input for a retry
+        if: github.event_name == 'push' || inputs.source_run_id != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: judge-input-judge-cognitive-content
+          run-id: ${{ inputs.source_run_id || '47854161503' }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          path: source-inputs/cognitive
+      - name: Download original P2 domain input for a retry
+        if: github.event_name == 'push' || inputs.source_run_id != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: judge-input-judge-domain-relevance
+          run-id: ${{ inputs.source_run_id || '47854161503' }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          path: source-inputs/domain
       - name: Prepare isolated judge input packages
         env:
           REQUEST_JSON: ${{ inputs.request_json }}
-          REQUEST_FILE: cybersecurity/mental-model/judge-requests/p1-source-map.json
-          EXPECTED_CHECK_ID: ${{ inputs.check_id || 'p1-source-map' }}
+          REQUEST_FILE: ${{ inputs.request_file || (github.event_name == 'push' && 'cybersecurity/mental-model/judge-requests/p2-extraction-retry.json') || 'cybersecurity/mental-model/judge-requests/p1-source-map.json' }}
+          EXPECTED_CHECK_ID: ${{ inputs.check_id || (github.event_name == 'push' && 'p2-extraction') || 'p1-source-map' }}
         run: node tools/mental-model-judges/prepare.mjs
       - name: Upload traceability input only
         uses: actions/upload-artifact@v4

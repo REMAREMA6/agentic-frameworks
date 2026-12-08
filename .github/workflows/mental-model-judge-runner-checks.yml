@@ -40,6 +40,7 @@ jobs:
       - name: Test judge input isolation and gate aggregation
         run: node tools/mental-model-judges/test.mjs
 
+  # Explicitly isolated inspection job, guarded by the PR title marker.
   inspect:
     if: github.event_name == 'pull_request' && contains(github.event.pull_request.title, '[dispatch-kb-inspection]')
     runs-on: ubuntu-latest

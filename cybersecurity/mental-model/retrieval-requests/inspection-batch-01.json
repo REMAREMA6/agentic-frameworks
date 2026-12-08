@@ -1,5 +1,5 @@
 {
-  "batch_id": "kb-inspection-01",
+  "batch_id": "kb-inspection-01-retry",
   "upstream_repository": "Mr-Infect/cyber-security-books",
   "upstream_branch": "master",
   "sources": [

@@ -442,3 +442,27 @@ Proceed to broaden source coverage with a justified next batch. Preserve the sou
 ### Next action
 
 Prepare a new independent P2 judge request from the updated P2 Extraction Log and Batch 05, Batch 06 and Batch 07 evidence; run all three judges and require unanimous PASS. Preserve the prior gate as historical evidence for its original scope.
+
+
+## Session 28 — Batch 07 P2/P3/P4 acceptance (2026-12-08)
+
+### Independent phase gates
+
+- **P2 PASS:** run [47995374804](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47995374804). Traceability PASS, Cognitive Content PASS, Domain Relevance PASS; no missing judges; majority voting prohibited.
+- **P3 PASS:** run [47995752973](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47995752973). Traceability PASS, Cognitive Content PASS, Domain Relevance PASS; no missing judges; majority voting prohibited.
+- **P4 PASS:** run [47996137279](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47996137279). Traceability PASS, Cognitive Content PASS, Domain Relevance PASS; no missing judges; majority voting prohibited.
+
+The three gates accept the same working basis: thirty-four partially inspected PDFs and 103 records (EX-001–EX-103). Earlier P2/P3/P4 runs remain historical for their smaller 25-PDF / 85-record or 15-PDF / 63-record scopes.
+
+### Current sample and inventory
+
+- The 34 inspected PDFs span: blackhat 2, comptia 1, cryptography 2, cybersecurity 16, darknet 1, forensics 4, linux 1, network 4, pentesting 2 and web 1. Two root metadata entries were also inspected.
+- The 651-entry catalogue includes two root metadata entries and 649 PDFs. Thirty-four PDFs are partially inspected; 615 PDFs remain outside the current sample. No PDF has been read cover to cover.
+- Batch 07's one web-application-security candidate remains excluded because its retrieved bytes failed the manifest LFS SHA-256 check. The expected digest was not changed.
+- The Batch 07 extraction transfer workflow now uses a readable one-day artifact containing selected page-indexed text and metadata only. Encryption and the unused certificate dependency were removed; no source PDFs or private keys were uploaded or committed.
+
+### Current phase disposition
+
+- P2, P3 and P4 are accepted for the 34-PDF / 103-record sample.
+- Overall Cybersecurity Kit reconstruction remains **IN PROGRESS**. The 615 remaining PDFs have not been inspected; direct SME validation, current operational validation, analysis of the Kit's own runtime/routing, and upstream licensing review remain outstanding.
+- Next: select the next bounded source batch based on underrepresented knowledge areas; verify manifest hashes before extraction; create only page-supported records; run new independent P2, P3 and P4 gates. Do not imply that sample acceptance completes the 651-entry reconstruction.

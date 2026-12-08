@@ -1,8 +1,8 @@
 {
-  "batch_id": "kb-inspection-08-readable",
+  "batch_id": "kb-inspection-08-readable-retry-01",
   "upstream_repository": "Mr-Infect/cyber-security-books",
   "upstream_ref": "master",
-  "inspection_method": "Retrieve only the ten explicitly listed Git LFS PDFs; verify SHA-256 against the target manifest OIDs; extract page-indexed text from the initial pages, specified page ranges and first matching context windows; upload only page-limited text and metadata as a short-lived readable GitHub Actions artifact. Do not upload source PDFs or commit extracted text.",
+  "inspection_method": "Retrieve only the nine explicitly listed Git LFS PDFs; verify SHA-256 against the target manifest OIDs; extract page-indexed text from the initial pages, specified page ranges and first matching context windows; upload only page-limited text and metadata as a short-lived readable GitHub Actions artifact. Do not upload source PDFs or commit extracted text. The Linux firewall candidate with a manifest mismatch is excluded and its expected digest is preserved.",
   "sources": [
     {
       "path": "ethical-hacking/Pen_Testing_and_Ethical_Hacking_Study_Guide.pdf",
@@ -121,30 +121,6 @@
       "context_after": 10
     },
     {
-      "path": "linux/Linux Firewalls Attack Detection and Response with iptables, psad, and fwsnort.pdf",
-      "sha256": "6efb5fb642340730640540329d75cc5f0c7ff04d21691d2a22c4cda432cf0c93",
-      "inspect_pages": 8,
-      "page_ranges": [
-        [
-          20,
-          55
-        ]
-      ],
-      "find_terms": [
-        "firewall rules",
-        "logging",
-        "intrusion detection",
-        "response",
-        "false positive",
-        "iptables",
-        "incident"
-      ],
-      "lfs_pattern": "linux/Linux Firewalls Attack Detection and Response with iptables, psad, and fwsnort.pdf",
-      "find_after_page": 8,
-      "context_before": 2,
-      "context_after": 10
-    },
-    {
       "path": "forensics/DFINewsRecoveringEvidencefromSSDDrivesUnderstandingTRIMGarbageCollectionandExclusions2014-10-15.pdf",
       "sha256": "1c049ec25ab000468b9f19ef50132252856232d5bbd729fc35c72f5bdfac9ca5",
       "inspect_pages": 8,
@@ -250,12 +226,18 @@
     "expected_artifact": "cybersecurity-kb-inspection-batch-04"
   },
   "extraction_focus": "Defensive, governance, analytical and evidence-handling knowledge only: authorized penetration-test planning, ethics and reporting; responsible vulnerability disclosure and triage; crime-script analysis only where it informs lawful investigation or prevention; Tor encrypted-traffic monitoring research and evaluation limits; darknet intelligence automation and source validation; Linux firewall detection/response governance; SSD TRIM and forensic acquisition limits; network automation validation and configuration assurance; web-tracking privacy implications; and DDoS resilience and defensive response. Do not extract step-by-step exploitation, credential theft, persistence, evasion, malware deployment or unauthorized access instructions. Preserve source date, platform, method and coverage boundaries.",
-  "execution_nonce": "batch-04-plaintext-retrieval-2026-12-08",
+  "execution_nonce": "batch-04-plaintext-retry-2026-12-08-01",
   "rejected_sources": [
     {
       "path": "cybersecurity/Dafydd Stuttard, Marcus Pinto - The web application hacker's handbook_ finding and exploiting security flaws-Wiley (2011).pdf",
       "manifest_lfs_oid": "289ca0dd0816e99619b7183f8a2cf05a060dfd4a1ef27645f031c9edae1a99e4",
       "reason": "Previously excluded after retrieved bytes failed the manifest SHA-256 check; do not re-baseline or use until upstream LFS object is repaired."
+    },
+    {
+      "path": "linux/Linux Firewalls Attack Detection and Response with iptables, psad, and fwsnort.pdf",
+      "manifest_lfs_oid": "6efb5fb642340730640540329d75cc5f0c7ff04d21691d2a22c4cda432cf0c93",
+      "retrieved_sha256": "85445220d5408e528d2359963cdbed0e52714d556277ff033fda2de11740c13d",
+      "reason": "GitHub Actions retrieved bytes whose SHA-256 did not match the target manifest LFS OID. Excluded; do not re-baseline or use until upstream object is repaired."
     }
   ]
 }

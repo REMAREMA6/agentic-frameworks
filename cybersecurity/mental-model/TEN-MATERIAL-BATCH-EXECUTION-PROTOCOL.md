@@ -16,12 +16,13 @@ Process the remaining Cybersecurity Kit source catalogue in small, complete, aud
 The manifest contains 651 entries: two root metadata files and 649 PDF catalogue entries. It records exact source paths, byte sizes and LFS object identifiers.
 
 The current accepted working basis is:
-- 51 PDFs partially inspected.
-- 129 page-traceable P2 extraction records (EX-001–EX-129).
-- P2 gate PASS: run `48000000463`.
-- P3 gate PASS for the expanded 51-PDF / 129-record basis: run `48000471431`.
-- P4 gate PASS for the expanded 51-PDF / 129-record basis: run `48000883909`.
+- 61 PDFs partially inspected.
+- 152 page-traceable P2 extraction records (EX-001–EX-152).
+- P2 gate PASS: run `48008154340`.
+- P3 gate PASS for the 61-PDF / 152-record basis: run `48009075596`.
+- Final corrected P4 gate PASS for the 61-PDF / 152-record basis: run `48010304648`.
 - P1 was admitted into P2 by the user's explicit decision after a mixed judge result; its original disagreement remains in the audit record.
+- These passes validate the sampled evidence only; they do not establish complete coverage of the 649-PDF catalogue.
 
 The earlier 25-PDF / 85-record checkpoint is historical and has been superseded by the accepted 51-PDF / 129-record basis. Do not restart from the first catalogue entry or repeat already inspected sources.
 
@@ -57,9 +58,9 @@ A batch is complete only after all ten materials have gone through every applica
 
 The ten-material batch is not complete merely because ten retrieval attempts ran, ten PDFs were downloaded, or a P2 extraction draft exists. The batch is complete after P2, P3 and P4 have been extended and their required gates have passed for the expanded evidence basis.
 
-## 5. Current first batch under this protocol — Batch 10
+## 5. Historical first batch under this protocol — repository Batch 10 (New Execution Batch 1)
 
-Batch 10 is the next ten new sources after the existing 51-PDF sample. It is not a restart of the original catalogue. The selected sources span cryptography, cybersecurity, darknet traffic analysis, ethical-testing context, financial-crime forensics, Linux, networking and web trust. Selection rationale is provisional and must be confirmed or revised after reading actual contents.
+Repository Batch 10 was the first ten-material batch executed under this protocol, and is **New Execution Batch 1**. It extended the accepted sample from 51 to 61 PDFs. It is not a restart of the original catalogue. The selected sources span cryptography, cybersecurity, darknet traffic analysis, ethical-testing context, financial-crime forensics, Linux, networking and web trust. Selection rationale is provisional and must be confirmed or revised after reading actual contents.
 
 | Slot | Manifest line | Category | Exact source path | Manifest LFS OID |
 |---:|---:|---|---|---|
@@ -117,10 +118,17 @@ Before any necessary pause, save work and record the exact material slot, phase,
 
 ## 9. Immediate execution checkpoint
 
-Current accepted basis: 51 partially inspected PDFs / EX-001–EX-129; P2, P3 and P4 gates pass for that basis. Batch 10 is the next ten-material unit. Its ten selected manifest entries are listed above. The next action is to run selective retrieval and integrity verification for Batch 10, then inspect the actual page-indexed text and complete P2/P3/P4 before selecting Batch 11.
+Current accepted basis: 61 partially inspected PDFs / EX-001–EX-152. P2, P3 and final corrected P4 gates all pass for this basis.
+
+Execution numbering is independent of historical repository numbering:
+- **New Execution Batch 1 = repository Batch 10 — COMPLETED.**
+- **New Execution Batch 2 = repository Batch 11 — IN PROGRESS.**
+- The next future unit after this one will be New Execution Batch 3 = repository Batch 12.
+
+The second execution batch selects ten new catalogue PDFs across cybersecurity, darknet, forensics, Linux, network, web and cryptography. The selected manifest entries and retrieval request are recorded in `retrieval-requests/inspection-batch-07.json`. Retrieve and verify these ten sources, inspect the actual page-indexed text, and complete P2/P3/P4 gates before advancing.
 
 
-## Final Batch 10 checkpoint — 2026-12-08
+## Final repository Batch 10 checkpoint — 2026-12-08
 
 - Ten-material protocol documented and committed to `main`.
 - Batch 10: ten new, SHA-256-verified PDFs; 23 page-traceable P2 records EX-130–EX-152.
@@ -133,3 +141,16 @@ Current accepted basis: 51 partially inspected PDFs / EX-001–EX-129; P2, P3 an
 - Batch 10 status: **COMPLETED**.
 - Batch 11 status: **NOT STARTED**.
 - Next action: wait for the user's instruction to continue. When authorized, select ten new uninspected PDFs and repeat the complete P2 → P3 → P4 cycle.
+
+
+## 10. Execution numbering and audit mapping
+
+The user requested straightforward numbering for work performed under this ten-material protocol. Preserve existing repository batch names and historical records, but report execution progress using the following mapping:
+
+| New execution number | Historical repository batch | Status |
+|---:|---:|---|
+| Batch 1 | Batch 10 | COMPLETED — P2/P3/P4 gates PASS |
+| Batch 2 | Batch 11 | IN PROGRESS — ten sources selected; retrieval pending |
+| Batch 3 | Batch 12 | NOT STARTED |
+
+Do not describe repository Batches 01–09 as completed ten-material execution batches under this protocol. They are historical extraction groupings. Do not renumber or rewrite their audit records.

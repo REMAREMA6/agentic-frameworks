@@ -6,7 +6,7 @@
 **Execution agent:** `mental-model-agent`  
 **Repository output path:** `cybersecurity/mental-model/`  
 **Tracker status:** IN PROGRESS — ORIGINAL COMPREHENSIVE OBJECTIVE NOT COMPLETE  
-**Last updated:** 2026-12-07
+**Last updated:** 2026-12-08
 
 ## 1. Overall progress
 
@@ -20,9 +20,9 @@ The Mental Model output is kept separate from the source catalogue. All reconstr
 | P1 validation gate | USER-RESOLVED: ADMITTED DESPITE COGNITIVE CONTENT FAIL |
 | GitHub Actions judge runner | IMPLEMENTED; LIVE EXECUTION VERIFIED |
 | P2 — Extract | IN PROGRESS — prior sample gate PASS (5 partially inspected PDFs; 40 records); comprehensive Kit extraction outstanding |
-| P2 validation gate | PASS — UNANIMOUS THREE-JUDGE RESULT IN RUN `47869065249` |
+| P2 validation gate | SAMPLE ONLY: PASS — UNANIMOUS THREE-JUDGE RESULT IN RUN `47869065249` |
 | P3 — Analyze | IN PROGRESS — prior models/gate PASS only for limited sample; full-Kit analysis outstanding |
-| P3 validation gate | PASS — UNANIMOUS THREE-JUDGE RESULT IN RUN 47876527768 |
+| P3 validation gate | SAMPLE ONLY: PASS — UNANIMOUS THREE-JUDGE RESULT IN RUN 47876527768 |
 | P4 — Represent | IN PROGRESS — prior representation/gate PASS only for limited sample; comprehensive model outstanding |
 | Final validation gate | PASS — UNANIMOUS THREE-JUDGE RESULT IN RUN 47877330625 |
 | Build Report | STATUS CORRECTED — BUILD-REPORT.md; see completion-claim incident |

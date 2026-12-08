@@ -1,5 +1,8 @@
 # Cybersecurity Kit — Mental Model Build Report
 
+> **AUTHORITATIVE EXECUTION COUNT — 2026-12-08 CORRECTION**
+> Two current execution batches are complete: Batch 1 contains 10 materials and Batch 2 contains 10 materials. **20 distinct source materials have been processed in this execution, and all 20 received partial page inspections only.** No claim is made that these 20 documents were fully inspected or read cover to cover. “Batch complete” refers to completion of the batch workflow and its P2/P3/P4 gates for the sampled evidence, not complete inspection of each source. The 71-PDF figure elsewhere in this report is a cumulative repository sample (51 earlier partially inspected PDFs plus the 20 current-execution additions), not the current execution count. The current P4 model was extended cumulatively from Batch 1 into Batch 2; it does not yet represent two independent batch models and is not to be treated as such.
+
 - **Subject:** Cybersecurity Kit knowledge base
 - **Subject slug:** cybersecurity-kit
 - **Target repository:** REMAREMA6/agentic-frameworks

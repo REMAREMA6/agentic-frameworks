@@ -21,10 +21,10 @@ The Mental Model output is kept separate from the source catalogue. All reconstr
 | GitHub Actions judge runner | IMPLEMENTED; LIVE EXECUTION VERIFIED |
 | P2 — ACCEPTED for 43 partially inspected PDFs / 115 records; full-Kit extraction outstanding |
 | P2 validation gate | PASS — unanimous three-judge result in run `47997579498` for 43 PDFs / EX-001–EX-115 |
-| P3 — Analyze | ACCEPTED for 34 PDFs / EX-001–EX-103; full-Kit analysis outstanding |
-| P3 validation gate | PASS — unanimous three-judge result in run `47995752973` for 34 PDFs / EX-001–EX-103 |
-| P4 — Represent | ACCEPTED for 34 PDFs / EX-001–EX-103; comprehensive model outstanding |
-| Final validation gate | PASS — unanimous three-judge result in run `47996137279` for 34 PDFs / EX-001–EX-103 |
+| P3 — ACCEPTED for 43 PDFs / EX-001–EX-115; full-Kit analysis outstanding |
+| P3 validation gate | PASS — unanimous three-judge result in run `47997959187` for 43 PDFs / EX-001–EX-115 |
+| P4 — ACCEPTED for 43 PDFs / EX-001–EX-115; comprehensive model outstanding |
+| Final validation gate | PASS — unanimous three-judge result in run `47998361957` for 43 PDFs / EX-001–EX-115 |
 | Build Report | STATUS CORRECTED — BUILD-REPORT.md; see completion-claim incident |
 | Final review | IN PROGRESS — comprehensive source coverage and final model not yet established |
 
@@ -494,3 +494,26 @@ The working P2 basis is now 43 partially inspected PDFs and 115 records (EX-001�
 - P2: **PASS** for 43 PDFs / 115 records.
 - P3/P4: **PASS** for the prior 34 PDFs / 103 records; Batch 08 extensions pending.
 - Overall Cybersecurity Kit reconstruction remains **IN PROGRESS**. Direct SME validation, current operational validation, analysis of the Kit's own runtime/routing and upstream licensing review remain outstanding.
+
+
+## Session 30 — Batch 08 P3/P4 acceptance (2026-12-08)
+
+### Independent phase gates
+
+- **P2 PASS:** run [47997579498](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47997579498). Traceability PASS, Cognitive Content PASS, Domain Relevance PASS.
+- **P3 PASS:** run [47997959187](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47997959187). Traceability PASS, Cognitive Content PASS, Domain Relevance PASS.
+- **P4 PASS:** run [47998361957](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47998361957). Traceability PASS, Cognitive Content PASS, Domain Relevance PASS.
+
+No judges were missing; majority voting was prohibited. All three gates accept the same working basis: forty-three partially inspected PDFs and 115 records (EX-001–EX-115). Earlier P2/P3/P4 runs remain historical for their smaller scopes.
+
+### Current source coverage
+
+- Forty-three of 649 PDFs have been partially inspected; 606 PDFs remain outside the current sample. Two root metadata files were also inspected. No PDF has been read cover to cover.
+- Batch 08 adds nine verified PDFs and twelve records EX-104–EX-115. The Linux firewall candidate failed its LFS hash check and remains excluded; its expected digest was not changed.
+- The source inventory now spans blackhat, comptia, cryptography, cybersecurity, darknet, ethical-hacking, forensics, linux, network, pentesting, python and web categories.
+
+### Current phase disposition
+
+- P2, P3 and P4 are accepted for the 43-PDF / 115-record sample.
+- Overall Cybersecurity Kit reconstruction remains **IN PROGRESS**. The 606 remaining PDFs have not been inspected; direct SME validation, current operational validation, analysis of the Kit's own runtime/routing, and upstream licensing review remain outstanding.
+- Next: select the next bounded source batch from underrepresented areas, verify each manifest hash, extract only page-supported material, and run new independent P2/P3/P4 gates.

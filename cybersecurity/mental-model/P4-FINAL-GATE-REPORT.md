@@ -81,3 +81,11 @@ P4 is accepted for thirty-four partially inspected PDFs and EX-001–EX-103. Thi
 - Consolidated result: **PASS**.
 
 P4 is accepted for forty-three partially inspected PDFs and EX-001–EX-115. This does not establish reconstruction of all 651 catalogue entries.
+
+
+## Batch 09 P4 extension — pending (2026-12-08)
+
+- Expanded P2 gate: [48000000463](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48000000463) — unanimous PASS for 51 PDFs / EX-001–EX-129.
+- Expanded P3 gate: [48000471431](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48000471431) — unanimous PASS for 51 PDFs / EX-001–EX-129.
+- P4 Mental Model now includes CD-43–CD-50 and eight new source-specific branches for EX-116–EX-129.
+- The P4 PASS in run 47998361957 remains scoped to 43 PDFs / EX-001–EX-115. The Batch 09 P4 extension requires a fresh independent three-judge gate.

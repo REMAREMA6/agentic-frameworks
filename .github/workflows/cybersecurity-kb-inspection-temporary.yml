@@ -2,6 +2,7 @@ name: Temporary Cybersecurity Knowledge Base Inspection
 run-name: "Cybersecurity KB inspection batch 01"
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     paths:

@@ -1,0 +1,253 @@
+{
+  "batch_id": "kb-inspection-06-session-encrypted",
+  "upstream_repository": "Mr-Infect/cyber-security-books",
+  "upstream_ref": "master",
+  "inspection_method": "Retrieve only the ten explicitly listed Git LFS PDFs; verify SHA-256 against manifest OIDs; extract page-indexed text from the initial pages, specified ranges and first matching context windows; upload encrypted extraction only.",
+  "sources": [
+    {
+      "path": "darknet/A Framework for More Effective Dark Web Marketplace Investigations.pdf",
+      "sha256": "a41f650c95c9e0afeb49044701337163f2bac1e6990a6f47e3b51c0f7cc6a059",
+      "lfs_pattern": "darknet/A Framework for More Effective Dark Web Marketplace Investigations.pdf",
+      "inspect_pages": 8,
+      "page_ranges": [
+        [
+          30,
+          40
+        ]
+      ],
+      "find_terms": [
+        "investigation",
+        "evidence",
+        "law enforcement",
+        "marketplace",
+        "methodology",
+        "cryptocurrency"
+      ],
+      "find_after_page": 12,
+      "context_before": 2,
+      "context_after": 10
+    },
+    {
+      "path": "cybersecurity/Darknet as a Source of Cyber Threat Intelligence.pdf",
+      "sha256": "08a7773b1b437c511f52fdeb7a29f8eef541dbe5584441d433b72762d64e8af5",
+      "lfs_pattern": "cybersecurity/Darknet as a Source of Cyber Threat Intelligence.pdf",
+      "inspect_pages": 8,
+      "page_ranges": [
+        [
+          10,
+          18
+        ]
+      ],
+      "find_terms": [
+        "cyber threat intelligence",
+        "collection",
+        "analysis",
+        "indicators",
+        "source reliability",
+        "validation"
+      ],
+      "find_after_page": 8,
+      "context_before": 2,
+      "context_after": 10
+    },
+    {
+      "path": "network/Zero trust networks building secure systems in untrusted networks.pdf",
+      "sha256": "e3cd9a209a2b044d66fb6ab1bbb0ff58098e5f52143b27ddbcdeb33c53e5d19f",
+      "lfs_pattern": "network/Zero trust networks building secure systems in untrusted networks.pdf",
+      "inspect_pages": 8,
+      "page_ranges": [
+        [
+          15,
+          25
+        ]
+      ],
+      "find_terms": [
+        "zero trust",
+        "identity",
+        "policy",
+        "least privilege",
+        "microsegmentation",
+        "verification"
+      ],
+      "find_after_page": 8,
+      "context_before": 2,
+      "context_after": 10
+    },
+    {
+      "path": "cybersecurity/Practical Cloud Security A Guide for Secure Design and Deployment.pdf",
+      "sha256": "c97673eb11c284b27a6d3164e338bdb9d25dab25f039e1fcc2bb1a25985c42cb",
+      "lfs_pattern": "cybersecurity/Practical Cloud Security A Guide for Secure Design and Deployment.pdf",
+      "inspect_pages": 8,
+      "page_ranges": [
+        [
+          20,
+          30
+        ]
+      ],
+      "find_terms": [
+        "shared responsibility",
+        "identity and access management",
+        "network security",
+        "logging",
+        "monitoring",
+        "incident response",
+        "encryption"
+      ],
+      "find_after_page": 10,
+      "context_before": 2,
+      "context_after": 10
+    },
+    {
+      "path": "cybersecurity/OWASP_Code_Review_Guide_v2.pdf",
+      "sha256": "fae4b215c116fb9745cde72a725921bb8c8d6fb19c4ca20981f5b10e151ca190",
+      "lfs_pattern": "cybersecurity/OWASP_Code_Review_Guide_v2.pdf",
+      "inspect_pages": 8,
+      "page_ranges": [
+        [
+          10,
+          20
+        ]
+      ],
+      "find_terms": [
+        "code review",
+        "security review",
+        "authentication",
+        "authorization",
+        "input validation",
+        "injection",
+        "cryptography"
+      ],
+      "find_after_page": 8,
+      "context_before": 2,
+      "context_after": 10
+    },
+    {
+      "path": "cybersecurity/Collaborative cyber threat intelligence detecting and responding to advanced cyber attacks on national level.pdf",
+      "sha256": "35ff4981337b91a64459d3e34ff2e8f8aa2fe2acad52e3f0df2193ad61d4d62d",
+      "lfs_pattern": "cybersecurity/Collaborative cyber threat intelligence detecting and responding to advanced cyber attacks on national level.pdf",
+      "inspect_pages": 8,
+      "page_ranges": [
+        [
+          20,
+          30
+        ]
+      ],
+      "find_terms": [
+        "threat intelligence",
+        "information sharing",
+        "indicators",
+        "analysis",
+        "collaboration",
+        "response"
+      ],
+      "find_after_page": 10,
+      "context_before": 2,
+      "context_after": 10
+    },
+    {
+      "path": "cybersecurity/Hacking Exposed Linux Security Secrets And Solutions, 3rd Edition.pdf",
+      "sha256": "11b9cea078fb5842450776be17887d9efc60284f3943b716977383a3543a2a3a",
+      "lfs_pattern": "cybersecurity/Hacking Exposed Linux Security Secrets And Solutions, 3rd Edition.pdf",
+      "inspect_pages": 8,
+      "page_ranges": [
+        [
+          20,
+          30
+        ]
+      ],
+      "find_terms": [
+        "hardening",
+        "permissions",
+        "authentication",
+        "logging",
+        "kernel",
+        "patching",
+        "firewall"
+      ],
+      "find_after_page": 10,
+      "context_before": 2,
+      "context_after": 10
+    },
+    {
+      "path": "cybersecurity/Bulletproof Wireless Security - GSM, UMTS, 802.11, and Ad Hoc Security (Communications Engineering).pdf",
+      "sha256": "b7a60f78d3f33b6671527655b4db4fd44ea21edb691a0aa569e17830cdd56c08",
+      "lfs_pattern": "cybersecurity/Bulletproof Wireless Security - GSM, UMTS, 802.11, and Ad Hoc Security (Communications Engineering).pdf",
+      "inspect_pages": 8,
+      "page_ranges": [
+        [
+          20,
+          30
+        ]
+      ],
+      "find_terms": [
+        "802.11",
+        "WPA",
+        "authentication",
+        "encryption",
+        "integrity",
+        "wireless security",
+        "GSM",
+        "UMTS"
+      ],
+      "find_after_page": 10,
+      "context_before": 2,
+      "context_after": 10
+    },
+    {
+      "path": "linux/The Art of Memory Forensics - Detecting Malware and Threats in Windows, Linux, and Mac Memory.pdf",
+      "sha256": "3cabd2914a61ee8fc7aa1f1b1816c72f20b39a86aabdaf31138f4508a766f099",
+      "lfs_pattern": "linux/The Art of Memory Forensics - Detecting Malware and Threats in Windows, Linux, and Mac Memory.pdf",
+      "inspect_pages": 8,
+      "page_ranges": [
+        [
+          20,
+          30
+        ]
+      ],
+      "find_terms": [
+        "memory analysis",
+        "process",
+        "rootkit",
+        "malware",
+        "acquisition",
+        "volatility",
+        "evidence"
+      ],
+      "find_after_page": 10,
+      "context_before": 2,
+      "context_after": 10
+    },
+    {
+      "path": "forensics/2021-data-breach-investigations-report.pdf",
+      "sha256": "77dcc766de6a3c25ff06b88199ae174fb6d447ed5925ffe944ec000d679c8a35",
+      "lfs_pattern": "forensics/2021-data-breach-investigations-report.pdf",
+      "inspect_pages": 8,
+      "page_ranges": [
+        [
+          10,
+          20
+        ]
+      ],
+      "find_terms": [
+        "incident",
+        "breach",
+        "phishing",
+        "ransomware",
+        "credentials",
+        "vulnerability",
+        "patterns"
+      ],
+      "find_after_page": 8,
+      "context_before": 2,
+      "context_after": 10
+    }
+  ],
+  "handling": {
+    "source_repository_read_only": true,
+    "no_plaintext_artifact_upload": true,
+    "no_source_pdf_commit": true,
+    "encryption": "CMS AES-256-CBC to the current inspection certificate",
+    "expected_artifact": "cybersecurity-kb-inspection-batch-02-encrypted"
+  },
+  "extraction_focus": "Defensive and analytical knowledge only: investigation governance and evidence handling, intelligence lifecycle and source evaluation, zero-trust trust boundaries, cloud security design, secure code review, collaborative intelligence sharing, Linux hardening, wireless security properties, memory forensics, and breach-pattern interpretation. Avoid operational detail that would enable unauthorized access or evasion."
+}

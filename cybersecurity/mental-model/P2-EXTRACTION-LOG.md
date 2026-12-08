@@ -47,11 +47,12 @@ The P1 inventory identifies 651 manifest entries and 5,140,895,519 declared byte
 The upstream catalogue README says no licence is specified. The first inspected PDF itself carries a 2015 copyright notice and states that all rights are reserved and reproduction requires prior written permission (PDF p. 6). The current work therefore retains only short derived summaries and page references; it does not copy the book's full text into the repository. This is not a legal determination that broader reuse is permitted.
 
 - Thirty-four PDFs have now been retrieved, hash-verified and partially inspected across the original sample and Batches 05–07.
-- Selected sections from the 34 inspected PDFs have page-traceable extraction records; none has been read cover to cover.
+- Selected sections from the inspected PDFs have page-traceable extraction records; none has been read cover to cover.
 - Batch 05 (Actions run `47986480743`) retrieved ten additional PDFs, verified all ten SHA-256 hashes against the request manifest, and created EX-041–EX-063 in [P2-EXTRACTION-BATCH-05.md](P2-EXTRACTION-BATCH-05.md). Batch 06 (Actions run `47989177761`) retrieved ten more PDFs, verified all ten hashes and created EX-064–EX-085 in [P2-EXTRACTION-BATCH-06.md](P2-EXTRACTION-BATCH-06.md). The P2 PASS in run 47987453014 covers only the first fifteen PDFs and EX-001–EX-063; Batch 06 requires a new independent P2 gate.
 - Four books state copyright and all rights reserved. The fifth is a versioned academic draft with no licence identified in the inspected front matter; no redistribution permission has been established for any source.
 - Earlier batches used encrypted transfer. Batch 07 exposed that this created an unnecessary private-key dependency; the workflow was corrected to upload only selected page-indexed text and metadata as a readable one-day artifact. No source PDFs were uploaded or committed.
-- The sample now covers offensive tool-building, enterprise policy/governance, defensive network security monitoring, digital forensics, and cryptographic foundations. It remains a small, non-exhaustive sample of the Cybersecurity Kit.
+- The sample now covers offensive tool-building, enterprise policy/governance, defensive network security monitoring, digital forensics, cryptographic foundations, privacy/traffic analysis, network-path adversaries, virtual-currency investigations, and anonymous trust. It remains a small, non-exhaustive sample of the Cybersecurity Kit.
+- Batch 10 (Actions run `48006756509`) retrieved and SHA-256-verified ten additional PDFs and produced 23 page-traceable working records, EX-130–EX-152, in [P2-EXTRACTION-BATCH-10.md](P2-EXTRACTION-BATCH-10.md). The expanded working candidate basis is 61 partially inspected PDFs / 152 records; the prior P2 PASS still covers only 51 PDFs / EX-001–EX-129 until the Batch 10 gate passes.
 
 ### 3.1 Verified selective retrieval test
 
@@ -1057,3 +1058,42 @@ EX-104–EX-115 are accepted into the P2 evidence base for the declared 43-PDF /
 - Consolidated gate status: **PASS**
 
 EX-116–EX-129 are accepted into the P2 evidence base for the declared 51-PDF / 129-record sample and may proceed to P3. This does not imply full-book inspection or full catalogue coverage.
+
+
+### 3.8 Tenth source batch — Batch 10 partial inspections
+
+**Batch report:** [P2-EXTRACTION-BATCH-10.md](P2-EXTRACTION-BATCH-10.md)
+
+**Retrieval request:** `retrieval-requests/inspection-batch-06.json`  
+**Successful Actions run:** [48006756509](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48006756509)  
+**Artifact:** `cybersecurity-kb-inspection-batch-06`, ID `16144270102`, 226,862 bytes, one-day retention. The artifact contains page-indexed text and metadata only; no source PDFs were uploaded.
+
+| Source ID | Exact path | Inspected PDF pages | SHA-256 verified |
+|---|---|---|---|
+| SRC-087 | `cryptography/A Introduction to Modern Cryptography.pdf` | 1–20 | Yes |
+| SRC-088 | `cryptography/Understanding Cryptography.pdf` | 1–29 | Yes |
+| SRC-089 | `cybersecurity/2021-12-08-Legal-Loopholes-and-Data-for-Dollars-Report-final.pdf` | 1–35 | Yes |
+| SRC-090 | `cybersecurity/A Dynamic Threshold Decryption Scheme Using Bilinear Pairings.pdf` | 1–8 | Yes |
+| SRC-091 | `darknet/A Model for Detecting Tor Encrypted Traffic using Supervised Machine Learning.pdf` | 1–15 | Yes |
+| SRC-092 | `ethical-hacking/Advanced Penetration Testing. Hacking the World’s Most Secure Networks.pdf` | 1–8, 13–25, 285–297 | Yes |
+| SRC-093 | `forensics/A Basic Manual on the Detection And Investigation of the Laundering of Crime Proceeds Using Virtual Currencies.pdf` | 1–18, 21–38, 44–56 | Yes |
+| SRC-094 | `linux/Linux Firewalls.pdf` | 1–27 | Yes |
+| SRC-095 | `network/Defending Tor from Network Adversaries.pdf` | 1–17 | Yes |
+| SRC-096 | `web/Anonymous_Webs_of_Trust.pdf` | 1–8, 10–31 | Yes |
+
+**Batch 10 exclusions and replacements:**
+- `cybersecurity/A Platform for Confidentiality-Preserving, Trustworthy, and Performant Smart Contracts.pdf`: LFS mismatch; expected OID unchanged; excluded.
+- `linux/A cryptographic file system for unix.pdf`: inspection job failed while processing this candidate; no verified inspection result or artifact; excluded pending diagnosis.
+- `network/A Practical Guide to Advanced Networking.pdf`: retrieved and hash-verified, but the inspected pages did not substantiate cybersecurity-specific reasoning; excluded from this evidence batch and retained for later targeted review.
+
+The three exclusions are not interchangeable. The first is an integrity failure, the second an inspection failure without a verified result, and the third a relevance decision after a successful retrieval.
+
+### 3.9 Batch 10 working extraction and gate status
+
+Batch 10 adds EX-130–EX-152. Its 23 records, source-specific page anchors, decision map, what-if probes, cross-source relationships and limitations are recorded in [P2-EXTRACTION-BATCH-10.md](P2-EXTRACTION-BATCH-10.md).
+
+- Previous accepted P2 basis: 51 partially inspected PDFs / EX-001–EX-129; PASS in run `48000000463`.
+- Batch 10 working basis: 61 partially inspected PDFs / EX-001–EX-152.
+- Batch 10 P2 gate: NOT RUN.
+- P3 and P4 remain accepted only for the previous 51-PDF / 129-record basis until their expanded gates pass.
+- Do not begin Batch 11 until the Batch 10 P2 gate and subsequent P3/P4 gates pass.

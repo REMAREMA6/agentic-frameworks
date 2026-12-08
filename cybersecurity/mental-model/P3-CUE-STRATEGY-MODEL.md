@@ -1,9 +1,9 @@
 # Cybersecurity Kit — P3 Cue / Strategy Model
 
 - Phase: P3 — Analyze
-- Input: accepted P2 Extraction Log and Batches 05–07, EX-001–EX-103
-- Evidence scope: selected pages from thirty-four partially inspected PDFs
-- Status: P3 PASS for EX-001–EX-129 in run 48000471431
+- Input: accepted P2 Extraction Log and Batches 05–10, EX-001–EX-152
+- Evidence scope: selected pages from sixty-one partially inspected PDFs
+- Status: prior P3 PASS for EX-001–EX-129 in run 48000471431; Batch 10 extension pending independent P3 gate
 - Boundary: provisional cross-source model of the inspected sample, not all 651 catalogue entries and not one unified expert.
 
 A cue is a condition, signal, constraint or question that changes what action is appropriate. A strategy is a source-supported response. Shared patterns are grouped only where the P2 records support the connection.
@@ -684,3 +684,114 @@ The P3 models now cover 34 partially inspected PDFs and EX-001–EX-103. The ear
 - Missing judges: none
 - Majority voting: prohibited
 - Consolidated P3 status: **PASS** for 51 partially inspected PDFs / EX-001–EX-129.
+
+
+## 9. Batch 10 cross-source patterns — P3 extension pending gate
+
+### CS-50 — Evaluate cryptographic security beyond the algorithm and key length
+
+**Cues:** public-key lookup or certificate binding is not authenticated; key length is offered as the only strength argument; implementation, side-channel or human key-handling risks are ignored.
+
+**Strategy:** separate the cipher, key, identity binding and implementation. Assume the algorithm is known; evaluate the best known attack, key secrecy, implementation exposure and human handling. Treat certificates as a trust dependency, not as proof that the certificate authority is infallible.
+
+**Evidence:** EX-130–EX-133; SRC-087 PDF pp. 4, 7, 15–20; SRC-088 PDF pp. 10–12.
+
+**Boundary:** the 2003 slide deck and 2010 textbook are introductory/historical. Their DES/AES and key-size examples are not current recommendations.
+
+### CS-51 — Trace data provenance and test anonymity against linkage
+
+**Cues:** a data set is labelled “anonymous”, “open source” or “publicly available”; the original collector or intermediaries are unclear; a government or commercial buyer receives repurposed personal data.
+
+**Strategy:** trace the collection-to-broker-to-buyer chain, identify purpose and legal basis, and test whether linkage with other data can re-identify individuals. Do not treat removal of direct identifiers or a procurement label as sufficient evidence of anonymity or public availability.
+
+**Evidence:** EX-134–EX-137; SRC-089 PDF pp. 5, 7–14, 15–22.
+
+**Boundary:** the report is a 2021 U.S.-focused policy/legal analysis and a limited public-document sample. It is not a global or current legal rule.
+
+### CS-52 — Treat threshold membership and share revocation as a lifecycle problem
+
+**Cues:** a decryption server is added, removed or refreshes its key; old shares may remain available to a former participant; the design states a threshold but does not state what happens to retained shares.
+
+**Strategy:** specify the threshold and each membership transition separately. Evaluate share refresh, verifiability, old-share invalidation and collusion assumptions. Removal from the active roster is not evidence that a former participant has forgotten previously issued material.
+
+**Evidence:** EX-138–EX-139; SRC-090 PDF pp. 1–2, 6–8.
+
+**Boundary:** the paper analyzes particular threshold schemes and a proposed construction with a trusted third party and bulletin board. Its result is not a theorem about every threshold system.
+
+### CS-53 — Separate encrypted-content protection from traffic-pattern and network-path privacy
+
+**Cues:** the observer cannot decrypt traffic but can see timing, packet/flow features or network paths; a classifier is evaluated only on a controlled dataset; route exposure is inferred rather than measured.
+
+**Strategy:** state the observer's vantage point and prior knowledge. Separate traffic-feature classification from AS/IX path observation. Preserve ground-truth, dataset and path-measurement limitations; compare predictions with measurements where available.
+
+**Evidence:** EX-140–EX-142, EX-149–EX-150; SRC-091 PDF pp. 2–15; SRC-095 PDF pp. 1–15.
+
+**Boundary:** the studies use 2014/2015 datasets and models, controlled traffic and volunteer relays. They do not establish current Tor exposure or current classifier performance.
+
+### CS-54 — Assess targeted intrusion through behavior and corroborated evidence, not compliance or one indicator
+
+**Cues:** an organization relies on compliance status, signature-based detection or removal of one visible artifact as proof of resilience or containment; unexpected information flows remain unexplained.
+
+**Strategy:** treat compliance and familiar indicators as partial evidence. Correlate behavior, access and data-flow observations; question whether an obvious artifact could be misleading; preserve uncertainty until the intrusion state is corroborated.
+
+**Evidence:** EX-143–EX-144; SRC-092 PDF pp. 13–20.
+
+**Boundary:** this is the author's thesis and scenario-driven material in an offensive-security book. Only high-level defensive observations are represented; operational offensive procedures are excluded.
+
+### CS-55 — Classify virtual-currency systems before interpreting transactions or evidence
+
+**Cues:** “digital currency”, “virtual currency” and “electronic money” are used interchangeably; transaction visibility is treated as identity attribution; service providers and jurisdictions are unknown.
+
+**Strategy:** establish the type and architecture of the value system, identify centralized/decentralized characteristics and intermediaries, then identify possible off-chain records, service providers, jurisdictions and lawful evidence routes.
+
+**Evidence:** EX-145–EX-146; SRC-093 PDF pp. 8–18, 24–35, 44–56.
+
+**Boundary:** the UNODC manual is from 2014. Its legal examples and market descriptions are historical and do not establish current Nigerian law or current provider practices.
+
+### CS-56 — Use firewall policy and logging as one layer alongside dedicated detection
+
+**Cues:** firewall presence is treated as complete monitoring; packet filtering, logging, alert analysis and response are conflated into one function.
+
+**Strategy:** distinguish the role of packet filtering/logging from IDS observation and log analysis. Use firewall telemetry as a complement to dedicated detection, and preserve the historical nature of the book's named tools.
+
+**Evidence:** EX-147–EX-148; SRC-094 PDF pp. 9–14, 23–27.
+
+**Boundary:** the source is a 2007 Linux firewall book. Its tooling and implementation examples are not current configuration guidance.
+
+### CS-57 — Separate identity validity, signer trust and privacy-preserving proof
+
+**Cues:** a valid key binding is treated as proof that the key owner is trusted; a trust chain reveals more identity information than the verifier needs; chain length or multiple paths may uniquely identify a sender.
+
+**Strategy:** evaluate key-to-identity validity separately from confidence in the signer's policy. Specify what the verifier needs to learn, prove chain/message properties with selective disclosure where appropriate, and assess whether the disclosed chain structure itself leaks identity.
+
+**Evidence:** EX-151–EX-152; SRC-096 PDF pp. 2–8, 12–15, 22–24.
+
+**Boundary:** the paper's 2010 prototype and formal model use OpenPGP-related trust concepts and explicit assumptions; they do not establish a universal trust policy or production readiness.
+
+## 10. Batch 10 source-specific strategy branches
+
+| Branch | Strategy focus | Evidence |
+|---|---|---|
+| Cryptographic foundations and key authenticity | Keep cipher, key, identity binding and implementation risks distinct; do not equate key length with security | EX-130–EX-133 |
+| Brokered-data privacy and provenance | Trace the data supply chain and test linkage/re-identification and procurement claims | EX-134–EX-137 |
+| Dynamic threshold decryption | Define membership transitions and account for retained shares after removal | EX-138–EX-139 |
+| Tor traffic and network-path analysis | State observer model, ground-truth quality, route-measurement limits and availability costs | EX-140–EX-142, EX-149–EX-150 |
+| Targeted intrusion assessment | Treat compliance and indicators as partial evidence; corroborate behavior and data flows | EX-143–EX-144 |
+| Virtual-currency investigation | Classify the system and identify lawful, jurisdiction-specific evidence sources | EX-145–EX-146 |
+| Linux firewall and IDS layering | Separate enforcement, logging, observation and alert analysis | EX-147–EX-148 |
+| Anonymous webs of trust | Separate validity from trust and control disclosure in proof of trust chains | EX-151–EX-152 |
+
+## 11. Batch 10 cross-source tensions and non-equivalences
+
+- Algorithm secrecy is not the same as key secrecy; a public algorithm can be secure if the key and implementation assumptions hold (EX-130–EX-133).
+- Key length is not the same as cryptographic strength; the best known attack and implementation/human weaknesses matter (EX-132–EX-133).
+- A dataset without direct identifiers is not necessarily anonymous after linkage (EX-134–EX-135).
+- Removing a threshold participant from a roster is not the same as invalidating all old shares (EX-138–EX-139).
+- Encrypted payloads are not the same as hidden traffic metadata or hidden network paths (EX-140, EX-149).
+- Cross-validation within one generated dataset is not the same as external generalization (EX-141–EX-142).
+- Compliance or signature detection is not the same as resilience to a targeted adversary (EX-143–EX-144).
+- A visible ledger transaction is not the same as real-world identity attribution or lawful access to off-chain evidence (EX-145–EX-146).
+- Firewall filtering/logging is not the same as full IDS visibility or analysis (EX-147–EX-148).
+- Key validity is not the same as trust in the key owner; more trust evidence can reduce anonymity (EX-151–EX-152).
+
+**Status note:** These Batch 10 patterns are an analytical extension of the accepted P2 evidence. They remain pending the independent P3 gate for 61 PDFs / EX-001–EX-152.

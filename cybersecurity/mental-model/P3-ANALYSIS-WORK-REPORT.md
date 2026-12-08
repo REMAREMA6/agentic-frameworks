@@ -30,7 +30,7 @@ The models include the Batch 06 extension EX-064–EX-085 and the Batch 07 exten
 
 ## Gate evidence
 
-The expanded P3 run [47990593708](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47990593708) completed all three independent judges—Traceability, Cognitive Content and Domain Relevance—with PASS. The consolidated gate passed unanimously; no judge was missing and majority voting was prohibited. The earlier P3 run 47987961850 remains historical evidence for the smaller 15-PDF / 63-record basis only.
+The expanded P3 run [48009075596](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47990593708) completed all three independent judges—Traceability, Cognitive Content and Domain Relevance—with PASS. The consolidated gate passed unanimously; no judge was missing and majority voting was prohibited. The earlier P3 run 47987961850 remains historical evidence for the smaller 15-PDF / 63-record basis only.
 
 ## Remaining boundary
 

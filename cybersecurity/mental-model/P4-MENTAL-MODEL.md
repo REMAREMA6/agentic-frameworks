@@ -3,13 +3,13 @@
 - **Subject:** Cybersecurity Kit knowledge base
 - **Subject slug:** cybersecurity-kit
 - **Phase:** P4 — Represent
-- **Status:** WORKING P4 EXTENSION — P2 and P3 gates passed for thirty-four partially inspected PDFs and 103 records; P4 gate PASS remains scoped to the prior twenty-five-PDF / 85-record basis (run 47992986042); Batch 07 P4 PASS in run 47996137279
+- **Status:** WORKING P4 EXTENSION — P2 and P3 gates passed for forty-three partially inspected PDFs and 115 records (runs 47997579498 and 47997959187); P4 PASS for the same basis in run 47998361957
 - **Evidence boundary:** 115 page-traceable extraction records from forty-three partially inspected PDFs
 - **Coverage boundary:** provisional model of the inspected sample; not a model of all 651 catalogue entries or one unified cybersecurity expert.
 
 ## IMPORTANT STATUS CORRECTION
 
-This document is a working expanded-sample representation of forty-three partially inspected source PDFs and 115 extraction records. It is **not** the completed Mental Model requested for the full Cybersecurity Kit knowledge base. The original brief requires comprehensive reconstruction of the Kit's actual knowledge architecture, relationships, procedures, decision logic, judgment criteria, reasoning patterns and agent application. The earlier completion claim was incorrect and has been withdrawn. The expanded P2 and P3 gates now pass for the forty-three-source / 115-record sample: P2 run 47997579498 and P3 run 47997959187. The P4 PASS in run 47996137279 remains historical for the thirty-four-source / 103-record artifact. Continue the work from the original source brief and `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`.
+This document is a working expanded-sample representation of forty-three partially inspected source PDFs and 115 extraction records. It is **not** the completed Mental Model requested for the full Cybersecurity Kit knowledge base. The original brief requires comprehensive reconstruction of the Kit's actual knowledge architecture, relationships, procedures, decision logic, judgment criteria, reasoning patterns and agent application. The earlier completion claim was incorrect and has been withdrawn. The expanded P2 and P3 gates now pass for the forty-three-source / 115-record sample: P2 run 47997579498 and P3 run 47997959187. The P4 PASS in run 47996137279 remains historical for the thirty-four-source / 103-record artifact; run 47998361957 accepts the current 43-PDF / 115-record basis. Continue the work from the original source brief and `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`.
 
 ## 1. What this model represents
 
@@ -368,15 +368,15 @@ SRC-057's inspected pages are front matter/contents only; SRC-058 is architectur
 
 - P2 expanded sample: [47997579498](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47997579498) — Traceability PASS, Cognitive Content PASS, Domain Relevance PASS for forty-three PDFs / EX-001–EX-115. The earlier P2 runs [47995374804](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47995374804) and [47990159815](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47990159815) remain historical for their smaller bases.
 - P3 expanded sample: [47997959187](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47997959187) — Traceability PASS, Cognitive Content PASS, Domain Relevance PASS for forty-three PDFs / EX-001–EX-115. The earlier P3 runs [47995752973](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47995752973) and [47990593708](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47990593708) remain historical for their smaller bases.
-- P4 run [47992986042](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47992986042) passed for twenty-five PDFs / EX-001–EX-085 only. It is not acceptance evidence for the new thirty-four-PDF / 103-record representation; the Batch 07 P4 gate is pending.
-- The current P2/P3 gates accept forty-three partially inspected PDFs and EX-001–EX-115. The P4 model is an extension in progress; none of these gates establishes full 651-entry catalogue coverage.
+- P4 run [47998361957](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47998361957) passed for forty-three PDFs / EX-001–EX-115. Earlier P4 runs [47996137279](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47996137279) and [47992986042](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47992986042) remain historical for 34/103 and 25/85 respectively.
+- The current P2/P3/P4 gates accept forty-three partially inspected PDFs and EX-001–EX-115; none of these gates establishes full 651-entry catalogue coverage.
 
 
-## 11. Batch 07 cognitive-demands extension — P4 gate pending
+## 11. Batch 07 cognitive-demands extension — P4 PASS
 
 P2 Batch 07 passed unanimously in run [47995374804](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47995374804), and the expanded P3 analysis passed unanimously in run [47995752973](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47995752973). This working P4 extension adds CD-25–CD-33 and nine domain-specific branches for EX-086–EX-103.
 
-The extension preserves ACTA boundaries: cognitive-pressure explanations are evidence-grounded analytical explanations, common errors are inferred rather than observed novice performance, and no SME interview or simulation has been conducted. The previous P4 PASS in run 47992986042 remains scoped to twenty-five PDFs / 85 records. The fresh P4 three-judge gate passed for thirty-four PDFs / 103 records in run 47996137279.
+The extension preserves ACTA boundaries: cognitive-pressure explanations are evidence-grounded analytical explanations, common errors are inferred rather than observed novice performance, and no SME interview or simulation has been conducted. The previous P4 PASS in run 47992986042 remains historical for twenty-five PDFs / 85 records. The Batch 07 P4 three-judge gate passed for thirty-four PDFs / 103 records in run 47996137279.
 
 
 ## Final P4 gate result — Batch 07
@@ -389,7 +389,7 @@ The extension preserves ACTA boundaries: cognitive-pressure explanations are evi
 - Majority voting: prohibited
 - Consolidated P4 status: **PASS**
 
-The ACTA-style Mental Model now covers 34 partially inspected PDFs and EX-001–EX-103. The earlier P4 PASS in run 47992986042 remains historical for the 25-PDF / 85-record basis. Full Cybersecurity Kit reconstruction remains IN PROGRESS.
+The ACTA-style Mental Model at this historical Batch 07 checkpoint covered 34 partially inspected PDFs and EX-001–EX-103. The earlier P4 PASS in run 47992986042 remains historical for the 25-PDF / 85-record basis. Full Cybersecurity Kit reconstruction remains IN PROGRESS.
 
 
 ## 12. Batch 08 cognitive-demands extension — P4 PASS

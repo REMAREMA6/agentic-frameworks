@@ -388,3 +388,30 @@ The assistant acknowledges that its earlier answer was misleading and that the u
 ### Next work
 
 Proceed to broaden source coverage with a justified next batch. Preserve the source manifest and expected hashes; reject integrity failures without changing expected digests. Continue page-traceable P2 extraction and independent P2/P3/P4 gates for each accepted expansion. Do not repeat P2/P3/P4 gates for the current 25/85 sample unless its artifacts or evidence basis change.
+
+
+
+## Session 26 — Batch 07 selective retrieval and integrity validation (2026-12-08)
+
+### Source selection
+
+- Selected ten new catalogue candidates to deepen underrepresented areas visible in the current evidence map: risk governance, network intrusion/forensics, cyber threat intelligence, firewall architecture, Linux hardening/forensics, penetration-testing process standards, and flash-storage forensics.
+- The request is recorded in `retrieval-requests/inspection-batch-03.json`. It preserves exact manifest SHA-256 values and requests page-indexed extraction only.
+- The source catalogue remains read-only. No original PDF was committed.
+
+### Retrieval and integrity result
+
+- Updated the existing guarded inspection workflow to accept the new Batch 03 request while preserving the prior Batch 02 path and behavior. The workflow syntax and judge-runner isolation tests passed in run [47993472075](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47993472075).
+- First attempt [47993514195](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47993514195) failed closed on a SHA-256 mismatch for `cybersecurity/Dafydd Stuttard, Marcus Pinto - The web application hacker's handbook_ finding and exploiting security flaws-Wiley (2011).pdf`: expected manifest digest `289ca0dd0816e99619b7183f8a2cf05a060dfd4a1ef27645f031c9edae1a99e4`; retrieved digest `210f2f0beea162cfccb75628cec67d68d686a9faa0274eb64d878732e4c724e2`.
+- The mismatched source was removed from the retrieval set and recorded in `rejected_sources`; the expected digest was not changed.
+- Retry run [47993623335](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47993623335) completed successfully. Nine PDFs were hash-verified, page-indexed and encrypted. Both `inspect` and `validate` jobs passed.
+- Encrypted artifact: `cybersecurity-kb-inspection-batch-03-encrypted`, artifact ID `16137913954`, 358,339 bytes. It contains `inspection.tar.enc` only; no plaintext extraction or source PDF was uploaded.
+
+### Current blocker and next action
+
+- The encrypted artifact is available, but the matching private key is not present in this chat's current working files. The private key must not be pasted into chat or committed to the repository.
+- **P2 content inspection is not yet complete.** Do not create EX-086 onward, infer source contents from titles, or mark these nine PDFs as inspected until the archive has been decrypted and the page-indexed text reviewed.
+- Resume by decrypting the artifact locally with the private key and the certificate embedded in the inspection workflow, then provide the resulting page-indexed `inspection.tar.gz` for analysis. Preserve the encrypted original and key separately.
+- After decryption: verify the metadata for all nine PDFs; inspect the actual selected page text; draft page-traceable P2 records only where the content supports them; retain the one LFS mismatch as an exclusion; then run the independent P2 gate before promoting any new material to P3.
+
+**Position:** P2 Batch 07 retrieval completed; source-content review is BLOCKED pending secure decryption. P2/P3/P4 remain ACCEPTED for the previous 25-PDF / 85-record sample only. Overall reconstruction remains IN PROGRESS.

@@ -3,7 +3,7 @@
 - Phase: P3 — Analyze
 - Input: P2 Extraction Log and P2 Batch 05, EX-001–EX-085
 - Evidence scope: selected pages from fifteen partially inspected PDFs
-- Status: prior P3 PASS for EX-001–EX-063 (run 47987961850); Batch 06 P3 extension pending
+- Status: expanded P3 gate PASS for EX-001–EX-085 (run 47990593708)
 - Boundary: source-grounded criteria for evaluating choices and results; not a universal maturity scale or complete standard.
 
 A criterion is a question used to judge whether a proposed choice, method or conclusion fits its purpose. Criteria are not weighted or ranked unless a source supplies a local scoring approach. The NSM impact × probability score is a subjective threat-prioritization aid, not an overall security-effectiveness score.
@@ -219,7 +219,7 @@ The judgment model now draws on fifteen partially inspected PDFs and 63 accepted
 The prior accepted analysis covers fifteen partially inspected PDFs and EX-001–EX-063 only. Batch 06 adds EX-064–EX-085 and requires a new P3 gate. The full 651-entry catalogue remains IN PROGRESS.
 
 
-## 12. Batch 06 judgment criteria extension — P3 gate pending
+## 12. Batch 06 judgment criteria extension — P3 gate PASS (run 47990593708)
 
 ### JC-22 — Is investigative evidence authorized, attributable and reproducible?
 
@@ -297,3 +297,16 @@ The prior accepted analysis covers fifteen partially inspected PDFs and EX-001�
 - Authentication, CSRF protection, XSS prevention and TLS peer authentication protect different boundaries.
 - Historical incident frequency is not a current prediction.
 - A source title or table of contents is not evidence of the contents of uninspected chapters.
+
+
+## Expanded P3 gate result — Batch 06
+
+- Run: [47990593708](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47990593708)
+- Traceability: PASS
+- Cognitive Content: PASS
+- Domain Relevance: PASS
+- Missing judges: none
+- Majority voting: prohibited
+- Consolidated P3 status: PASS
+
+The expanded P3 analysis covers twenty-five partially inspected PDFs and EX-001–EX-085. The result does not establish full coverage of the 651-entry catalogue.

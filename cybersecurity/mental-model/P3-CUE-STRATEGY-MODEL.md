@@ -2,7 +2,7 @@
 
 - Phase: P3 — Analyze
 - Input: P2 Extraction Log and P2 Batch 05, EX-001–EX-085
-- Evidence scope: selected pages from fifteen partially inspected PDFs
+- Evidence scope: selected pages from twenty-five partially inspected PDFs
 - Status: expanded P3 gate PASS for EX-001–EX-085 (run 47990593708)
 - Boundary: provisional cross-source model of the inspected sample, not all 651 catalogue entries and not one unified expert.
 
@@ -116,7 +116,7 @@ This is a P3 grouping of P2 evidence, not new source extraction. Every pattern i
 
 ## 5. Batch 05 extension — additional cross-source cues and strategies
 
-The accepted P2 basis now contains fifteen partially inspected PDFs and EX-001–EX-063. The following patterns extend the original five-domain analysis; they do not collapse the new domains into one universal workflow.
+The accepted P2 basis now contains twenty-five partially inspected PDFs and EX-001–EX-085. The following patterns extend the original five-domain analysis; they do not collapse the new domains into one universal workflow.
 
 ### CS-10 — Establish authorization and scope before adversarial testing
 
@@ -204,7 +204,7 @@ The accepted P2 basis now contains fifteen partially inspected PDFs and EX-001�
 
 ## 7. Updated analysis boundary
 
-P3 now groups accepted evidence from fifteen partially inspected PDFs and 63 extraction records. It remains a sample-based reconstruction, not a complete model of all 651 catalogue entries, not a single unified expert, and not a model of the Cybersecurity Kit's own runtime or routing logic. The original five-source patterns remain valid only within their original evidence boundaries; the new patterns are additions supported by EX-041–EX-063.
+P3 now groups accepted evidence from twenty-five partially inspected PDFs and 85 extraction records. It remains a sample-based reconstruction, not a complete model of all 651 catalogue entries, not a single unified expert, and not a model of the Cybersecurity Kit's own runtime or routing logic. The original patterns remain bounded by their cited evidence; Batch 05 and Batch 06 add further source-specific patterns supported by EX-041–EX-085.
 
 
 ## Independent P3 gate result
@@ -217,12 +217,12 @@ P3 now groups accepted evidence from fifteen partially inspected PDFs and 63 ext
 - Majority voting: prohibited
 - Consolidated P3 status: PASS
 
-The prior accepted analysis covers fifteen partially inspected PDFs and EX-001–EX-063 only. Batch 06 adds EX-064–EX-085 and requires a new P3 gate. The full 651-entry catalogue remains IN PROGRESS.
+The prior P3 gate (run 47987961850) covered fifteen partially inspected PDFs and EX-001–EX-063 only. It is superseded for current acceptance by the expanded P3 gate (run 47990593708), which covers twenty-five partially inspected PDFs and EX-001–EX-085. The full 651-entry catalogue remains IN PROGRESS.
 
 
 ## 8. Batch 06 extension — accepted P2 evidence, P3 gate PASS (run 47990593708)
 
-Batch 06 adds ten retrieved PDFs and EX-064–EX-085. The expanded P2 gate passed in run 47990159815. The earlier P3 PASS (run 47987961850) applies only to the previous fifteen-PDF / 63-record basis. The new P3 extension below is not accepted until its own three-judge gate passes.
+Batch 06 adds ten retrieved PDFs and EX-064–EX-085. The expanded P2 gate passed in run 47990159815. The earlier P3 PASS (run 47987961850) applies only to the previous fifteen-PDF / 63-record basis. The extension below was accepted by the expanded three-judge P3 gate in run 47990593708.
 
 ### CS-17 — Preserve authority, provenance and human validation in investigative data
 

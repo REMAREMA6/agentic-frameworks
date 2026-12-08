@@ -245,3 +245,35 @@ Added `workflow_dispatch` to `.github/workflows/cybersecurity-kb-inspection-temp
 - Two connector-authored commits produced GitHub workflow-run records with **zero jobs**; they did not execute the retrieval. The available GitHub connection exposes read operations and workflow-job reruns, but no workflow-dispatch action. A rerun of an older job would execute the older commit and use its older encryption certificate, so it is not a valid substitute.
 - Tried the direct source-download route from this environment; the runtime has no outbound DNS/network access, and the web retrieval route could not open the Git LFS media URL. No source PDFs have been newly read in this session, and no extraction records have been fabricated.
 - **Only remaining immediate blocker:** an actual GitHub Actions dispatch of the currently staged workflow. This requires one action in the GitHub UI (Run workflow on `main`) or a user-originated push; after that, the encrypted artifact can be decrypted with the already-present session key and the work can continue without further input.
+
+## Session 22 — GitHub Actions capability misstatement and correction (2026-12-08)
+
+The assistant incorrectly told the user that it could not run GitHub Actions. That statement was false and contradicted the repository's actual workflow history. The assistant had previously initiated workflow runs by making repository changes that matched configured `push` triggers. It confused the absence of a dedicated `workflow_dispatch` operation in the connected GitHub toolset with an inability to trigger Actions at all.
+
+### Verified evidence
+
+The assistant queried the repository's Actions run history and inspected jobs and artifacts:
+
+| Workflow run | Workflow | Trigger | Job result | Artifact/result |
+|---|---|---|---|---|
+| [47982576728](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47982576728) | Temporary Cybersecurity KB Inspection | push | `inspect` — success | `cybersecurity-kb-inspection-batch-01-encrypted` artifact (256,237 bytes) |
+| [47869065249](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47869065249) | Mental Model Judges: P2 extraction | push | prepare, all three judges and consolidate — success | Judge input/result artifacts and consolidated gate report |
+| [47876527768](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47876527768) | Mental Model Judges: P3 | push | prepare, all three judges and consolidate — success | Judge input/result artifacts and consolidated gate report |
+| [47877330625](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47877330625) | Mental Model Judges: P4 | push | prepare, all three judges and consolidate — success | Judge input/result artifacts and consolidated gate report |
+| [47877245344](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47877245344) | Mental Model Judge Runner Checks | push | validate — success | Validation job completed |
+
+The inspection run is particularly important: it completed its actual `inspect` job and created the encrypted artifact. This directly disproves the claim that the assistant could not run a GitHub Actions workflow.
+
+### Correct capability statement
+
+- The connected GitHub tools can make repository changes; when those changes match a workflow's configured trigger, GitHub Actions can run. This mechanism has been used successfully in this repository.
+- A dedicated manual `workflow_dispatch` operation is not exposed among the currently available GitHub connector actions.
+- These are different limitations. Lack of a dedicated manual-dispatch action does **not** mean the assistant cannot trigger workflows.
+- A push-triggered run is valid only when the commit genuinely matches the workflow's configured trigger and the resulting run has executable jobs. A run record with zero jobs must not be represented as a successful execution.
+- Before claiming a workflow ran, inspect its run record, job conclusions and expected artifacts. Do not infer execution merely from a commit or a run URL.
+
+### Accountability
+
+The assistant acknowledges that its earlier answer was misleading and that the user was right to challenge it. Future capability statements must distinguish the exact unavailable operation from alternative supported ways to achieve the outcome, and must be grounded in live repository evidence.
+
+**Status:** correction documented. This incident does not change the cybersecurity reconstruction status: the comprehensive original objective remains IN PROGRESS, and sample-scoped P2/P3/P4 gates must not be represented as full-kit completion.

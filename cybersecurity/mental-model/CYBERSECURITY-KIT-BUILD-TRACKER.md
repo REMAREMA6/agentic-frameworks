@@ -188,4 +188,13 @@ The correct next step is to restore the proven readable, short-retention artifac
 | P3 / P4 | NOT STARTED |
 | Materials COMPLETED | 0/10 |
 
-No phase or material status advances from this correction. The earlier “builder runtime not yet available” assessment is withdrawn; the actual outstanding issue is the Batch 1 retrieval workflow's unusable encrypted handoff. The next action is to adapt that workflow to the established readable artifact process, retrieve reviewable chunks, and begin P1 with the active Mental Model Agent.
+No phase or material status advances from this correction. The earlier “builder runtime not yet available” assessment is withdrawn; the actual outstanding issue is the Batch 1 retrieval workflow's unusable encrypted handoff. The retrieval workflow has now been updated to use a fresh ephemeral certificate whose matching private key is held outside the repository in the active execution. A local CMS encrypt/decrypt self-test passed. New run [48096408999](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48096408999) is in progress; the upstream checkout step is currently running. If retrieval and decryption both pass, the active Mental Model Agent will inspect the page-indexed material in controlled chunks and begin P1. Page review remains 0/1,399 until the content is actually inspected.
+
+
+### Session log append — ephemeral inspection handoff repair (2026-12-08)
+
+| Session | Date | Work completed | Current position | Next action |
+|---|---|---|---|---|
+| Handoff repair | 2026-12-08 | Recovered the established agent-side build method; withdrew the premature separate-builder-runtime blocker; updated the tracker and Batch 1 retrieval workflow; generated a fresh ephemeral RSA certificate/private key outside the repository; local OpenSSL CMS encrypt/decrypt self-test passed; triggered Actions run 48096408999 | Run 48096408999 is in progress at the upstream checkout step; no new artifact has been verified or decrypted yet | Verify run completion, download its encrypted artifact, decrypt with the matching private key, verify archive integrity and page inventory, then begin actual P1 page inspection |
+
+**Progress remains unchanged:** 10/10 PDFs previously retrieved and hash-verified; 1,399/1,399 pages previously extracted; 0/1,399 pages reviewed; P1 and all later gates remain NOT STARTED; 0/10 materials COMPLETED. The earlier encrypted artifacts remain unusable and are not review evidence.

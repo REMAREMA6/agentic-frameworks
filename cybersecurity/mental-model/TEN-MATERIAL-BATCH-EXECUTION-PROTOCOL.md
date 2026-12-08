@@ -1,0 +1,120 @@
+# CYBERSECURITY KIT — TEN-MATERIAL BATCH EXECUTION PROTOCOL
+
+**Project:** Cybersecurity Kit Mental Model Reconstruction  
+**Repository:** `REMAREMA6/agentic-frameworks`  
+**Branch:** `main`  
+**Source catalogue:** `cybersecurity/intent/knowledge-base/manifest.tsv`  
+**Output directory:** `cybersecurity/mental-model/`  
+**Adopted:** 2026-12-08
+
+## 1. Purpose
+
+Process the remaining Cybersecurity Kit source catalogue in small, complete, auditable batches. A batch must be completed end to end before the next batch begins. The purpose is to avoid partial work being mistaken for completion, repeated work, lost checkpoints, or unnecessary session interruptions.
+
+## 2. Catalogue and current progress
+
+The manifest contains 651 entries: two root metadata files and 649 PDF catalogue entries. It records exact source paths, byte sizes and LFS object identifiers.
+
+The current accepted working basis is:
+- 51 PDFs partially inspected.
+- 129 page-traceable P2 extraction records (EX-001–EX-129).
+- P2 gate PASS: run `48000000463`.
+- P3 gate PASS for the expanded 51-PDF / 129-record basis: run `48000471431`.
+- P4 gate PASS for the expanded 51-PDF / 129-record basis: run `48000883909`.
+- P1 was admitted into P2 by the user's explicit decision after a mixed judge result; its original disagreement remains in the audit record.
+
+The earlier 25-PDF / 85-record checkpoint is historical and has been superseded by the accepted 51-PDF / 129-record basis. Do not restart from the first catalogue entry or repeat already inspected sources.
+
+Fifty-one of 649 PDFs are partially inspected. The remaining catalogue requires further source selection and inspection. Some candidates previously attempted failed LFS integrity checks and remain excluded until upstream objects are repaired; never silently re-baseline their expected hashes.
+
+## 3. Permanent batch size
+
+The user has selected **10 new catalogue PDF materials per processing batch**.
+
+- Ten is the execution batch size, regardless of any earlier 25-material grouping or reporting checkpoint.
+- A batch consists of ten new, distinct source paths not already partially inspected.
+- Do not count root metadata files as PDF materials.
+- Do not count duplicate paths sharing an identical LFS OID as distinct content for retrieval. Keep their catalogue entries visible and document duplicate identity.
+- Do not repeat previously inspected or integrity-rejected sources unless a specific, documented reason justifies rechecking them.
+- If a selected source fails LFS integrity verification, reject it without changing the expected OID and replace it with another eligible source. Keep the batch open until ten valid sources have been processed or a genuine blocker requires user input.
+
+## 4. What makes a batch complete
+
+A batch is complete only after all ten materials have gone through every applicable step:
+
+1. **Select:** choose ten previously uninspected, distinct source PDFs. Record manifest line, category, exact path, declared byte size and LFS OID.
+2. **Justify:** state why the source is useful to the current knowledge coverage. Use category and title only as provisional selection signals, not as evidence of contents.
+3. **Retrieve:** use the verified selective Git LFS method. Check out upstream with LFS disabled and retrieve only the selected paths. Never download the entire 5.14 GB collection.
+4. **Verify:** require non-empty bytes, a valid PDF signature, page-count detection and SHA-256 equality with the manifest LFS OID. A mismatch is a hard exclusion; never change the expected digest to fit retrieved bytes.
+5. **Inspect:** read the actual page-indexed text. A title, filename, successful download, LFS pointer or extraction metadata does not mean the source has been inspected.
+6. **Extract:** apply the existing Mental Model Agent knowledge-audit, decision-point mapping and what-if probing (ACTA/CDM) methods. Preserve exact page references. Separate source statements from interpretation, probes and cross-source synthesis.
+7. **Analyze:** identify supported concepts, principles, procedures, cues, decisions, judgment criteria, trade-offs, dependencies, exceptions, failure signals and reasoning patterns. Do not force unrelated source domains into one universal process.
+8. **Record:** update the P2 Extraction Log and a batch-specific report. Record partial page coverage, uncertainty, source date, copyright/licensing notices, integrity failures and limitations.
+9. **Validate P2:** submit the expanded extraction basis to all three independent judges. Preserve each verdict and reason. Missing/invalid results block the gate; disagreements require the user's decision; no majority voting.
+10. **Extend and validate P3:** update the Cue/Strategy, Decision and Judgment Criteria models only from accepted P2 evidence, then run the independent P3 gate.
+11. **Extend and validate P4:** update the Mental Model and Build Report from the accepted P3 basis, then run the independent P4 gate.
+12. **Checkpoint:** save all artifacts, verify their repository paths, update the build tracker and record the exact next action. Only then may the next ten-material batch begin.
+
+The ten-material batch is not complete merely because ten retrieval attempts ran, ten PDFs were downloaded, or a P2 extraction draft exists. The batch is complete after P2, P3 and P4 have been extended and their required gates have passed for the expanded evidence basis.
+
+## 5. Current first batch under this protocol — Batch 10
+
+Batch 10 is the next ten new sources after the existing 51-PDF sample. It is not a restart of the original catalogue. The selected sources span cryptography, cybersecurity, darknet traffic analysis, ethical-testing context, financial-crime forensics, Linux, networking and web trust. Selection rationale is provisional and must be confirmed or revised after reading actual contents.
+
+| Slot | Manifest line | Category | Exact source path | Manifest LFS OID |
+|---:|---:|---|---|---|
+| 01 | 10 | cryptography | `cryptography/A Introduction to Modern Cryptography.pdf` | `1d45e22df27fa62029e3f8d520b054f6c6158a7faa05f83c25b7d57572f1f5a2` |
+| 02 | 40 | cryptography | `cryptography/Understanding Cryptography.pdf` | `ddffaf5885836e670f98888b4b2d22ee1791b82cfbb097e98737996f9549ddd6` |
+| 03 | 42 | cybersecurity | `cybersecurity/2021-12-08-Legal-Loopholes-and-Data-for-Dollars-Report-final.pdf` | `3ebdcf737e96613c9ef3df1dd05b17eab1663a8330406b7ad77ca6fcd3004df9` |
+| 04 | 47 | cybersecurity | `cybersecurity/A Platform for Confidentiality-Preserving, Trustworthy, and Performant Smart Contracts.pdf` | `2e130343aba35e1d6885dcd86d8490bbbc07f776a34ef4b045e8787de592dc46` |
+| 05 | 371 | darknet | `darknet/A Model for Detecting Tor Encrypted Traffic using Supervised Machine Learning.pdf` | `a7b752429312aaabbd6d672978eefd54920065e262bd7705a9ffa9d963dca4c7` |
+| 06 | 449 | ethical-hacking | `ethical-hacking/Advanced Penetration Testing. Hacking the World’s Most Secure Networks.pdf` | `aa971f3c1841e3180b2622399a2069ed84b1e59533fde4acc4c592318429b26f` |
+| 07 | 491 | forensics | `forensics/A Basic Manual on the Detection And Investigation of the Laundering of Crime Proceeds Using Virtual Currencies.pdf` | `d72c7178fd5b6030ee6d6c044d1c97200887db0c76b94a489bf7b4896edc8402` |
+| 08 | 500 | linux | `linux/A cryptographic file system for unix.pdf` | `4dd791759dc7492712d1e0d863e92fe3bf4f091901f4177c839f2fa57a19eb9b` |
+| 09 | 558 | network | `network/A Practical Guide to Advanced Networking.pdf` | `5879225755ccf1af7436d9bd318a072b08060b0e75086ebb3977b691b2281148` |
+| 10 | 643 | web | `web/Anonymous_Webs_of_Trust.pdf` | `2ffaacb1e01bf505744da2ee5bca513ca329a389664bfd5cace8c29bdcd8aba2` |
+
+Batch 10 retrieval request: `cybersecurity/mental-model/retrieval-requests/inspection-batch-06.json`.
+
+Safety and interpretation boundary: for ethical-hacking, darknet and financial-crime materials, extract defensive, authorized, analytical, forensic and governance knowledge only. Do not reproduce operational instructions for unauthorized access, credential theft, malware deployment, persistence, evasion, exploitation or criminal activity. Preserve the source's actual context and limitations.
+
+## 6. Batch register and status
+
+Maintain one row per material, with these fields:
+- Batch number and slot (01–10).
+- Exact manifest line, category, source path, byte size and LFS OID.
+- Selection rationale.
+- Retrieval result and verified SHA-256.
+- PDF page count and inspected page ranges.
+- Extraction record IDs and exact page references.
+- P2, P3 and P4 judge run IDs and individual verdicts.
+- Artifact paths, unresolved issues and status.
+
+Use explicit statuses: NOT STARTED, IN PROGRESS, VERIFIED, COMPLETED, BLOCKED, or USER_DECISION_REQUIRED. Do not mark a phase or batch complete until its required work and gate have passed.
+
+## 7. Stop and resume
+
+Do not stop merely because ten materials have been reached. Continue through retrieval, verification, inspection, extraction, analysis, phase gates, artifact saving and tracker updates until the batch is complete.
+
+Stop and ask the user only when a genuine decision or permission is required, such as:
+- A judge disagreement that the methodology assigns to the user.
+- A licensing/rights decision that cannot be resolved from the source.
+- An authorization or access requirement not available to the agent.
+- An unresolved source ambiguity that materially changes the work and cannot be established from evidence.
+
+Before any necessary pause, save work and record the exact material slot, phase, gate, artifacts, blockers and next action. On resume, verify the recorded state and continue from the first unfinished step. Do not repeat completed work.
+
+## 8. Source integrity
+
+- The upstream source catalogue is read-only.
+- Retrieve only selected PDFs through selective Git LFS.
+- Verify every PDF before inspection.
+- Preserve exact source paths and page references.
+- Do not publish original PDFs or full-book text as repository files or public workflow artifacts.
+- The upstream catalogue README does not state a licence. Do not assume redistribution rights.
+- Keep judge inputs independent; never expose credentials in logs or artifacts.
+- Never claim a retrieval, inspection, extraction, judge execution or gate pass unless verified.
+
+## 9. Immediate execution checkpoint
+
+Current accepted basis: 51 partially inspected PDFs / EX-001–EX-129; P2, P3 and P4 gates pass for that basis. Batch 10 is the next ten-material unit. Its ten selected manifest entries are listed above. The next action is to run selective retrieval and integrity verification for Batch 10, then inspect the actual page-indexed text and complete P2/P3/P4 before selecting Batch 11.

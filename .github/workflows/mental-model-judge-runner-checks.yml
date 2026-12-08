@@ -41,7 +41,7 @@ jobs:
       - name: Test judge input isolation and gate aggregation
         run: node tools/mental-model-judges/test.mjs
       - name: Dispatch encrypted cybersecurity inspection through GitHub Actions bot
-        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[dispatch-kb-inspection]')
+        if: github.event_name == 'pull_request' && contains(github.event.pull_request.title, '[dispatch-kb-inspection]')
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run cybersecurity-kb-inspection-temporary.yml --ref main

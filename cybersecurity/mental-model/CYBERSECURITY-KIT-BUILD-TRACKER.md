@@ -117,3 +117,37 @@ The encrypted inspection package must be decrypted in an authorized private envi
 | Session | Date | Work completed | Current position | Next action |
 |---|---|---|---|---|
 | Full-read verification | 2026-12-08 | Corrected GitHub Actions run succeeded; all 10 PDFs passed retrieval, SHA-256 and page-count checks; page-separated extraction and low-text OCR attempts completed; encrypted artifact uploaded | Content review and extraction not yet performed because the artifact is encrypted and the private key is unavailable in this execution | Decrypt the inspection artifact in the authorized private environment, then review every page and complete traceable extraction |
+
+
+## Workflow design mistake — inaccessible encrypted inspection package (2026-12-08)
+
+**Status: ACKNOWLEDGED; corrective workflow redesign required.**
+
+The Batch 1 full-read workflow successfully retrieved and extracted the ten PDFs, then encrypted the complete inspection package to a certificate and uploaded it as an artifact. This was an incorrect design for this execution: the matching private decryption key was not available to the agent performing the inspection, so the extracted page contents and low-text visual-review images could not be opened or reviewed. Successful encryption and upload did not advance P1 or P2 inspection progress.
+
+### Why this was a mistake
+
+- The approved Git LFS instructions require temporary source files to remain in the runner workspace and prohibit publishing extracted full-book text as logs or public artifacts.
+- A prior recorded incident (2026-12-07) had already shown that an encrypted artifact with an unavailable/mismatched private key is unusable for the intended review.
+- The workflow was designed to create an encrypted deliverable without verifying, before execution, that the intended reviewer had a working decryption path.
+- The agent must not repeat this pattern or describe a retrieval/extraction run as completed content inspection.
+
+### Required correction
+
+1. Do not encrypt and upload another source-text package for this task.
+2. Process source contents inside the GitHub Actions runner while the job is running.
+3. Keep original PDFs, full extracted text, page images, and OCR intermediates in the temporary runner workspace only; delete them when the job ends.
+4. Persist only permitted derived extraction records, concise evidence, exact source/page references, coverage metadata, and phase/judge outputs in the repository. Do not publish full-book text.
+5. Ensure the intended analysis step actually consumes the page contents before the runner exits. A successful download, extraction, hash check, or artifact upload is not evidence that a human/agent reviewed the pages.
+6. If the required in-run analysis cannot be executed, report the blocker and leave page-review and material-completion statuses unchanged.
+7. Mark a material COMPLETED only after full page-by-page review, source-specific extraction, and the required independent gate pass.
+
+### Incident impact
+
+- Batch 1 retrieval/integrity checks: successful for 10/10 PDFs and 1,399 expected pages.
+- Full page content review by the Mental Model Agent: NOT COMPLETED.
+- Source-specific extraction: NOT COMPLETED.
+- Material completion statuses: remain NOT STARTED / 0 pages reviewed.
+- Mental Model reconstruction: NOT STARTED.
+
+The encrypted artifact from run [48031901307](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48031901307) is not accepted as an inspection deliverable and must not be used to claim progress. Do not attempt another encryption-based handoff.

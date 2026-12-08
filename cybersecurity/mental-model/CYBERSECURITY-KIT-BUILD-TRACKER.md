@@ -19,16 +19,16 @@ The Mental Model output is kept separate from the source catalogue. All reconstr
 | P1 — Understand | ACCEPTED FOR P2 BY USER |
 | P1 validation gate | USER-RESOLVED: ADMITTED DESPITE COGNITIVE CONTENT FAIL |
 | GitHub Actions judge runner | IMPLEMENTED; LIVE EXECUTION VERIFIED |
-| P2 — Extract | IN PROGRESS — 34 partially inspected PDFs / 103 working records; 25-PDF / 85-record gate PASS; Batch 07 expanded P2 gate pending |
-| P2 validation gate | PASS for 25 PDFs / 85 records (run `47990159815`); Batch 07 (34 PDFs / 103 records) pending fresh gate |
-| P3 — Analyze | IN PROGRESS — prior models/gate PASS only for limited sample; full-Kit analysis outstanding |
-| P3 validation gate | SAMPLE ONLY: PASS — UNANIMOUS THREE-JUDGE RESULT IN RUN 47876527768 |
-| P4 — Represent | IN PROGRESS — prior representation/gate PASS only for limited sample; comprehensive model outstanding |
-| Final validation gate | PASS — UNANIMOUS THREE-JUDGE RESULT IN RUN 47877330625 |
+| P2 — Extract | ACCEPTED for 34 partially inspected PDFs / 103 records; full-Kit extraction outstanding |
+| P2 validation gate | PASS — unanimous three-judge result in run `47995374804` for 34 PDFs / EX-001–EX-103 |
+| P3 — Analyze | ACCEPTED for 34 PDFs / EX-001–EX-103; full-Kit analysis outstanding |
+| P3 validation gate | PASS — unanimous three-judge result in run `47995752973` for 34 PDFs / EX-001–EX-103 |
+| P4 — Represent | ACCEPTED for 34 PDFs / EX-001–EX-103; comprehensive model outstanding |
+| Final validation gate | PASS — unanimous three-judge result in run `47996137279` for 34 PDFs / EX-001–EX-103 |
 | Build Report | STATUS CORRECTED — BUILD-REPORT.md; see completion-claim incident |
 | Final review | IN PROGRESS — comprehensive source coverage and final model not yet established |
 
-P1's judge disagreement remains in the record. The user explicitly resolved the disagreement by approving admission of the P1 Source Map into P2. This is a user-authorized phase transition, not a retroactive PASS from the Cognitive Content judge. P2's limited document-level extraction was accepted by its unanimous gate. Five PDFs were retrieved and hash-verified, selected pages were read, and 40 page-referenced extraction records were created. None of the five sources was read cover to cover; their different scopes are recorded, and none is treated as representative of the full collection. P3 and P4 subsequently passed their unanimous gates for the declared sample only. This does not complete the user's comprehensive Cybersecurity Kit reconstruction. See `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`.
+P1's judge disagreement remains in the record. The user explicitly resolved the disagreement by approving admission of the P1 Source Map into P2. This is a user-authorized phase transition, not a retroactive PASS from the Cognitive Content judge. P2's limited document-level extraction was accepted by its unanimous gate. Thirty-four PDFs have been retrieved and hash-verified, selected pages were read, and 103 page-referenced extraction records were created. None was read cover to cover; source-specific scopes and limitations remain explicit. P2, P3 and P4 all passed unanimous three-judge gates for this 34-PDF / 103-record sample only. This does not complete the user's comprehensive Cybersecurity Kit reconstruction. See `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`.
 
 ## 2. Source inventory
 

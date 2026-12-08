@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - "cybersecurity/mental-model/judge-requests/p2-extraction-retry.json"
+      - "cybersecurity/mental-model/judge-requests/p2-extraction-batch-05.json"
       - "cybersecurity/mental-model/judge-requests/p3-analysis.json"
       - "cybersecurity/mental-model/judge-requests/p4-final.json"
   workflow_dispatch:
@@ -83,6 +84,10 @@ jobs:
             elif grep -Fxq "cybersecurity/mental-model/judge-requests/p3-analysis.json" <<< "$changed_files"; then
               echo "check_id=p3-analysis" >> "$GITHUB_OUTPUT"
               echo "request_file=cybersecurity/mental-model/judge-requests/p3-analysis.json" >> "$GITHUB_OUTPUT"
+              echo "reuse_p2=false" >> "$GITHUB_OUTPUT"
+            elif grep -Fxq "cybersecurity/mental-model/judge-requests/p2-extraction-batch-05.json" <<< "$changed_files"; then
+              echo "check_id=p2-extraction-batch-05" >> "$GITHUB_OUTPUT"
+              echo "request_file=cybersecurity/mental-model/judge-requests/p2-extraction-batch-05.json" >> "$GITHUB_OUTPUT"
               echo "reuse_p2=false" >> "$GITHUB_OUTPUT"
             elif grep -Fxq "cybersecurity/mental-model/judge-requests/p2-extraction-retry.json" <<< "$changed_files"; then
               echo "check_id=p2-extraction" >> "$GITHUB_OUTPUT"

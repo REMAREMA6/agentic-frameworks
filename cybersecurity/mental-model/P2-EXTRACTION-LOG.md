@@ -1023,3 +1023,24 @@ EX-086–EX-103 are accepted into the P2 evidence base for the declared 34-PDF /
 - Consolidated gate status: **PASS**
 
 EX-104–EX-115 are accepted into the P2 evidence base for the declared 43-PDF / 115-record sample and may proceed to P3. This does not imply full-book inspection or full catalogue coverage.
+
+
+## 15. Batch 09 — eight additional source inspections (2026-12-08)
+
+### Retrieval and integrity
+
+- Initial run [47999000803](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47999000803) failed closed on a Git LFS SHA-256 mismatch for the cross-platform Digital Forensics with Open Source Tools PDF; no artifact was uploaded.
+- Retry [47999109052](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47999109052) failed closed on a Git LFS SHA-256 mismatch for the CompTIA Network+ PDF; no artifact was uploaded.
+- Successful retry [47999206082](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47999206082) completed with validation and inspection jobs successful.
+- Readable artifact: `cybersecurity-kb-inspection-batch-05`, artifact ID `16139862805`, 421,341 bytes; digest `sha256:0d685277ec097ef55d799504695e80b1f4eb777b2c606ba25f7867910640c8aa`; one-day retention.
+- Eight PDFs were SHA-256-verified and partially inspected. Exact source paths, page ranges, byte sizes and digests are in [P2-EXTRACTION-BATCH-09.md](P2-EXTRACTION-BATCH-09.md). No source PDFs were uploaded or committed.
+- Both mismatched candidates remain excluded; their expected digests were not changed or re-baselined.
+
+### Extraction
+
+- Added SRC-079–SRC-086 and fourteen derived page-traceable records EX-116–EX-129.
+- Coverage: strategy coordination and oversight; intervention evaluation and sampling limits; ethical testing; troubleshooting; Android messaging forensics; risk analysis and IDS sensor visibility; website-fingerprinting privacy defense; and text-analytics pipeline/model evaluation.
+- The sources are partial inspections. The 2001 network-security book, 2020/2021 research papers and general text-analysis book retain their specific age, sample, platform and domain limitations.
+- The current working P2 basis is 51 partially inspected PDFs and 129 records (EX-001–EX-129). The accepted P2/P3/P4 basis remains 43 PDFs / EX-001–EX-115 until a fresh P2 gate and subsequent P3/P4 gates pass.
+
+**Current P2 position:** Batch 09 extraction drafted; expanded 51-PDF / 129-record independent P2 gate pending. The comprehensive 651-entry reconstruction remains IN PROGRESS.

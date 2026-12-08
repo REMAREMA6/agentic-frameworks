@@ -6,6 +6,8 @@ on:
     branches: [main]
     paths:
       - "cybersecurity/mental-model/judge-requests/p2-extraction-retry.json"
+      - "cybersecurity/mental-model/judge-requests/p1-source-map.json"
+      - "cybersecurity/mental-model/judge-requests/p2-extraction-batch-01.json"
       - "cybersecurity/mental-model/judge-requests/p2-extraction-batch-05.json"
       - "cybersecurity/mental-model/judge-requests/p2-extraction-batch-06.json"
       - "cybersecurity/mental-model/judge-requests/p2-extraction-batch-07.json"
@@ -83,7 +85,15 @@ jobs:
         run: |
           if [[ "${GITHUB_EVENT_NAME}" == "push" ]]; then
             changed_files="$(git diff --name-only "${{ github.event.before }}" "${GITHUB_SHA}")"
-            if grep -Fxq "cybersecurity/mental-model/judge-requests/p4-final.json" <<< "$changed_files"; then
+            if grep -Fxq "cybersecurity/mental-model/judge-requests/p1-source-map.json" <<< "$changed_files"; then
+              echo "check_id=p1-source-map" >> "$GITHUB_OUTPUT"
+              echo "request_file=cybersecurity/mental-model/judge-requests/p1-source-map.json" >> "$GITHUB_OUTPUT"
+              echo "reuse_p2=false" >> "$GITHUB_OUTPUT"
+            elif grep -Fxq "cybersecurity/mental-model/judge-requests/p2-extraction-batch-01.json" <<< "$changed_files"; then
+              echo "check_id=p2-extraction-batch-01" >> "$GITHUB_OUTPUT"
+              echo "request_file=cybersecurity/mental-model/judge-requests/p2-extraction-batch-01.json" >> "$GITHUB_OUTPUT"
+              echo "reuse_p2=false" >> "$GITHUB_OUTPUT"
+            elif grep -Fxq "cybersecurity/mental-model/judge-requests/p4-final.json" <<< "$changed_files"; then
               echo "check_id=p4-final" >> "$GITHUB_OUTPUT"
               echo "request_file=cybersecurity/mental-model/judge-requests/p4-final.json" >> "$GITHUB_OUTPUT"
               echo "reuse_p2=false" >> "$GITHUB_OUTPUT"

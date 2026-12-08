@@ -3,13 +3,13 @@
 - **Subject:** Cybersecurity Kit knowledge base
 - **Subject slug:** cybersecurity-kit
 - **Phase:** P4 — Represent
-- **Status:** working P4 extension for 71 partially inspected PDFs / EX-001–EX-180; prior P4 PASS for 61 PDFs / EX-001–EX-152 in final corrected run 48010304648; Batch 11 P4 pass run 48017363783 is provisional pending taxonomy correction and fresh revalidation
+- **Status:** P4 PASS for 71 partially inspected PDFs / EX-001–EX-180 in final corrected run 48017948361; first Batch 11 P4 PASS in run 48017363783 is superseded by corrected taxonomy revalidation; prior 61-PDF / 152-record P4 PASS remains historical
 - **Evidence boundary:** 180 page-traceable extraction records from seventy-one partially inspected PDFs
 - **Coverage boundary:** provisional model of the inspected sample; not a model of all 651 catalogue entries or one unified cybersecurity expert.
 
 ## IMPORTANT STATUS CORRECTION
 
-This document is a working expanded-sample representation of seventy-one partially inspected source PDFs and 180 extraction records. It is **not** the completed Mental Model requested for the full Cybersecurity Kit knowledge base. The original brief requires comprehensive reconstruction of the Kit's actual knowledge architecture, relationships, procedures, decision logic, judgment criteria, reasoning patterns and agent application. The earlier completion claim was incorrect and has been withdrawn. The expanded P2 gate passes for 71 PDFs / EX-001–EX-180 in run 48015337676, and the expanded P3 gate passes for the same basis in run 48016252720. The final corrected P4 PASS in run 48010304648 remains valid only for 61 PDFs / EX-001–EX-152; the expanded P4 gate is pending. Continue the work from the original source brief and `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`.
+This document is a working expanded-sample representation of seventy-one partially inspected source PDFs and 180 extraction records. It is **not** the completed Mental Model requested for the full Cybersecurity Kit knowledge base. The original brief requires comprehensive reconstruction of the Kit's actual knowledge architecture, relationships, procedures, decision logic, judgment criteria, reasoning patterns and agent application. The earlier completion claim was incorrect and has been withdrawn. The expanded P2 gate passes for 71 PDFs / EX-001–EX-180 in run 48015337676, and the expanded P3 gate passes for the same basis in run 48016252720. The final corrected Batch 11 P4 PASS in run 48017948361 validates 71 PDFs / EX-001–EX-180. The earlier Batch 11 P4 PASS in run 48017363783 was superseded after duplicate domain-summary entries were removed and the corrected model was independently revalidated. Continue the work from the original source brief and `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`.
 
 ## 1. What this model represents
 
@@ -625,4 +625,19 @@ P2 passed unanimously for 71 partially inspected PDFs / EX-001–EX-180 in run [
 
 The expanded taxonomy now contains **67 source-specific branches and two cross-source synthesis branches (69 total)**. The ACTA boundary remains unchanged: cognitive-pressure explanations are analytical reconstructions from written sources, common errors are inferred rather than observed novice performance, and no direct SME interview or simulation was conducted. Historical source, data, model, device and tool limitations remain explicit.
 
-**P4 gate:** pending independent three-judge validation for 71 PDFs / EX-001–EX-180. The prior P4 PASS in run 48010304648 remains valid only for 61 PDFs / EX-001–EX-152.
+**P4 gate:** PASS for 71 PDFs / EX-001–EX-180 in final corrected run 48017948361. The first Batch 11 P4 PASS in run 48017363783 is retained as an audit event but superseded by the corrected model revalidation. The earlier P4 PASS in run 48010304648 remains valid for its 61-PDF / 152-record basis.
+
+
+## 17. Final corrected P4 gate result — New Execution Batch 2 / repository Batch 11
+
+- Final corrected run: [48017948361](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48017948361).
+- Traceability: PASS.
+- Cognitive Content: PASS.
+- Domain Relevance: PASS.
+- Missing judges: none. Majority voting: prohibited.
+- Accepted P4 basis: 71 partially inspected PDFs / EX-001–EX-180.
+- Final branch taxonomy: 67 source-specific branches and two cross-source synthesis branches, 69 total.
+- Gate report: [P4-GATE-REPORT-BATCH-11.md](P4-GATE-REPORT-BATCH-11.md).
+- The first Batch 11 P4 PASS in run 48017363783 was superseded after ten duplicate domain-summary entries were removed; run 48017948361 independently validates the corrected model.
+
+**New Execution Batch 2 / repository Batch 11 is complete:** P2, P3 and corrected P4 all passed for the 71-PDF / 180-record sample. The complete 649-PDF catalogue remains in progress.

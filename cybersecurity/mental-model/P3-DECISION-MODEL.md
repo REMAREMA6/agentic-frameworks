@@ -1,9 +1,9 @@
 # Cybersecurity Kit — P3 Decision Model
 
 - Phase: P3 — Analyze
-- Input: P2 Extraction Log and P2 Batch 05, EX-001–EX-085
-- Evidence scope: selected pages from twenty-five partially inspected PDFs
-- Status: expanded P3 gate PASS for EX-001–EX-085 (run 47990593708)
+- Input: accepted P2 Extraction Log and Batches 05–07, EX-001–EX-103
+- Evidence scope: selected pages from thirty-four partially inspected PDFs
+- Status: P3 extension for EX-086–EX-103 pending independent gate; prior PASS remains scoped to EX-001–EX-085
 - Boundary: source-grounded decision points and conditional branches, not one universal workflow.
 
 ## 1. Organizational and problem-framing decisions
@@ -397,3 +397,106 @@ The following decisions are derived from the newly accepted P2 records EX-064–
 - Consolidated P3 status: PASS
 
 The expanded P3 analysis covers twenty-five partially inspected PDFs and EX-001–EX-085. The result does not establish full coverage of the 651-entry catalogue.
+
+
+## 13. Batch 07 decision extension — accepted P2 evidence (run 47995374804)
+
+### D-39 — Does the risk analysis result in an owned control?
+
+**Cues:** a framework objective is documented but no owner, activity, timing or review responsibility is specified.
+
+**Decision:** define who performs the control, what they do and when; assign accountability, separate approval from execution and monitor whether the control remains appropriate.
+
+**Evidence:** EX-086–EX-087; P2 Batch 07, SRC-061, PDF pp. 17–18, 56–59.
+
+**Boundary:** the examples are healthcare/HIPAA-focused and do not establish a universal control cadence.
+
+### D-40 — Are logs preserved and authenticated well enough to support the claim?
+
+**Cues:** the only copy is on a compromised host; timestamps or contents may be altered; multiple independent logs disagree.
+
+**Decision:** preserve originals, work from copies, document how records were generated, move logs off the compromised host and corroborate across independent sources before relying on the conclusion.
+
+**Evidence:** EX-088–EX-089; P2 Batch 07, SRC-062, PDF pp. 27–35.
+
+**Boundary:** legal admissibility statements in the 2010 text are jurisdiction-dependent and are not current legal advice.
+
+### D-41 — Is a threat indicator or document being assessed rather than trusted by appearance?
+
+**Cues:** raw indicators are treated as intelligence; a PDF's visible page is assumed to represent its complete behavior.
+
+**Decision:** assess the threat data in context and inspect relevant PDF structure and active content before using either as a basis for a defensive conclusion.
+
+**Evidence:** EX-090–EX-091; P2 Batch 07, SRC-063, PDF pp. 8–11, 174–178.
+
+**Boundary:** the inspected research pages do not provide a universal CTI lifecycle or a deterministic PDF-malware verdict rule.
+
+### D-42 — Does the firewall rule express an intentional and justified trust decision?
+
+**Cues:** an allow rule is inherited without business rationale; NAT is described as the security boundary; packet context is omitted.
+
+**Decision:** identify which traffic is deliberately permitted and why. Consider packet headers, interfaces and connection history where available; do not count NAT alone as a security control.
+
+**Evidence:** EX-092–EX-093; P2 Batch 07, SRC-064, PDF pp. 52, 134–138.
+
+**Boundary:** the book's implementation examples are historical and need current technical validation.
+
+### D-43 — Are privileges and workstation protections proportionate to the user's role and exposure?
+
+**Cues:** a user or service has unnecessary elevated access; a privileged session is left unattended; suspend/hibernate behavior is not considered.
+
+**Decision:** reduce permissions to task need, add layered safeguards, lock unattended workstations and choose power-state behavior with residual memory and disk-encryption properties in view.
+
+**Evidence:** EX-094–EX-095; P2 Batch 07, SRC-065, PDF pp. 16–18, 47–50.
+
+**Boundary:** the source is not a current distribution-specific hardening baseline.
+
+### D-44 — Does a timeline event establish machine state, or is attribution being inferred?
+
+**Cues:** journal records show lid, power, network-link or removable-media events.
+
+**Decision:** use these as system-state indicators and corroborate them with authentication, process and network evidence. Do not identify a person or infer intent from a single event.
+
+**Evidence:** EX-096, EX-099; P2 Batch 07, SRC-066, PDF pp. 258–266.
+
+**Boundary:** infrastructure failures and routine administration can produce similar traces.
+
+### D-45 — Are flow records interpreted with their collection context?
+
+**Cues:** sensors are at different network points; collector clocks differ; NAT changes observed addresses; a flow pattern is treated as proof of successful access.
+
+**Decision:** validate sensor placement and format, account for time skew and address translation, then corroborate flow-based hypotheses with authentication or host records.
+
+**Evidence:** EX-097–EX-098; P2 Batch 07, SRC-067, PDF pp. 212–217.
+
+**Boundary:** historical case-study tools and sample traffic are not current indicators or universal network behavior.
+
+### D-46 — Is the penetration test explicitly authorized and bounded?
+
+**Cues:** target ownership, jurisdiction or test limits are unclear; ad hoc requests extend beyond the signed scope.
+
+**Decision:** establish authority, scope and rules of engagement before testing; handle scope changes explicitly; plan customer-focused reporting as part of the engagement.
+
+**Evidence:** EX-100–EX-101; P2 Batch 07, SRC-068, PDF pp. 9–14.
+
+**Boundary:** the inspected document is an unofficial PTES Release 1.1 fork and does not replace current legal or contractual review.
+
+### D-47 — Does the flash-forensics method fit the physical device and research question?
+
+**Cues:** logical deletion is assumed to prove physical erasure; a single-device result is generalized; baseline conditions are not controlled.
+
+**Decision:** account for wear leveling and storage architecture, preserve baseline images and compare controlled states before and after deletion or formatting.
+
+**Evidence:** EX-102–EX-103; P2 Batch 07, SRC-069, PDF pp. 25–44.
+
+**Boundary:** the selected pages describe methodology and limitations, not the full study results or a universal recovery guarantee.
+
+## 14. Expanded decision dependencies and non-equivalences — Batch 07
+
+- D-39 connects risk analysis to control execution and accountability; it does not make a control effective merely because it is documented.
+- D-40 preserves the integrity of evidence before D-41 uses indicators or document analysis to support an interpretation.
+- D-42 defines the network trust decision; D-45 evaluates what the deployed sensors actually observed. Policy intent and observed telemetry are not interchangeable.
+- D-43 describes preventive safeguards; D-44 uses resulting system-state traces for investigation. A control record is not attribution evidence.
+- D-45 distinguishes observed flow behavior from a confirmed host-level outcome.
+- D-46 authority and scope precede technical test activity; technical capability does not confer permission.
+- D-47 separates logical filesystem state from physical flash behavior and requires controlled comparisons.

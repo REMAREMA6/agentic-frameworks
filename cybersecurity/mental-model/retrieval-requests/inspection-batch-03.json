@@ -201,28 +201,6 @@
       "find_after_page": 8,
       "context_before": 2,
       "context_after": 10
-    },
-    {
-      "path": "cybersecurity/Dafydd Stuttard, Marcus Pinto - The web application hacker's handbook_ finding and exploiting security flaws-Wiley (2011).pdf",
-      "sha256": "289ca0dd0816e99619b7183f8a2cf05a060dfd4a1ef27645f031c9edae1a99e4",
-      "lfs_pattern": "cybersecurity/Dafydd Stuttard, Marcus Pinto - The web application hacker's handbook_ finding and exploiting security flaws-Wiley (2011).pdf",
-      "inspect_pages": 8,
-      "page_ranges": [
-        [
-          35,
-          60
-        ]
-      ],
-      "find_terms": [
-        "authentication",
-        "session management",
-        "access control",
-        "input validation",
-        "cross-site scripting"
-      ],
-      "find_after_page": 8,
-      "context_before": 2,
-      "context_after": 10
     }
   ],
   "handling": {
@@ -233,6 +211,12 @@
     "expected_artifact": "cybersecurity-kb-inspection-batch-03-encrypted"
   },
   "extraction_focus": "Defensive and analytical knowledge only: risk assessment and security governance; network intrusion evidence and forensic investigation; cyber threat intelligence lifecycle and source evaluation; firewall policy and trust boundaries; Linux system hardening; Linux and network forensic acquisition/analysis; authorized penetration-testing governance and reporting; flash-storage forensic limitations; and web application security controls. Do not extract step-by-step exploitation, persistence, evasion or unauthorized access instructions. Preserve source date, platform, method and coverage boundaries.",
-  "execution_nonce": "batch-03-trigger-1-2026-12-08",
-  "rejected_sources": []
+  "execution_nonce": "batch-03-trigger-retry-1-2026-12-08",
+  "rejected_sources": [
+    {
+      "path": "cybersecurity/Dafydd Stuttard, Marcus Pinto - The web application hacker's handbook_ finding and exploiting security flaws-Wiley (2011).pdf",
+      "manifest_lfs_oid": "289ca0dd0816e99619b7183f8a2cf05a060dfd4a1ef27645f031c9edae1a99e4",
+      "reason": "GitHub Actions retrieved bytes whose SHA-256 was 210f2f0beea162cfccb75628cec67d68d686a9faa0274eb64d878732e4c724e2, not the manifest/upstream LFS pointer OID. Excluded; do not rebaseline or use until the upstream object is repaired."
+    }
+  ]
 }

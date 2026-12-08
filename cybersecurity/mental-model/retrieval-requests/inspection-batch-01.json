@@ -1,0 +1,163 @@
+{
+  "batch_id": "kb-inspection-01",
+  "upstream_repository": "Mr-Infect/cyber-security-books",
+  "upstream_branch": "master",
+  "sources": [
+    {
+      "path": "blackhat/Rootkits and Bootkits Reversing Modern Malware and Next Generation Threats.pdf",
+      "sha256": "cebbe5c29bf3387699f4c120aec9d1d93e36389cc3b75f6b2f831adb7884914a",
+      "lfs_pattern": "blackhat/Rootkits and Bootkits Reversing Modern Malware and Next Generation Threats.pdf",
+      "inspect_pages": 60
+    },
+    {
+      "path": "comptia/Comptia Pentest+ Study Guide Exam Pt0-001.pdf",
+      "sha256": "7d56f582f2bcc39b681358b532e9db588da19ab48cf4e4b76318d22f4d6013ab",
+      "lfs_pattern": "comptia/Comptia Pentest+ Study Guide Exam Pt0-001.pdf",
+      "inspect_pages": 60
+    },
+    {
+      "path": "cryptography/Serious Cryptography A Practical Introduction to Modern Encryption.pdf",
+      "sha256": "ec49b03b9ccae951af0c8638017837a3caecc2973695a143e93069f115903756",
+      "lfs_pattern": "cryptography/Serious Cryptography A Practical Introduction to Modern Encryption.pdf",
+      "inspect_pages": 60
+    },
+    {
+      "path": "cryptography/Cryptocurrency Crime and Anti-Money Laundering Report, February 2021.pdf",
+      "sha256": "2bd5c408ec2ff09a1a47e5eb89f52fb61cfea71fbe8a10e0e3f8e0b5395c5f2f",
+      "lfs_pattern": "cryptography/Cryptocurrency Crime and Anti-Money Laundering Report*",
+      "inspect_pages": 60
+    },
+    {
+      "path": "cybersecurity/A Comprehensive Guide to Network Security.pdf",
+      "sha256": "89e1cef054b38b0c8da255fba7700731af86e87c176d735482cc5f67e2049a63",
+      "lfs_pattern": "cybersecurity/A Comprehensive Guide to Network Security.pdf",
+      "inspect_pages": 60
+    },
+    {
+      "path": "cybersecurity/A Practical Introduction to Enterprise Network and Security Management (2017).pdf",
+      "sha256": "72b69bd3c279ef4dbc9d3854b231ef7f28ea4357736148cc1c2d28baf9933a1b",
+      "lfs_pattern": "cybersecurity/A Practical Introduction to Enterprise Network and Security Management (2017).pdf",
+      "inspect_pages": 60
+    },
+    {
+      "path": "cybersecurity/AWS Best Practices for DDoS.pdf",
+      "sha256": "9dcea8f91bbf301e9e5ca0f645ca9c25cb197016a60bfa4d2290be1442619486",
+      "lfs_pattern": "cybersecurity/AWS Best Practices for DDoS.pdf",
+      "inspect_pages": 60
+    },
+    {
+      "path": "cybersecurity/Application Security for the Android Platform.pdf",
+      "sha256": "7cf0d100ed04c3817f91d0194519f4b514f24e5a46f49b8a9612a2c835ee156e",
+      "lfs_pattern": "cybersecurity/Application Security for the Android Platform.pdf",
+      "inspect_pages": 60
+    },
+    {
+      "path": "cybersecurity/5G System Design Architectural and Functional Considerations and Long Term Research.pdf",
+      "sha256": "e4e15b98c18c5c4f7b59eaae180416ecd4710668e8506ed7d352b164c335cc3b",
+      "lfs_pattern": "cybersecurity/5G System Design Architectural and Functional Considerations and Long Term Research.pdf",
+      "inspect_pages": 60
+    },
+    {
+      "path": "cybersecurity/Attacking NTLM with Precomputed_Hashtables.pdf",
+      "sha256": "6efe7a428366d095be78c8d4c37481d41efcaf3ead05e72643510d0480674922",
+      "lfs_pattern": "cybersecurity/Attacking NTLM with Precomputed_Hashtables.pdf",
+      "inspect_pages": 60
+    },
+    {
+      "path": "darknet/A Framework for More Effective Dark Web Marketplace Investigations.pdf",
+      "sha256": "a41f650c95c9e0afeb49044701337163f2bac1e6990a6f47e3b51c0f7cc6a059",
+      "lfs_pattern": "darknet/A Framework for More Effective Dark Web Marketplace Investigations.pdf",
+      "inspect_pages": 60
+    },
+    {
+      "path": "darknet/Audit of the Federal Bureau of Investigations Strategy and Efforts to Disrupt Illegal Dark Web Activities.pdf",
+      "sha256": "cd98c66fad6eaede377b55a6f43d35bb898bbe0fa98504edef3be7eb3d0db58b",
+      "lfs_pattern": "darknet/Audit of the Federal Bureau of Investigations Strategy and Efforts to Disrupt Illegal Dark Web Activities.pdf",
+      "inspect_pages": 60
+    },
+    {
+      "path": "ethical-hacking/Attacking Network Protocols A Hacker’s Guide to Capture, Analysis, and Exploitation.pdf",
+      "sha256": "d4f6ca0cd70272390e6467627492767b320d48c9078bc43ec28417d73423a4f7",
+      "lfs_pattern": "ethical-hacking/Attacking Network Protocols A Hacker’s Guide to Capture, Analysis, and Exploitation.pdf",
+      "inspect_pages": 60
+    },
+    {
+      "path": "ethical-hacking/Advanced Penetration Testing. Hacking the World’s Most Secure Networks.pdf",
+      "sha256": "aa971f3c1841e3180b2622399a2069ed84b1e59533fde4acc4c592318429b26f",
+      "lfs_pattern": "ethical-hacking/Advanced Penetration Testing. Hacking the World’s Most Secure Networks.pdf",
+      "inspect_pages": 60
+    },
+    {
+      "path": "forensics/2021-data-breach-investigations-report.pdf",
+      "sha256": "77dcc766de6a3c25ff06b88199ae174fb6d447ed5925ffe944ec000d679c8a35",
+      "lfs_pattern": "forensics/2021-data-breach-investigations-report.pdf",
+      "inspect_pages": 60
+    },
+    {
+      "path": "forensics/Digital Forensic Acquisition of Virtual Private Servers Hosted in Cloud Providers that Use KVM as a Hypervisor.pdf",
+      "sha256": "1943b41708f00899a7790f698581302a9cade6d5bc35468f33fa9265bb52e97a",
+      "lfs_pattern": "forensics/Digital Forensic Acquisition of Virtual Private Servers Hosted in Cloud Providers that Use KVM as a Hypervisor.pdf",
+      "inspect_pages": 60
+    },
+    {
+      "path": "linux/How Linux Works 2nd Edition.pdf",
+      "sha256": "48d7e22a0164368030dcc030a9800a4cfade77ec1df6a54f1fbbd67b8b4f094f",
+      "lfs_pattern": "linux/How Linux Works 2nd Edition.pdf",
+      "inspect_pages": 60
+    },
+    {
+      "path": "linux/DevOps Troubleshooting Linux Server Best Practices.pdf",
+      "sha256": "7df3f14b3b7b7a0d48d2fc187fdefece508fa63d2fc112067e333ae0d8718d78",
+      "lfs_pattern": "linux/DevOps Troubleshooting Linux Server Best Practices.pdf",
+      "inspect_pages": 60
+    },
+    {
+      "path": "network/Zero trust networks building secure systems in untrusted networks.pdf",
+      "sha256": "e3cd9a209a2b044d66fb6ab1bbb0ff58098e5f52143b27ddbcdeb33c53e5d19f",
+      "lfs_pattern": "network/Zero trust networks building secure systems in untrusted networks.pdf",
+      "inspect_pages": 60
+    },
+    {
+      "path": "network/Nmap Network Scanning.pdf",
+      "sha256": "885ea83b8bc0993f8af07bbb4b40dd7ce4905a181cf42e10a511e408dc5ea4c1",
+      "lfs_pattern": "network/Nmap Network Scanning.pdf",
+      "inspect_pages": 60
+    },
+    {
+      "path": "pentesting/The Penetration Testing Execution Standard Documentation.pdf",
+      "sha256": "44e7600d882746d46e83a95857fbd5ab276f30be41f441c892577054302e3c90",
+      "lfs_pattern": "pentesting/The Penetration Testing Execution Standard Documentation.pdf",
+      "inspect_pages": 60
+    },
+    {
+      "path": "pentesting/Pentesting Azure Applications The Definitive Guide to Testing and Securing Deployments.pdf",
+      "sha256": "669d35a5975c2f6169b8d1373cf911ac089bbfea4583025dd577e1f835bc356d",
+      "lfs_pattern": "pentesting/Pentesting Azure Applications The Definitive Guide to Testing and Securing Deployments.pdf",
+      "inspect_pages": 60
+    },
+    {
+      "path": "python/Crime scripting A systematic review.pdf",
+      "sha256": "15a077a93dff4b430c3e074418ef25d242c0cb853d1a184837adb1d64ac5d3b7",
+      "lfs_pattern": "python/Crime scripting A systematic review.pdf",
+      "inspect_pages": 60
+    },
+    {
+      "path": "python/The Unexpected Dangers of Dynamic JavaScript.pdf",
+      "sha256": "19b38f1356a00acb92c471fa07595ad6dcf9d87c66fa39eb020ef160327687ad",
+      "lfs_pattern": "python/The Unexpected Dangers of Dynamic JavaScript.pdf",
+      "inspect_pages": 60
+    },
+    {
+      "path": "web/Securing_Enterprise_Web_Applications_at_the_Source.pdf",
+      "sha256": "f8eeb0a17bfd9fd9a02466a170cce6d797657adfb1935b8970afca94996f5aba",
+      "lfs_pattern": "web/Securing_Enterprise_Web_Applications_at_the_Source.pdf",
+      "inspect_pages": 60
+    },
+    {
+      "path": "web/Cookies That Give You Away - The Surveillance Implications of Web Tracking.pdf",
+      "sha256": "5c4df869a3c298cf43591325706bb5f862596ad8d406c9e0359f5c1f69fd0a02",
+      "lfs_pattern": "web/Cookies That Give You Away - The Surveillance Implications of Web Tracking.pdf",
+      "inspect_pages": 60
+    }
+  ]
+}

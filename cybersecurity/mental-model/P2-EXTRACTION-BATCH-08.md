@@ -2,7 +2,7 @@
 
 - **Phase:** P2 — Extract
 - **Batch:** `kb-inspection-08-readable-retry-01`
-- **Status:** CONTENT RETRIEVED, HASH-VERIFIED AND REVIEWED; 12 page-traceable records EX-104–EX-115 drafted; independent P2 gate pending
+- **Status:** ACCEPTED P2 EXTRACTION — 12 page-traceable records; unanimous P2 PASS in run 47997579498
 - **Initial attempt:** [47996837977](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47996837977) failed closed on a Linux firewall PDF LFS SHA-256 mismatch; no artifact was uploaded.
 - **Successful retry:** [47996944127](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47996944127); both `validate` and `inspect` jobs passed.
 - **Artifact:** `cybersecurity-kb-inspection-batch-04`, ID `16139986507`, 233,167 bytes; expires 2026-12-09 05:47:29 UTC
@@ -266,3 +266,16 @@ The first attempt failed at this integrity check after extracting some earlier s
 Batch 08 adds twelve derived records (EX-104–EX-115) from nine hash-verified partial inspections. It broadens coverage into authorized testing, web vulnerability triage, crime-process analysis, encrypted traffic monitoring, darknet OSINT pipeline quality, SSD forensics, network automation, web privacy and DDoS resilience.
 
 These are working P2 extractions only until the independent three-judge P2 gate passes. The accepted P2/P3/P4 basis remains 34 PDFs / EX-001–EX-103 until the Batch 08 gates and subsequent P3/P4 extensions pass. The comprehensive 651-entry Cybersecurity Kit reconstruction remains IN PROGRESS.
+
+
+## 10. Independent P2 gate — PASS
+
+- Run: [47997579498](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47997579498)
+- Traceability: PASS
+- Cognitive Content: PASS
+- Domain Relevance: PASS
+- Missing judges: none
+- Majority voting: prohibited
+- Consolidated result: **PASS**
+
+EX-104–EX-115 are accepted into the P2 basis for forty-three partially inspected PDFs. The earlier P2/P3/P4 acceptance for 34 PDFs / 103 records remains historical for that smaller basis. This does not imply full-book inspection or full catalogue coverage.

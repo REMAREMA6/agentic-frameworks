@@ -447,3 +447,116 @@ The expanded P3 analysis covers twenty-five partially inspected PDFs and EX-001�
 - Consolidated P3 status: **PASS**
 
 The P3 models now cover 34 partially inspected PDFs and EX-001–EX-103. The earlier P3 PASS in run 47990593708 remains historical for the 25-PDF / 85-record basis.
+
+
+## 12. Batch 08 extension — accepted P2 evidence (run 47997579498)
+
+### CS-33 — Establish written authority and achievable objectives before testing
+
+**Cues:** a request to test arrives without signed authorization; the target or expected outcome is ambiguous; the requested goal cannot be achieved within the stated constraints.
+
+**Strategy:** obtain written authorization and agree on achievable objectives before technical work. Resolve infeasible goals during preparation and document the agreed alternative.
+
+**Evidence:** EX-104; P2 Batch 08, SRC-070, PDF pp. 14–15.
+
+**Boundary:** the source is an exam-preparation guide, not a legal authorization template or jurisdiction-specific legal standard.
+
+### CS-34 — Evaluate web request semantics and demonstrated impact separately
+
+**Cues:** an HTTP GET request changes server state; a reported rendering issue is assumed to be severe without examining its practical impact or user-interaction prerequisites.
+
+**Strategy:** treat state-changing GET behavior as a design warning and assess the actual effect, preconditions and user interaction before assigning priority.
+
+**Evidence:** EX-105–EX-106; P2 Batch 08, SRC-071, PDF pp. 97–100, 104–109.
+
+**Boundary:** the source's examples are historical bug-hunting case studies; no universal severity scale is established. Only defensive design and triage principles are carried forward.
+
+### CS-35 — Use crime scripts to identify intervention points, not as universal event sequences
+
+**Cues:** an incident is treated as an isolated event; a process model is treated as representative of every offender or incident.
+
+**Strategy:** map the stages and conditions of a harmful process, compare variations and identify potential prevention points. Preserve the review's limits on publication coverage and representativeness.
+
+**Evidence:** EX-107; P2 Batch 08, SRC-072, PDF pp. 8–16.
+
+**Boundary:** the source is criminology research, not a technical cybersecurity manual or a universal cybercrime lifecycle.
+
+### CS-36 — Evaluate encrypted-traffic classifiers against the intended target and dataset
+
+**Cues:** one machine-learning method is assumed to be best for all encrypted traffic; accuracy is reported without false-positive, precision/recall or resource context.
+
+**Strategy:** define the classification target and input dataset, compare supervised/semi-supervised/unsupervised approaches using appropriate measures, and include training and compute cost in the decision.
+
+**Evidence:** EX-108; P2 Batch 08, SRC-073, PDF pp. 2–6.
+
+**Boundary:** the survey is historical and dataset-dependent. Traffic classification is not decryption and does not establish identity or destination.
+
+### CS-37 — Separate OSINT collection, enrichment and relationship analysis, then validate the output
+
+**Cues:** a crawler, database or NLP model is treated as a complete intelligence system; plausible entity output is assumed to be actionable.
+
+**Strategy:** make collection, storage, entity extraction and link analysis distinct stages. Validate extracted entities and relationships against source context; tune models and assess collection coverage before using outputs.
+
+**Evidence:** EX-109–EX-110; P2 Batch 08, SRC-074, PDF pp. 8–9, 20–24, 39–42.
+
+**Boundary:** the source is a limited 2017 proof-of-concept using historical tools. Operational commands are not reproduced; generated entities are not automatically verified facts.
+
+### CS-38 — Match SSD forensic expectations to the actual device and firmware
+
+**Cues:** a deleted file is assumed to be recoverable or unrecoverable based only on the file-system view; TRIM, garbage collection or firmware differences are ignored.
+
+**Strategy:** identify the device/controller/firmware, operating system, interface and timing context before estimating recovery prospects. Avoid blanket claims about all SSDs.
+
+**Evidence:** EX-111; P2 Batch 08, SRC-075, PDF pp. 1–7.
+
+**Boundary:** the practitioner article dates from 2014; device examples and firmware behavior require current validation.
+
+### CS-39 — Prefer structured network data and repeatable, idempotent automation
+
+**Cues:** scripts parse unstable CLI text; configuration templates duplicate per-device values; repeated automation runs create unintended changes.
+
+**Strategy:** use structured APIs where supported, model device inventory and variables explicitly, separate reusable templates from device-specific data, and prefer idempotent tasks.
+
+**Evidence:** EX-112–EX-113; P2 Batch 08, SRC-076, PDF pp. 32–33, 203–204, 379–391.
+
+**Boundary:** vendor APIs and automation-tool behavior vary. The inspected pages do not establish that automation removes the need for validation or change control.
+
+### CS-40 — Treat third-party tracking identifiers as a privacy risk even when IP addresses change
+
+**Cues:** a privacy assessment assumes changing IP addresses or enabling HTTPS fully prevents cross-site linkage; third-party cookies are treated as harmless metadata.
+
+**Strategy:** assess third-party identifiers, request behavior and identity leakage together, and evaluate privacy protections against the actual linkage mechanism.
+
+**Evidence:** EX-114; P2 Batch 08, SRC-077, PDF pp. 1–3, 8–10.
+
+**Boundary:** the study reflects a 2015-era web environment. Its measured percentages are not current prevalence estimates.
+
+### CS-41 — Design DDoS resilience for both infrastructure and application layers
+
+**Cues:** network-level mitigation is treated as sufficient for application-layer request floods; the origin is exposed unnecessarily; logs do not provide enough visibility for response.
+
+**Strategy:** combine edge delivery, traffic distribution/scaling, request filtering, attack-surface reduction, origin protection and request-level visibility. Match controls to the attack layer.
+
+**Evidence:** EX-115; P2 Batch 08, SRC-078, PDF pp. 8–25.
+
+**Boundary:** the source is AWS-specific vendor guidance; validate current service capabilities and configuration separately.
+
+## 13. Additional source-specific branches
+
+| Branch | Strategy focus | Evidence |
+|---|---|---|
+| Authorized penetration testing | Written authority and achievable objectives before testing | EX-104 |
+| Web vulnerability review | Safe request semantics and impact-based triage | EX-105–EX-106 |
+| Crime-process analysis | Bounded script models and prevention intervention points | EX-107 |
+| Encrypted traffic monitoring | Dataset- and target-specific classification evaluation | EX-108 |
+| Darknet OSINT | Multi-stage pipeline and human validation of NLP/link results | EX-109–EX-110 |
+| SSD forensics | Device/firmware-specific TRIM and garbage-collection expectations | EX-111 |
+| Network automation | Structured APIs, explicit inventory, templates and idempotent tasks | EX-112–EX-113 |
+| Web privacy | Third-party identifier linkage and limits of privacy defenses | EX-114 |
+| DDoS resilience | Complementary infrastructure- and application-layer controls | EX-115 |
+
+## Expanded P3 gate result — Batch 08
+
+- P2 prerequisite: unanimous PASS for 43 PDFs / EX-001–EX-115 in run [47997579498](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47997579498).
+- P3 extension status: pending independent three-judge evaluation.
+- The previous P3 PASS in run 47995752973 remains scoped to 34 PDFs / EX-001–EX-103.

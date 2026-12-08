@@ -88,6 +88,15 @@ The cross-source demands above are organizing patterns, not a single procedure. 
 9. **Assurance follows the claim:** implementation verification, outcome validation, operational QA and formal proof answer different questions.
 10. **Feedback is domain-specific:** monitoring, policy review, investigation and tool compatibility inform later decisions, but no single review cadence is established.
 
+11. **Investigation data needs provenance:** tool output and automated correlation are not proof of identity; collection authority, source/time/version and independent validation matter (EX-064–EX-065).
+12. **Passive observation is not attribution:** darknet sensors provide a limited viewpoint; classify traffic and validate correlation before assigning campaign or actor meaning (EX-066–EX-068).
+13. **CTI sharing is a trust/governance relationship:** data exchange requires contributor authority and handling rules, not merely a technical feed (EX-069).
+14. **Identity assurance has layers:** certificate identity, private-key custody, device attestation and resource authorization are different claims (EX-070–EX-073).
+15. **Cloud ownership and visibility are separate:** shared responsibility assigns controls, asset inventory determines what is known, and telemetry determines what is observable (EX-074–EX-077).
+16. **Automated review and contextual review are complementary:** scanners identify patterns; threat modeling and human review interpret reachability, business impact and countermeasures (EX-078–EX-079).
+17. **Application controls protect different boundaries:** authentication behavior, CSRF intent, XSS resistance and TLS peer identity are not interchangeable (EX-080–EX-082).
+18. **Source quality constrains the model:** a historical dataset is descriptive; front matter, architecture-only pages and integrity-failed sources cannot support claims about uninspected technical content (EX-083–EX-085).
+ 
 ## 5. Boundaries and unresolved questions
 
 - **No single expert:** the catalogue combines different authors, disciplines, genres and purposes. This model does not claim one person's integrated mental model.

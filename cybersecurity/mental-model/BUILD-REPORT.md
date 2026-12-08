@@ -285,7 +285,7 @@ No judges were missing; majority voting was prohibited. The current sample is 43
 
 - **P2:** PASS for 51 partially inspected PDFs / EX-001–EX-129. Run [48000000463](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48000000463); all three judges PASS.
 - **P3:** PASS for the same 51-PDF / 129-record basis. Run [48000471431](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48000471431); all three judges PASS.
-- **P4:** the Mental Model now includes CD-43–CD-50 and eight additional source-specific branches. The P4 gate for this expanded basis is pending. The previous P4 PASS in run 47998361957 remains scoped to 43 PDFs / 115 records.
+- **P4 (historical Batch 09 checkpoint):** the Mental Model then included CD-43–CD-50 and eight additional source-specific branches. Its P4 gate was pending at that checkpoint; this was superseded by the final corrected Batch 10 P4 PASS for 61 PDFs / EX-001–EX-152 in run 48010304648.
 - The current sample is 51 of 649 catalogue PDFs; 598 PDFs remain outside the sample. The comprehensive reconstruction remains IN PROGRESS.
 
 

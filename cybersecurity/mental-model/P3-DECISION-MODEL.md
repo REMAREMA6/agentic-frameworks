@@ -1,9 +1,9 @@
 # Cybersecurity Kit — P3 Decision Model
 
 - Phase: P3 — Analyze
-- Input: accepted P2 Extraction Log and Batches 05–07, EX-001–EX-103
-- Evidence scope: selected pages from thirty-four partially inspected PDFs
-- Status: P3 PASS for EX-001–EX-115 in run 47997959187
+- Input: accepted P2 Extraction Log and Batches 05–10, EX-001–EX-152
+- Evidence scope: selected pages from sixty-one partially inspected PDFs
+- Status: prior P3 PASS for EX-001–EX-129 in run 48000471431; Batch 10 extension pending independent P3 gate
 - Boundary: source-grounded decision points and conditional branches, not one universal workflow.
 
 ## 1. Organizational and problem-framing decisions
@@ -730,3 +730,121 @@ The decision model now covers 34 partially inspected PDFs and EX-001–EX-103. T
 - Missing judges: none
 - Majority voting: prohibited
 - Consolidated P3 status: **PASS** for 51 partially inspected PDFs / EX-001–EX-129.
+
+
+## 19. Batch 10 conditional decisions — P3 extension pending gate
+
+### D-65 — Is the public key authenticated as belonging to the intended identity?
+
+**Cues:** a public key is obtained from an untrusted directory or a certificate authority is assumed to be infallible.
+
+**Decision:** verify the identity-to-key binding through an authenticated trust mechanism. If the binding or trust anchor is not established, do not treat encryption to that key as proof that only the intended recipient can read the message.
+
+**Evidence:** EX-130–EX-131; SRC-087 PDF pp. 4, 7, 15–20.
+
+**Boundary:** the source introduces certificates but does not provide a complete certificate-validation, revocation or trust-anchor procedure.
+
+### D-66 — Does the cryptographic strength argument account for attacks beyond brute force?
+
+**Cues:** key length is the only strength argument; implementation leakage, side channels or human key handling are outside the analysis.
+
+**Decision:** identify the best known attack and assess algorithmic, implementation and human exposure. If the argument relies only on a large key space, it is incomplete.
+
+**Evidence:** EX-132–EX-133; SRC-088 PDF pp. 10–12.
+
+**Boundary:** key-size estimates in the 2010 textbook are historical and are not current recommendations.
+
+### D-67 — Is the claimed anonymity or public availability supported by data provenance and linkage evidence?
+
+**Cues:** data is labelled anonymized, open source or publicly available; original collection and intermediary transfers are unknown.
+
+**Decision:** trace the original collector, broker/intermediaries, buyer, purpose and legal basis. Assess re-identification through linkage before treating the data as non-sensitive or genuinely public.
+
+**Evidence:** EX-134–EX-137; SRC-089 PDF pp. 5, 7–14, 15–22.
+
+**Boundary:** the report's legal analysis and procurement examples are U.S.-focused and date from 2021.
+
+### D-68 — Does participant removal invalidate retained threshold shares?
+
+**Cues:** a decryption server is removed or refreshed; old shares may remain with the former participant.
+
+**Decision:** determine whether old shares can still contribute to reconstruction and whether a removed server can disclose them to a below-threshold active coalition. If this is not addressed, revocation is not fully specified.
+
+**Evidence:** EX-138–EX-139; SRC-090 PDF pp. 1–2, 6–8.
+
+**Boundary:** the cited failure is specific to schemes analyzed in the 2015 paper and its stated assumptions.
+
+### D-69 — Does a traffic classifier's evaluation support the intended generalization claim?
+
+**Cues:** ground truth is generated in a controlled environment; the same dataset is used for training and cross-validation; accuracy is the only reported measure.
+
+**Decision:** inspect the observer model, capture separation, labels, dataset coverage, false positives/negatives and whether evaluation is independent of training. If the test is same-dataset cross-validation, describe it as within-dataset performance, not real-world generalization.
+
+**Evidence:** EX-140–EX-142; SRC-091 PDF pp. 2–15.
+
+**Boundary:** the study's 2015 simulated environment and results do not establish current Tor classification performance.
+
+### D-70 — Is Tor network-path exposure measured or inferred, and what availability cost follows from mitigation?
+
+**Cues:** AS/IX risk is estimated from predicted paths; path-independence constraints are proposed without measuring circuit failure.
+
+**Decision:** distinguish predicted routes from measured traceroutes, account for inference error and evaluate both adversary exposure and circuit availability. Do not accept a path-selection defense solely because it reduces modeled adversaries.
+
+**Evidence:** EX-149–EX-150; SRC-095 PDF pp. 1–15.
+
+**Boundary:** the paper uses 2014 measurements from 28 volunteer relays; results are not current network measurements.
+
+### D-71 — Are APT resilience and containment claims based on corroborated behavior rather than compliance or one indicator?
+
+**Cues:** compliance status or signature-based detection is treated as proof of resilience; an obvious artifact is treated as proof that an intrusion is contained.
+
+**Decision:** correlate access, behavior and data-flow evidence. Treat individual indicators as hypotheses and avoid declaring containment from removal of a single visible artifact.
+
+**Evidence:** EX-143–EX-144; SRC-092 PDF pp. 13–20.
+
+**Boundary:** this is a high-level defensive interpretation of scenario-driven offensive-security material, not a complete incident-response procedure.
+
+### D-72 — What virtual-currency system, intermediaries and lawful evidence routes are involved?
+
+**Cues:** virtual currency, electronic money and digital currency are conflated; a public transaction is treated as proof of real-world identity; service providers or jurisdictions are unknown.
+
+**Decision:** classify the system first, then identify relevant intermediaries, off-chain records, jurisdictions and legal authority before drawing investigative conclusions.
+
+**Evidence:** EX-145–EX-146; SRC-093 PDF pp. 8–18, 24–35, 44–56.
+
+**Boundary:** the manual is from 2014 and does not establish current law in Nigeria or any other jurisdiction.
+
+### D-73 — Does the firewall complement or replace a dedicated detection layer?
+
+**Cues:** firewall presence is assumed to provide complete monitoring; filtering, logging and alert analysis are treated as interchangeable.
+
+**Decision:** map each component's role. Retain dedicated IDS visibility where required; use firewall logs and analysis as complementary evidence rather than claiming equivalence.
+
+**Evidence:** EX-147–EX-148; SRC-094 PDF pp. 9–14, 23–27.
+
+**Boundary:** the source's 2007 tool roles are historical and are not current deployment instructions.
+
+### D-74 — Does the trust proof reveal enough to authenticate without uniquely identifying the sender?
+
+**Cues:** a key is valid but its owner may not be trusted; a certificate chain or chain length may disclose the sender's identity.
+
+**Decision:** evaluate identity validity and signer trust separately. Specify which attributes and trust properties the verifier needs, then assess whether chain length, path structure or partial disclosure compromises anonymity.
+
+**Evidence:** EX-151–EX-152; SRC-096 PDF pp. 2–8, 12–15, 22–24.
+
+**Boundary:** the paper's trust model and proof protocol are specific to its 2010 OpenPGP-based prototype and formal assumptions.
+
+## 20. Batch 10 decision dependencies and non-equivalences
+
+- D-65: encryption to a public key is not sufficient unless the identity-to-key binding is authenticated.
+- D-66: key length is not sufficient unless the best known attack and implementation/human risks are considered.
+- D-67: anonymization and public-availability labels do not replace provenance and linkage analysis.
+- D-68: current membership removal is not equivalent to erasure or invalidation of old shares.
+- D-69: same-dataset cross-validation is not equivalent to external generalization.
+- D-70: predicted network paths are not measured paths; path privacy is not free of availability cost.
+- D-71: compliance and a single indicator are not proof of APT resilience or containment.
+- D-72: ledger visibility is not real-world identity attribution or legal access to off-chain records.
+- D-73: firewall enforcement/logging is not equivalent to dedicated IDS visibility and analysis.
+- D-74: key validity is not trust in the owner; greater trust disclosure may reduce anonymity.
+
+**Status note:** D-65–D-74 are working P3 decisions derived from the P2-accepted Batch 10 records. They remain pending the independent P3 gate for 61 PDFs / EX-001–EX-152.

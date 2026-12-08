@@ -1111,3 +1111,14 @@ Batch 10 adds EX-130–EX-152. Its 23 records, source-specific page anchors, dec
 | Domain Relevance | PASS |
 
 No judges were missing. Majority voting was prohibited. The gate accepted the expanded P2 basis of 61 partially inspected PDFs / EX-001–EX-152. P3 and P4 must now be extended and independently validated for this basis. Batch 11 remains blocked until both expanded gates pass.
+
+
+### 3.11 Batch 10 P3/P4 completion
+
+- P3 gate: PASS — Traceability, Cognitive Content and Domain Relevance (run `48009075596`).
+- P4 gate: PASS — Traceability, Cognitive Content and Domain Relevance (final corrected run `48010304648`).
+- Missing judges: none. Majority voting: prohibited.
+- Accepted P2/P3/P4 basis: 61 partially inspected PDFs / EX-001–EX-152.
+- P3 gate report: `P3-GATE-REPORT-BATCH-10.md`.
+- P4 gate report: `P4-GATE-REPORT-BATCH-10.md`.
+- Batch 10 is complete. The 649-PDF catalogue remains incomplete; 588 PDFs remain outside the partial-inspection sample. Batch 11 has not started.

@@ -1,8 +1,8 @@
 {
-  "batch_id": "kb-inspection-09-readable-retry-01",
+  "batch_id": "kb-inspection-09-readable-retry-02",
   "upstream_repository": "Mr-Infect/cyber-security-books",
   "upstream_ref": "master",
-  "inspection_method": "Retrieve only the nine explicitly listed Git LFS PDFs; verify SHA-256 against the target manifest OIDs; extract page-indexed text from the initial pages, specified page ranges and first matching context windows; upload only page-limited text and metadata as a short-lived readable GitHub Actions artifact. Do not upload source PDFs or commit extracted text. The cross-platform forensics candidate with a manifest mismatch is excluded and its expected digest is preserved.",
+  "inspection_method": "Retrieve only the eight explicitly listed Git LFS PDFs; verify SHA-256 against the target manifest OIDs; extract page-indexed text from the initial pages, specified page ranges and first matching context windows; upload only page-limited text and metadata as a short-lived readable GitHub Actions artifact. Do not upload source PDFs or commit extracted text. The cross-platform forensic-tools and CompTIA Network+ candidates with manifest mismatches are excluded and their expected digests are preserved.",
   "sources": [
     {
       "path": "darknet/Audit of the Federal Bureau of Investigations Strategy and Efforts to Disrupt Illegal Dark Web Activities.pdf",
@@ -145,35 +145,6 @@
       "context_after": 10
     },
     {
-      "path": "network/CompTIA® Network+ N10-007, 6_e.pdf",
-      "sha256": "1b6d332a151f8e369b056590eb77a8fcd2335d31a885af07d0c3f7601c1eabd6",
-      "inspect_pages": 8,
-      "page_ranges": [
-        [
-          30,
-          55
-        ],
-        [
-          100,
-          125
-        ]
-      ],
-      "find_terms": [
-        "segmentation",
-        "routing",
-        "wireless security",
-        "monitoring",
-        "incident",
-        "troubleshooting",
-        "redundancy",
-        "access control"
-      ],
-      "lfs_pattern": "network/CompTIA® Network+ N10-007, 6_e.pdf",
-      "find_after_page": 8,
-      "context_before": 2,
-      "context_after": 10
-    },
-    {
       "path": "cybersecurity/A Comprehensive Guide to Network Security.pdf",
       "sha256": "89e1cef054b38b0c8da255fba7700731af86e87c176d735482cc5f67e2049a63",
       "inspect_pages": 8,
@@ -266,7 +237,7 @@
     "expected_artifact": "cybersecurity-kb-inspection-batch-05"
   },
   "extraction_focus": "Defensive and analytical knowledge only: law-enforcement strategy evaluation and oversight; ethical-testing authorization, scope and reporting; digital evidence integrity and acquisition; Linux operational troubleshooting and observability; mobile messaging forensics; network fundamentals and defensive architecture; website-fingerprinting privacy defenses; and general text-analysis model validation as a transferable method for processing security evidence. Do not extract step-by-step exploitation, credential theft, persistence, evasion, malware deployment, unauthorized access or operational dark-market activity instructions. Preserve jurisdiction, source date, vendor, study-sample and methodology boundaries.",
-  "execution_nonce": "batch-05-plaintext-retry-2026-12-08-01",
+  "execution_nonce": "batch-05-plaintext-retry-2026-12-08-02",
   "rejected_sources": [
     {
       "path": "cybersecurity/Dafydd Stuttard, Marcus Pinto - The web application hacker's handbook_ finding and exploiting security flaws-Wiley (2011).pdf",
@@ -283,6 +254,12 @@
       "path": "linux/Digital Forensics With Open Source Tools Using Open Source Platform Tools for Performing Computer Forensics on Target Systems Windows, MAC, Linux, Unix, Etc..pdf",
       "manifest_lfs_oid": "7e24d6f71bf93db95a376ac8a6078f2603e72393faf84073740e6ba92210732b",
       "retrieved_sha256": "784469a1cd50d6d05421e3546d05909924d5efd111aa1c99d5c80aa30e4b6a97",
+      "reason": "Batch 09 retrieval failed the manifest SHA-256 integrity check; excluded without re-baselining."
+    },
+    {
+      "path": "network/CompTIA® Network+ N10-007, 6_e.pdf",
+      "manifest_lfs_oid": "1b6d332a151f8e369b056590eb77a8fcd2335d31a885af07d0c3f7601c1eabd6",
+      "retrieved_sha256": "b3c7b24e4a7070224ba0f134a3ef7a5b038c298b85a82e06e5996a60962bb2bc",
       "reason": "Batch 09 retrieval failed the manifest SHA-256 integrity check; excluded without re-baselining."
     }
   ]

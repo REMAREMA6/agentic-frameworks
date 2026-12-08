@@ -1,5 +1,5 @@
 {
-  "batch_id": "kb-inspection-01-retry",
+  "batch_id": "kb-inspection-01-verified",
   "upstream_repository": "Mr-Infect/cyber-security-books",
   "upstream_branch": "master",
   "sources": [
@@ -73,12 +73,6 @@
       "path": "darknet/Audit of the Federal Bureau of Investigations Strategy and Efforts to Disrupt Illegal Dark Web Activities.pdf",
       "sha256": "cd98c66fad6eaede377b55a6f43d35bb898bbe0fa98504edef3be7eb3d0db58b",
       "lfs_pattern": "darknet/Audit of the Federal Bureau of Investigations Strategy and Efforts to Disrupt Illegal Dark Web Activities.pdf",
-      "inspect_pages": 60
-    },
-    {
-      "path": "ethical-hacking/Attacking Network Protocols A Hacker’s Guide to Capture, Analysis, and Exploitation.pdf",
-      "sha256": "d4f6ca0cd70272390e6467627492767b320d48c9078bc43ec28417d73423a4f7",
-      "lfs_pattern": "ethical-hacking/Attacking Network Protocols A Hacker’s Guide to Capture, Analysis, and Exploitation.pdf",
       "inspect_pages": 60
     },
     {

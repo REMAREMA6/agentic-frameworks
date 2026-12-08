@@ -4,12 +4,12 @@
 - **Subject slug:** cybersecurity-kit
 - **Target repository:** REMAREMA6/agentic-frameworks
 - **Build date:** 2026-12-07
-- **Overall status:** COMPLETE FOR THE DECLARED LIMITED SAMPLE — P4 final gate passed unanimously
+- **Overall status:** IN PROGRESS — ORIGINAL COMPREHENSIVE OBJECTIVE NOT COMPLETE; existing P2/P3/P4 gates apply only to the limited sample
 - **Source catalogue:** cybersecurity/intent/knowledge-base/
 
 ## 1. Build summary
 
-This build reconstructs a provisional mental model of the knowledge structure and decision patterns represented by a selected sample of the Cybersecurity Kit catalogue. It is not a unified model of one cybersecurity expert and does not claim to describe the Cybersecurity Kit's own agent runtime.
+This report documents preliminary work on a selected sample of the Cybersecurity Kit catalogue. It does **not** fulfill the user's original requirement for a comprehensive, source-grounded Mental Model of the actual Kit. The original brief requires reconstruction of the knowledge architecture, concepts, relationships, methods, decisions, judgment criteria, reasoning patterns, agent application and boundaries. Only five PDFs were partially inspected and 40 records were extracted. The remaining catalogue content and the Kit's agent-facing behavior have not been comprehensively reconstructed. The earlier claim that the requested build was complete was incorrect and is withdrawn. See `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`.
 
 The completed working artifacts are:
 1. Source Map
@@ -84,7 +84,7 @@ The first P3 push selected the P2 retry configuration instead of the P3 request.
 
 ### P4 final gate result
 
-The final whole-model gate completed in run 47877330625. Traceability, Cognitive Content and Domain Relevance each returned PASS; the consolidated report returned PASS; no judges were missing; majority voting remained prohibited. The final gate accepted the P4 Mental Model and Build Report within the declared five-PDF/40-record scope.
+The final whole-model gate completed in run 47877330625. Traceability, Cognitive Content and Domain Relevance each returned PASS; the consolidated report returned PASS; no judges were missing; majority voting remained prohibited. The final gate accepted the submitted P4 Mental Model and Build Report within the declared five-PDF/40-record scope only. It did not evaluate or establish comprehensive coverage of the full Cybersecurity Kit.
 
 ## 5. Main reconstructed patterns
 
@@ -152,8 +152,11 @@ The model deliberately keeps distinct:
 | P2 incident report | cybersecurity/mental-model/P2-JUDGE-EXECUTION-INCIDENT.md | Failed attempts and corrected P2 execution |
 | P3 work report | cybersecurity/mental-model/P3-ANALYSIS-WORK-REPORT.md | P3 analysis procedure and boundaries |
 | P3 gate report | cybersecurity/mental-model/P3-GATE-REPORT.md | Independent P3 verdicts and execution correction |
-| P4 final gate report | cybersecurity/mental-model/P4-FINAL-GATE-REPORT.md | Final whole-model independent verdicts |
+| P4 final gate report | cybersecurity/mental-model/P4-FINAL-GATE-REPORT.md | Independent verdicts for the limited-sample P4 artifact only |
+| Completion-claim correction | cybersecurity/mental-model/COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md | Documents premature completion claim, corrected status and required continuation |
 
-## 8. Completion state
+## 8. Corrected completion state
 
-P1 was admitted to P2 by explicit user decision after a mixed gate. P2 and P3 passed their independent three-judge gates unanimously. P4 artifacts passed the final three-judge gate in run 47877330625. All four phases are complete for the declared limited sample. The build is complete within that boundary; the remaining 646 catalogue entries, direct SME evidence, current operational validation and licensing questions remain explicit gaps. No majority voting was used.
+**The original comprehensive objective is NOT COMPLETE. Overall status: IN PROGRESS.** The P2, P3 and P4 three-judge gates passed for the submitted five-PDF/40-record sample. Those results remain valid within that narrow evidence boundary, but they do not establish that the actual Cybersecurity Kit knowledge base has been comprehensively reconstructed. The sample-based P4 artifact is preliminary, not the final Kit Mental Model. The user's original brief did not authorize replacing the comprehensive objective with this limited sample. The user's earlier approval concerned only admitting P1 into P2 after a mixed P1 gate. The earlier assistant completion claim was incorrect and is formally withdrawn.
+
+Required work remains: inspect and reconstruct the actual knowledge base's content and organization; identify and evidence its knowledge areas and relationships; capture its principles, methods, procedures, decisions, judgment criteria and reasoning patterns; inspect agent-facing instructions and integration evidence where present; record true coverage boundaries; revise the preliminary model as needed; and pass the required gates for the comprehensive deliverable. See `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md` for the incident and resume instructions. No majority voting was used.

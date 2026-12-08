@@ -24,7 +24,7 @@ The Mental Model output is kept separate from the source catalogue. All reconstr
 | P3 — ACCEPTED for 61 PDFs / EX-001–EX-152; full-Kit analysis outstanding |
 | P3 validation gate | PASS — unanimous three-judge result in run `48009075596` for 61 PDFs / EX-001–EX-152 |
 | P4 — ACCEPTED for 51 PDFs / EX-001–EX-129; Batch 10 extension in progress for 61 PDFs / EX-001–EX-152 |
-| Final validation gate | Previous PASS for 51 PDFs in run `48000883909`; Batch 10 expanded P4 gate queued in run `48009942068` |
+| Final validation gate | Previous PASS for 51 PDFs in run `48000883909`; Batch 10 final corrected P4 gate in progress in run `48010304648` |
 | Build Report | STATUS CORRECTED — BUILD-REPORT.md; see completion-claim incident |
 | Final review | IN PROGRESS — comprehensive source coverage and final model not yet established |
 
@@ -622,3 +622,13 @@ The working P2 basis is now 51 partially inspected PDFs and 129 records (EX-001�
 - Submitted the expanded P4 basis through `judge-requests/p4-final.json`.
 - **P4 gate run:** `48009942068`, queued/in progress.
 - **Exact next action:** inspect all three independent P4 verdicts and the consolidated gate report. If P4 passes, update the P4 model, Build Report and tracker to accept the 61-PDF / 152-record basis. Only then is Batch 10 complete and Batch 11 may begin.
+
+
+## Session 38 — P4 branch-count clarification and final gate resubmission (2026-12-08)
+
+- Initial expanded P4 gate run `48009942068` returned PASS for all three independent judges.
+- During final consistency review, the Batch 10 extension was clarified as nine source-specific branches plus one cross-source synthesis branch, rather than ten source-specific branches. The total remains 58 branches (57 source-specific plus one cross-source synthesis).
+- Updated the P4 Mental Model, Build Report and P4 judge request to reflect this exact taxonomy.
+- Submitted the corrected P4 basis for final independent revalidation.
+- **Final corrected P4 gate run:** `48010304648`, in progress.
+- **Exact next action:** inspect the three independent verdicts and consolidated report for run `48010304648`. If all pass, mark Batch 10 complete, update the Build Report and tracker, and then start Batch 11. Do not begin Batch 11 before the corrected P4 gate passes.

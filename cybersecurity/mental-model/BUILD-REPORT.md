@@ -313,7 +313,7 @@ Three attempted candidates were excluded for distinct reasons: an LFS digest mis
 - **P2:** PASS for 61 partially inspected PDFs / EX-001–EX-152. Run [48008154340](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48008154340); Traceability, Cognitive Content and Domain Relevance all PASS.
 - **P3:** PASS for the same 61-PDF / 152-record basis. Run [48009075596](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48009075596); all three judges PASS.
 - **P4:** Working Mental Model now includes CD-51–CD-60 and nine new source-specific branches and one cross-source synthesis branch. The final corrected expanded P4 gate passed in run 48010304648 for 61 PDFs / EX-001–EX-152. The previous P4 PASS in run 48000883909 remains historical for 51 PDFs / EX-001–EX-129.
-- The accepted sample is 61 of 649 catalogue PDFs; the current working inspection sample is 71 PDFs, leaving 578 PDFs outside the partial-inspection sample. The comprehensive reconstruction remains IN PROGRESS.
+- The accepted P2 sample is 71 of 649 catalogue PDFs; 578 PDFs remain outside the partial-inspection sample. P3/P4 acceptance is still scoped to the earlier 61-PDF / 152-record basis until fresh gates pass. The comprehensive reconstruction remains IN PROGRESS.
 
 
 
@@ -327,7 +327,7 @@ Three attempted candidates were excluded for distinct reasons: an LFS digest mis
 - **Final P4 gate report:** [P4-GATE-REPORT-BATCH-10.md](P4-GATE-REPORT-BATCH-10.md).
 - The final corrected gate revalidated the exact P4 branch taxonomy: 57 source-specific branches and one cross-source synthesis branch.
 - P2, P3 and P4 now all pass for 61 partially inspected PDFs / EX-001–EX-152. Batch 10 is complete.
-- The 649-PDF catalogue is not complete: 71 PDFs are now partially inspected and 578 remain outside the partial-inspection sample. New Execution Batch 2 / repository Batch 11 is in progress; its P2 gate is pending.
+- The 649-PDF catalogue is not complete: 71 PDFs are now partially inspected and 578 remain outside the partial-inspection sample. P2 passes for 71 PDFs / EX-001–EX-180; P3 and P4 gates for the expanded basis remain pending.
 
 
 ## New Execution Batch 2 / repository Batch 11 — working extraction (2026-12-08)
@@ -347,6 +347,16 @@ Ten new PDFs were retrieved and verified in Actions run [48013243694](https://gi
 | SRC-105 — RBP website fingerprinting defense | EX-176–EX-178 | 1–15 | Traffic metadata and obfuscation trade-offs |
 | SRC-106 — Side Channel Cryptanalysis of Product Ciphers | EX-179–EX-180 | 1–15 | Implementation leakage |
 
-The 28 records are working P2 evidence only. The independent P2 gate for the 71-PDF / 180-record basis is pending. P3 and P4 remain accepted only for the earlier 61-PDF / 152-record basis until the new P2 and P3 gates pass.
+The 28 records EX-153–EX-180 are accepted P2 evidence after unanimous three-judge PASS in run 48015337676. P3 and P4 remain accepted only for the earlier 61-PDF / 152-record basis until fresh expanded-basis gates pass.
 
 **Source-age and evidence limits:** the firewall and iptables references are historical; the CPS paper is a simulation study; Tor censorship and DPSelect results use 2017–2018 data; the SSD forensics paper is from 2014; the GnuPG text is from 2017; RBP is a 2021 paper with dataset-specific evaluation; the application-layer Tor poster is preliminary; and the side-channel paper concerns older product ciphers. No PDF was read cover to cover.
+
+
+## Batch 11 P2 gate result
+
+- **P2 gate:** PASS for 71 partially inspected PDFs / EX-001–EX-180.
+- **Run:** [48015337676](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48015337676).
+- **Traceability:** PASS; **Cognitive Content:** PASS; **Domain Relevance:** PASS.
+- **Missing judges:** none. **Majority voting:** prohibited.
+- **Gate report:** [P2-GATE-REPORT-BATCH-11.md](P2-GATE-REPORT-BATCH-11.md).
+- P3 and P4 remain accepted only for 61 PDFs / EX-001–EX-152 until the expanded models pass fresh independent gates.

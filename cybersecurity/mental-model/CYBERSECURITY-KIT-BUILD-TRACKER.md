@@ -234,3 +234,14 @@ The user challenged whether the requested Mental Model had actually been built f
 ### Session 20 follow-up — manual dispatch enabled
 
 Added `workflow_dispatch` to `.github/workflows/cybersecurity-kb-inspection-temporary.yml`. The workflow is now available for a manual run from the GitHub Actions UI. The request remains staged as `kb-inspection-04-session-encrypted`; the next action is to click **Run workflow** for “Temporary Cybersecurity Knowledge Base Inspection” on branch `main`. After the run completes, continue with artifact retrieval, decryption, page inspection and source-grounded extraction.
+
+
+### Session 21 — dispatch and retrieval boundary verified (2026-12-08)
+
+- Verified the inspection request currently contains **10** selected sources, not nine. They span CompTIA penetration testing, 5G/security architecture, enterprise network/security management, rootkit/bootkit analysis, Azure application testing, Android application security, applied cryptography/TLS, Nmap/network scanning, enterprise web application security and cloud-hosted virtual-server forensics.
+- Verified the request paths and SHA-256 values against the target repository's 651-row manifest. The selected source sizes total approximately 141 MB; this is a bounded selection, not a catalogue-wide download.
+- Confirmed the session-held private key and certificate exist in the working environment, the private key passes OpenSSL validation, and the certificate is valid for 2026-12-08 through 2026-12-10. The exact matching public certificate is installed in the inspection workflow.
+- Confirmed the workflow now declares both `workflow_dispatch` and the scoped `push` trigger.
+- Two connector-authored commits produced GitHub workflow-run records with **zero jobs**; they did not execute the retrieval. The available GitHub connection exposes read operations and workflow-job reruns, but no workflow-dispatch action. A rerun of an older job would execute the older commit and use its older encryption certificate, so it is not a valid substitute.
+- Tried the direct source-download route from this environment; the runtime has no outbound DNS/network access, and the web retrieval route could not open the Git LFS media URL. No source PDFs have been newly read in this session, and no extraction records have been fabricated.
+- **Only remaining immediate blocker:** an actual GitHub Actions dispatch of the currently staged workflow. This requires one action in the GitHub UI (Run workflow on `main`) or a user-originated push; after that, the encrypted artifact can be decrypted with the already-present session key and the work can continue without further input.

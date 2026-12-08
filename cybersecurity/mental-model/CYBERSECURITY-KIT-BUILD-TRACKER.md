@@ -37,21 +37,21 @@ P1's judge disagreement remains in the record. The user explicitly resolved the 
 | Knowledge area | Entries | Inspected | Extraction status | Notes |
 |---|---:|---:|---|---|
 | `(root)` | 2 | 2 | Metadata inspected | README and `.gitattributes`; both read |
-| `blackhat` | 2 | 1 | Partial inspection | `BlackHat_Python.pdf` selected pages read; second PDF not inspected |
-| `comptia` | 2 | 0 | Not started | Two catalogue entries share an LFS OID |
-| `cryptography` | 34 | 1 | Partial inspection | `A Graduate Course in Applied Cryptography.pdf` selected pages read; 33 other entries not inspected |
-| `cybersecurity` | 327 | 2 | Partial inspection | `Cyber Security Policy Guidebook.pdf` and `Applied Network Security Monitoring...pdf` selected pages read; 325 other entries not inspected |
-| `darknet` | 78 | 0 | Not started | Catalogue titles only |
+| `blackhat` | 2 | 2 | Partial inspection | BlackHat Python and Rootkits and Bootkits selected pages read |
+| `comptia` | 2 | 1 | Partial inspection | CompTIA PenTest+ Study Guide selected pages read; one entry not inspected |
+| `cryptography` | 34 | 2 | Partial inspection | Applied Cryptography and Serious Cryptography selected pages read; 32 other entries not inspected |
+| `cybersecurity` | 327 | 16 | Partial inspection | Sixteen PDFs across governance, monitoring, 5G, enterprise defense, Android, CTI, cloud, Linux hardening, firewall and code review; 311 other entries not inspected |
+| `darknet` | 78 | 1 | Partial inspection | Dark Web Marketplace Investigations selected pages read; 77 other entries not inspected |
 | `ethical-hacking` | 42 | 0 | Not started | Catalogue titles only |
-| `forensics` | 11 | 1 | Partial inspection | `The Basics of Digital Forensics` selected pages read; 10 other entries not inspected |
-| `linux` | 57 | 0 | Not started | Catalogue titles only |
-| `network` | 51 | 0 | Not started | Catalogue titles only |
-| `pentesting` | 3 | 0 | Not started | Catalogue titles only |
+| `forensics` | 11 | 4 | Partial inspection | Digital Forensics, Virtual Server Acquisition, 2021 DBIR and Flash Memory Forensics selected pages read; 7 other entries not inspected |
+| `linux` | 57 | 1 | Partial inspection | Practical Linux Forensics selected pages read; 56 other entries not inspected |
+| `network` | 51 | 4 | Partial inspection | Nmap, Zero Trust Networks, Virtual WiFi and Network Forensics selected pages read; 47 other entries not inspected |
+| `pentesting` | 3 | 2 | Partial inspection | PenTest+ Study Guide and PTES Documentation selected pages read; one entry not inspected |
 | `python` | 32 | 0 | Not started | Catalogue titles only; domain relevance must be content-checked |
-| `web` | 10 | 0 | Not started | Catalogue titles only |
-| **Total** | **651** | **7** | **Partial document-level extraction** | Two root metadata files plus selected pages from five PDFs; no other PDF inspected |
+| `web` | 10 | 1 | Partial inspection | Securing Enterprise Web Applications selected pages read; 9 other entries not inspected |
+| **Total** | **651** | **36** | **Partial document-level extraction** | Two root metadata files plus 34 partially inspected PDFs; no PDF read cover to cover |
 
-The grouped table does not replace the manifest's exact path-level inventory. No PDF has been marked fully inspected; five PDFs remain partially inspected.
+The grouped table does not replace the manifest's exact path-level inventory. No PDF has been marked fully inspected; thirty-four PDFs remain partially inspected.
 
 ## 3. Phase progress
 

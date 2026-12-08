@@ -115,11 +115,16 @@ P2 Batch 10 passed unanimously in run [48008154340](https://github.com/REMAREMA6
 
 The extension adds CS-50–CS-57, D-65–D-74 and JC-64–JC-73. It preserves source-specific branches and historical/jurisdictional limitations rather than creating one universal cybersecurity workflow.
 
-**Current scope:** 61 partially inspected PDFs / EX-001–EX-152. The fresh three-judge P3 gate passed in run 48009075596. The previous P3 PASS in run 48000471431 remains historical for 51 PDFs / EX-001–EX-129. No direct SME elicitation or full-PDF reading is claimed. Batch 11 must wait for the expanded P4 gate.
+**Current scope:** 61 partially inspected PDFs / EX-001–EX-152. The fresh three-judge P3 gate passed in run 48009075596. The previous P3 PASS in run 48000471431 remains historical for 51 PDFs / EX-001–EX-129. No direct SME elicitation or full-PDF reading is claimed. Batch 11 may begin only when the user instructs continuation; the expanded P4 gate has now passed.
 
 
 ## Final gate result — Batch 10
 
 Run [48009075596](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48009075596) returned Traceability PASS, Cognitive Content PASS and Domain Relevance PASS. No judges were missing; majority voting was prohibited. P3 is accepted for sixty-one partially inspected PDFs / EX-001–EX-152. The previous P3 PASS in run 48000471431 remains historical for 51 PDFs / EX-001–EX-129.
 
-**Gate report:** [P3-GATE-REPORT-BATCH-10.md](P3-GATE-REPORT-BATCH-10.md). The next phase is P4 representation for the expanded evidence basis. Full Cybersecurity Kit reconstruction remains IN PROGRESS.
+**Gate report:** [P3-GATE-REPORT-BATCH-10.md](P3-GATE-REPORT-BATCH-10.md). The expanded P4 representation passed in final corrected run 48010304648 for 61 PDFs / EX-001–EX-152. Batch 10 is complete. Full Cybersecurity Kit reconstruction remains IN PROGRESS.
+
+
+## P4 completion confirmation — Batch 10
+
+The final corrected P4 gate passed in run [48010304648](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48010304648): Traceability PASS, Cognitive Content PASS and Domain Relevance PASS; no missing judges and no majority voting. P2, P3 and P4 are now accepted for 61 partially inspected PDFs / EX-001–EX-152. Batch 10 is complete. Batch 11 remains unstarted pending the user's instruction to continue.

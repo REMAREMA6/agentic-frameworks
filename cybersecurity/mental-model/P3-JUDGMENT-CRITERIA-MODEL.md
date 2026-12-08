@@ -1,9 +1,9 @@
 # Cybersecurity Kit — P3 Judgment Criteria Model
 
 - Phase: P3 — Analyze
-- Input: P2 Extraction Log and P2 Batch 05, EX-001–EX-063
+- Input: P2 Extraction Log and P2 Batch 05, EX-001–EX-085
 - Evidence scope: selected pages from fifteen partially inspected PDFs
-- Status: ACCEPTED — expanded independent P3 gate PASS (run 47987961850)
+- Status: prior P3 PASS for EX-001–EX-063 (run 47987961850); Batch 06 P3 extension pending
 - Boundary: source-grounded criteria for evaluating choices and results; not a universal maturity scale or complete standard.
 
 A criterion is a question used to judge whether a proposed choice, method or conclusion fits its purpose. Criteria are not weighted or ranked unless a source supplies a local scoring approach. The NSM impact × probability score is a subjective threat-prioritization aid, not an overall security-effectiveness score.
@@ -216,4 +216,84 @@ The judgment model now draws on fifteen partially inspected PDFs and 63 accepted
 - Majority voting: prohibited
 - Consolidated P3 status: PASS
 
-The accepted analysis covers fifteen partially inspected PDFs and EX-001–EX-063 only. It is not a claim of complete coverage of the 651-entry catalogue.
+The prior accepted analysis covers fifteen partially inspected PDFs and EX-001–EX-063 only. Batch 06 adds EX-064–EX-085 and requires a new P3 gate. The full 651-entry catalogue remains IN PROGRESS.
+
+
+## 12. Batch 06 judgment criteria extension — P3 gate pending
+
+### JC-22 — Is investigative evidence authorized, attributable and reproducible?
+
+**Criteria:** authority and scope are explicit; source/time/tool/version and transformations are recorded; raw observations are distinguished from normalized or inferred identity claims; important attributions are independently validated.
+
+**Failure signals:** relying on a tool without authority; missing provenance; treating automated association as proof of identity.
+
+**Evidence:** EX-064–EX-065; P2 Batch 06 lines 46–71.
+
+### JC-23 — Is passive threat intelligence classified and contextualized before attribution?
+
+**Criteria:** scan, backscatter and misconfiguration are distinguished; sensor coverage and viewpoint are recorded; time/protocol dimensions and independent indicators are considered; false-positive risk is acknowledged.
+
+**Failure signals:** actor attribution from one packet or one sensor; historical traffic frequencies treated as current baseline.
+
+**Evidence:** EX-066–EX-068; P2 Batch 06 lines 72–110.
+
+### JC-24 — Are CTI sharing roles and handling boundaries explicit?
+
+**Criteria:** contributors, consumers, authority and information-handling rules are defined before exchange; source quality and provenance survive cross-organization sharing.
+
+**Failure signals:** assuming technical feed integration is sufficient; detailed schema or governance claims unsupported by inspected pages.
+
+**Evidence:** EX-064–EX-069; P2 Batch 06 lines 46–123.
+
+### JC-25 — Does zero-trust access evaluate identity and device assurance separately?
+
+**Criteria:** access is not granted solely by network location; subject/device identity and resource policy are evaluated; decision and enforcement responsibilities are explicit; CA keys, private keys and attestation evidence are protected and understood.
+
+**Failure signals:** internal network treated as trusted; certificate presence treated as proof of device health; TPM assumed to eliminate runtime key misuse.
+
+**Evidence:** EX-070–EX-073; P2 Batch 06 lines 124–175.
+
+### JC-26 — Are cloud control ownership, asset visibility and incident telemetry connected?
+
+**Criteria:** provider/customer responsibility is mapped to the actual service; residual risk is documented and approved; data/assets are inventoried and classified; tooling covers assets; logs/metrics are selected, synchronized, aggregated and retained.
+
+**Failure signals:** unowned controls; untracked resources; unreviewed findings; missing logs interpreted as absence of events.
+
+**Evidence:** EX-074–EX-077; P2 Batch 06 lines 176–227.
+
+### JC-27 — Is secure code review contextual, threat-led and proportionate?
+
+**Criteria:** reviewer understands architecture/configuration; trust boundaries and components are identified; threat categories and attack paths guide review; countermeasures are mapped; automated tools complement human analysis.
+
+**Failure signals:** treating scanner output as a complete review; applying one risk score mechanically; ignoring business impact and reachability.
+
+**Evidence:** EX-078–EX-079; P2 Batch 06 lines 228–253.
+
+### JC-28 — Are authentication, request-intent and transport controls distinct and current?
+
+**Criteria:** authentication failure behavior resists account enumeration; CSRF defenses fit the framework and account for XSS; TLS peer identity and private-key protection are maintained; protocol guidance is current.
+
+**Failure signals:** generic page but distinct status/URL behavior; CSRF tokens treated as sufficient despite XSS; old static TLS settings copied into current systems.
+
+**Evidence:** EX-080–EX-082; P2 Batch 06 lines 254–292.
+
+### JC-29 — Are statistical and source-quality claims bounded by their evidence?
+
+**Criteria:** dataset period, contributors and inclusion criteria are stated; historical frequencies are descriptive; source page coverage is explicit; TOC-only, architecture-only and integrity-failed sources are not used as technical evidence.
+
+**Failure signals:** presenting old breach frequencies as current prediction; inferring content from a title; treating an LFS mismatch as a valid source.
+
+**Evidence:** EX-083–EX-085; P2 Batch 06 lines 293–331 and 32–42.
+
+## 13. Expanded criteria non-equivalences
+
+- Collection authority is not the same as tool capability or source accessibility.
+- An observed darknet packet is not proof of compromise, intent or actor identity.
+- CTI exchange is not the same as a governed, trusted sharing relationship.
+- Certificate identity is not the same as hardware-backed key custody or measured device state.
+- Provider responsibility is not the same as customer data-access responsibility.
+- Asset inventory is not the same as telemetry coverage; both must be validated.
+- Automated code scanning is not equivalent to contextual secure code review.
+- Authentication, CSRF protection, XSS prevention and TLS peer authentication protect different boundaries.
+- Historical incident frequency is not a current prediction.
+- A source title or table of contents is not evidence of the contents of uninspected chapters.

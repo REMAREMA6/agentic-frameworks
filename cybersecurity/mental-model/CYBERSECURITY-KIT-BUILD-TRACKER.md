@@ -19,8 +19,8 @@ The Mental Model output is kept separate from the source catalogue. All reconstr
 | P1 — Understand | ACCEPTED FOR P2 BY USER |
 | P1 validation gate | USER-RESOLVED: ADMITTED DESPITE COGNITIVE CONTENT FAIL |
 | GitHub Actions judge runner | IMPLEMENTED; LIVE EXECUTION VERIFIED |
-| P2 — ACCEPTED for 43 partially inspected PDFs / 115 records; full-Kit extraction outstanding |
-| P2 validation gate | PASS — unanimous three-judge result in run `47997579498` for 43 PDFs / EX-001–EX-115 |
+| P2 — ACCEPTED for 51 partially inspected PDFs / 129 records; full-Kit extraction outstanding |
+| P2 validation gate | PASS — unanimous three-judge result in run `48000000463` for 51 PDFs / EX-001–EX-129 |
 | P3 — ACCEPTED for 43 PDFs / EX-001–EX-115; full-Kit analysis outstanding |
 | P3 validation gate | PASS — unanimous three-judge result in run `47997959187` for 43 PDFs / EX-001–EX-115 |
 | P4 — ACCEPTED for 43 PDFs / EX-001–EX-115; comprehensive model outstanding |
@@ -28,7 +28,7 @@ The Mental Model output is kept separate from the source catalogue. All reconstr
 | Build Report | STATUS CORRECTED — BUILD-REPORT.md; see completion-claim incident |
 | Final review | IN PROGRESS — comprehensive source coverage and final model not yet established |
 
-P1's judge disagreement remains in the record. The user explicitly resolved the disagreement by approving admission of the P1 Source Map into P2. This is a user-authorized phase transition, not a retroactive PASS from the Cognitive Content judge. P2, P3 and P4 have all passed for 43 partially inspected PDFs / 115 records (runs 47997579498, 47997959187 and 47998361957). None of the 43 PDFs was read cover to cover; source-specific scopes and limitations remain explicit. This does not complete the comprehensive Cybersecurity Kit reconstruction. This does not complete the user's comprehensive Cybersecurity Kit reconstruction. See `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`.
+P1's judge disagreement remains in the record. The user explicitly resolved the disagreement by approving admission of the P1 Source Map into P2. This is a user-authorized phase transition, not a retroactive PASS from the Cognitive Content judge. P2 has passed for 51 partially inspected PDFs / 129 records (run 48000000463). P3 and P4 remain accepted for the prior 43-PDF / 115-record basis (runs 47997959187 and 47998361957); Batch 09 P3/P4 extensions are pending. None of the 51 PDFs was read cover to cover; source-specific scopes and limitations remain explicit. This does not complete the comprehensive Cybersecurity Kit reconstruction. This does not complete the user's comprehensive Cybersecurity Kit reconstruction. See `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`.
 
 ## 2. Source inventory
 
@@ -40,18 +40,18 @@ P1's judge disagreement remains in the record. The user explicitly resolved the 
 | `blackhat` | 2 | 2 | Partial inspection | BlackHat Python and Rootkits and Bootkits selected pages read |
 | `comptia` | 2 | 1 | Partial inspection | CompTIA PenTest+ Study Guide selected pages read; one entry not inspected |
 | `cryptography` | 34 | 2 | Partial inspection | Applied Cryptography and Serious Cryptography selected pages read; 32 other entries not inspected |
-| `cybersecurity` | 327 | 17 | Partial inspection | Seventeen PDFs across governance, monitoring, 5G, enterprise defense, Android, CTI, cloud, Linux hardening, firewall, DDoS resilience and code review; 310 other entries not inspected |
-| `darknet` | 78 | 3 | Partial inspection | Dark Web Marketplace Investigations, Tor Encrypted Traffic Monitoring and Data Mining in the Dark selected pages read; 75 other entries not inspected |
-| `ethical-hacking` | 42 | 2 | Partial inspection | Pen Testing and Ethical Hacking Study Guide and Real-World Bug Hunting selected pages read; 40 other entries not inspected |
-| `forensics` | 11 | 5 | Partial inspection | Digital Forensics, Virtual Server Acquisition, 2021 DBIR, Flash Memory Forensics and SSD/TRIM article selected pages read; 6 other entries not inspected |
-| `linux` | 57 | 1 | Partial inspection | Practical Linux Forensics selected pages read; 56 other entries not inspected |
+| `cybersecurity` | 327 | 18 | Partial inspection | Eighteen PDFs across governance, monitoring, 5G, enterprise defense, Android, CTI, cloud, Linux hardening, DDoS resilience, network security and code review; 309 other entries not inspected |
+| `darknet` | 78 | 5 | Partial inspection | Dark Web Marketplace Investigations, Tor Encrypted Traffic Monitoring, Data Mining in the Dark, FBI OIG dark-web audit and law-enforcement intervention study selected pages read; 73 other entries not inspected |
+| `ethical-hacking` | 42 | 3 | Partial inspection | Pen Testing and Ethical Hacking Study Guide, Real-World Bug Hunting and CEH v11 study guide selected pages read; 39 other entries not inspected |
+| `forensics` | 11 | 6 | Partial inspection | Digital Forensics, Virtual Server Acquisition, 2021 DBIR, Flash Memory Forensics, SSD/TRIM article and XMPP Android forensics study selected pages read; 5 other entries not inspected |
+| `linux` | 57 | 2 | Partial inspection | Practical Linux Forensics and DevOps Troubleshooting Linux Server Best Practices selected pages read; 55 other entries not inspected |
 | `network` | 51 | 5 | Partial inspection | Nmap, Zero Trust Networks, Virtual WiFi, Network Forensics and Network Programmability and Automation selected pages read; 46 other entries not inspected |
 | `pentesting` | 3 | 2 | Partial inspection | PenTest+ Study Guide and PTES Documentation selected pages read; one entry not inspected |
-| `python` | 32 | 1 | Partial inspection | Crime scripting systematic review selected pages read; category label does not imply Python source code |
-| `web` | 10 | 2 | Partial inspection | Securing Enterprise Web Applications and Cookies That Give You Away selected pages read; 8 other entries not inspected |
-| **Total** | **651** | **45** | **Partial document-level extraction** | Two root metadata files plus 43 partially inspected PDFs; no PDF read cover to cover |
+| `python` | 32 | 2 | Partial inspection | Crime scripting systematic review and Applied Text Analysis with Python selected pages read; category label does not imply both are Python-security manuals |
+| `web` | 10 | 3 | Partial inspection | Securing Enterprise Web Applications, Cookies That Give You Away and Mockingbird selected pages read; 7 other entries not inspected |
+| **Total** | **651** | **53** | **Partial document-level extraction** | Two root metadata files plus 51 partially inspected PDFs; no PDF read cover to cover |
 
-The grouped table does not replace the manifest's exact path-level inventory. No PDF has been marked fully inspected; forty-three PDFs remain partially inspected.
+The grouped table does not replace the manifest's exact path-level inventory. No PDF has been marked fully inspected; fifty-one PDFs remain partially inspected.
 
 ## 3. Phase progress
 
@@ -517,3 +517,31 @@ No judges were missing; majority voting was prohibited. All three gates accept t
 - P2, P3 and P4 are accepted for the 43-PDF / 115-record sample.
 - Overall Cybersecurity Kit reconstruction remains **IN PROGRESS**. The 606 remaining PDFs have not been inspected; direct SME validation, current operational validation, analysis of the Kit's own runtime/routing, and upstream licensing review remain outstanding.
 - Next: select the next bounded source batch from underrepresented areas, verify each manifest hash, extract only page-supported material, and run new independent P2/P3/P4 gates.
+
+
+## Session 31 — Batch 09 P2 acceptance (2026-12-08)
+
+### P2 independent gate
+
+- **Run:** [48000000463](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48000000463)
+- Traceability: PASS
+- Cognitive Content: PASS
+- Domain Relevance: PASS
+- Missing judges: none
+- Majority voting: prohibited
+- Consolidated result: **PASS**
+
+The working P2 basis is now 51 partially inspected PDFs and 129 records (EX-001–EX-129). Batch 09 adds SRC-079–SRC-086 and EX-116–EX-129. The previous P2/P3/P4 acceptance for 43 PDFs / EX-001–EX-115 remains historical for that smaller basis; P3/P4 extensions for Batch 09 are pending.
+
+### Source coverage changes
+
+- Added 2 darknet, 1 ethical-hacking, 1 Linux, 1 forensics, 1 cybersecurity, 1 web and 1 python-category PDF.
+- Two candidates failed their manifest LFS SHA-256 checks and remain excluded; their expected digests were not changed.
+- The catalogue has 651 entries: 2 root metadata files and 649 PDFs. Fifty-one PDFs are partially inspected; 598 PDFs remain outside the working sample. No PDF has been read cover to cover.
+- The readable one-day artifact contained selected page-indexed text and metadata only. No source PDFs or full extracted text were committed.
+
+### Current phase disposition
+
+- P2: **PASS** for 51 PDFs / 129 records.
+- P3/P4: **PASS** for the prior 43 PDFs / 115 records; Batch 09 extensions pending.
+- Overall Cybersecurity Kit reconstruction remains **IN PROGRESS**. The 598 remaining PDFs have not been inspected; direct SME validation, current operational validation, analysis of the Kit's own runtime/routing and upstream licensing review remain outstanding.

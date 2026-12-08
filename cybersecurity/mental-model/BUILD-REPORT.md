@@ -347,7 +347,7 @@ Ten new PDFs were retrieved and verified in Actions run [48013243694](https://gi
 | SRC-105 — RBP website fingerprinting defense | EX-176–EX-178 | 1–15 | Traffic metadata and obfuscation trade-offs |
 | SRC-106 — Side Channel Cryptanalysis of Product Ciphers | EX-179–EX-180 | 1–15 | Implementation leakage |
 
-The 28 records EX-153–EX-180 are accepted P2 evidence after unanimous three-judge PASS in run 48015337676. P3 and P4 remain accepted only for the earlier 61-PDF / 152-record basis until fresh expanded-basis gates pass.
+The 28 records EX-153–EX-180 are accepted P2 evidence after unanimous three-judge PASS in run 48015337676. P3 is now accepted for 71 PDFs / EX-001–EX-180 in run 48016252720; P4 remains accepted only for the earlier 61-PDF / 152-record basis until the fresh P4 gate passes.
 
 **Source-age and evidence limits:** the firewall and iptables references are historical; the CPS paper is a simulation study; Tor censorship and DPSelect results use 2017–2018 data; the SSD forensics paper is from 2014; the GnuPG text is from 2017; RBP is a 2021 paper with dataset-specific evaluation; the application-layer Tor poster is preliminary; and the side-channel paper concerns older product ciphers. No PDF was read cover to cover.
 
@@ -360,3 +360,13 @@ The 28 records EX-153–EX-180 are accepted P2 evidence after unanimous three-ju
 - **Missing judges:** none. **Majority voting:** prohibited.
 - **Gate report:** [P2-GATE-REPORT-BATCH-11.md](P2-GATE-REPORT-BATCH-11.md).
 - P3 and P4 remain accepted only for 61 PDFs / EX-001–EX-152 until the expanded models pass fresh independent gates.
+
+
+## Batch 11 P3 gate result
+
+- **P3 gate:** PASS for 71 partially inspected PDFs / EX-001–EX-180.
+- **Run:** [48016252720](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48016252720).
+- **Traceability:** PASS; **Cognitive Content:** PASS; **Domain Relevance:** PASS.
+- **Missing judges:** none. **Majority voting:** prohibited.
+- **Gate report:** [P3-GATE-REPORT-BATCH-11.md](P3-GATE-REPORT-BATCH-11.md).
+- P4 remains accepted only for 61 PDFs / EX-001–EX-152 until the expanded P4 model passes a fresh gate.

@@ -2,7 +2,7 @@
 
 - **Subject:** Cybersecurity Kit Knowledge Base
 - **Phase:** P2 — Extract
-- **Status:** P2 GATE PASSED FOR 51 PARTIALLY INSPECTED PDFs / 129 RECORDS (run 48000000463); the prior 43-PDF / 115-record P2 PASS in run 47997579498 remains historical
+- **Status:** P2 GATE PASSED FOR 61 PARTIALLY INSPECTED PDFs / 152 RECORDS (run 48008154340); the previous 51-PDF / 129-record P2 PASS in run 48000000463 remains historical
 - **Authorized by:** User approval on 2026-12-07 to admit the P1 Source Map into P2 despite the Cognitive Content judge's FAIL
 - **P1 judge run:** `47839877628`
 - **P1 disposition:** User-admitted to P2. Original judge verdicts remain unchanged: Traceability PASS, Cognitive Content FAIL, Domain Relevance PASS.
@@ -52,7 +52,7 @@ The upstream catalogue README says no licence is specified. The first inspected 
 - Four books state copyright and all rights reserved. The fifth is a versioned academic draft with no licence identified in the inspected front matter; no redistribution permission has been established for any source.
 - Earlier batches used encrypted transfer. Batch 07 exposed that this created an unnecessary private-key dependency; the workflow was corrected to upload only selected page-indexed text and metadata as a readable one-day artifact. No source PDFs were uploaded or committed.
 - The sample now covers offensive tool-building, enterprise policy/governance, defensive network security monitoring, digital forensics, cryptographic foundations, privacy/traffic analysis, network-path adversaries, virtual-currency investigations, and anonymous trust. It remains a small, non-exhaustive sample of the Cybersecurity Kit.
-- Batch 10 (Actions run `48006756509`) retrieved and SHA-256-verified ten additional PDFs and produced 23 page-traceable working records, EX-130–EX-152, in [P2-EXTRACTION-BATCH-10.md](P2-EXTRACTION-BATCH-10.md). The expanded working candidate basis is 61 partially inspected PDFs / 152 records; the prior P2 PASS still covers only 51 PDFs / EX-001–EX-129 until the Batch 10 gate passes.
+- Batch 10 (Actions run `48006756509`) retrieved and SHA-256-verified ten additional PDFs and produced 23 page-traceable records, EX-130–EX-152, in [P2-EXTRACTION-BATCH-10.md](P2-EXTRACTION-BATCH-10.md). The expanded P2 basis of 61 partially inspected PDFs / 152 records passed the independent three-judge gate in run `48008154340`.
 
 ### 3.1 Verified selective retrieval test
 
@@ -1094,6 +1094,20 @@ Batch 10 adds EX-130–EX-152. Its 23 records, source-specific page anchors, dec
 
 - Previous accepted P2 basis: 51 partially inspected PDFs / EX-001–EX-129; PASS in run `48000000463`.
 - Batch 10 working basis: 61 partially inspected PDFs / EX-001–EX-152.
-- Batch 10 P2 gate: NOT RUN.
+- Batch 10 P2 gate: PASS — Traceability PASS, Cognitive Content PASS, Domain Relevance PASS; no missing judges; majority voting prohibited (run `48008154340`).
 - P3 and P4 remain accepted only for the previous 51-PDF / 129-record basis until their expanded gates pass.
 - Do not begin Batch 11 until the Batch 10 P2 gate and subsequent P3/P4 gates pass.
+
+
+### 3.10 Batch 10 P2 gate — unanimous PASS
+
+**Gate run:** [48008154340](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48008154340)  
+**Consolidated report artifact:** `mental-model-gate-report`, ID `16144341788`
+
+| Judge | Verdict |
+|---|---|
+| Traceability | PASS |
+| Cognitive Content | PASS |
+| Domain Relevance | PASS |
+
+No judges were missing. Majority voting was prohibited. The gate accepted the expanded P2 basis of 61 partially inspected PDFs / EX-001–EX-152. P3 and P4 must now be extended and independently validated for this basis. Batch 11 remains blocked until both expanded gates pass.

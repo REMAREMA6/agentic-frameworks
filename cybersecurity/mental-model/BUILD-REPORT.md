@@ -4,12 +4,12 @@
 - **Subject slug:** cybersecurity-kit
 - **Target repository:** REMAREMA6/agentic-frameworks
 - **Build date:** 2026-12-08
-- **Overall status:** IN PROGRESS — ORIGINAL COMPREHENSIVE OBJECTIVE NOT COMPLETE; P2, P3 and P4 now pass for forty-three partially inspected PDFs and 115 records (P2 run 47997579498; P3 run 47997959187; P4 run 47998361957); earlier runs remain historical for their smaller sample scopes; full catalogue reconstruction remains incomplete
+- **Overall status:** IN PROGRESS — ORIGINAL COMPREHENSIVE OBJECTIVE NOT COMPLETE; P2 and P3 pass for 61 partially inspected PDFs / EX-001–EX-152 (runs 48008154340 and 48009075596); P4 passes for 51 PDFs / EX-001–EX-129 (run 48000883909), with the 61-PDF / 152-record P4 extension pending; full catalogue reconstruction remains incomplete
 - **Source catalogue:** cybersecurity/intent/knowledge-base/
 
 ## 1. Build summary
 
-This report documents preliminary work on a selected sample of the Cybersecurity Kit catalogue. It does **not** fulfill the user's original requirement for a comprehensive, source-grounded Mental Model of the actual Kit. The original brief requires reconstruction of the knowledge architecture, concepts, relationships, methods, decisions, judgment criteria, reasoning patterns, agent application and boundaries. Fifty-one PDFs are now partially inspected and 129 records have been drafted. P2 passed unanimously for this 51-PDF / 129-record basis in run 48000000463; P3 passed unanimously for the same basis in run 48000471431. P4 remains accepted for the prior 43-PDF / 115-record basis (run 47998361957); the Batch 09 P4 extension is pending. The remaining catalogue content and the Kit's agent-facing behavior have not been comprehensively reconstructed. The earlier claim that the requested build was complete was incorrect and is withdrawn. See `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`.
+This report documents preliminary work on a selected sample of the Cybersecurity Kit catalogue. It does **not** fulfill the user's original requirement for a comprehensive, source-grounded Mental Model of the actual Kit. The original brief requires reconstruction of the knowledge architecture, concepts, relationships, methods, decisions, judgment criteria, reasoning patterns, agent application and boundaries. Sixty-one PDFs are now partially inspected and 152 page-traceable records have been drafted. P2 passed unanimously for this 61-PDF / 152-record basis in run 48008154340; P3 passed unanimously for the same basis in run 48009075596. P4 passed for the prior 51-PDF / 129-record basis in run 48000883909; the Batch 10 P4 extension is pending. The remaining catalogue content and the Kit's agent-facing behavior have not been comprehensively reconstructed. The earlier claim that the requested build was complete was incorrect and is withdrawn. See `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`.
 
 The current sample-based artifacts are:
 1. Source Map
@@ -33,7 +33,7 @@ The independent phase gates have produced the following history and outcomes. P1
 
 ### Material actually inspected
 
-Thirty-four PDFs have been partially inspected, not read cover to cover. Exact SHA-256 values, page ranges and source paths are recorded in the P2 log and Batch 05/06/07 extraction files.
+The initial 34-source inventory is listed below. Subsequent additions through Batch 10 bring the current total to 61 partially inspected PDFs, not read cover to cover. Exact SHA-256 values, page ranges and source paths are recorded in the P2 log and Batch 05–10 extraction reports.
 
 | Source | Extraction records | Inspected PDF pages | Domain represented |
 |---|---:|---|---|
@@ -72,7 +72,7 @@ Thirty-four PDFs have been partially inspected, not read cover to cover. Exact S
 | pentesting/The Penetration Testing Execution Standard Documentation.pdf | EX-100–EX-101 | Selected pages 1–28 | Authorized test scope and reporting |
 | forensics/Forensic Aspects of Various Flash Memory Devices.pdf | EX-102–EX-103 | Selected pages 1–21, 25–50 | Flash-memory forensic limitations and study design |
 
-The P2 Extraction Log records the phase history; P2-EXTRACTION-BATCH-05.md records EX-041–EX-063; P2-EXTRACTION-BATCH-06.md records EX-064–EX-085, exact page locations, SHA-256 values, source integrity exclusions, source boundaries and caveats. The sample is non-exhaustive: 34 PDFs have been partially inspected; 615 catalogue PDFs remain outside the current sample.
+The P2 Extraction Log records the phase history; P2-EXTRACTION-BATCH-05.md through P2-EXTRACTION-BATCH-10.md record subsequent source additions, exact page locations, SHA-256 values, source integrity exclusions, source boundaries and caveats. The sample is non-exhaustive: 61 of 649 PDF entries have been partially inspected; 588 catalogue PDFs remain outside the current sample.
  
 ## 3. Method applied
 
@@ -83,7 +83,7 @@ The build followed the Mental Model Agent's four-phase framework:
 - **P3 Analyze:** group accepted extractions into cues/strategies, decisions and judgment criteria while preserving domain-specific branches and contradictions.
 - **P4 Represent:** consolidate the three P3 models into an ACTA-style cognitive demands table and document scope, provenance and gaps.
 
-The P4 table uses the ACTA headings: difficult cognitive element, why difficult, common errors, and cues/strategies. Cues and strategies are split into separate columns for readability. The ACTA table structure is a representation method, not a source of cybersecurity claims.
+The P4 table uses the ACTA headings: difficult cognitive element, why difficult, common errors, and cues/strategies. It currently contains CD-01–CD-60 and 58 source-specific branches for the accepted 61-PDF / 152-record P2/P3 basis; the Batch 10 P4 gate remains pending. Cues and strategies are split into separate columns for readability. The ACTA table structure is a representation method, not a source of cybersecurity claims.
 
 **Important methodological limitation:** ACTA's original cognitive-demand table is commonly populated from subject-matter-expert interviews and scenario/simulation work. This build used written source material, not direct SME interviews or simulations. Therefore, P4 is a source-grounded reconstruction of cognitive demands implied by the literature; it is not an empirical record of one expert's actual cognition. Any common error marked “inferred” is explicitly identified as analyst synthesis.
 
@@ -248,7 +248,7 @@ GitHub Actions run [47994567348](https://github.com/REMAREMA6/agentic-frameworks
 - **P2:** PASS for 34 partially inspected PDFs / EX-001–EX-103. Run [47995374804](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47995374804); all three judges PASS.
 - **P3:** PASS for the same 34-PDF / 103-record basis. Run [47995752973](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47995752973); all three judges PASS.
 - **P4:** PASS for the same basis in run [47996137279](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47996137279); all three judges PASS. The previous P4 PASS in run 47992986042 remains historical for 25 PDFs / 85 records.
-- The current sample contains 51 of 649 catalogue PDFs, with 598 PDFs remaining outside the sample; the two root metadata entries have also been inspected. The comprehensive reconstruction remains IN PROGRESS.
+- The current sample contains 61 of 649 catalogue PDFs, with 588 PDFs remaining outside the sample; the two root metadata entries have also been inspected. The comprehensive reconstruction remains IN PROGRESS.
 
 
 ## Batch 07 final phase-gate disposition
@@ -287,3 +287,31 @@ No judges were missing; majority voting was prohibited. The current sample is 43
 - **P3:** PASS for the same 51-PDF / 129-record basis. Run [48000471431](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48000471431); all three judges PASS.
 - **P4:** the Mental Model now includes CD-43–CD-50 and eight additional source-specific branches. The P4 gate for this expanded basis is pending. The previous P4 PASS in run 47998361957 remains scoped to 43 PDFs / 115 records.
 - The current sample is 51 of 649 catalogue PDFs; 598 PDFs remain outside the sample. The comprehensive reconstruction remains IN PROGRESS.
+
+
+## Batch 10 additions — ten materials
+
+The following ten new PDFs were retrieved, SHA-256-verified and partially inspected in GitHub Actions run [48006756509](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48006756509). They produced EX-130–EX-152 in [P2-EXTRACTION-BATCH-10.md](P2-EXTRACTION-BATCH-10.md).
+
+| Source | Extraction records | Inspected PDF pages | Domain represented |
+|---|---|---|---|
+| cryptography/A Introduction to Modern Cryptography.pdf | EX-130–EX-131 | 1–20 | Cipher/key model and public-key authenticity |
+| cryptography/Understanding Cryptography.pdf | EX-132–EX-133 | 1–29 | Weakest-link analysis and key-length limitations |
+| cybersecurity/2021-12-08-Legal-Loopholes-and-Data-for-Dollars-Report-final.pdf | EX-134–EX-137 | 1–35 | Data-broker provenance, re-identification and procurement |
+| cybersecurity/A Dynamic Threshold Decryption Scheme Using Bilinear Pairings.pdf | EX-138–EX-139 | 1–8 | Threshold membership and retained-share revocation |
+| darknet/A Model for Detecting Tor Encrypted Traffic using Supervised Machine Learning.pdf | EX-140–EX-142 | 1–15 | Tor traffic fingerprinting and evaluation limitations |
+| ethical-hacking/Advanced Penetration Testing. Hacking the World’s Most Secure Networks.pdf | EX-143–EX-144 | 1–8, 13–25, 285–297 | High-level APT resilience and evidence corroboration |
+| forensics/A Basic Manual on the Detection And Investigation of the Laundering of Crime Proceeds Using Virtual Currencies.pdf | EX-145–EX-146 | 1–18, 21–38, 44–56 | Virtual-currency classification and evidence constraints |
+| linux/Linux Firewalls.pdf | EX-147–EX-148 | 1–27 | Defense-in-depth and firewall/IDS roles |
+| network/Defending Tor from Network Adversaries.pdf | EX-149–EX-150 | 1–17 | AS/IX path measurement and privacy/availability trade-offs |
+| web/Anonymous_Webs_of_Trust.pdf | EX-151–EX-152 | 1–8, 10–31 | Key validity, trust and anonymous authentication |
+
+Three attempted candidates were excluded for distinct reasons: an LFS digest mismatch; an inspection failure with no verified result; and a successfully retrieved general networking textbook whose inspected pages did not substantiate cybersecurity-specific reasoning. All exclusions and replacements are recorded in P2-EXTRACTION-BATCH-10.md. No expected LFS digest was changed.
+
+## Batch 10 phase-gate progression
+
+- **P2:** PASS for 61 partially inspected PDFs / EX-001–EX-152. Run [48008154340](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48008154340); Traceability, Cognitive Content and Domain Relevance all PASS.
+- **P3:** PASS for the same 61-PDF / 152-record basis. Run [48009075596](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48009075596); all three judges PASS.
+- **P4:** Working Mental Model now includes CD-51–CD-60 and ten new source-specific branches. The expanded P4 gate for 61 PDFs / EX-001–EX-152 is pending. The previous P4 PASS in run 48000883909 remains scoped to 51 PDFs / EX-001–EX-129.
+- The current sample is 61 of 649 catalogue PDFs; 588 PDFs remain outside the sample. The comprehensive reconstruction remains IN PROGRESS.
+

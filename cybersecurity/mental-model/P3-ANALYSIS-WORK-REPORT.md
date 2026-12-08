@@ -34,10 +34,10 @@ The expanded P3 run [47990593708](https://github.com/REMAREMA6/agentic-framework
 
 ## Remaining boundary
 
-P3 acceptance currently applies only to the 25-PDF / 85-record sample. Batch 07's additional P3 analysis for 34 PDFs / 103 records is pending its independent gate. The other 617 catalogue entries remain outside the working sample. Direct SME validation, current operational validation, licensing review and analysis of the Cybersecurity Kit's own runtime/routing remain outstanding. Overall reconstruction remains IN PROGRESS.
+P3 is accepted for the 34-PDF / 103-record sample. The other 615 catalogue PDFs remain outside the current partial-inspection sample. Direct SME validation, current operational validation, licensing review and analysis of the Cybersecurity Kit's own runtime/routing remain outstanding. Overall reconstruction remains IN PROGRESS.
 
 
-## Batch 07 P3 extension — pending independent gate
+## Batch 07 P3 extension — unanimous PASS
 
 P2 Batch 07 passed unanimously in run [47995374804](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47995374804), accepting EX-086–EX-103 from nine additional partially inspected PDFs. The three P3 models have been extended with:
 - accountable, time-bound control design from risk analysis;

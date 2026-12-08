@@ -1,9 +1,9 @@
 # Cybersecurity Kit — P3 Judgment Criteria Model
 
 - Phase: P3 — Analyze
-- Input: accepted P2 Extraction Log and Batches 05–10, EX-001–EX-152
-- Evidence scope: selected pages from sixty-one partially inspected PDFs
-- Status: P3 PASS for 61 partially inspected PDFs / EX-001–EX-152 in run 48009075596
+- Input: accepted P2 Extraction Log and Batches 05–11, EX-001–EX-180
+- Evidence scope: selected pages from seventy-one partially inspected PDFs
+- Status: working P3 extension for 71 partially inspected PDFs / EX-001–EX-180; previous P3 PASS for 61 PDFs / EX-001–EX-152 in run 48009075596; new P3 gate pending
 - Boundary: source-grounded criteria for evaluating choices and results; not a universal maturity scale or complete standard.
 
 A criterion is a question used to judge whether a proposed choice, method or conclusion fits its purpose. Criteria are not weighted or ranked unless a source supplies a local scoring approach. The NSM impact × probability score is a subjective threat-prioritization aid, not an overall security-effectiveness score.
@@ -727,3 +727,121 @@ The judgment-criteria model now covers 34 partially inspected PDFs and EX-001–
 - Majority voting: prohibited
 - Consolidated P3 status: **PASS** for 61 partially inspected PDFs / EX-001–EX-152.
 - Full 649-PDF catalogue reconstruction remains IN PROGRESS.
+
+
+## 22. Batch 11 judgment criteria — P3 working extension
+
+### JC-74 — Does firewall inspection capacity preserve both performance and coverage?
+**Criteria:** offered traffic rate, rule complexity and integrated functions are considered; queueing, delay, loss and missed inspection are evaluated.
+
+**Failure signals:** treating a correct policy as proof of complete inspection; ignoring throughput limits or assuming parallelism always improves performance.
+
+**Evidence:** EX-153–EX-154; SRC-097 PDF pp. 2–3, 10.
+
+**Limit:** 2010 Microsoft ISA 2006 test conditions; no current product comparison.
+
+### JC-75 — Are control-data timing, stability and safety assessed separately?
+**Criteria:** delay is measured under stated assumptions; stability and safety have distinct definitions; model and mitigation fit the studied system.
+
+**Failure signals:** assuming unmodified packets are harmless; treating stability as proof of safety; applying a simulated AGC mitigation directly to a live grid.
+
+**Evidence:** EX-155–EX-158; SRC-098 PDF pp. 1–3, 5, 8–11.
+
+**Limit:** synchronized clocks, high-fidelity simulation and system-specific safety limits.
+
+### JC-76 — Does OpenPGP configuration match the user's security requirements without inducing warning habituation?
+**Criteria:** confidentiality, authentication and other desired properties are explicit; user threat model is stated; defaults and confirmations fit the profile.
+
+**Failure signals:** equating encryption with every security property; presenting every user with the same warning flow; assuming more prompts necessarily improve security.
+
+**Evidence:** EX-159–EX-161; SRC-099 PDF pp. 9–13, 100–101.
+
+**Limit:** 2017 design recommendations; not a measured usability study.
+
+### JC-77 — Is message authenticity bound to the intended sender and context?
+**Criteria:** signing key is verified; sender address matches a verified user ID; timestamp and message structure are plausible; parsing is conservative.
+
+**Failure signals:** displaying “verified” based only on a cryptographic signature; ignoring sender/recipient or timestamp context.
+
+**Evidence:** EX-162; SRC-099 PDF pp. 110–112.
+
+**Limit:** mailing-list header rewriting may cause legitimate failures; source does not provide a universal remedy.
+
+### JC-78 — Are censorship findings bounded by date, vantage point and method?
+**Criteria:** geography, relay type, observation window, blocking behavior and measurement approach are explicit.
+
+**Failure signals:** treating a 2018 observation as current or universal; generalizing from a small deployment without qualification.
+
+**Evidence:** EX-163–EX-164; SRC-100 PDF pp. 1–7.
+
+**Limit:** one bounded measurement study.
+
+### JC-79 — Does relay-selection privacy evaluation include worst-case and repeated-observation leakage?
+**Criteria:** adversary model is explicit; worst-case metrics and composition are considered; privacy is compared with routing resilience and performance.
+
+**Failure signals:** relying only on average entropy; ignoring repeated guard observations; treating a 2017 result as a current Tor guarantee.
+
+**Evidence:** EX-165–EX-167; SRC-101 PDF pp. 1–6, 10–16.
+
+**Limit:** results depend on 2017 consensus/topology data and the paper's AS model.
+
+### JC-80 — Are SSD acquisition conclusions tied to the actual storage path and device behavior?
+**Criteria:** TRIM support across OS/filesystem/interface is checked; controller/firmware and read semantics are considered; write-blocker limitations are understood.
+
+**Failure signals:** assuming write-blocking prevents internal cleanup; assuming all SSDs behave identically; applying 2014 compatibility claims to modern devices.
+
+**Evidence:** EX-168–EX-170; SRC-102 PDF pp. 3–6, 8, 12–19.
+
+**Limit:** 2014 vendor research; device-specific verification required.
+
+### JC-81 — Does the firewall analysis account for packet path, rule order and connection state?
+**Criteria:** table and hook/chain are correctly identified; rule order and default policy are inspected; connection-tracking context is distinguished from individual packet matches.
+
+**Failure signals:** confusing tables with chains; ignoring end-of-chain policy; treating packet filtering as stateful analysis without evidence.
+
+**Evidence:** EX-171–EX-173; SRC-103 PDF pp. 6–15, 32–34.
+
+**Limit:** historical iptables version; not current nftables configuration guidance.
+
+### JC-82 — Has the secondary effect of a defensive control been considered?
+**Criteria:** intended prevention effect and potential effects on routing, fallback and availability are separately assessed; evidence maturity is stated.
+
+**Failure signals:** assuming a DoS control cannot affect route selection; presenting a preliminary poster as production-validated.
+
+**Evidence:** EX-174–EX-175; SRC-104 PDF pp. 1–2.
+
+**Limit:** two-page preliminary poster and limited experimental setup.
+
+### JC-83 — Is a traffic-fingerprinting defense evaluated against the intended scenario and operational cost?
+**Criteria:** observable features and classifier are stated; open/closed-world assumptions are explicit; privacy results are accompanied by bandwidth and delay measurements.
+
+**Failure signals:** reporting accuracy without false-positive/true-positive context; omitting overhead; generalizing from one dataset.
+
+**Evidence:** EX-176–EX-178; SRC-105 PDF pp. 1–4, 10–13.
+
+**Limit:** dataset- and classifier-specific evaluation.
+
+### JC-84 — Does cryptographic assurance include side-channel exposure in the implementation?
+**Criteria:** abstract primitive properties and implementation observations are considered separately; the relevant implementation and attacker capabilities are explicit.
+
+**Failure signals:** treating mathematical cipher strength as proof against timing, power or processor-state leakage.
+
+**Evidence:** EX-179–EX-180; SRC-106 PDF pp. 1–3, 12–13.
+
+**Limit:** historical paper on older product ciphers; no modern countermeasure standard is established.
+
+## 23. Batch 11 criteria non-equivalences
+
+- Policy correctness is not equivalent to packet inspection under load.
+- Stability is not equivalent to safety; payload integrity is not equivalent to timely control delivery.
+- Encryption is not equivalent to authentication, deniability or forward secrecy.
+- Signature validity is not equivalent to verified sender identity and message context.
+- A dated censorship measurement is not equivalent to a current global condition.
+- Average privacy metrics are not equivalent to worst-case guarantees over repeated observations.
+- External write-blocking is not equivalent to preventing internal SSD garbage collection.
+- Packet matching is not equivalent to connection-state reasoning.
+- A control's intended defensive effect is not equivalent to absence of secondary route/availability effects.
+- Classifier accuracy is not equivalent to practical defense effectiveness without scenario and overhead.
+- Abstract cryptographic strength is not equivalent to implementation side-channel resistance.
+
+**Status:** JC-74–JC-84 are working criteria for 71 PDFs / EX-001–EX-180; the independent P3 gate is pending.

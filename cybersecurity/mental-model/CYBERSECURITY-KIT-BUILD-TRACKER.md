@@ -561,3 +561,15 @@ The working P2 basis is now 51 partially inspected PDFs and 129 records (EX-001�
 - Current retry run: `48006144500`. It is in progress. No Batch 10 source has yet been admitted to the P2 Extraction Log; do not count the partial attempts as completed material.
 - **Exact next action:** verify run `48006144500` jobs and integrity results. If successful, download and inspect the page-indexed artifact, create ten page-traceable source records and the Batch 10 report, then run the expanded P2, P3 and P4 gates. If another source fails, preserve the failure and replace it without re-baselining.
 
+
+
+## Session 33 — Batch 10 extracted and P2 gate submitted (2026-12-08)
+
+- Final ten-material retrieval/inspection run: `48006756509`; both validation and inspection jobs PASS.
+- Ten source PDFs were retrieved and SHA-256-verified against manifest OIDs. Page-indexed artifact `16144270102` (226,862 bytes; SHA-256 `854574512dd8f4416f1a62476ced9d240b3ae49c4427b7a6146ca3c523eeb1a5`) contains selected text and metadata only and expires after one day.
+- Batch 10 extraction report created: `P2-EXTRACTION-BATCH-10.md`; 23 records EX-130–EX-152, source descriptions, exact page ranges, knowledge audit, decision map, what-if probes, cross-source relationships and limitations documented.
+- P2 Extraction Log indexed Batch 10. Working P2 basis is now 61 partially inspected PDFs / 152 records. The previously accepted P2 basis remains 51 PDFs / EX-001–EX-129 until the new gate passes.
+- The P2 judge request was created at `judge-requests/p2-extraction-batch-10.json`; workflow support was added to `.github/workflows/mental-model-judges.yml`.
+- **Independent P2 gate run:** `48008154340`, currently QUEUED/IN PROGRESS. The three judges must evaluate independently; no missing result or majority vote can count as a pass.
+- Three candidate exclusions are separately documented: one manifest LFS mismatch; one inspection failure with no verified result; and one hash-verified general networking source excluded for insufficient direct relevance in the inspected pages. No expected digest was changed.
+- **Exact next action:** inspect all three individual P2 verdicts and the consolidated gate report from run `48008154340`. If P2 passes, extend P3 and P4 for 61 PDFs / EX-001–EX-152 and run both independent gates. Do not begin Batch 11 until P2, P3 and P4 have all passed for the expanded basis.

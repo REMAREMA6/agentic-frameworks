@@ -2,7 +2,7 @@
 
 - **Subject:** Cybersecurity Kit Knowledge Base
 - **Phase:** P2 — Extract
-- **Status:** P2 GATE PASSED FOR THE 15-PDF / 63-RECORD SAMPLE (run 47987453014); Batch 06 adds ten more PDFs and 22 records and is pending a new independent P2 gate; all PDFs are partial inspections
+- **Status:** P2 GATE PASSED FOR THE 25-PDF / 85-RECORD SAMPLE (run 47990159815); all PDFs remain partial inspections and the 651-entry catalogue is not exhaustively covered
 - **Authorized by:** User approval on 2026-12-07 to admit the P1 Source Map into P2 despite the Cognitive Content judge's FAIL
 - **P1 judge run:** `47839877628`
 - **P1 disposition:** User-admitted to P2. Original judge verdicts remain unchanged: Traceability PASS, Cognitive Content FAIL, Domain Relevance PASS.
@@ -942,5 +942,22 @@ GitHub Actions run [47989177761](https://github.com/REMAREMA6/agentic-frameworks
 - Three other candidate LFS objects were rejected because retrieved bytes did not match their manifest digests. Expected hashes were not re-baselined; those candidates were excluded and their mismatch evidence was recorded.
 - Two retrieved sources have only front matter or architecture-level evidence in the selected pages. Their content limitations are explicit; they are not promoted into detailed technical security claims.
 - Across the original sample and Batches 05–06, twenty-five PDFs have been partially inspected and 85 extraction records exist. No PDF has been read cover to cover.
-- The previous P2 PASS in run `47987453014` applies only to the first fifteen PDFs and EX-001–EX-063. Batch 06 is not yet judge-accepted and must pass a new independent three-judge P2 gate before promotion into P3.
+- The previous P2 PASS in run `47987453014` applies only to the first fifteen PDFs and EX-001–EX-063. Batch 06 passed its independent three-judge P2 gate in run 47990159815 and may proceed into P3 with its source-specific limitations preserved.
+
+
+
+## 10. Expanded P2 independent judge result — run 47990159815
+
+The expanded twenty-five-PDF / 85-record basis was evaluated by three independent judges. GitHub Actions run [47990159815](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47990159815) completed successfully.
+
+| Judge | Verdict | Evidence basis |
+|---|---|---|
+| Traceability | **PASS** | Ten hash-verified PDFs, EX-064–EX-085, and three rejected LFS objects trace to the P2 log and Batch 06 evidence tables |
+| Cognitive Content | **PASS** | Decision/action/rationale/boundary records, decision-point map, what-if probes and cross-source trade-offs are present |
+| Domain Relevance | **PASS** | Batch 06's ten retrieved sources and 22 records align with P2 scope; excluded integrity failures are not used |
+
+- Missing judges: none.
+- Majority voting: prohibited.
+- Consolidated gate status: **PASS**.
+- This gate accepts the 25-PDF / 85-record sample only. It does not establish full coverage of the 651-entry catalogue or complete reading of any source.
 

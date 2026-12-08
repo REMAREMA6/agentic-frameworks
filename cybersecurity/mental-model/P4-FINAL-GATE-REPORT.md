@@ -36,17 +36,17 @@
 
 The current P4 Mental Model and Build Report passed the independent final gate for the twenty-five partially inspected PDFs and EX-001–EX-085. All three independent judges returned PASS; the consolidated report returned PASS; no judge was missing; no majority vote was used.
 
-This is sample-scoped acceptance, not completion of the original comprehensive Cybersecurity Kit objective. The other 626 catalogue entries remain outside the current sample. Direct SME validation, current operational validation, analysis of the Kit's own runtime/routing, and upstream licensing review remain outstanding. Overall reconstruction remains IN PROGRESS.
+This is sample-scoped acceptance, not completion of the original comprehensive Cybersecurity Kit objective. The other 626 catalogue entries remained outside the previous 25-PDF / 85-record sample. Direct SME validation, current operational validation, analysis of the Kit's own runtime/routing, and upstream licensing review remain outstanding. Overall reconstruction remains IN PROGRESS.
 
 
-## Batch 07 P4 extension — pending (2026-12-08)
+## Batch 07 P4 extension — PASS (2026-12-08)
 
 The P4 PASS documented above remains valid only for twenty-five partially inspected PDFs and EX-001–EX-085 in run 47992986042. It is not a verdict on the newer evidence.
 
 - Expanded P2 gate: [47995374804](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47995374804) — unanimous PASS for 34 PDFs / EX-001–EX-103.
 - Expanded P3 gate: [47995752973](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47995752973) — unanimous PASS for 34 PDFs / EX-001–EX-103.
 - P4 Mental Model now contains CD-25–CD-33 and nine new source-specific branches for EX-086–EX-103.
-- The independent P4 gate for the 34-PDF / 103-record basis has not yet run. No P4 acceptance is claimed for Batch 07 until that gate passes unanimously.
+- The independent P4 gate for the 34-PDF / 103-record basis passed unanimously in run 47996137279; see the final Batch 07 verdict below.
 
 
 ## Final Batch 07 P4 verdict — PASS

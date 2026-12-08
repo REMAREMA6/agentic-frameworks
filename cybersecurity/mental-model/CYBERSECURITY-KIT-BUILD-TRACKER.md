@@ -119,39 +119,35 @@ The encrypted inspection package must be decrypted in an authorized private envi
 | Full-read verification | 2026-12-08 | Corrected GitHub Actions run succeeded; all 10 PDFs passed retrieval, SHA-256 and page-count checks; page-separated extraction and low-text OCR attempts completed; encrypted artifact uploaded | Content review and extraction not yet performed because the artifact is encrypted and the private key is unavailable in this execution | Decrypt the inspection artifact in the authorized private environment, then review every page and complete traceable extraction |
 
 
-## Workflow design mistake — inaccessible encrypted inspection package (2026-12-08)
+## Workflow design mistake — repeating the prohibited encryption handoff (2026-12-08)
 
-**Status: ACKNOWLEDGED; corrective workflow redesign required.**
+**Status: ACKNOWLEDGED; do not repeat.**
 
-The Batch 1 full-read workflow successfully retrieved and extracted the ten PDFs, then encrypted the complete inspection package to a certificate and uploaded it as an artifact. This was an incorrect design for this execution: the matching private decryption key was not available to the agent performing the inspection, so the extracted page contents and low-text visual-review images could not be opened or reviewed. Successful encryption and upload did not advance P1 or P2 inspection progress.
+The tracker already recorded that the encrypted Batch 1 artifacts were unusable and explicitly said: **“Do not attempt another encryption-based handoff.”** The agent failed to follow that recorded correction and copied the encryption step from the obsolete temporary Batch 01 workflow into a new run. This repeated the exact mistake rather than consulting the later successful workflow.
 
-### Why this was a mistake
+### What the repo already established
 
-- The approved Git LFS instructions require temporary source files to remain in the runner workspace and prohibit publishing extracted full-book text as logs or public artifacts.
-- A prior recorded incident (2026-12-07) had already shown that an encrypted artifact with an unavailable/mismatched private key is unusable for the intended review.
-- The workflow was designed to create an encrypted deliverable without verifying, before execution, that the intended reviewer had a working decryption path.
-- The agent must not repeat this pattern or describe a retrieval/extraction run as completed content inspection.
+- The obsolete `cybersecurity-kb-inspection-temporary.yml` used encryption and had already produced an inaccessible artifact. It is not the workflow to copy.
+- The later `mental-model-judge-runner-checks.yml` successfully packaged page-indexed material as a short-retention artifact without encryption.
+- The established process is to retrieve and extract in Actions, package the inspection material, upload it with one-day retention, then have the active Mental Model Agent inspect it. The judge workflow is separate and uses `KILOCODE_MODEL_FOR_JUDGES` only for independent judges.
+- No new certificate, private key, encryption step, or decryption step is part of the approved handoff.
 
-### Required correction
+### Corrective action
 
-1. Never reuse the inaccessible certificate/keypair from the failed runs. If a temporary artifact is required, create a fresh, short-lived encryption keypair for this execution; keep the private key outside the repository and verify that it decrypts a test payload before running the full retrieval.
-2. Encrypt the temporary page-indexed inspection package before uploading it from this public repository. Do not expose full-book text in logs or readable public artifacts.
-3. Keep original PDFs, full extracted text, page images, and OCR intermediates in the temporary runner workspace only; delete them when the job ends.
-4. Download and decrypt the resulting artifact in the active builder environment before beginning content review. If decryption or integrity verification fails, stop and leave page-review and material-completion statuses unchanged.
-5. Persist only permitted derived extraction records, concise evidence, exact source/page references, coverage metadata, and phase/judge outputs in the repository. Do not publish full-book text.
-6. Ensure the active Mental Model Agent actually consumes the page contents. A successful download, extraction, hash check, encryption, or artifact upload is not evidence that a page was reviewed.
-7. Mark a material COMPLETED only after full page-by-page review, source-specific extraction, and the required independent gate pass.
+1. Restore the later successful plaintext short-retention artifact packaging pattern; do not create, rotate, or request any encryption keys.
+2. Keep the source PDFs, extraction files and OCR images in the temporary runner workspace; do not commit them.
+3. Use the one-day Actions artifact handoff that the established process already uses. Do not publish extracted material as repository files or logs.
+4. Download/read the artifact directly through the supported artifact handoff. Do not decrypt it.
+5. If artifact access is unavailable to the active agent, investigate the existing connector/artifact retrieval process and repo history before changing the workflow or asking the user.
+6. A successful retrieval, extraction, or artifact upload is not page review. Keep reviewed coverage at 0 until the active agent actually inspects the content.
 
 ### Incident impact
 
-- Batch 1 retrieval/integrity checks: successful for 10/10 PDFs and 1,399 expected pages.
-- Full page content review by the Mental Model Agent: NOT COMPLETED.
-- Source-specific extraction: NOT COMPLETED.
-- Material completion statuses: remain NOT STARTED / 0 pages reviewed.
-- Mental Model reconstruction: NOT STARTED.
-
-The encrypted artifact from run [48031901307](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48031901307) is not accepted as an inspection deliverable and must not be used to claim progress. Do not attempt another encryption-based handoff.
-
+- Prior retrieval/integrity checks: successful for 10/10 PDFs and 1,399 expected pages.
+- Encrypted handoff run 48096408999: incorrectly triggered; it is not review evidence and must not be decrypted.
+- Actual page review: NOT COMPLETED, 0/1,399.
+- P1/P2/P3/P4 gates: NOT STARTED.
+- Materials COMPLETED: 0/10.
 
 ## Execution-process correction — established agent-side build workflow recovered (2026-12-08)
 
@@ -188,13 +184,13 @@ The correct next step is to restore the proven readable, short-retention artifac
 | P3 / P4 | NOT STARTED |
 | Materials COMPLETED | 0/10 |
 
-No phase or material status advances from this correction. The earlier “builder runtime not yet available” assessment is withdrawn; the actual outstanding issue is the Batch 1 retrieval workflow's unusable encrypted handoff. The retrieval workflow has now been updated to use a fresh ephemeral certificate whose matching private key is held outside the repository in the active execution. A local CMS encrypt/decrypt self-test passed. New run [48096408999](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48096408999) is in progress; the upstream checkout step is currently running. If retrieval and decryption both pass, the active Mental Model Agent will inspect the page-indexed material in controlled chunks and begin P1. Page review remains 0/1,399 until the content is actually inspected.
+No phase or material status advances from this correction. The earlier “builder runtime not yet available” assessment is withdrawn; the actual outstanding issue is the Batch 1 retrieval workflow's unusable encrypted handoff. The retrieval workflow was mistakenly changed to encryption and run 48096408999 was triggered. That run is not an approved handoff and must not be decrypted or used as review evidence. The workflow has now been corrected back to the established short-retention, unencrypted artifact packaging pattern. A new run using that corrected workflow is required before page review can begin. Page review remains 0/1,399.
 
 
-### Session log append — ephemeral inspection handoff repair (2026-12-08)
+### Session log append — correction after repeated encryption mistake (2026-12-08)
 
 | Session | Date | Work completed | Current position | Next action |
 |---|---|---|---|---|
-| Handoff repair | 2026-12-08 | Recovered the established agent-side build method; withdrew the premature separate-builder-runtime blocker; updated the tracker and Batch 1 retrieval workflow; generated a fresh ephemeral RSA certificate/private key outside the repository; local OpenSSL CMS encrypt/decrypt self-test passed; triggered Actions run 48096408999 | Run 48096408999 is in progress at the upstream checkout step; no new artifact has been verified or decrypted yet | Verify run completion, download its encrypted artifact, decrypt with the matching private key, verify archive integrity and page inventory, then begin actual P1 page inspection |
+| Handoff correction | 2026-12-08 | Re-read the uploaded PDF-access instructions and preserved workflows; identified that the tracker already prohibited another encryption-based handoff; restored the later successful short-retention artifact packaging pattern; removed the new certificate/encryption step | Incorrect encrypted run 48096408999 was triggered before the repo decision was checked; it is not to be decrypted or counted as evidence. Corrected workflow committed in 456594e13026c738ccf0ea221145aed597e956c3 | Trigger a fresh Batch 1 retrieval run using the corrected readable artifact handoff, verify its artifact, and inspect page content. Do not decrypt run 48096408999. |
 
-**Progress remains unchanged:** 10/10 PDFs previously retrieved and hash-verified; 1,399/1,399 pages previously extracted; 0/1,399 pages reviewed; P1 and all later gates remain NOT STARTED; 0/10 materials COMPLETED. The earlier encrypted artifacts remain unusable and are not review evidence.
+**Progress remains unchanged:** 10/10 PDFs previously retrieved and hash-verified; 1,399/1,399 pages previously extracted; 0/1,399 pages reviewed; P1 and all later gates remain NOT STARTED; 0/10 materials COMPLETED.

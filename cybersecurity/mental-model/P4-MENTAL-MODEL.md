@@ -3,13 +3,13 @@
 - **Subject:** Cybersecurity Kit knowledge base
 - **Subject slug:** cybersecurity-kit
 - **Phase:** P4 — Represent
-- **Status:** EXPANDED SAMPLE MODEL — P2 and P3 gates passed for twenty-five partially inspected PDFs and 85 records; expanded P4 gate PASS for this basis (run 47992986042); not the final comprehensive Kit Mental Model
-- **Evidence boundary:** 85 page-traceable extraction records from twenty-five partially inspected PDFs
+- **Status:** WORKING P4 EXTENSION — P2 and P3 gates passed for thirty-four partially inspected PDFs and 103 records; P4 gate PASS remains scoped to the prior twenty-five-PDF / 85-record basis (run 47992986042); Batch 07 P4 gate pending
+- **Evidence boundary:** 103 page-traceable extraction records from thirty-four partially inspected PDFs
 - **Coverage boundary:** provisional model of the inspected sample; not a model of all 651 catalogue entries or one unified cybersecurity expert.
 
 ## IMPORTANT STATUS CORRECTION
 
-This document is an expanded sample representation of twenty-five partially inspected source PDFs and 85 extraction records. It is **not** the completed Mental Model requested for the full Cybersecurity Kit knowledge base. The original brief requires comprehensive reconstruction of the Kit's actual knowledge architecture, relationships, procedures, decision logic, judgment criteria, reasoning patterns and agent application. The earlier completion claim was incorrect and has been withdrawn. The expanded P2 and P3 gates now pass for the twenty-five-source sample. The earlier P4 judge PASS in run 47988447622 validates only the fifteen-source / 63-record artifact; the expanded P4 gate passed unanimously for the twenty-five-source / 85-record artifact in run 47992986042. Continue the work from the original source brief and `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`.
+This document is a working expanded-sample representation of thirty-four partially inspected source PDFs and 103 extraction records. It is **not** the completed Mental Model requested for the full Cybersecurity Kit knowledge base. The original brief requires comprehensive reconstruction of the Kit's actual knowledge architecture, relationships, procedures, decision logic, judgment criteria, reasoning patterns and agent application. The earlier completion claim was incorrect and has been withdrawn. The expanded P2 and P3 gates now pass for the thirty-four-source / 103-record sample. P2 passed in run 47995374804 and P3 passed in run 47995752973. The P4 PASS in run 47992986042 remains scoped to the twenty-five-source / 85-record artifact; the Batch 07 P4 extension requires a fresh independent gate. Continue the work from the original source brief and `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`.
 
 ## 1. What this model represents
 
@@ -37,9 +37,19 @@ The table follows the ACTA cognitive-demands representation: difficult cognitive
 | **CD-08. Match assurance to the claim being made** | Different claims require different forms of assurance. Policy outcomes, monitoring effectiveness, forensic integrity/tool QA and mathematical cryptographic security are related but not interchangeable. | Equating compliance or deployment with security outcomes; treating alert counts as effectiveness; treating a hash match as full forensic defensibility; treating ordinary tests as formal cryptographic proof. | Exact claim being made; implementation versus outcome; alert/analysis/escalation evidence; custody and integrity; cryptographic property and assumptions. | Choose validation that matches the claim. Separate implementation verification from outcome validation; evaluate monitoring through detection, analysis and escalation; use forensic QA and reproducibility; use formal proof only for explicitly modeled properties and assumptions. | EX-012, EX-020, EX-027, EX-033, EX-035–EX-040; P2 lines 334–343, 471–481, 585–594, 651–660, 725–790. |
 | **CD-09. Report findings and adapt the next cycle** | Findings can change the threat picture, reveal policy gaps or expose missing telemetry and incompatible tools. The sources describe feedback within different domains, not one universal review cadence. | **Inferred:** treating an alert or investigation as self-explanatory; failing to preserve uncertainty and rationale; repeating a collection or tool failure without revising the approach. | New evidence; unexplained alerts; missing data; policy gaps; tool failures; changes in environment or threat understanding. | Document actions and findings reproducibly. Escalate when evidence supports an incident. Feed monitoring and analysis into remediation, policy review, collection design and reassessment of tool assumptions. | EX-007–EX-008, EX-011, EX-014, EX-019–EX-020, EX-033; P2 lines 221–240, 323–332, 356–365, 460–481, 651–660. |
 
+| **CD-25. Translate risk analysis into accountable controls** | Risk analysis and framework objectives must be converted into repeatable work with an owner, activity and timing; policy language alone does not ensure operation. | **Inferred:** treating a risk assessment as a compliance artifact; leaving controls ownerless; omitting review timing or segregation of duties. | Identified ePHI and critical assets; threat/vulnerability and impact assessment; framework objective; named role; activity; timing; review responsibility. | Connect risk analysis to risk-reduction decisions. Define who performs each control, what activity is required and when; assign ownership, separate approval/execution and monitor fit. | EX-086–EX-087; P2 Batch 07, SRC-061 PDF pp. 17–18, 56–59; P3 CS-25, D-39, JC-30. |
+| **CD-26. Preserve and authenticate log evidence across compromised systems** | Logs can be modified, deleted or incomplete; legal and investigative conclusions require provenance, reliable production and corroboration. | **Inferred:** treating a local log as inherently authentic; analyzing originals; relying on one source; ignoring time or collection gaps. | Log source and configuration; timestamps; integrity; remote copies; custodian knowledge; independent firewall/IDS/host records. | Preserve originals, analyze copies, move logs off potentially compromised systems, document production and corroborate across independent records. | EX-088–EX-089; P2 Batch 07, SRC-062 PDF pp. 27–35; P3 CS-26, D-40, JC-31. |
+| **CD-27. Assess threat intelligence and inspect active document structure** | Raw indicators are not yet intelligence, and a document's rendered appearance may conceal structured or active content. | **Inferred:** treating every indicator as confirmed threat intelligence; judging a PDF only by its visible page or filename. | Indicator provenance; assessment context; PDF objects, streams, metadata, JavaScript and structural anomalies. | Assess and apply intelligence in context; inspect document structure and active elements where relevant; keep structural signals distinct from a malware verdict. | EX-090–EX-091; P2 Batch 07, SRC-063 PDF pp. 8–11, 174–178; P3 CS-27, D-41, JC-33. |
+| **CD-28. Evaluate firewall policy as a deliberate trust decision** | The presence of a firewall does not explain why traffic is allowed; packet interpretation may depend on direction, interfaces and connection history. | **Inferred:** equating NAT with security; accepting broad allow rules without rationale; interpreting a packet using only its address or port. | Permitted traffic; business rationale; packet headers; ingress/egress interface; connection state; NAT mapping. | Review what traffic is deliberately permitted and why. Consider available packet context and history; do not treat NAT alone as a security control. | EX-092–EX-093; P2 Batch 07, SRC-064 PDF pp. 52, 134–138; P3 CS-28, D-42, JC-34. |
+| **CD-29. Balance least privilege, defense in depth and workstation exposure** | Privileged accounts have broad reach; workstation physical access and power-state choices create risks not captured by network controls alone. | **Inferred:** granting broad administrative rights; relying on one safeguard; leaving privileged sessions unattended; assuming suspend and hibernation have identical exposure. | Required privilege; privileged session; unattended workstation; lock state; RAM retention; hibernation image; disk encryption. | Grant only task-required privilege, layer safeguards, lock unattended systems and choose power-state behavior with residual data and encryption in mind. | EX-094–EX-095; P2 Batch 07, SRC-065 PDF pp. 16–18, 47–50; P3 CS-29, D-43, JC-35. |
+| **CD-30. Reconstruct system state without over-attributing physical events** | Journals and hardware logs provide useful timeline indicators, but a recorded event may have benign or infrastructure causes and does not identify a person. | **Inferred:** treating a USB, lid or Ethernet event as proof of a named person's action or malicious intent. | Boot/sleep/hibernate records; lid state; battery events; network-link changes; removable-media events; authentication and process records. | Correlate system and hardware events with authentication, process and network evidence. State what the record directly shows and what remains an inference. | EX-096, EX-099; P2 Batch 07, SRC-066 PDF pp. 258–266; P3 CS-30, D-44, JC-36. |
+| **CD-31. Interpret network-flow evidence with sensor, time and address context** | Flow records are partial observations; sensor location, format, clock skew and NAT affect how records can be correlated and what conclusions they support. | **Inferred:** treating missing flow as no activity; ignoring NAT/time skew; concluding successful access from a flow pattern alone. | Sensor and collector placement; export format; timestamp differences; NAT mapping; flow duration/bytes; host authentication logs. | Validate coverage and format, account for clock and address translation, form bounded hypotheses and corroborate with host/authentication evidence. | EX-097–EX-098; P2 Batch 07, SRC-067 PDF pp. 212–217; P3 CS-26, D-45, JC-32. |
+| **CD-32. Establish authorization and scope as part of penetration-test reasoning** | Technical capability does not establish legal authority; third-party ownership, jurisdiction and scope changes can alter what is permitted. | **Inferred:** testing an unconfirmed asset; treating an informal request as authorization; postponing reporting until the end. | Written authority; asset owner; third-party provider; jurisdiction; target list; rules of engagement; scope change; business-risk finding. | Confirm authority, ownership, jurisdiction, scope and rules of engagement before testing; plan reporting around customer business risk. | EX-100–EX-101; P2 Batch 07, SRC-068 PDF pp. 9–14; P3 CS-31, D-46, JC-37. |
+| **CD-33. Account for flash-memory architecture when interpreting deletion and recovery** | Logical filesystem state does not fully describe physical flash behavior; wear leveling and device-specific acquisition methods complicate comparison. | **Inferred:** equating logical deletion with physical sanitization; generalizing a single-device result; comparing uncontrolled test states. | Flash translation; wear leveling; overprovisioned capacity; device type; filesystem; baseline image; post-deletion/format image. | Account for device architecture, preserve baseline images and compare controlled before/after states. Bound conclusions to the tested devices and inspected results. | EX-102–EX-103; P2 Batch 07, SRC-069 PDF pp. 25–44; P3 CS-32, D-47, JC-38. |
+
 ## 3. Domain-specific branches
 
-The cross-source demands above are organizing patterns, not a single procedure. The sampled knowledge separates into twenty-two source-specific branches:
+The cross-source demands above are organizing patterns, not a single procedure. The sampled knowledge separates into thirty-one source-specific branches:
 
 ### 3.1 Offensive tool-building
 - Fit the script to the task and required protocol/inspection layer.
@@ -75,6 +85,51 @@ The cross-source demands above are organizing patterns, not a single procedure. 
 - Keep formal cryptographic proof distinct from operational testing and implementation assurance.
 - Evidence: EX-035–EX-040; Applied Cryptography PDF pp. 1–3, 18–19, 29–34, 67–68, 366–378, 809–816, 846; P2 lines 725–790.
 
+
+### 3.6 Healthcare risk governance
+- Turn risk analysis into risk-reduction decisions and translate framework objectives into owned, time-bound controls.
+- Preserve the distinction between a compliance artifact and an operating control.
+- Evidence: EX-086–EX-087; Healthcare Cybersecurity Program PDF pp. 17–18, 56–59; P2 Batch 07.
+
+### 3.7 Network-log evidence and corroboration
+- Preserve originals, analyze copies, document log production and corroborate events across independent sources.
+- Account for remote preservation and time synchronization; keep historical legal admissibility claims jurisdiction-bound.
+- Evidence: EX-088–EX-089; Computer Forensics: Network Intrusions PDF pp. 27–35; P2 Batch 07.
+
+### 3.8 CTI and PDF structural analysis
+- Assess indicators before applying them to decisions.
+- Consider PDF internal objects and active content rather than relying only on rendered appearance.
+- Evidence: EX-090–EX-091; Cyber Threat Intelligence PDF pp. 8–11, 174–178; P2 Batch 07.
+
+### 3.9 Firewall policy and packet context
+- Treat allowed traffic as an explicit trust decision; review packet context and connection history where available.
+- Do not equate NAT with security.
+- Evidence: EX-092–EX-093; Building Internet Firewalls PDF pp. 52, 134–138; P2 Batch 07.
+
+### 3.10 Linux hardening and privileged workstations
+- Apply least privilege and layered defenses; protect privileged workstations against unattended physical access.
+- Understand the different residual-data properties of suspend and hibernation.
+- Evidence: EX-094–EX-095; Linux Hardening PDF pp. 16–18, 47–50; P2 Batch 07.
+
+### 3.11 Linux forensic timelines
+- Correlate system journal and hardware-state events to reconstruct machine availability and possible physical interaction.
+- Do not treat proximity indicators as person identification or intent.
+- Evidence: EX-096, EX-099; Practical Linux Forensics PDF pp. 258–266; P2 Batch 07.
+
+### 3.12 Network-flow forensics
+- Validate sensor placement and export format; account for time skew and NAT; corroborate flow hypotheses with host/authentication evidence.
+- Evidence: EX-097–EX-098; Network Forensics PDF pp. 212–217; P2 Batch 07.
+
+### 3.13 Authorized penetration testing
+- Establish ownership, authority, jurisdiction, scope and rules of engagement before testing.
+- Treat customer-focused reporting as part of the engagement value.
+- Evidence: EX-100–EX-101; PTES Documentation PDF pp. 9–14; P2 Batch 07.
+
+### 3.14 Flash-memory forensics
+- Account for wear leveling and logical/physical storage differences.
+- Preserve baseline images and compare controlled states; do not generalize limited study results.
+- Evidence: EX-102–EX-103; Flash Memory Forensics PDF pp. 25–44; P2 Batch 07.
+
 ## 4. Relationships and non-equivalences
 
 1. **Authority precedes action:** scope and authority frame policy enforcement and case-based forensic acquisition. Organizational policy authority is not legal search/seizure authority.
@@ -97,11 +152,22 @@ The cross-source demands above are organizing patterns, not a single procedure. 
 17. **Application controls protect different boundaries:** authentication behavior, CSRF intent, XSS resistance and TLS peer identity are not interchangeable (EX-080–EX-082).
 18. **Source quality constrains the model:** a historical dataset is descriptive; front matter, architecture-only pages and integrity-failed sources cannot support claims about uninspected technical content (EX-083–EX-085).
  
+
+19. **Risk analysis and operating controls are separate stages:** risk analysis identifies what matters; named roles, activities and timing make selected controls executable (EX-086–EX-087).
+20. **Log availability is not log authenticity:** provenance, preservation and corroboration determine what can responsibly be inferred from logs (EX-088–EX-089).
+21. **Threat intelligence is assessed information:** raw indicators and PDF structural features are evidence inputs, not self-sufficient incident conclusions (EX-090–EX-091).
+22. **Firewall presence is not policy quality:** explicit allow decisions shape the trust boundary; NAT and packet context have distinct roles (EX-092–EX-093).
+23. **Host hardening includes physical exposure:** least privilege and layered controls must be paired with workstation/session safeguards (EX-094–EX-095).
+24. **System-state traces are not attribution:** Linux journal/hardware events can establish state transitions, but do not independently identify a person or intent (EX-096, EX-099).
+25. **Flow telemetry is viewpoint-dependent:** sensor placement, format, time skew and NAT constrain correlation; host evidence is needed for stronger claims (EX-097–EX-098).
+26. **Testing authorization precedes testing capability:** ownership, scope and rules of engagement are independent constraints; reporting connects findings to business risk (EX-100–EX-101).
+27. **Logical deletion is not physical sanitization:** flash translation and wear leveling require device-aware acquisition and controlled comparison (EX-102–EX-103).
+
 ## 5. Boundaries and unresolved questions
 
 - **No single expert:** the catalogue combines different authors, disciplines, genres and purposes. This model does not claim one person's integrated mental model.
 - **No direct SME elicitation:** no subject-matter expert interview or simulation interview was conducted. The cognitive-demand explanations and any row marked inferred are analytical reconstructions from written evidence, not observed expert/novice performance.
-- **Limited source sample:** twenty-five PDFs were partially inspected; 85 records are not a representative sample of all 651 catalogue entries. The other 626 entries remain outside this sample.
+- **Limited source sample:** thirty-four PDFs were partially inspected; 103 records are not a representative sample of all 651 catalogue entries. The other 617 entries remain outside this sample.
 - **Uneven domain coverage:** the Linux Security Cookbook was only inspected at front matter/contents level; formal standards, detailed CTI sharing, incident response, identity governance and other catalogue areas require further justified sampling.
 - **Dated/limited material:** sources include historical Python/runtime tooling, U.S.-focused forensic legal discussion, a Version 0.5 cryptography draft, 2011–2014 darknet data, 2015 OWASP cheat sheets, 2019 cloud guidance and 2021 breach data. Current settings require current verification.
 - **No operational prescription:** this model is not a current incident-response playbook, legal opinion, configuration baseline, cryptographic implementation guide or compliance standard.
@@ -245,3 +311,10 @@ SRC-057's inspected pages are front matter/contents only; SRC-058 is architectur
 - P3 expanded sample: [47990593708](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47990593708) — Traceability PASS, Cognitive Content PASS, Domain Relevance PASS.
 - Earlier P4 run [47988447622](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47988447622) validated only the previous fifteen-PDF / 63-record artifact; it is not acceptance evidence for this expanded 25-PDF / 85-record model. A fresh P4 gate is required.
 - All three expanded phase gates apply to twenty-five partially inspected PDFs and EX-001–EX-085 only; they do not establish full 651-entry catalogue coverage.
+
+
+## 11. Batch 07 cognitive-demands extension — P4 gate pending
+
+P2 Batch 07 passed unanimously in run [47995374804](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47995374804), and the expanded P3 analysis passed unanimously in run [47995752973](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47995752973). This working P4 extension adds CD-25–CD-33 and nine domain-specific branches for EX-086–EX-103.
+
+The extension preserves ACTA boundaries: cognitive-pressure explanations are evidence-grounded analytical explanations, common errors are inferred rather than observed novice performance, and no SME interview or simulation has been conducted. The previous P4 PASS in run 47992986042 remains scoped to twenty-five PDFs / 85 records. A fresh P4 three-judge gate is required for thirty-four PDFs / 103 records.

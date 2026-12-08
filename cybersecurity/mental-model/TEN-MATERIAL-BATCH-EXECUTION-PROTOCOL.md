@@ -1,5 +1,8 @@
 # CYBERSECURITY KIT — TEN-MATERIAL BATCH EXECUTION PROTOCOL
 
+> **AUTHORITATIVE EXECUTION CHECKPOINT — 2026-12-08 CORRECTION**
+> Current execution: **2 completed batches; 10 materials in each; 20 materials total. All 20 materials were partially page-inspected only.** A completed batch means its workflow and phase gates passed for the sampled evidence; it does not mean its PDFs were fully inspected or read cover to cover. The 71-PDF figure is the cumulative repository sample (51 earlier partial inspections + 20 current-execution partial inspections), not the number processed in this execution. Batch 1 and Batch 2 must have distinct Mental Model outputs. The present cumulative P4 extension must not be represented as two independent models; model separation and the discard of the derivative/incorrect model remain pending explicit identification.
+
 **Project:** Cybersecurity Kit Mental Model Reconstruction  
 **Repository:** `REMAREMA6/agentic-frameworks`  
 **Branch:** `main`  

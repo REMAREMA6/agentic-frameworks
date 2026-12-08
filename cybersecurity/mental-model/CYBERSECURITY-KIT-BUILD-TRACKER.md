@@ -93,3 +93,27 @@ Before stopping, save source page coverage, extraction progress, judge request I
 ## Final completion
 
 Overall status may become COMPLETED only after P1–P4 and every required independent gate pass; all ten Batch 1 materials are COMPLETED under the rule above; the final Mental Model and Build Report are saved; and all limitations and disagreements are recorded.
+
+
+## Verified retrieval update — 2026-12-08
+
+The corrected full-document retrieval run completed successfully:
+
+- Workflow: [Batch 1 full read — ten source PDFs](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48031901307)
+- Run ID: `48031901307`
+- Conclusion: SUCCESS
+- Verified workflow steps: selective Git LFS retrieval, SHA-256 verification, PDF page-count verification, extraction of page-separated text for every page, OCR attempts on low-text pages, encryption, and artifact upload all succeeded.
+- Scope: 10/10 PDFs; expected total 1,399 pages.
+- Encrypted inspection artifact: `cybersecurity-kit-batch-01-full-read-encrypted` (artifact ID `16154606752`; expires 2026-12-09 09:41 UTC).
+
+**Important status distinction:** this run establishes successful retrieval, integrity verification, and page-separated text extraction. It does NOT by itself establish page-by-page content review, complete knowledge elicitation, source-specific extraction, or a passing P1/P2 gate. The inspection package is encrypted to the public certificate embedded in the workflow. The private decryption key is not available to this execution, so the page contents and low-text visual-review images have not yet been opened and reviewed here. Consequently, all ten materials remain NOT STARTED for inspected-page count (0/N) and must not be marked COMPLETED.
+
+### Current blocker
+
+The encrypted inspection package must be decrypted in an authorized private environment using the matching private key. Then every page must be reviewed, all flagged low-text/image-only pages visually checked, and source-specific extraction completed with page references. Only after the required independent gate passes may an individual material be marked COMPLETED.
+
+### Session log append
+
+| Session | Date | Work completed | Current position | Next action |
+|---|---|---|---|---|
+| Full-read verification | 2026-12-08 | Corrected GitHub Actions run succeeded; all 10 PDFs passed retrieval, SHA-256 and page-count checks; page-separated extraction and low-text OCR attempts completed; encrypted artifact uploaded | Content review and extraction not yet performed because the artifact is encrypted and the private key is unavailable in this execution | Decrypt the inspection artifact in the authorized private environment, then review every page and complete traceable extraction |

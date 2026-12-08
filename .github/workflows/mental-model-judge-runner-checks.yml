@@ -170,21 +170,17 @@ jobs:
           (out / "inspection-metadata.json").write_text(json.dumps({"batch_id": request["batch_id"], "sources": metadata}, indent=2) + "\n", encoding="utf-8")
           PY
 
-      - name: Encrypt inspection material for private analysis
+      - name: Package page-indexed inspection material
         run: |
           set -euo pipefail
           tar -czf "$RUNNER_TEMP/inspection.tar.gz" -C inspection-plain .
-          openssl cms -encrypt -binary -aes-256-cbc \
-            -in "$RUNNER_TEMP/inspection.tar.gz" \
-            -out "$RUNNER_TEMP/inspection.tar.enc" \
-            -outform DER "$RUNNER_TEMP/inspection-cert.pem"
-          sha256sum "$RUNNER_TEMP/inspection.tar.enc"
-          rm -rf inspection-plain upstream "$RUNNER_TEMP/inspection.tar.gz" "$RUNNER_TEMP/inspection-cert.pem"
+          sha256sum "$RUNNER_TEMP/inspection.tar.gz"
+          rm -rf inspection-plain upstream "$RUNNER_TEMP/inspection-cert.pem"
 
-      - name: Upload encrypted inspection artifact only
+      - name: Upload page-indexed inspection artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ contains(github.event.head_commit.message, '[run-inspection-batch-03]') && 'cybersecurity-kb-inspection-batch-03-encrypted' || 'cybersecurity-kb-inspection-batch-02-encrypted' }}
-          path: ${{ runner.temp }}/inspection.tar.enc
+          name: ${{ contains(github.event.head_commit.message, '[run-inspection-batch-03]') && 'cybersecurity-kb-inspection-batch-03' || 'cybersecurity-kb-inspection-batch-02' }}
+          path: ${{ runner.temp }}/inspection.tar.gz
           if-no-files-found: error
           retention-days: 1

@@ -1,9 +1,9 @@
 # Cybersecurity Kit — P3 Cue / Strategy Model
 
 - Phase: P3 — Analyze
-- Input: P2 Extraction Log and P2 Batch 05, EX-001–EX-085
-- Evidence scope: selected pages from twenty-five partially inspected PDFs
-- Status: expanded P3 gate PASS for EX-001–EX-085 (run 47990593708)
+- Input: accepted P2 Extraction Log and Batches 05–07, EX-001–EX-103
+- Evidence scope: selected pages from thirty-four partially inspected PDFs
+- Status: P3 extension for EX-086–EX-103 pending independent gate; prior PASS remains scoped to EX-001–EX-085
 - Boundary: provisional cross-source model of the inspected sample, not all 651 catalogue entries and not one unified expert.
 
 A cue is a condition, signal, constraint or question that changes what action is appropriate. A strategy is a source-supported response. Shared patterns are grouped only where the P2 records support the connection.
@@ -331,3 +331,106 @@ SRC-057 and SRC-058 are retained in the coverage ledger but do not currently sup
 - Consolidated P3 status: PASS
 
 The expanded P3 analysis covers twenty-five partially inspected PDFs and EX-001–EX-085. The result does not establish full coverage of the 651-entry catalogue.
+
+
+## 10. Batch 07 extension — accepted P2 evidence (run 47995374804)
+
+### CS-25 — Translate risk analysis into accountable, time-bound controls
+
+**Cues:** risk analysis ends as a compliance document; framework objectives have no named owner, execution activity or review time.
+
+**Strategy:** connect risk analysis to risk-reduction decisions. For each selected framework objective, specify who performs the control, what activity is required and when it occurs; preserve ownership, segregation of duties and management monitoring.
+
+**Evidence:** EX-086–EX-087; P2 Batch 07, SRC-061, PDF pp. 17–18, 56–59.
+
+**Boundary:** the source is healthcare/HIPAA-focused and dates from 2017. It does not establish a universal risk scale or current legal interpretation.
+
+### CS-26 — Preserve integrity and corroborate across evidence sources
+
+**Cues:** logs exist only on a potentially compromised host; timestamps or log contents can be modified; a flow record is being treated as a complete event narrative.
+
+**Strategy:** preserve originals, work from copies, move logs off compromised hosts, document production and custody, and corroborate across independent logs, flow records and host evidence. Account for sensor placement, time skew and NAT before correlation.
+
+**Evidence:** EX-088–EX-089, EX-096–EX-099; P2 Batch 07, SRC-062, SRC-066–SRC-067.
+
+**Boundary:** logs and flows support hypotheses; they do not independently prove attribution, intent or the full application-level event. Legal admissibility statements in SRC-062 are historical and jurisdiction-specific.
+
+### CS-27 — Assess intelligence and document structure before trusting visible output
+
+**Cues:** raw indicators are passed directly into response decisions; a PDF is treated as passive because its rendered page looks harmless.
+
+**Strategy:** assess and interpret threat data before applying it; inspect relevant document structure and active content rather than relying only on appearance or filename.
+
+**Evidence:** EX-090–EX-091; P2 Batch 07, SRC-063, PDF pp. 8–11, 174–178.
+
+**Boundary:** the inspected pages do not establish a universal CTI lifecycle or current detection benchmark. Do not infer maliciousness from PDF structure alone.
+
+### CS-28 — Review firewall policy as an explicit trust decision
+
+**Cues:** firewall presence or NAT is treated as proof of security; allow rules have no clear business justification; packet context is ignored.
+
+**Strategy:** review the traffic the organization deliberately permits and why. Consider packet headers, interfaces and connection history where supported; do not treat NAT as a security control.
+
+**Evidence:** EX-092–EX-093; P2 Batch 07, SRC-064, PDF pp. 52, 134–138.
+
+**Boundary:** source configuration examples are historical; validate current implementation details separately.
+
+### CS-29 — Combine least privilege with layered and physically aware workstation protection
+
+**Cues:** users or services hold broader privileges than their task requires; one control is treated as sufficient; privileged sessions remain unattended.
+
+**Strategy:** constrain permissions, use layered safeguards, keep system complexity understandable, and protect privileged workstations against physical access. Select suspend, hibernation or shutdown with the device's residual-data and encryption properties in mind.
+
+**Evidence:** EX-094–EX-095; P2 Batch 07, SRC-065, PDF pp. 16–18, 47–50.
+
+**Boundary:** the source's implementation details are time-sensitive; the suspend/hibernate trade-off is not a guarantee that one option is always safer.
+
+### CS-30 — Use system-state events as timeline clues without turning them into attribution
+
+**Cues:** disputed machine availability or physical interaction; journal entries show power, lid, cable or removable-media events.
+
+**Strategy:** correlate system journal, hardware-event and authentication records to reconstruct state changes. Treat human-proximity interpretations as hypotheses and seek independent corroboration.
+
+**Evidence:** EX-096, EX-099; P2 Batch 07, SRC-066, PDF pp. 258–266.
+
+**Boundary:** a lid, USB or link-state event does not identify a person or prove malicious intent; benign infrastructure explanations remain possible.
+
+### CS-31 — Make authorization, scope and reporting part of the test method
+
+**Cues:** ownership or jurisdiction is unclear; a client requests activity beyond the agreed target set; reporting is deferred until after technical testing.
+
+**Strategy:** establish authority, scope, rules of engagement and affected ownership before testing. Plan reporting so findings connect technical observations to the customer's business risk.
+
+**Evidence:** EX-100–EX-101; P2 Batch 07, SRC-068, PDF pp. 9–14.
+
+**Boundary:** the inspected PTES document is an unofficial Release 1.1 fork. It does not replace a contract, legal review or current official guidance.
+
+### CS-32 — Match flash-forensic conclusions to physical storage behavior and experimental controls
+
+**Cues:** logical deletion is assumed to equal physical erasure; a recovery result from one device is generalized to all flash media.
+
+**Strategy:** account for wear leveling and device-specific storage architecture; preserve baseline images and compare controlled before/after states under documented conditions.
+
+**Evidence:** EX-102–EX-103; P2 Batch 07, SRC-069, PDF pp. 25–44.
+
+**Boundary:** the selected pages describe literature and experimental method, not universal recovery outcomes. The study's full results were not inspected.
+
+## 11. Additional source-specific branches
+
+| Branch | Strategy focus | Evidence |
+|---|---|---|
+| Healthcare risk governance | Turn risk analysis into owned, time-bound controls | EX-086–EX-087 |
+| Network-log evidence | Preserve, authenticate and corroborate logs; account for time and remote copies | EX-088–EX-089 |
+| CTI and PDF analysis | Assess intelligence and inspect document structure | EX-090–EX-091 |
+| Firewall policy | Treat permitted traffic as an explicit trust decision | EX-092–EX-093 |
+| Linux hardening | Least privilege, layered protection and privileged workstation safeguards | EX-094–EX-095 |
+| Linux forensic timelines | Correlate system and physical-state events without attribution leaps | EX-096, EX-099 |
+| Network-flow forensics | Validate sensor coverage, NAT and clock context; corroborate hypotheses | EX-097–EX-098 |
+| Authorized penetration testing | Confirm scope and ownership; report business risk | EX-100–EX-101 |
+| Flash-memory forensics | Respect device architecture and controlled acquisition comparisons | EX-102–EX-103 |
+
+## Expanded P3 gate result — Batch 07
+
+- P2 prerequisite: unanimous PASS for 34 PDFs / EX-001–EX-103 in run [47995374804](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47995374804).
+- P3 extension status: pending independent three-judge evaluation.
+- The previous P3 PASS in run 47990593708 remains scoped to 25 PDFs / EX-001–EX-085.

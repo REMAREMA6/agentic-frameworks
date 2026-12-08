@@ -629,3 +629,93 @@ The decision model now covers 34 partially inspected PDFs and EX-001–EX-103. T
 - Missing judges: none
 - Majority voting: prohibited
 - Consolidated P3 status: **PASS** for 43 partially inspected PDFs / EX-001–EX-115.
+
+
+## 17. Batch 09 decision extension — accepted P2 evidence (run 48000000463)
+
+### D-57 — Are team responsibilities and capabilities coordinated around a shared objective?
+
+**Cues:** overlapping units, unclear ownership, fragmented training and tool resources.
+
+**Decision:** define shared objectives and responsibilities, make capabilities visible and review duplication and gaps.
+
+**Evidence:** EX-116–EX-117; P2 Batch 09, SRC-079, PDF pp. 2–3, 9–20, 22–28, 39–43.
+
+**Boundary:** FBI audit-specific findings; not a universal org chart.
+
+### D-58 — Does the evidence show durable impact or only a visible intervention?
+
+**Cues:** service closure, forum discussion changes, missing posts, unknown contributor identity or claims of deterrence.
+
+**Decision:** separate immediate disruption, observed reaction, possible displacement and durable behavioral change; state what the available data cannot prove.
+
+**Evidence:** EX-118–EX-119; P2 Batch 09, SRC-080, PDF pp. 1–5, 8–10.
+
+**Boundary:** historical Reddit sample; no population-wide causal claim.
+
+### D-59 — Is a reported scanner finding confirmed and tied to a security objective?
+
+**Cues:** automated alert without validation; report does not identify the affected CIA property; findings lack remediation context.
+
+**Decision:** validate the alert and explain its effect on confidentiality, integrity or availability within the authorized assessment scope.
+
+**Evidence:** EX-120–EX-121; P2 Batch 09, SRC-081, PDF pp. 13, 21–27, 94–95.
+
+**Boundary:** certification guide framing, not current legal advice.
+
+### D-60 — Has troubleshooting isolated the cause rather than merely changed the symptom?
+
+**Cues:** multiple settings changed at once; no baseline; recent changes unknown; result not verified.
+
+**Decision:** gather evidence, narrow the fault domain, test one variable at a time, record changes and verify the fix.
+
+**Evidence:** EX-122; P2 Batch 09, SRC-082, PDF pp. 20–45, 61–90.
+
+### D-61 — What local artifacts can this exact messaging app/version leave behind?
+
+**Cues:** assumption that E2EE prevents local artifacts; app/version not identified; database or timestamp evidence ignored.
+
+**Decision:** identify the app and device environment, preserve the state, examine app-specific stores and corroborate timestamps.
+
+**Evidence:** EX-123; P2 Batch 09, SRC-083, PDF pp. 1–4, 10–13.
+
+**Boundary:** two clients, Android 9 only.
+
+### D-62 — Which assets and traffic paths are actually at risk or visible?
+
+**Cues:** asset inventory omits time/trust/data; impact and recovery cost ignored; IDS coverage assumed without sensor mapping.
+
+**Decision:** assess assets, likelihood, impact and recovery cost; map sensor observation points and close visibility gaps.
+
+**Evidence:** EX-124–EX-125; P2 Batch 09, SRC-084, PDF pp. 14–16, 175–178.
+
+**Boundary:** 2001 network examples require modern validation.
+
+### D-63 — Does the privacy defense withstand an informed attacker and operational constraints?
+
+**Cues:** attacker training ignores the defense; bandwidth overhead omitted; live packet generation assumed.
+
+**Decision:** evaluate adaptive attacker performance, report overhead and test whether the method can meet live latency/data requirements.
+
+**Evidence:** EX-126–EX-127; P2 Batch 09, SRC-085, PDF pp. 1–5, 13–14, 17–18.
+
+### D-64 — Is the text classifier evaluated across the corpus and each relevant class?
+
+**Cues:** undocumented corpus; hidden preprocessing; only aggregate accuracy; rare classes have low support.
+
+**Decision:** preserve corpus and transformation provenance, use held-out/cross-validation evaluation and inspect class-level precision, recall, F1 and support.
+
+**Evidence:** EX-128–EX-129; P2 Batch 09, SRC-086, PDF pp. 5–8, 20–50, 58–95, 106–115.
+
+**Boundary:** general text analytics transferred to security text; no cybersecurity-specific classifier is claimed.
+
+## 18. Expanded decision dependencies and non-equivalences — Batch 09
+
+- D-57: strategy publication is not the same as coordinated implementation.
+- D-58: a takedown is not proof of durable deterrence.
+- D-59: a scanner alert is not a validated vulnerability.
+- D-60: a symptom disappearing is not proof that the root cause was found.
+- D-61: E2EE in transit is not equivalent to local data-at-rest encryption.
+- D-62: sensor presence is not equivalent to complete network visibility.
+- D-63: offline privacy performance is not equivalent to live deployment readiness.
+- D-64: aggregate accuracy is not equivalent to reliable minority-class detection.

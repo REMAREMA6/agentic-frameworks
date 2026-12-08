@@ -2,7 +2,7 @@
 
 - **Phase:** P2 — Extract
 - **Batch:** `kb-inspection-10-ten-materials`
-- **Status:** P2 GATE PASSED — all three independent judges PASS in run `48008154340`; P3/P4 extension pending
+- **Status:** BATCH 10 COMPLETE — P2, P3 and final corrected P4 gates PASS for 61 PDFs / EX-001–EX-152
 - **Successful Actions inspection run:** [48006756509](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48006756509)
 - **Validation job:** PASS
 - **Inspection job:** PASS
@@ -431,9 +431,9 @@ The three exclusions are distinct: one integrity mismatch, one inspection failur
 
 Batch 10 adds 23 page-traceable extraction records (EX-130–EX-152) from ten hash-verified, partially inspected PDFs. It expands the current sample's evidence across cryptographic design and trust, data-broker privacy and procurement, dynamic threshold decryption, Tor traffic analysis and network-path adversaries, APT assessment, virtual-currency investigation, Linux firewall/IDS layering, and anonymous webs of trust.
 
-The records preserve differences between sources rather than forcing a single universal security model. The independent P2 gate passed unanimously in run `48008154340`: Traceability PASS, Cognitive Content PASS and Domain Relevance PASS; no judges were missing and majority voting was prohibited. P3 and P4 must now be extended and independently validated for the expanded evidence basis before Batch 11 begins.
+The records preserve differences between sources rather than forcing a single universal security model. The independent P2 gate passed unanimously in run `48008154340`: Traceability PASS, Cognitive Content PASS and Domain Relevance PASS; no judges were missing and majority voting was prohibited. P3 passed in run `48009075596` and final corrected P4 passed in run `48010304648`. Batch 10 is complete. Batch 11 has not started and awaits the user's instruction to continue.
 
-**Current accepted P2 basis:** 61 partially inspected PDFs / EX-001–EX-152 (P2 run `48008154340`). The full 649-PDF catalogue remains incomplete.
+**Current accepted P2 basis:** 61 partially inspected PDFs / EX-001–EX-152 (P2 run `48008154340`). The full 649-PDF catalogue remains incomplete; 588 PDF entries remain outside the partial-inspection sample.
 
 
 ## 11. P2 gate result
@@ -453,3 +453,16 @@ The records preserve differences between sources rather than forcing a single un
 - Consolidated gate: **PASS**
 - Accepted P2 basis after this gate: **61 partially inspected PDFs / EX-001–EX-152**
 - P3 and P4 are still accepted only for the previous 51-PDF / EX-001–EX-129 basis until their expanded gates pass.
+
+
+## 12. Final P3/P4 gate results
+
+| Phase | Workflow run | Traceability | Cognitive Content | Domain Relevance | Gate |
+|---|---|---|---|---|---|
+| P2 | [48008154340](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48008154340) | PASS | PASS | PASS | PASS |
+| P3 | [48009075596](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48009075596) | PASS | PASS | PASS | PASS |
+| P4 | [48010304648](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48010304648) | PASS | PASS | PASS | PASS |
+
+All judges executed independently. No judge was missing. Majority voting was prohibited.
+
+**Batch 10 is complete.** The accepted working sample is 61 partially inspected PDFs / EX-001–EX-152. This is not full catalogue completion: 588 PDF entries remain outside the sample. Batch 11 has not started.

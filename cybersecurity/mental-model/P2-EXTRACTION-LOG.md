@@ -2,7 +2,7 @@
 
 - **Subject:** Cybersecurity Kit Knowledge Base
 - **Phase:** P2 — Extract
-- **Status:** P2 GATE PASSED FOR 34 PARTIALLY INSPECTED PDFs / 103 RECORDS (run 47995374804); Batch 08 adds nine further verified partial inspections and EX-104–EX-115; expanded 43-PDF / 115-record P2 gate pending
+- **Status:** P2 GATE PASSED FOR 34 PARTIALLY INSPECTED PDFs / 103 RECORDS (run 47995374804); Batch 08 adds nine further verified partial inspections and EX-104–EX-115; the expanded 43-PDF / 115-record P2 gate passed in run 47997579498
 - **Authorized by:** User approval on 2026-12-07 to admit the P1 Source Map into P2 despite the Cognitive Content judge's FAIL
 - **P1 judge run:** `47839877628`
 - **P1 disposition:** User-admitted to P2. Original judge verdicts remain unchanged: Traceability PASS, Cognitive Content FAIL, Domain Relevance PASS.
@@ -1009,4 +1009,17 @@ EX-086–EX-103 are accepted into the P2 evidence base for the declared 34-PDF /
 - The sources are partial inspections. Small research papers were extracted across all PDF pages; the larger books/reports were sampled over selected ranges only. Historical, vendor-specific, legal and methodological limits are recorded.
 - The current working P2 basis is 43 partially inspected PDFs and 115 records (EX-001–EX-115). The accepted P2/P3/P4 basis remains 34 PDFs / EX-001–EX-103 until a fresh P2 gate and subsequent P3/P4 gates pass.
 
-**Current P2 position:** Batch 08 extraction drafted; expanded 43-PDF / 115-record independent P2 gate pending. The comprehensive 651-entry reconstruction remains IN PROGRESS.
+**Current P2 position:** PASS for 43 partially inspected PDFs / 115 records (run `47997579498`). P3/P4 remain accepted for the prior 34-PDF / 103-record basis until their new extensions pass. The comprehensive 651-entry reconstruction remains IN PROGRESS.
+
+
+## 14. Batch 08 independent P2 validation — PASS
+
+- Run: [47997579498](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47997579498)
+- Traceability: PASS
+- Cognitive Content: PASS
+- Domain Relevance: PASS
+- Missing judges: none
+- Majority voting: prohibited
+- Consolidated gate status: **PASS**
+
+EX-104–EX-115 are accepted into the P2 evidence base for the declared 43-PDF / 115-record sample and may proceed to P3. This does not imply full-book inspection or full catalogue coverage.

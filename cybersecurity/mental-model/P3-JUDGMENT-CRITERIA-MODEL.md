@@ -508,3 +508,81 @@ The judgment-criteria model now covers 34 partially inspected PDFs and EX-001–
 - Missing judges: none
 - Majority voting: prohibited
 - Consolidated P3 status: **PASS** for 43 partially inspected PDFs / EX-001–EX-115.
+
+
+## 18. Batch 09 judgment criteria extension — accepted P2 evidence (run 48000000463)
+
+### JC-56 — Are cross-team objectives, ownership and capabilities explicit?
+
+**Criteria:** shared objective; assigned responsibilities; visible training/tool resources; identified overlaps and gaps.
+
+**Failure signals:** fragmented plans; duplicated work; unclear accountability; capability assumed but not verified.
+
+**Evidence:** EX-116–EX-117; P2 Batch 09, SRC-079, PDF pp. 2–3, 9–20, 22–28, 39–43.
+
+### JC-57 — Are intervention outcomes supported by the available data?
+
+**Criteria:** immediate disruption distinguished from reaction, displacement and durable effect; sampling and identity limits disclosed; qualitative and quantitative evidence interpreted together.
+
+**Failure signals:** closure equated with deterrence; forum activity treated as market census; unverified comments treated as facts.
+
+**Evidence:** EX-118–EX-119; P2 Batch 09, SRC-080, PDF pp. 1–5, 8–10.
+
+### JC-58 — Are testing findings validated and tied to CIA impact?
+
+**Criteria:** scanner output confirmed; client scope respected; confidentiality/integrity/availability effect explained; remediation context included.
+
+**Failure signals:** raw scanner alert presented as confirmed; test objective unclear; CIA impact not considered.
+
+**Evidence:** EX-120–EX-121; P2 Batch 09, SRC-081, PDF pp. 13, 21–27, 94–95.
+
+### JC-59 — Is troubleshooting evidence-led and controlled?
+
+**Criteria:** symptom defined; baseline and recent changes considered; fault domain narrowed; one variable tested at a time; result verified and documented.
+
+**Failure signals:** simultaneous untracked changes; symptom suppression; no verification.
+
+**Evidence:** EX-122; P2 Batch 09, SRC-082, PDF pp. 20–45, 61–90.
+
+### JC-60 — Are mobile forensic claims bounded to the app and device tested?
+
+**Criteria:** app/version/device identified; app-specific data stores examined; timestamps corroborated; limitations to the study's test environment stated.
+
+**Failure signals:** all messaging apps generalized from two clients; E2EE assumed to remove local artifacts; one timestamp treated as complete attribution.
+
+**Evidence:** EX-123; P2 Batch 09, SRC-083, PDF pp. 1–4, 10–13.
+
+### JC-61 — Are risk and monitoring coverage assessed in context?
+
+**Criteria:** physical/intellectual/time/perception assets considered; likelihood, impact and recovery cost addressed; sensor visibility mapped to network topology.
+
+**Failure signals:** risk reduced to hardware replacement cost; sensor assumed to see all internal traffic; historical numeric values treated as current.
+
+**Evidence:** EX-124–EX-125; P2 Batch 09, SRC-084, PDF pp. 14–16, 175–178.
+
+### JC-62 — Is a privacy defense evaluated against adaptive attackers and operational constraints?
+
+**Criteria:** attacker trained on defended traffic; attack performance and overhead reported; live deployment requirements assessed.
+
+**Failure signals:** unaware attacker only; overhead omitted; offline results presented as production-ready.
+
+**Evidence:** EX-126–EX-127; P2 Batch 09, SRC-085, PDF pp. 1–5, 13–14, 17–18.
+
+### JC-63 — Is text-model evaluation robust across classes and data transformations?
+
+**Criteria:** corpus provenance and preprocessing explicit; held-out/cross-validation method stated; class-level precision/recall/F1/support inspected; rare-class limitations acknowledged.
+
+**Failure signals:** aggregate accuracy only; leakage between train/test; small class counts hidden; generic text-analysis method presented as a validated cyber classifier.
+
+**Evidence:** EX-128–EX-129; P2 Batch 09, SRC-086, PDF pp. 5–8, 20–50, 58–95, 106–115.
+
+## 19. Expanded criteria non-equivalences — Batch 09
+
+- Coordinated strategy is not the same as multiple teams publishing separate plans.
+- Immediate disruption is not the same as durable reduction in harmful activity.
+- A scanner alert is not the same as a validated finding.
+- A successful quick test is not the same as a verified root-cause fix.
+- Network E2EE is not the same as local data-at-rest encryption.
+- Sensor deployment is not the same as full traffic visibility.
+- Offline model results are not the same as operational readiness.
+- Aggregate accuracy is not the same as class-level reliability.

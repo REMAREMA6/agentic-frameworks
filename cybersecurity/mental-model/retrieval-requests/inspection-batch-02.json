@@ -249,5 +249,6 @@
     "encryption": "CMS AES-256-CBC to the current inspection certificate",
     "expected_artifact": "cybersecurity-kb-inspection-batch-02-encrypted"
   },
-  "extraction_focus": "Defensive and analytical knowledge only: investigation governance and evidence handling, intelligence lifecycle and source evaluation, zero-trust trust boundaries, cloud security design, secure code review, collaborative intelligence sharing, Linux hardening, wireless security properties, memory forensics, and breach-pattern interpretation. Avoid operational detail that would enable unauthorized access or evasion."
+  "extraction_focus": "Defensive and analytical knowledge only: investigation governance and evidence handling, intelligence lifecycle and source evaluation, zero-trust trust boundaries, cloud security design, secure code review, collaborative intelligence sharing, Linux hardening, wireless security properties, memory forensics, and breach-pattern interpretation. Avoid operational detail that would enable unauthorized access or evasion.",
+  "execution_nonce": "batch-02-trigger-2026-12-08"
 }

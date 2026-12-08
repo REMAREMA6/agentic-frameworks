@@ -123,52 +123,59 @@ The table shape follows the ACTA cognitive-demands-table approach described by L
 | **CD-15. Protect key custody and cryptographic assumptions** | Data encryption, key storage, randomness, peer validation and protocol lifecycle are separate dependencies. | **Inferred:** embedding keys; using predictable random values; skipping peer validation; assuming protocol security protects compromised endpoints. | Key location; application reverse-engineering; random-source quality; API errors; TLS peer validation; nonce/key lifecycle; adversary budget. | Separate key custody from ciphertext. Use cryptographic randomness with correct error handling. Validate peer identity. State adversary and protocol assumptions; distinguish channel guarantees from endpoint security. | EX-056–EX-060, EX-062; P2 Batch 05 lines 229–293, 307–319; P3 CS-15, D-23–D-25, JC-20. |
 | **CD-16. Qualify recommendations by source age, platform and inspection coverage** | A concept may remain useful while its commands, APIs or defaults become obsolete. Selected-page inspection cannot establish whole-book coverage. | **Inferred:** applying historical commands as current defaults; generalizing one platform-specific case; treating a search miss as proof of absence; treating a proposal as deployed evidence. | Publication era; platform/runtime; API/tool version; exact pages inspected; proposed versus implemented status; licence and reuse constraints. | Preserve date, platform and page-range caveats. Verify current implementation details before operational use. Treat uninspected pages as evidence gaps. | EX-044–EX-063; P2 Batch 05 lines 73–332, 398–410; P3 CS-16, D-27, JC-21. |
 
-## 9.1 Authorized penetration testing and network discovery
+## 8. Additional source-specific branches
+
+### 8.1 Authorized penetration testing
 - Establish written authority, target scope and exclusions before testing.
 - Use reconnaissance to guide later tests; convert findings into actionable remediation.
 - Confirm target lists before scanning and interpret silence in light of probe filtering.
 - Evidence: EX-041–EX-043, EX-061; PenTest+ PDF pp. 60–89; Nmap PDF pp. 75–99; P2 Batch 05 lines 34–72, 294–306.
 
-## 9.2 5G security and network orchestration
+### 8.2 Network discovery
+- Confirm target ranges and exclusions before scanning.
+- Use discovery probes appropriate to the network; interpret silence in light of filtering.
+- Evidence: EX-061; Nmap Network Scanning PDF pp. 75–99; P2 Batch 05 lines 294–306.
+
+### 8.3 5G security and network orchestration
 - Evaluate user-plane confidentiality, integrity and authenticity separately.
 - Monitor availability threats and avoid indiscriminate mitigation where legitimate devices may be blocked.
 - Separate monitoring, analytics, policy recommendation and enforcement; protect the management/orchestration plane.
 - Preserve administrative domains while coordinating end-to-end services through abstractions.
 - Evidence: EX-044–EX-047; 5G System Design PDF pp. 253–273; P2 Batch 05 lines 73–124.
 
-## 9.3 Enterprise network defense architecture
+### 8.4 Enterprise network defense architecture
 - Map distinct security requirements to suitable controls.
 - Layer controls, limit authority and prefer operable designs.
 - Evidence: EX-048–EX-049; Enterprise Network/Security Management PDF pp. 487–492; P2 Batch 05 lines 125–150.
 
-## 9.4 Malware, firmware and acquisition-path forensics
+### 8.5 Malware, firmware and acquisition-path forensics
 - Treat hidden malware storage as family/version-specific evidence.
 - Assess whether storage or firmware acquisition can be manipulated by the suspected compromise.
 - Evidence: EX-050–EX-052; Rootkits and Bootkits PDF pp. 387–419; P2 Batch 05 lines 151–189.
 
-## 9.5 Cloud application, network and monitoring security
+### 8.6 Cloud application, network and monitoring security
 - Protect storage credentials and scope temporary access.
 - Segment public-facing and corporate-connected workloads.
 - Verify log forwarding, alert coverage and recurring posture checks.
 - Evidence: EX-053–EX-055; Azure Applications PDF pp. 106–126, 162–182, 221–241; P2 Batch 05 lines 190–228.
 
-## 9.6 Mobile application and cryptographic security
+### 8.7 Mobile application and cryptographic security
 - Protect key custody separately from local encrypted data.
 - Authenticate the server and validate untrusted input.
 - Use cryptographic randomness and reason about TLS key establishment, authenticated records and key lifecycle.
 - Evidence: EX-056–EX-060; Android Security PDF pp. 63–103; Serious Cryptography PDF pp. 64–84, 346–366; P2 Batch 05 lines 229–293.
 
-## 9.7 Enterprise web application security
+### 8.8 Enterprise web application security
 - Identify privileged code and trust boundaries.
 - Validate untrusted input, protect logs and secrets, and constrain serialization/dynamic-code paths.
 - Evidence: EX-062; Enterprise Web Applications PDF pp. 83–104; P2 Batch 05 lines 307–319.
 
-## 9.8 Cloud virtual-machine forensics
+### 8.9 Cloud virtual-machine forensics
 - Consider hypervisor-level selective acquisition to reduce guest modification and tenant privacy impact.
 - Document snapshot/suspension trade-offs and provider dependencies.
 - Evidence: EX-063; Cloud VPS Forensics thesis PDF pp. 41–70; P2 Batch 05 lines 320–332.
 
-## 8. Expanded sample gate results
+## 9. Expanded sample gate results
 
 - P2 expanded sample: [47987453014](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47987453014) — Traceability PASS, Cognitive Content PASS, Domain Relevance PASS.
 - P3 expanded sample: [47987961850](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47987961850) — Traceability PASS, Cognitive Content PASS, Domain Relevance PASS.

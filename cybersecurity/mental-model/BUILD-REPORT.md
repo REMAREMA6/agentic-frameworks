@@ -72,7 +72,7 @@ Thirty-four PDFs have been partially inspected, not read cover to cover. Exact S
 | pentesting/The Penetration Testing Execution Standard Documentation.pdf | EX-100–EX-101 | Selected pages 1–28 | Authorized test scope and reporting |
 | forensics/Forensic Aspects of Various Flash Memory Devices.pdf | EX-102–EX-103 | Selected pages 1–21, 25–50 | Flash-memory forensic limitations and study design |
 
-The P2 Extraction Log records the phase history; P2-EXTRACTION-BATCH-05.md records EX-041–EX-063; P2-EXTRACTION-BATCH-06.md records EX-064–EX-085, exact page locations, SHA-256 values, source integrity exclusions, source boundaries and caveats. The sample is non-exhaustive: 626 of the 651 catalogue entries remain outside the inspection sample.
+The P2 Extraction Log records the phase history; P2-EXTRACTION-BATCH-05.md records EX-041–EX-063; P2-EXTRACTION-BATCH-06.md records EX-064–EX-085, exact page locations, SHA-256 values, source integrity exclusions, source boundaries and caveats. The sample is non-exhaustive: 34 PDFs have been partially inspected; 615 catalogue PDFs remain outside the current sample.
  
 ## 3. Method applied
 
@@ -163,7 +163,7 @@ The model deliberately keeps distinct:
 ## 6. Gaps and limitations
 
 ### Coverage gaps
-- Twenty-five of the 651 catalogue entries were partially inspected; the remaining 626 entries are not represented by EX-001–EX-085.
+- The previous 25-PDF / 85-record checkpoint is historical; the current accepted basis is 34 partially inspected PDFs and EX-001–EX-103.
 - Linux-specific security, formal standards, incident response, identity, governance, secure development and other areas need separate, justified sampling.
 - The Nmap source inspection covers host discovery pages only; the title does not imply full port-scanning or scripting-engine coverage.
 - The Linux Security Cookbook pages in Batch 06 were front matter/contents only; the Virtual WiFi pages do not establish a security model.
@@ -228,7 +228,7 @@ The expanded P2 extraction now contains twenty-five partially inspected PDFs and
 
 The source sample now also covers dark-web investigative evidence, passive darknet intelligence, CTI collaboration, zero-trust identity and device assurance, cloud responsibility and incident telemetry, secure code review, web authentication/CSRF/TLS and historical breach-pattern analysis. Sources with front matter or architecture-only pages are retained as explicit gaps.
 
-The original full-kit objective remains IN PROGRESS. The 651-entry catalogue has 626 entries outside the current sample; no direct SME interview or simulation was conducted; the Cybersecurity Kit's own runtime/routing behavior has not been established; and upstream licensing remains unresolved.
+The original full-kit objective remains IN PROGRESS. The 651-entry catalogue has 615 PDF entries outside the current sample; no direct SME interview or simulation was conducted; the Cybersecurity Kit's own runtime/routing behavior has not been established; and upstream licensing remains unresolved.
 
 
 ## Batch 07 update — working P2 expansion (2026-12-08)
@@ -239,16 +239,16 @@ GitHub Actions run [47994567348](https://github.com/REMAREMA6/agentic-frameworks
 - One candidate web application security PDF failed the expected LFS SHA-256 check and remains excluded.
 - P2 is accepted for 34 partially inspected PDFs / 103 records (run 47995374804).
 - P3 is accepted for the same 34-PDF / 103-record basis (run 47995752973).
-- P4 remains accepted only for 25 PDFs / 85 records (run 47992986042); the Batch 07 P4 extension is pending.
-- With 34 PDF entries inspected, 617 entries remain outside this working sample. This remains a small and non-exhaustive subset of the 651-entry catalogue.
+- P4 is accepted for the same 34-PDF / 103-record basis (run 47996137279). The earlier P4 PASS in run 47992986042 remains historical for 25 PDFs / 85 records.
+- With 34 of the 649 PDF entries partially inspected, 615 PDFs remain outside this working sample. The two root metadata entries were also read; the total catalogue has 651 entries.
 
 
 ## Batch 07 phase-gate progression
 
 - **P2:** PASS for 34 partially inspected PDFs / EX-001–EX-103. Run [47995374804](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47995374804); all three judges PASS.
 - **P3:** PASS for the same 34-PDF / 103-record basis. Run [47995752973](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47995752973); all three judges PASS.
-- **P4:** the Mental Model now includes CD-25–CD-33 and nine additional domain-specific branches. The P4 gate for this expanded basis is pending. The previous P4 PASS in run 47992986042 remains scoped to 25 PDFs / 85 records.
-- The current sample is still only 34 of 651 catalogue entries; 617 entries remain outside the sample. The comprehensive reconstruction remains IN PROGRESS.
+- **P4:** PASS for the same basis in run [47996137279](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47996137279); all three judges PASS. The previous P4 PASS in run 47992986042 remains historical for 25 PDFs / 85 records.
+- The current sample contains 34 of 649 catalogue PDFs, with 615 PDFs remaining outside the sample; the two root metadata entries have also been inspected. The comprehensive reconstruction remains IN PROGRESS.
 
 
 ## Batch 07 final phase-gate disposition

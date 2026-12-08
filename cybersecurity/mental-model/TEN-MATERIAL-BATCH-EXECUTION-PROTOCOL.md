@@ -118,3 +118,18 @@ Before any necessary pause, save work and record the exact material slot, phase,
 ## 9. Immediate execution checkpoint
 
 Current accepted basis: 51 partially inspected PDFs / EX-001–EX-129; P2, P3 and P4 gates pass for that basis. Batch 10 is the next ten-material unit. Its ten selected manifest entries are listed above. The next action is to run selective retrieval and integrity verification for Batch 10, then inspect the actual page-indexed text and complete P2/P3/P4 before selecting Batch 11.
+
+
+## Final Batch 10 checkpoint — 2026-12-08
+
+- Ten-material protocol documented and committed to `main`.
+- Batch 10: ten new, SHA-256-verified PDFs; 23 page-traceable P2 records EX-130–EX-152.
+- P2 gate: PASS, run `48008154340`.
+- P3 gate: PASS, run `48009075596`.
+- Final corrected P4 gate: PASS, run `48010304648`.
+- All three independent judges passed in each phase; no missing judges; majority voting prohibited.
+- Accepted working sample: 61 partially inspected PDFs / EX-001–EX-152.
+- Remaining catalogue: 588 PDF entries outside the partial-inspection sample.
+- Batch 10 status: **COMPLETED**.
+- Batch 11 status: **NOT STARTED**.
+- Next action: wait for the user's instruction to continue. When authorized, select ten new uninspected PDFs and repeat the complete P2 → P3 → P4 cycle.

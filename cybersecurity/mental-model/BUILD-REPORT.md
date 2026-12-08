@@ -19,7 +19,7 @@ The current sample-based artifacts are:
 5. P3 Judgment Criteria Model
 6. P4 Mental Model (cognitive demands table)
 
-The independent phase gates have produced the following history and outcomes. P1 remains a user-admitted mixed result; P2 and P3 now pass for the 25-PDF/85-record sample; P4 is pending for that same basis.
+The independent phase gates have produced the following history and outcomes. P1 remains a user-admitted mixed result; P2 run 47990159815 and P3 run 47990593708 pass for the 25-PDF/85-record sample; P4 is pending for that same basis.
 
 ## 2. Source boundary and sample
 
@@ -84,13 +84,13 @@ The P4 table uses the ACTA headings: difficult cognitive element, why difficult,
 |---|---|---|---|---|---|
 | P1 Source Map | 47839877628 | PASS | FAIL | PASS | USER_DECISION_REQUIRED; user admitted P1 into P2 |
 | P2 original sample (5 PDFs / 40 records) | 47869065249 | PASS | PASS | PASS | PASS |
-| P2 expanded sample (15 PDFs / 63 records) | [47987453014](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47987453014) | PASS | PASS | PASS | PASS |
+| P2 expanded sample (15 PDFs / 63 records; historical) | [47987453014](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47987453014) | PASS | PASS | PASS | PASS |
 | P3 original sample (5 PDFs / 40 records) | 47876527768 | PASS | PASS | PASS | PASS |
-| P3 expanded sample (15 PDFs / 63 records) | [47987961850](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47987961850) | PASS | PASS | PASS | PASS |
+| P3 expanded sample (15 PDFs / 63 records; historical) | [47987961850](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47987961850) | PASS | PASS | PASS | PASS |
 | P2 current sample (25 PDFs / 85 records) | [47990159815](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47990159815) | PASS | PASS | PASS | PASS |
 | P3 current sample (25 PDFs / 85 records) | [47990593708](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47990593708) | PASS | PASS | PASS | PASS |
 | P4 original sample (5 PDFs / 40 records) | [47877330625](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47877330625) | PASS | PASS | PASS | PASS; limited to old artifact |
-| P4 expanded sample (15 PDFs / 63 records) | [47988447622](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47988447622) | PASS | PASS | PASS | PASS |
+| P4 expanded sample (15 PDFs / 63 records; historical) | [47988447622](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47988447622) | PASS | PASS | PASS | PASS |
 | P4 current sample (25 PDFs / 85 records) | Pending | — | — | — | P4 gate not yet run |
 
 ### P1 user decision
@@ -208,7 +208,7 @@ The model deliberately keeps distinct:
 
 ## 8. Corrected completion state
 
-**The original comprehensive objective is NOT COMPLETE. Overall status: IN PROGRESS.** The expanded P2 and P3 three-judge gates passed for the current twenty-five-PDF/85-record sample. The earlier P4 gate passed for the fifteen-PDF/63-record sample only; a new P4 gate is pending for the current 25/85 basis. These results do not establish comprehensive reconstruction of the 651-entry Cybersecurity Kit. The user's original brief did not authorize replacing the comprehensive objective with this limited sample. The user's earlier approval concerned only admitting P1 into P2 after a mixed P1 gate. The earlier assistant completion claim was incorrect and is formally withdrawn.
+**The original comprehensive objective is NOT COMPLETE. Overall status: IN PROGRESS.** The expanded P2 gate (run 47990159815) and P3 gate (run 47990593708) passed unanimously for the current twenty-five-PDF/85-record sample. The earlier P4 gate passed for the fifteen-PDF/63-record sample only; a new P4 gate is pending for the current 25/85 basis. These results do not establish comprehensive reconstruction of the 651-entry Cybersecurity Kit. The user's original brief did not authorize replacing the comprehensive objective with this limited sample. The user's earlier approval concerned only admitting P1 into P2 after a mixed P1 gate. The earlier assistant completion claim was incorrect and is formally withdrawn.
 
 Required work remains: inspect and reconstruct the actual knowledge base's content and organization; identify and evidence its knowledge areas and relationships; capture its principles, methods, procedures, decisions, judgment criteria and reasoning patterns; inspect agent-facing instructions and integration evidence where present; record true coverage boundaries; revise the preliminary model as needed; and pass the required gates for the comprehensive deliverable. See `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md` for the incident and resume instructions. No majority voting was used.
 

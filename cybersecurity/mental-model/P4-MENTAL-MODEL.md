@@ -3,13 +3,13 @@
 - **Subject:** Cybersecurity Kit knowledge base
 - **Subject slug:** cybersecurity-kit
 - **Phase:** P4 — Represent
-- **Status:** WORKING P4 EXTENSION — P2 and P3 gates passed for forty-three partially inspected PDFs and 115 records (runs 47997579498 and 47997959187); P4 PASS for the same basis in run 47998361957
-- **Evidence boundary:** 129 page-traceable extraction records from fifty-one partially inspected PDFs
+- **Status:** WORKING P4 EXTENSION — P2 and P3 gates passed for 61 partially inspected PDFs / EX-001–EX-152 (runs 48008154340 and 48009075596); previous P4 PASS covers 51 PDFs / EX-001–EX-129 (run 48000883909); Batch 10 P4 gate pending
+- **Evidence boundary:** 152 page-traceable extraction records from sixty-one partially inspected PDFs
 - **Coverage boundary:** provisional model of the inspected sample; not a model of all 651 catalogue entries or one unified cybersecurity expert.
 
 ## IMPORTANT STATUS CORRECTION
 
-This document is a working expanded-sample representation of fifty-one partially inspected source PDFs and 129 extraction records. It is **not** the completed Mental Model requested for the full Cybersecurity Kit knowledge base. The original brief requires comprehensive reconstruction of the Kit's actual knowledge architecture, relationships, procedures, decision logic, judgment criteria, reasoning patterns and agent application. The earlier completion claim was incorrect and has been withdrawn. The expanded P2 and P3 gates now pass for the fifty-one-source / 129-record sample: P2 run 48000000463 and P3 run 48000471431. The P4 PASS in run 47998361957 remains historical for the forty-three-source / 115-record artifact. Continue the work from the original source brief and `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`.
+This document is a working expanded-sample representation of sixty-one partially inspected source PDFs and 152 extraction records. It is **not** the completed Mental Model requested for the full Cybersecurity Kit knowledge base. The original brief requires comprehensive reconstruction of the Kit's actual knowledge architecture, relationships, procedures, decision logic, judgment criteria, reasoning patterns and agent application. The earlier completion claim was incorrect and has been withdrawn. The expanded P2 gate passes for 61 PDFs / EX-001–EX-152 in run 48008154340, and the expanded P3 gate passes for the same basis in run 48009075596. The latest accepted P4 PASS remains scoped to 51 PDFs / EX-001–EX-129 in run 48000883909. Batch 10 P4 representation and its independent gate are still required. Continue the work from the original source brief and `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`.
 
 ## 1. What this model represents
 
@@ -65,10 +65,21 @@ The table follows the ACTA cognitive-demands representation: difficult cognitive
 | **CD-48. Combine asset-impact risk analysis with sensor visibility limits** | Risk depends on asset value, likelihood, impact and recovery cost; sensors only observe traffic within their visibility boundary. | **Inferred:** considering hardware cost alone; assuming IDS sees all switched internal traffic; ignoring time/trust assets or log retention. | Physical/intellectual/time/perception assets; threat likelihood; impact; recovery cost; sensor placement; switched traffic; host-based telemetry; log retention. | Assess assets and consequences, map sensor observation points and address visibility gaps with complementary monitoring. | EX-124–EX-125; P2 Batch 09, SRC-084 PDF pp. 14–16, 175–178; P3 CS-47, D-62, JC-61. |
 | **CD-49. Evaluate privacy defenses against adaptive attackers and deployment constraints** | An attacker may know the defense and train on defended traces; a defense may impose bandwidth overhead or require unavailable real-time data. | **Inferred:** evaluating only against an unaware attacker; omitting overhead; presenting offline results as production-ready. | Attacker knowledge; defended training data; attack accuracy; bandwidth/latency overhead; trace availability; live packet generation. | Test against an informed attacker, report performance and overhead, and assess whether live deployment requirements can be met. | EX-126–EX-127; P2 Batch 09, SRC-085 PDF pp. 1–5, 13–14, 17–18; P3 CS-48, D-63, JC-62. |
 | **CD-50. Preserve corpus and transformation provenance when evaluating text models** | Text-model quality depends on corpus construction and preprocessing; aggregate accuracy can conceal poor rare-class performance. | **Inferred:** undocumented corpus; hidden preprocessing; train/test leakage; accuracy-only model selection; unreported low support. | Corpus provenance; preprocessing; vectorization; cross-validation; precision; recall; F1; support; class imbalance. | Make the corpus and transformations explicit, use held-out/cross-validation evaluation and inspect class-level metrics and support. | EX-128–EX-129; P2 Batch 09, SRC-086 PDF pp. 5–8, 20–50, 58–95, 106–115; P3 CS-49, D-64, JC-63. |
+| **CD-51. Authenticate public-key identity bindings separately from key secrecy** | A ciphertext can be encrypted to a substituted public key; certificate validation introduces a trust anchor whose compromise or substitution matters. | **Inferred:** assuming a key found in a directory belongs to the intended recipient; treating a certificate authority as infallible; equating encryption with recipient authentication. | Public-key source; identity binding; certificate signature; trust anchor; CA compromise; key substitution. | Verify the identity-to-key binding through an authenticated trust mechanism. Keep cipher/key secrecy distinct from key authenticity and document the trust dependency. | EX-130–EX-131; P2 Batch 10 SRC-087 PDF pp. 4, 7, 15–20; P3 CS-50, D-65, JC-64. |
+| **CD-52. Assess cryptographic strength beyond key length** | Mathematical attacks, implementation leakage and social engineering act at different layers; a large key space only addresses exhaustive search. | **Inferred:** presenting key size as complete proof of strength; ignoring side channels or human key handling; comparing symmetric and asymmetric sizes directly. | Best known attack; key space; algorithm disclosure; timing/power/EM leakage; key custody; symmetric/asymmetric distinction. | State the adversary model and best known attack. Assess algorithm, key, implementation and human exposure; treat historical key-size tables as time-bound. | EX-132–EX-133; P2 Batch 10 SRC-088 PDF pp. 10–12; P3 CS-50, D-66, JC-65. |
+| **CD-53. Trace brokered-data provenance and test re-identification** | Personal data may pass through several intermediaries and be repurposed; removing direct identifiers does not prevent linkage with other datasets. | **Inferred:** trusting anonymization labels; assuming “open source” means generally public; ignoring intermediaries, buyer purpose or legal basis. | Original collector; tracking firm; broker; intermediaries; buyer; purpose; linkage data; public-availability claim; procurement language. | Reconstruct the data supply chain, assess linkage and re-identification, and verify what “publicly available” means in the actual procurement context. | EX-134–EX-137; P2 Batch 10 SRC-089 PDF pp. 5, 7–14, 15–22; P3 CS-51, D-67, JC-66. |
+| **CD-54. Evaluate threshold-share lifecycle when participants are removed** | A removed participant may retain previously issued shares; roster changes do not erase information already learned. | **Inferred:** assuming removal from a server list invalidates all old shares; omitting collusion and refresh assumptions from the threshold model. | Threshold (t); active and removed participants; old shares; refresh; share verification; malicious coalition. | Specify membership transitions, refresh and revocation behavior; evaluate whether old shares remain usable and state the coalition assumptions. | EX-138–EX-139; P2 Batch 10 SRC-090 PDF pp. 1–2, 6–8; P3 CS-52, D-68, JC-67. |
+| **CD-55. Evaluate encrypted-traffic classifiers against their actual data and observer model** | Traffic features can remain visible under encryption, but classification quality depends on observer vantage, ground truth, dataset and evaluation design. | **Inferred:** treating classification as decryption; accepting same-dataset cross-validation as external validation; ignoring label quality or false positives. | Local observer; known site set; packet size/timing/volume; capture separation; ground-truth labels; dataset; cross-validation; false positives/negatives. | State what the observer can see, verify labels and capture provenance, and distinguish within-dataset results from external generalization. | EX-140–EX-142; P2 Batch 10 SRC-091 PDF pp. 2–15; P3 CS-53, D-69, JC-68. |
+| **CD-56. Distinguish inferred network paths from measured paths and account for availability costs** | AS/IX route prediction may differ from observed paths; path-avoidance rules can reduce adversary exposure while making circuits unavailable. | **Inferred:** treating route inference as ground truth; generalizing old volunteer-relay measurements; ignoring circuit failures when evaluating privacy controls. | AS/IX prediction; traceroute; relay coverage; path independence; guard/exit choice; circuit creation failure; network snapshot. | Compare prediction with measurements, preserve data coverage and time limits, and evaluate privacy benefit alongside service availability. | EX-149–EX-150; P2 Batch 10 SRC-095 PDF pp. 1–15; P3 CS-53, D-70, JC-69. |
+| **CD-57. Assess APT resilience through corroborated behavior rather than compliance or isolated indicators** | Targeted actors may adapt tools and leave misleading artifacts; one visible indicator rarely describes the whole intrusion state. | **Inferred:** equating compliance with security; relying only on signatures; declaring containment after removing one obvious artifact. | Unexpected data flows; access patterns; indicator provenance; signature limitations; compliance evidence; corroborating host/network records. | Treat compliance and indicators as partial evidence. Correlate behavior and data flows, investigate alternative explanations and preserve uncertainty until containment is corroborated. | EX-143–EX-144; P2 Batch 10 SRC-092 PDF pp. 13–20; P3 CS-54, D-71, JC-70. |
+| **CD-58. Classify virtual-currency systems and identify lawful off-chain evidence** | Ledger visibility does not automatically identify a person; providers, records, intermediaries and jurisdictions vary. | **Inferred:** conflating virtual currency with e-money; treating an address as a real-world identity; using historical legal examples as current law. | Currency type; centralization; exchange/provider; intermediary; off-chain record; jurisdiction; legal authority; record retention. | Classify the system first, map the relevant providers and jurisdictions, identify possible off-chain records and establish legal authority before attribution. | EX-145–EX-146; P2 Batch 10 SRC-093 PDF pp. 8–18, 24–35, 44–56; P3 CS-55, D-72, JC-71. |
+| **CD-59. Separate firewall enforcement/logging from dedicated detection and analysis** | A firewall can constrain and log traffic, while IDS and analysis tools provide different observation and interpretation capabilities. | **Inferred:** treating firewall presence as complete monitoring; replacing IDS visibility with packet-filter rules; treating logging and alert analysis as the same function. | Firewall policy; packet logs; IDS sensor; alert analysis; response tool; traffic coverage; tool age/version. | Map enforcement, logging, observation and analysis roles separately. Use firewall telemetry as a complementary layer and time-bound historical tooling claims. | EX-147–EX-148; P2 Batch 10 SRC-094 PDF pp. 9–14, 23–27; P3 CS-56, D-73, JC-72. |
+| **CD-60. Separate key validity from trust and manage anonymity leakage in proof disclosure** | A valid key binding does not establish that its owner is trusted; stronger proof of trust may reveal chain structure that identifies the sender. | **Inferred:** treating validity as trust; disclosing chain length or multiple paths without assessing identity leakage; assuming zero-knowledge means no metadata is revealed. | Key validity; signer policy; trust level/transitivity; chain length; recipient key; message hash; partial disclosure; expiration; multiple paths. | Evaluate validity and trust separately. Specify exactly what the verifier must learn, minimize disclosure and assess whether chain structure or length is identifying. | EX-151–EX-152; P2 Batch 10 SRC-096 PDF pp. 2–8, 12–15, 22–24; P3 CS-57, D-74, JC-73. |
+
 
 ## 3. Domain-specific branches
 
-The cross-source demands above are organizing patterns, not a single procedure. The sampled knowledge separates into forty-eight source-specific branches:
+The cross-source demands above are organizing patterns, not a single procedure. The sampled knowledge separates into fifty-eight source-specific branches:
 
 ### 3.1 Offensive tool-building
 - Fit the script to the task and required protocol/inspection layer.
@@ -274,25 +285,38 @@ The cross-source demands above are organizing patterns, not a single procedure. 
 43. **Offline privacy performance is not live readiness:** adaptive attacker evaluation and operational constraints matter (EX-126–EX-127).
 44. **Aggregate accuracy is not class-level reliability:** cross-validation and support reveal weak minority-class performance (EX-128–EX-129).
 
+
+45. **Cryptographic secrecy and identity authenticity are different properties:** a public algorithm can remain secure while key authenticity still fails through substitution or a compromised trust anchor (EX-130–EX-133).
+46. **Anonymization and public availability require provenance checks:** data-broker supply chains and linkage risks can defeat assumptions based only on removed identifiers or procurement labels (EX-134–EX-137).
+47. **Participant removal is not information erasure:** a threshold system must account for retained old shares and collusion after membership changes (EX-138–EX-139).
+48. **Encrypted content and observable metadata are different:** local-observer traffic fingerprinting and AS/IX path observation expose different information and require separate threat models (EX-140–EX-142, EX-149–EX-150).
+49. **Prediction is not measurement:** route inference and controlled traffic classification both require explicit data provenance and limits before results are generalized (EX-141–EX-142, EX-149).
+50. **Compliance and a single indicator are not proof of APT resilience:** behavior, data flows and corroboration matter when assessing targeted intrusion claims (EX-143–EX-144).
+51. **Ledger transparency is not identity attribution:** virtual-currency investigation may depend on intermediaries, off-chain records, jurisdiction and lawful access (EX-145–EX-146).
+52. **Firewall telemetry is not a substitute for all detection:** filtering, logging, IDS observation and alert analysis are complementary functions (EX-147–EX-148).
+53. **Validity and trust are not equivalent:** a key can belong to an identity without the owner being trusted under a recipient's policy (EX-151).
+54. **Trust evidence can reduce anonymity:** proof of chain existence and trust level may reveal chain length or path structure (EX-152).
+
 ## 5. Boundaries and unresolved questions
 
 - **No single expert:** the catalogue combines different authors, disciplines, genres and purposes. This model does not claim one person's integrated mental model.
 - **No direct SME elicitation:** no subject-matter expert interview or simulation interview was conducted. The cognitive-demand explanations and any row marked inferred are analytical reconstructions from written evidence, not observed expert/novice performance.
-- **Limited source sample:** thirty-four PDFs were partially inspected; 103 records are not a representative sample of all 651 catalogue entries. The other 598 catalogue PDFs remain outside this sample.
-- **Uneven domain coverage:** the Linux Security Cookbook was only inspected at front matter/contents level; formal standards, detailed CTI sharing, incident response, identity governance and other catalogue areas require further justified sampling.
-- **Dated/limited material:** sources include historical Python/runtime tooling, U.S.-focused forensic legal discussion, a Version 0.5 cryptography draft, 2011–2014 darknet data, 2015 OWASP cheat sheets, 2019 cloud guidance and 2021 breach data. Current settings require current verification.
+- **Limited source sample:** sixty-one PDFs were partially inspected; 152 records are not a representative sample of all 651 catalogue entries. The other 588 catalogue PDFs remain outside this sample.
+- **Uneven domain coverage:** the Linux Security Cookbook remains only inspected at front matter/contents level; the new Linux Firewalls sample covers only its introductory pages. Detailed CTI sharing, incident response, identity governance and other catalogue areas require further justified sampling.
+- **Dated/limited material:** sources include historical Python/runtime tooling, 2003/2010 cryptography introductions, 2007 Linux firewall tooling, 2014 virtual-currency legal context, 2015 Tor/threshold research, U.S.-focused 2021 data-broker analysis, 2015 OWASP cheat sheets, 2019 cloud guidance and 2021 breach data. Current settings and legal claims require current verification.
 - **No operational prescription:** this model is not a current incident-response playbook, legal opinion, configuration baseline, cryptographic implementation guide or compliance standard.
 - **No agent-runtime model:** the inspected boundary did not establish the Cybersecurity Kit's own agent prompt, runtime, routing or source-selection behavior.
 - **Licensing remains unresolved:** upstream catalogue licensing was not stated; no bulk retrieval or republication of source books is authorized by this model.
 
 ## 6. Provenance
 
-The Mental Model is synthesized from the three expanded P3 analysis models, which group accepted P2 extraction records EX-001–EX-085 from twenty-five partially inspected PDFs. Each cognitive-demand row points to exact P2 record IDs and page locations; the original five-source records are in P2-EXTRACTION-LOG.md, Batch 05 records EX-041–EX-063 are in P2-EXTRACTION-BATCH-05.md, and Batch 06 records EX-064–EX-085 are in P2-EXTRACTION-BATCH-06.md.
+The Mental Model is synthesized from the three expanded P3 analysis models, which group accepted P2 extraction records EX-001–EX-152 from sixty-one partially inspected PDFs. Each cognitive-demand row points to exact P2 record IDs and page locations. Batch 10 records EX-130–EX-152 are in P2-EXTRACTION-BATCH-10.md; the prior records and batch reports are indexed in P2-EXTRACTION-LOG.md.
 
 Primary evidence paths:
 - cybersecurity/mental-model/P2-EXTRACTION-LOG.md
 - cybersecurity/mental-model/P2-EXTRACTION-BATCH-05.md
 - cybersecurity/mental-model/P2-EXTRACTION-BATCH-06.md
+- cybersecurity/mental-model/P2-EXTRACTION-BATCH-10.md
 - cybersecurity/mental-model/P3-CUE-STRATEGY-MODEL.md
 - cybersecurity/mental-model/P3-DECISION-MODEL.md
 - cybersecurity/mental-model/P3-JUDGMENT-CRITERIA-MODEL.md
@@ -467,3 +491,60 @@ The extension preserves ACTA boundaries: cognitive-pressure explanations are ana
 P2 Batch 09 passed unanimously in run [48000000463](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48000000463), and the expanded P3 analysis passed unanimously in run [48000471431](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48000471431). This working P4 extension adds CD-43–CD-50 and eight source-specific branches for EX-116–EX-129.
 
 The extension preserves ACTA boundaries: cognitive-pressure explanations are analytical reconstructions from written sources; common errors are inferred rather than observed novice performance; no SME interview or simulation has been conducted. The previous P4 PASS in run 47998361957 remains scoped to 43 PDFs / 115 records. A fresh P4 three-judge gate is required for 51 PDFs / 129 records.
+
+
+## 14. Batch 10 cognitive-demands extension — P4 gate pending
+
+P2 Batch 10 passed unanimously in run [48008154340](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48008154340), and the expanded P3 analysis passed unanimously in run [48009075596](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48009075596). This working P4 extension adds CD-51–CD-60 and ten source-specific branches for EX-130–EX-152.
+
+### 14.1 Cryptographic foundations and key authenticity
+- Separate cipher, key, implementation and identity-to-key binding.
+- Assess the best known attack and human/implementation weaknesses; do not rely on key length alone.
+- Evidence: EX-130–EX-133; SRC-087–SRC-088.
+
+### 14.2 Data-broker privacy and procurement
+- Trace collection, intermediaries, broker, buyer and purpose.
+- Test re-identification through linkage and verify what “publicly available” means in the actual procurement.
+- Evidence: EX-134–EX-137; SRC-089.
+
+### 14.3 Dynamic threshold decryption
+- Model membership changes, refresh, revocation and retained old shares separately.
+- Do not assume removing a participant erases knowledge already obtained.
+- Evidence: EX-138–EX-139; SRC-090.
+
+### 14.4 Tor traffic fingerprinting
+- State the local-observer model, candidate-site assumptions, traffic features and ground-truth pipeline.
+- Distinguish within-dataset validation from external generalization.
+- Evidence: EX-140–EX-142; SRC-091.
+
+### 14.5 APT resilience and defensive evidence review
+- Treat compliance and signature matching as partial evidence.
+- Correlate behavior and data flows; do not conclude containment from one artifact.
+- Evidence: EX-143–EX-144; SRC-092.
+
+### 14.6 Virtual-currency investigation
+- Classify the value system before interpreting activity.
+- Identify intermediaries, off-chain records, jurisdiction and legal authority.
+- Evidence: EX-145–EX-146; SRC-093.
+
+### 14.7 Linux firewall and IDS layering
+- Separate filtering, logging, IDS observation and alert analysis.
+- Preserve the historical date of the book's named tools.
+- Evidence: EX-147–EX-148; SRC-094.
+
+### 14.8 Tor network-path adversaries
+- Distinguish predicted paths from measured paths.
+- Evaluate path-independence defenses against both adversary exposure and circuit availability.
+- Evidence: EX-149–EX-150; SRC-095.
+
+### 14.9 Anonymous webs of trust
+- Separate key validity from signer trust.
+- Use selective disclosure while assessing chain-length and path-structure leakage.
+- Evidence: EX-151–EX-152; SRC-096.
+
+### 14.10 Cross-source identity and privacy trade-offs
+- Public-key authenticity, threshold membership, network-path exposure and zero-knowledge trust proofs all depend on explicit adversary and information-disclosure assumptions.
+- Do not collapse them into a single generic “cryptography” or “anonymity” control.
+- Evidence: EX-130–EX-152; P3 CS-50–CS-57.
+
+The extension preserves ACTA boundaries: cognitive-pressure explanations are analytical reconstructions from written sources; common errors are inferred rather than observed novice performance; no SME interview or simulation has been conducted. P2 and P3 gates pass for 61 PDFs / EX-001–EX-152. The previous P4 PASS remains scoped to 51 PDFs / EX-001–EX-129. A fresh P4 three-judge gate is required for 61 PDFs / EX-001–EX-152.

@@ -7,7 +7,7 @@
 **Repository output path:** `cybersecurity/mental-model/`  
 **Tracker status:** IN PROGRESS — ORIGINAL COMPREHENSIVE OBJECTIVE NOT COMPLETE  
 **Last updated:** 2026-12-08
-**Execution numbering:** New Execution Batch 1 = historical repository Batch 10 (completed); New Execution Batch 2 = historical repository Batch 11 (in progress). Historical repository batch labels remain unchanged for auditability.
+**Execution numbering:** New Execution Batch 1 = historical repository Batch 10 (completed); New Execution Batch 2 = historical repository Batch 11 (completed). Historical repository batch labels remain unchanged for auditability.
 
 ## 1. Overall progress
 
@@ -24,12 +24,12 @@ The Mental Model output is kept separate from the source catalogue. All reconstr
 | P2 validation gate | PASS — unanimous three-judge result in run `48015337676` for 71 PDFs / EX-001–EX-180 |
 | P3 — ACCEPTED for 71 PDFs / EX-001–EX-180; full-Kit analysis outstanding |
 | P3 validation gate | PASS — unanimous three-judge result in run `48016252720` for 71 PDFs / EX-001–EX-180 |
-| P4 — ACCEPTED for 61 PDFs / EX-001–EX-152; Batch 11 extension waits for P2/P3 acceptance |
-| Final validation gate | PASS — final corrected three-judge result in run `48010304648` for 61 PDFs / EX-001–EX-152 |
+| P4 — ACCEPTED for 71 PDFs / EX-001–EX-180; full-Kit representation outstanding |
+| Final validation gate | PASS — final corrected three-judge result in run `48017948361` for 71 PDFs / EX-001–EX-180 |
 | Build Report | STATUS CORRECTED — BUILD-REPORT.md; see completion-claim incident |
 | Final review | IN PROGRESS — comprehensive source coverage and final model not yet established |
 
-P1's judge disagreement remains in the record. The user explicitly resolved the disagreement by approving admission of the P1 Source Map into P2. This is a user-authorized phase transition, not a retroactive PASS from the Cognitive Content judge. P2 has passed for 71 partially inspected PDFs / EX-001–EX-180 (run 48015337676). P3 has passed for 71 PDFs / EX-001–EX-180 (run 48016252720). P4 remains accepted for 61 PDFs / EX-001–EX-152 (run 48010304648); a fresh P4 gate is required for the expanded basis. The earlier P4 PASS in run 48000883909 remains historical for 51 PDFs / EX-001–EX-129. None of the 71 PDFs was read cover to cover; source-specific scopes and limitations remain explicit. This does not complete the comprehensive Cybersecurity Kit reconstruction. See `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`.
+P1's judge disagreement remains in the record. The user explicitly resolved the disagreement by approving admission of the P1 Source Map into P2. This is a user-authorized phase transition, not a retroactive PASS from the Cognitive Content judge. P2 has passed for 71 partially inspected PDFs / EX-001–EX-180 (run 48015337676). P3 has passed for 71 PDFs / EX-001–EX-180 (run 48016252720). P4 has passed for 71 PDFs / EX-001–EX-180 in final corrected run 48017948361. The earlier Batch 11 P4 pass in run 48017363783 was superseded after taxonomy correction and fresh revalidation. The earlier P4 PASS in run 48000883909 remains historical for 51 PDFs / EX-001–EX-129. None of the 71 PDFs was read cover to cover; source-specific scopes and limitations remain explicit. This does not complete the comprehensive Cybersecurity Kit reconstruction. See `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`.
 
 ## 2. Source inventory
 
@@ -686,3 +686,16 @@ The working P2 basis is now 51 partially inspected PDFs and 129 records (EX-001�
 - Accepted P3 basis: 71 partially inspected PDFs / EX-001–EX-180.
 - Gate report: `P3-GATE-REPORT-BATCH-11.md`.
 - Next phase: extend the P4 Mental Model for the new evidence and run a fresh independent P4 gate. Do not call Batch 2 complete until P4 passes.
+
+
+## Session 44 — New Execution Batch 2 / repository Batch 11 complete (2026-12-08)
+
+- P2 gate: PASS, run `48015337676` — Traceability, Cognitive Content and Domain Relevance PASS.
+- P3 gate: PASS, run `48016252720` — all three independent judges PASS.
+- P4 gate: PASS, final corrected run `48017948361` — all three independent judges PASS.
+- The first Batch 11 P4 PASS in run `48017363783` was superseded after ten duplicate domain-summary entries were removed; corrected P4 was independently revalidated.
+- Final accepted sample: 71 partially inspected PDFs / EX-001–EX-180. The P4 taxonomy has 67 source-specific branches plus two cross-source synthesis branches (69 total), with 70 cognitive demands.
+- Missing judges: none in any final phase gate. Majority voting: prohibited.
+- Batch report and gate reports: `P2-EXTRACTION-BATCH-11.md`, `P2-GATE-REPORT-BATCH-11.md`, `P3-GATE-REPORT-BATCH-11.md`, `P4-GATE-REPORT-BATCH-11.md`.
+- New Execution Batch 2 is **COMPLETED**. Next is New Execution Batch 3 / historical repository Batch 12, after the user requests continuation.
+- Full catalogue remains incomplete: 578 PDFs are outside the partial-inspection sample; no PDF was read cover to cover.

@@ -242,9 +242,14 @@ Ten new catalogue PDFs were retrieved and SHA-256-verified in Actions run [48013
 | SRC-105 — RBP website fingerprinting obfuscation method | web | 1–15 | EX-176–EX-178 | Encrypted traffic metadata, defense and overhead evaluation |
 | SRC-106 — Side Channel Cryptanalysis of Product Ciphers | cryptography | 1–15 | EX-179–EX-180 | Implementation leakage and cryptographic assurance |
 
-**Working sample:** 71 of 649 catalogue PDFs have now been partially inspected; 578 PDFs remain outside the sample. This is not a full-catalogue reconstruction. The P2 gate for EX-153–EX-180 passed unanimously in run 48015337676. P2 is accepted for 71 PDFs / EX-001–EX-180; P3/P4 remain accepted only for 61 PDFs / EX-001–EX-152 until fresh gates pass. No PDF has been read cover to cover. Licensing and current operational validation remain unresolved.
+**Working sample:** 71 of 649 catalogue PDFs have now been partially inspected; 578 PDFs remain outside the sample. This is not a full-catalogue reconstruction. The P2 gate for EX-153–EX-180 passed unanimously in run 48015337676. P2 and P3 are accepted for 71 PDFs / EX-001–EX-180 (P3 run 48016252720); P4 remains accepted only for 61 PDFs / EX-001–EX-152 until its fresh gate passes. No PDF has been read cover to cover. Licensing and current operational validation remain unresolved.
 
 
 ## 16. Batch 11 P2 gate result (2026-12-08)
 
 The independent P2 gate passed unanimously in run [48015337676](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48015337676): Traceability PASS, Cognitive Content PASS and Domain Relevance PASS. No judges were missing; majority voting was prohibited. The accepted P2 basis is now 71 partially inspected PDFs / EX-001–EX-180. P3 and P4 remain accepted only for 61 PDFs / EX-001–EX-152 until their expanded-basis gates pass.
+
+
+## 17. Batch 11 P3 gate result (2026-12-08)
+
+The independent P3 gate passed unanimously in run [48016252720](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48016252720): Traceability PASS, Cognitive Content PASS and Domain Relevance PASS. No judges were missing; majority voting was prohibited. P3 is accepted for 71 partially inspected PDFs / EX-001–EX-180. P4 remains accepted only for 61 PDFs / EX-001–EX-152 until the expanded P4 gate passes.

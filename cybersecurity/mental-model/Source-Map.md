@@ -205,3 +205,14 @@ The fifteen-PDF / 63-record sample has now passed all three independent gates:
 - P4 representation: run 47988447622 — Traceability, Cognitive Content and Domain Relevance PASS.
 
 These gates validate only the declared sample. The 651-entry source catalogue still has 636 entries outside the current inspection sample. The original P1 Source Map verdict remains unchanged: the user explicitly admitted it into P2 after the P1 Cognitive Content FAIL. The source catalogue remains read-only and upstream licensing remains unresolved.
+
+
+## 13. Batch 06 source coverage and integrity update (2026-12-08)
+
+Ten more PDFs have been retrieved and hash-verified in Actions run [47989177761](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47989177761). Their page-bounded extraction records EX-064–EX-085 are in [P2-EXTRACTION-BATCH-06.md](P2-EXTRACTION-BATCH-06.md).
+
+Newly inspected areas include dark-web investigative evidence quality, passive darknet intelligence, zero-trust identity/policy, cloud shared responsibility and asset governance, cloud incident telemetry, secure code review, web authentication/CSRF/transport security, and historical breach-pattern analysis.
+
+Three candidate source objects were excluded because the retrieved bytes did not match the catalogue's Git LFS digests. Their expected digests were preserved; no re-baselining occurred. The Linux security cookbook pages inspected in this batch were front matter/contents only, and the Virtual WiFi paper pages did not establish a security model. These gaps remain explicit.
+
+Across the original sample and Batches 05–06, twenty-five PDFs have been partially inspected and 85 extraction records drafted. The first fifteen PDFs / 63 records passed P2, P3 and P4 gates; Batch 06 still requires a fresh P2 gate. The remaining 626 catalogue entries are outside the current inspection sample.

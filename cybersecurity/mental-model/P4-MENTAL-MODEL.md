@@ -392,8 +392,19 @@ The extension preserves ACTA boundaries: cognitive-pressure explanations are evi
 The ACTA-style Mental Model now covers 34 partially inspected PDFs and EX-001–EX-103. The earlier P4 PASS in run 47992986042 remains historical for the 25-PDF / 85-record basis. Full Cybersecurity Kit reconstruction remains IN PROGRESS.
 
 
-## 12. Batch 08 cognitive-demands extension — P4 gate pending
+## 12. Batch 08 cognitive-demands extension — P4 PASS
 
 P2 Batch 08 passed unanimously in run [47997579498](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47997579498), and the expanded P3 analysis passed unanimously in run [47997959187](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47997959187). This working P4 extension adds CD-34–CD-42 and nine source-specific branches for EX-104–EX-115.
 
-The extension preserves ACTA boundaries: cognitive-pressure explanations are analytical reconstructions from written sources; common errors are inferred rather than observed novice performance; no SME interview or simulation has been conducted. The previous P4 PASS in run 47996137279 remains scoped to 34 PDFs / 103 records. A fresh P4 three-judge gate is required for 43 PDFs / 115 records.
+The extension preserves ACTA boundaries: cognitive-pressure explanations are analytical reconstructions from written sources; common errors are inferred rather than observed novice performance; no SME interview or simulation has been conducted. The previous P4 PASS in run 47996137279 remains scoped to 34 PDFs / 103 records. The fresh P4 three-judge gate passed for 43 PDFs / 115 records in run 47998361957.
+
+
+## Final P4 gate result — Batch 08
+
+- Run: [47998361957](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47998361957)
+- Traceability: PASS
+- Cognitive Content: PASS
+- Domain Relevance: PASS
+- Missing judges: none
+- Majority voting: prohibited
+- Consolidated P4 status: **PASS** for 43 partially inspected PDFs / EX-001–EX-115.

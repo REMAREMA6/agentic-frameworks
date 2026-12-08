@@ -4,12 +4,12 @@
 - **Subject slug:** cybersecurity-kit
 - **Target repository:** REMAREMA6/agentic-frameworks
 - **Build date:** 2026-12-08
-- **Overall status:** IN PROGRESS — ORIGINAL COMPREHENSIVE OBJECTIVE NOT COMPLETE; expanded P2/P3 gates now cover twenty-five partially inspected PDFs and 85 records; expanded P4 gate passed unanimously in run 47992986042 for this basis; full catalogue reconstruction remains incomplete
+- **Overall status:** IN PROGRESS — ORIGINAL COMPREHENSIVE OBJECTIVE NOT COMPLETE; P2 working extraction now covers thirty-four partially inspected PDFs and 103 records (Batch 07 gate pending); P3 and P4 remain accepted only for the previous twenty-five-PDF / 85-record basis, with P4 passing unanimously in run 47992986042; full catalogue reconstruction remains incomplete
 - **Source catalogue:** cybersecurity/intent/knowledge-base/
 
 ## 1. Build summary
 
-This report documents preliminary work on a selected sample of the Cybersecurity Kit catalogue. It does **not** fulfill the user's original requirement for a comprehensive, source-grounded Mental Model of the actual Kit. The original brief requires reconstruction of the knowledge architecture, concepts, relationships, methods, decisions, judgment criteria, reasoning patterns, agent application and boundaries. Twenty-five PDFs are now partially inspected and 85 records have been extracted. The expanded P2 and P3 gates passed unanimously for this basis; the expanded P4 representation has now passed its own independent gate in run 47992986042. The remaining catalogue content and the Kit's agent-facing behavior have not been comprehensively reconstructed. The earlier claim that the requested build was complete was incorrect and is withdrawn. See `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`.
+This report documents preliminary work on a selected sample of the Cybersecurity Kit catalogue. It does **not** fulfill the user's original requirement for a comprehensive, source-grounded Mental Model of the actual Kit. The original brief requires reconstruction of the knowledge architecture, concepts, relationships, methods, decisions, judgment criteria, reasoning patterns, agent application and boundaries. Thirty-four PDFs are now partially inspected and 103 working records have been drafted. The P2 gate passed unanimously for the previous 25-PDF / 85-record basis; Batch 07 extends the working P2 extraction to 34 PDFs / 103 records and requires a new P2 gate. P3 and P4 remain accepted only for the prior 25/85 basis; P4 passed its independent gate in run 47992986042. The remaining catalogue content and the Kit's agent-facing behavior have not been comprehensively reconstructed. The earlier claim that the requested build was complete was incorrect and is withdrawn. See `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`.
 
 The current sample-based artifacts are:
 1. Source Map
@@ -33,7 +33,7 @@ The independent phase gates have produced the following history and outcomes. P1
 
 ### Material actually inspected
 
-Twenty-five PDFs have been partially inspected, not read cover to cover. Exact SHA-256 values, page ranges and source paths are recorded in the P2 log and Batch 05/06 extraction files.
+Thirty-four PDFs have been partially inspected, not read cover to cover. Exact SHA-256 values, page ranges and source paths are recorded in the P2 log and Batch 05/06/07 extraction files.
 
 | Source | Extraction records | Inspected PDF pages | Domain represented |
 |---|---:|---|---|
@@ -62,6 +62,15 @@ Twenty-five PDFs have been partially inspected, not read cover to cover. Exact S
 | network/Virtual WiFi - Bring Virtualization from Wired to Wireless.pdf | EX-083 | Selected pages 1–34 | Wireless virtualization architecture; no security model established |
 | cybersecurity/OWASP Cheat Sheets.pdf | EX-080–EX-082 | Selected pages 12–19, 40–46, 154–166 | Authentication, CSRF and transport-security guidance |
 | forensics/2021-data-breach-investigations-report.pdf | EX-084–EX-085 | Selected pages 6–24 | Historical breach-pattern analysis |
+| cybersecurity/Building a HIPAA-Compliant Cybersecurity Program Using NIST 800-30 and CSF...pdf | EX-086–EX-087 | Selected pages 1–22, 30–59 | Healthcare risk governance and control design |
+| cybersecurity/Computer Forensics Investigating Network Intrusions and Cyber Crime.pdf | EX-088–EX-089 | Selected pages 1–60 | Network-log evidence and forensic collection |
+| cybersecurity/Cyber Threat Intelligence.pdf | EX-090–EX-091 | Selected pages 1–55, 172–184 | CTI framing and PDF-malware analysis survey |
+| cybersecurity/Building Internet Firewalls.pdf | EX-092–EX-093 | Selected pages 1–8, 35–60, 126–138, 1032–1044 | Firewall policy and packet-filter context |
+| cybersecurity/Linux Hardening in Hostile Networks...pdf | EX-094–EX-095 | Selected pages 1–22, 25–50 | Least privilege, layered defense and workstation security |
+| linux/Practical Linux Forensics.pdf | EX-096, EX-099 | Selected pages 1–8, 30–55, 76–88, 227–239, 258–270 | Linux system-state and forensic timelines |
+| network/Prentice.Hall.Network.Forensics...pdf | EX-097–EX-098 | Selected pages 1–31, 35–60, 131–143, 205–217 | Network-flow evidence and correlation |
+| pentesting/The Penetration Testing Execution Standard Documentation.pdf | EX-100–EX-101 | Selected pages 1–28 | Authorized test scope and reporting |
+| forensics/Forensic Aspects of Various Flash Memory Devices.pdf | EX-102–EX-103 | Selected pages 1–21, 25–50 | Flash-memory forensic limitations and study design |
 
 The P2 Extraction Log records the phase history; P2-EXTRACTION-BATCH-05.md records EX-041–EX-063; P2-EXTRACTION-BATCH-06.md records EX-064–EX-085, exact page locations, SHA-256 values, source integrity exclusions, source boundaries and caveats. The sample is non-exhaustive: 626 of the 651 catalogue entries remain outside the inspection sample.
  
@@ -220,3 +229,14 @@ The expanded P2 extraction now contains twenty-five partially inspected PDFs and
 The source sample now also covers dark-web investigative evidence, passive darknet intelligence, CTI collaboration, zero-trust identity and device assurance, cloud responsibility and incident telemetry, secure code review, web authentication/CSRF/TLS and historical breach-pattern analysis. Sources with front matter or architecture-only pages are retained as explicit gaps.
 
 The original full-kit objective remains IN PROGRESS. The 651-entry catalogue has 626 entries outside the current sample; no direct SME interview or simulation was conducted; the Cybersecurity Kit's own runtime/routing behavior has not been established; and upstream licensing remains unresolved.
+
+
+## Batch 07 update — working P2 expansion (2026-12-08)
+
+GitHub Actions run [47994567348](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47994567348) passed the readable inspection workflow. Nine PDFs were retrieved, SHA-256-verified and partially inspected. The artifact was a one-day readable archive containing only page-indexed selected text and metadata; no source PDFs were uploaded or committed. The prior encrypted artifact approach was removed because the private-key dependency prevented analysis.
+
+- Batch 07 adds EX-086–EX-103 (18 records) and source IDs SRC-061–SRC-069. See [P2-EXTRACTION-BATCH-07.md](P2-EXTRACTION-BATCH-07.md).
+- One candidate web application security PDF failed the expected LFS SHA-256 check and remains excluded.
+- The current working P2 extraction is 34 partially inspected PDFs / 103 records. Its independent P2 gate is pending.
+- The accepted P2/P3/P4 basis remains 25 PDFs / 85 records until the new P2 gate passes and subsequent P3/P4 work is independently validated.
+- With 34 PDF entries inspected, 617 entries remain outside this working sample. This remains a small and non-exhaustive subset of the 651-entry catalogue.

@@ -15,7 +15,7 @@ P3 groups the accepted P2 evidence into three complementary models:
 2. **Decision Model** — conditional decisions, cues, actions, evidence references and dependencies.
 3. **Judgment Criteria Model** — criteria and failure signals for evaluating whether a method, conclusion or recommendation fits its purpose.
 
-The models include the Batch 06 extension EX-064–EX-085: investigative evidence provenance; passive darknet intelligence; CTI sharing governance; zero-trust identity and device assurance; cloud responsibility, asset inventory and incident telemetry; contextual secure code review; authentication, CSRF and TLS peer identity; and source/sample-aware breach analysis.
+The models include the Batch 06 extension EX-064–EX-085 and the Batch 07 extension EX-086–EX-103: investigative evidence provenance; passive darknet intelligence; CTI sharing governance; zero-trust identity and device assurance; cloud responsibility, asset inventory and incident telemetry; contextual secure code review; authentication, CSRF and TLS peer identity; and source/sample-aware breach analysis.
 
 ## Analysis method and limits
 
@@ -34,4 +34,20 @@ The expanded P3 run [47990593708](https://github.com/REMAREMA6/agentic-framework
 
 ## Remaining boundary
 
-P3 acceptance applies only to the current 25-PDF / 85-record sample. The other 626 catalogue entries remain outside the sample. Direct SME validation, current operational validation, licensing review and analysis of the Cybersecurity Kit's own runtime/routing remain outstanding. Overall reconstruction remains IN PROGRESS.
+P3 acceptance currently applies only to the 25-PDF / 85-record sample. Batch 07's additional P3 analysis for 34 PDFs / 103 records is pending its independent gate. The other 617 catalogue entries remain outside the working sample. Direct SME validation, current operational validation, licensing review and analysis of the Cybersecurity Kit's own runtime/routing remain outstanding. Overall reconstruction remains IN PROGRESS.
+
+
+## Batch 07 P3 extension — pending independent gate
+
+P2 Batch 07 passed unanimously in run [47995374804](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47995374804), accepting EX-086–EX-103 from nine additional partially inspected PDFs. The three P3 models have been extended with:
+- accountable, time-bound control design from risk analysis;
+- log integrity, preservation and corroboration;
+- assessed CTI and structural PDF analysis;
+- firewall allow-policy and packet-context decisions;
+- least privilege, layered protection and privileged-workstation safeguards;
+- Linux system-state timelines with explicit attribution limits;
+- network-flow sensor, time-skew and NAT context;
+- authorized penetration-test scope and reporting; and
+- flash-memory architecture and controlled acquisition comparisons.
+
+The P3 extension is a working analysis only until all three independent judges pass. The previous P3 PASS in run 47990593708 remains scoped to EX-001–EX-085. No PDF was read cover to cover; the source-age, jurisdiction, sample and methodology limits remain explicit.

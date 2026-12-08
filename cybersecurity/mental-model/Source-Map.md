@@ -6,7 +6,7 @@
 - **Branch inspected:** `main`
 - **Repository tree SHA inspected:** `4f0253903adc7a967904b5a495c7249388958716`
 - **Repository default branch:** `main`
-- **Inspection date:** 2026-12-07
+- **Inspection date:** 2026-12-07; selective source inspections extended through 2026-12-08
 - **P1 status:** Source boundary and catalogue map drafted; P1 gate not yet passed.
 
 ## 1. Scope determination
@@ -117,18 +117,18 @@ It also requires every extracted/modelled item to trace to specific source lines
 | `cybersecurity/intent/knowledge-base/README.md` | Catalogue description, upstream source, category counts, retrieval instructions and licence note | Index / all categories | Yes | Not started | Read in full |
 | `cybersecurity/intent/knowledge-base/manifest.tsv` | Per-entry category, path, byte size and LFS OID | Index / all categories | Yes | Not started | All 651 rows parsed for inventory statistics; PDF contents not inspected |
 | `cybersecurity/intent/knowledge-base/.gitattributes` | Git LFS tracking rule for PDFs | Index / all categories | Yes | Not started | One line |
-| `cybersecurity/intent/knowledge-base/blackhat/*` | Two catalogue-listed documents | blackhat | No | Not started | PDF contents not yet retrieved |
-| `cybersecurity/intent/knowledge-base/comptia/*` | Two catalogue-listed documents | comptia | No | Not started | Same LFS OID on both similarly named entries |
-| `cybersecurity/intent/knowledge-base/cryptography/*` | 34 catalogue-listed documents | cryptography | No | Not started | Titles only at this stage |
-| `cybersecurity/intent/knowledge-base/cybersecurity/*` | 327 catalogue-listed documents | cybersecurity | No | Not started | Largest category; titles only at this stage |
-| `cybersecurity/intent/knowledge-base/darknet/*` | 78 catalogue-listed documents | darknet | No | Not started | Titles only at this stage |
-| `cybersecurity/intent/knowledge-base/ethical-hacking/*` | 42 catalogue-listed documents | ethical-hacking | No | Not started | Titles only at this stage |
-| `cybersecurity/intent/knowledge-base/forensics/*` | 11 catalogue-listed documents | forensics | No | Not started | Titles only at this stage |
-| `cybersecurity/intent/knowledge-base/linux/*` | 57 catalogue-listed documents | linux | No | Not started | Titles only at this stage |
-| `cybersecurity/intent/knowledge-base/network/*` | 51 catalogue-listed documents | network | No | Not started | Titles only at this stage |
-| `cybersecurity/intent/knowledge-base/pentesting/*` | 3 catalogue-listed documents | pentesting | No | Not started | Titles only at this stage |
-| `cybersecurity/intent/knowledge-base/python/*` | 32 catalogue-listed documents | python | No | Not started | Some titles indicate general programming material; domain relevance must be established from contents, not filenames alone |
-| `cybersecurity/intent/knowledge-base/web/*` | 10 catalogue-listed documents | web | No | Not started | Titles only at this stage |
+| `cybersecurity/intent/knowledge-base/blackhat/*` | Two catalogue-listed documents | blackhat | Partial (2) | Partial extraction | Both selected documents partially inspected; other catalogue entries remain outside the sample |
+| `cybersecurity/intent/knowledge-base/comptia/*` | Two catalogue-listed documents | comptia | Partial (1 distinct source) | Partial extraction | CompTIA PenTest+ selected pages read; duplicate OID means the two entries are not two distinct content sources |
+| `cybersecurity/intent/knowledge-base/cryptography/*` | 34 catalogue-listed documents | cryptography | Partial (5) | Partial extraction | Five distinct cryptography sources partially inspected; 29 catalogue entries remain outside the sample |
+| `cybersecurity/intent/knowledge-base/cybersecurity/*` | 327 catalogue-listed documents | cybersecurity | Partial (23) | Partial extraction | Twenty-three selected sources partially inspected; 304 catalogue entries remain outside the sample |
+| `cybersecurity/intent/knowledge-base/darknet/*` | 78 catalogue-listed documents | darknet | Partial (8) | Partial extraction | Eight selected sources partially inspected; 70 catalogue entries remain outside the sample |
+| `cybersecurity/intent/knowledge-base/ethical-hacking/*` | 42 catalogue-listed documents | ethical-hacking | Partial (4) | Partial extraction | Four selected sources partially inspected; 38 catalogue entries remain outside the sample |
+| `cybersecurity/intent/knowledge-base/forensics/*` | 11 catalogue-listed documents | forensics | Partial (8) | Partial extraction | Eight selected sources partially inspected; 3 catalogue entries remain outside the sample |
+| `cybersecurity/intent/knowledge-base/linux/*` | 57 catalogue-listed documents | linux | Partial (4) | Partial extraction | Four selected sources partially inspected; 53 catalogue entries remain outside the sample |
+| `cybersecurity/intent/knowledge-base/network/*` | 51 catalogue-listed documents | network | Partial (7) | Partial extraction | Seven selected sources partially inspected; 44 catalogue entries remain outside the sample |
+| `cybersecurity/intent/knowledge-base/pentesting/*` | 3 catalogue-listed documents | pentesting | Partial (2) | Partial extraction | Two selected sources partially inspected; one catalogue entry remains outside the sample |
+| `cybersecurity/intent/knowledge-base/python/*` | 32 catalogue-listed documents | python | No | Not started | No source from this category has yet been partially inspected; relevance must be established from contents, not filenames alone |
+| `cybersecurity/intent/knowledge-base/web/*` | 10 catalogue-listed documents | web | Partial (5) | Partial extraction | Five selected sources partially inspected; 5 catalogue entries remain outside the sample |
 
 The manifest is the exhaustive file-level inventory for the 651 entries. The table above groups PDF entries by category to avoid duplicating the manifest's complete path list.
 
@@ -223,3 +223,23 @@ Across the original sample and Batches 05–06, twenty-five PDFs have been parti
 The expanded twenty-five-PDF / 85-record P2 basis passed the independent three-judge gate in run [47990159815](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47990159815): Traceability PASS, Cognitive Content PASS and Domain Relevance PASS. No judges were missing; majority voting was prohibited.
 
 Across the original sample and Batches 05–06, twenty-five PDFs have been partially inspected. The P2 records EX-001–EX-085 are accepted for P3 analysis. This does not validate uninspected pages, the full 651-entry catalogue, or the three candidate PDFs excluded for LFS integrity mismatch. The remaining 626 catalogue entries are outside the current sample.
+
+
+## 15. New Execution Batch 2 / repository Batch 11 source inspection (2026-12-08)
+
+Ten new catalogue PDFs were retrieved and SHA-256-verified in Actions run [48013243694](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48013243694). Their page-indexed text was inspected from one-day artifact `cybersecurity-kb-inspection-batch-07`, ID `16146985960`. The new working extraction is [P2-EXTRACTION-BATCH-11.md](P2-EXTRACTION-BATCH-11.md), records EX-153–EX-180.
+
+| Source | Category | Inspected PDF pages | Extraction records | Content focus |
+|---|---|---|---|---|
+| SRC-097 — A Study of Network Security Systems | cybersecurity | 1–10 | EX-153–EX-154 | Firewall policy complexity, throughput and inspection availability |
+| SRC-098 — Assessing and Mitigating Impact of Time Delay Attack against Cyber-Physical Systems | cybersecurity | 1–12 | EX-155–EX-158 | Delayed control data, stability/safety and mitigation trade-offs |
+| SRC-099 — An Advanced Introduction to GnuPG | cybersecurity | 1–28, 100–112 | EX-159–EX-162 | Encryption, authentication, key verification and threat-model-sensitive UX |
+| SRC-100 — Analyzing China’s Blocking of Unpublished Tor Bridges | darknet | 1–7 | EX-163–EX-164 | Censorship measurement and bridge reachability |
+| SRC-101 — DPSelect | darknet | 1–19 | EX-165–EX-167 | Differential privacy, guard selection and worst-case leakage |
+| SRC-102 — SSD Forensics 2014 | forensics | 1–19 | EX-168–EX-170 | TRIM, garbage collection and acquisition limitations |
+| SRC-103 — Linux iptables Pocket Reference | linux | 1–35, 51–63 | EX-171–EX-173 | Netfilter, packet flow, rule order and connection tracking |
+| SRC-104 — Application-Layer Routing Attacks on Tor | network | 1–2 | EX-174–EX-175 | Preliminary application-layer routing threat concept |
+| SRC-105 — RBP website fingerprinting obfuscation method | web | 1–15 | EX-176–EX-178 | Encrypted traffic metadata, defense and overhead evaluation |
+| SRC-106 — Side Channel Cryptanalysis of Product Ciphers | cryptography | 1–15 | EX-179–EX-180 | Implementation leakage and cryptographic assurance |
+
+**Working sample:** 71 of 649 catalogue PDFs have now been partially inspected; 578 PDFs remain outside the sample. This is not a full-catalogue reconstruction. The P2 gate for EX-153–EX-180 is pending; the previously accepted 61-PDF / 152-record P2/P3/P4 basis remains unchanged until the new gates pass. No PDF has been read cover to cover. Licensing and current operational validation remain unresolved.

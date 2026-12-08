@@ -1,36 +1,39 @@
 # P4 Final Mental Model Gate Report
 
 - Check ID: p4-final
-- Workflow run: https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47877330625
-- Result: PASS
+- Current workflow run: [47992986042](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47992986042)
+- Result: **PASS**
 - Model: stealth/tinsel-alpha (Tinsel Alpha)
 - Execution: three isolated GitHub Actions judge jobs
+- Evidence basis: twenty-five partially inspected PDFs; 85 accepted P2 records (EX-001–EX-085)
 - Missing judges: none
 - Majority voting: prohibited
+- Consolidated gate assertion: PASS
 
-## Independent verdicts
+## Current independent verdicts — 25 PDFs / 85 records
 
 | Judge | Verdict | Recorded reason |
 |---|---|---|
-| Traceability | PASS | The P4 mental model's CD-01–CD-09 rows and five domain branches cite specific P2 extraction-log lines for EX-001–EX-040; those evidence anchors and analyst syntheses support the corresponding Build Report claims within the declared five-PDF/40-record scope. |
-| Cognitive Content | PASS | The P4 basis presents nine cognitive demands with explicit trade-offs, precedence relations, non-equivalences, cues and strategies grounded in EX-001–EX-040. |
-| Domain Relevance | PASS | The work report concerns the declared Cybersecurity Kit P4 reconstruction, limited to five partially inspected PDFs and EX-001–EX-040, and describes only the Mental Model, Build Report, gate history, scope and limitations within that boundary. |
+| Traceability | PASS | CD-01–CD-24 and 22 source-specific branches cite P2 records EX-001–EX-085 and corresponding P3 cue/strategy, decision and judgment-criteria entries. |
+| Cognitive Content | PASS | The CD-01–CD-24 table, P3 decision and judgment models, and precedence/non-equivalence lists capture conditional choices, trade-offs and validation strategies rather than merely restating facts. |
+| Domain Relevance | PASS | The declaration and work report concern the expanded P4 representation of the 25-PDF/85-record Cybersecurity Kit sample, with no unrelated actions identified. |
+
+## Execution evidence
+
+- Prepare job: success; the P4 request was detected from the actual commit diff and three isolated judge input packages were prepared.
+- Judge jobs: all three completed successfully and uploaded independent verdict artifacts.
+- Consolidation: downloaded the three verdicts, built the gate report and passed the explicit unanimous-pass assertion.
+- Consolidated artifact: `mental-model-gate-report`, artifact ID 16137267594.
+- Individual verdict artifacts: traceability 16137971406; cognitive content 16137327909; domain relevance 16136279760.
+
+## Historical P4 gates
+
+- Original five-PDF / 40-record gate: [47877330625](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47877330625) — historical PASS for its declared sample.
+- Fifteen-PDF / 63-record gate: [47988447622](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47988447622) — historical PASS for its declared sample only.
+- Current twenty-five-PDF / 85-record gate: [47992986042](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47992986042) — PASS.
 
 ## Final disposition
 
-The P4 Mental Model and Build Report passed the final whole-model gate. All three independent judges returned PASS; the consolidated report returned PASS; no judge was missing; no majority vote was used.
+The current P4 Mental Model and Build Report passed the independent final gate for the twenty-five partially inspected PDFs and EX-001–EX-085. All three independent judges returned PASS; the consolidated report returned PASS; no judge was missing; no majority vote was used.
 
-The build is complete for the declared limited sample: five partially inspected PDFs and 40 page-traceable extraction records. This result does not imply catalogue-wide coverage, direct SME validation, a unified expert's mental model, current operational validation, or resolved upstream licensing.
-
-
-## Expanded sample P4 gate — 2026-12-08
-
-- Workflow run: [47988447622](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47988447622)
-- Gate status: PASS
-- Traceability: PASS — CD-01–CD-16 and fourteen source-specific branches trace to EX-001–EX-063 and the supplied P2/P3 evidence.
-- Cognitive Content: PASS — conditional expert judgment, trade-offs, precedence and non-equivalences are preserved.
-- Domain Relevance: PASS — the expanded P4 artifact directly serves the declared fifteen-PDF/63-record Cybersecurity Kit sample scope.
-- Missing judges: none.
-- Majority voting: prohibited.
-
-The expanded P4 Mental Model and Build Report passed the independent final gate for the fifteen partially inspected PDFs and EX-001–EX-063. This result supersedes neither the original five-PDF/40-record gate nor the original comprehensive objective. It does not establish full coverage of the 651-entry catalogue, direct SME validation, a unified expert's mental model, current operational validation or resolved upstream licensing.
+This is sample-scoped acceptance, not completion of the original comprehensive Cybersecurity Kit objective. The other 626 catalogue entries remain outside the current sample. Direct SME validation, current operational validation, analysis of the Kit's own runtime/routing, and upstream licensing review remain outstanding. Overall reconstruction remains IN PROGRESS.

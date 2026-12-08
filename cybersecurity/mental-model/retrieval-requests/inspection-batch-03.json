@@ -1,0 +1,238 @@
+{
+  "batch_id": "kb-inspection-07-session-encrypted",
+  "upstream_repository": "Mr-Infect/cyber-security-books",
+  "upstream_ref": "master",
+  "inspection_method": "Retrieve only the ten explicitly listed Git LFS PDFs; verify SHA-256 against the target manifest OIDs; extract page-indexed text from the initial pages, specified page ranges and first matching context windows; upload encrypted extraction only.",
+  "sources": [
+    {
+      "path": "cybersecurity/Building a HIPAA-Compliant Cybersecurity Program Using NIST 800-30 and CSF to Secure Protected Health Information by Eric C. Thompson (auth.) (z-lib.org).pdf",
+      "sha256": "25860990c4253cacde2d892f865d96b3bc87d2c7b69ddaca6b0ea1393eae0d70",
+      "lfs_pattern": "cybersecurity/Building a HIPAA-Compliant Cybersecurity Program Using NIST 800-30 and CSF to Secure Protected Health Information by Eric C. Thompson (auth.) (z-lib.org).pdf",
+      "inspect_pages": 8,
+      "page_ranges": [
+        [
+          30,
+          55
+        ]
+      ],
+      "find_terms": [
+        "risk assessment",
+        "NIST SP 800-30",
+        "Cybersecurity Framework",
+        "risk response",
+        "security controls"
+      ],
+      "find_after_page": 8,
+      "context_before": 2,
+      "context_after": 10
+    },
+    {
+      "path": "cybersecurity/Computer Forensics Investigating Network Intrusions and Cyber Crime.pdf",
+      "sha256": "6b2a4aee392fb750103ac420f722905e8c2c8878e9d8eac366a23870c8fa50c2",
+      "lfs_pattern": "cybersecurity/Computer Forensics Investigating Network Intrusions and Cyber Crime.pdf",
+      "inspect_pages": 8,
+      "page_ranges": [
+        [
+          35,
+          60
+        ]
+      ],
+      "find_terms": [
+        "network intrusion",
+        "evidence acquisition",
+        "chain of custody",
+        "incident response",
+        "network traffic"
+      ],
+      "find_after_page": 8,
+      "context_before": 2,
+      "context_after": 10
+    },
+    {
+      "path": "cybersecurity/Cyber Threat Intelligence.pdf",
+      "sha256": "e0113b69a8a31699135e01a29c8da2b043f39ad7348b32484cb9dfed0626e210",
+      "lfs_pattern": "cybersecurity/Cyber Threat Intelligence.pdf",
+      "inspect_pages": 8,
+      "page_ranges": [
+        [
+          25,
+          55
+        ]
+      ],
+      "find_terms": [
+        "intelligence lifecycle",
+        "collection",
+        "analysis",
+        "dissemination",
+        "source reliability"
+      ],
+      "find_after_page": 8,
+      "context_before": 2,
+      "context_after": 10
+    },
+    {
+      "path": "cybersecurity/Building Internet Firewalls.pdf",
+      "sha256": "faa1d1324fbd26ae63098567f15af9b154ff3d59843cde5bcd6b75dcd3784f6f",
+      "lfs_pattern": "cybersecurity/Building Internet Firewalls.pdf",
+      "inspect_pages": 8,
+      "page_ranges": [
+        [
+          35,
+          60
+        ]
+      ],
+      "find_terms": [
+        "firewall policy",
+        "packet filtering",
+        "application proxy",
+        "demilitarized zone",
+        "logging"
+      ],
+      "find_after_page": 8,
+      "context_before": 2,
+      "context_after": 10
+    },
+    {
+      "path": "cybersecurity/Linux Hardening in Hostile Networks. Server Security from TLS to Tor.pdf",
+      "sha256": "0abc95d35f59790f283df2d3905bf1f1f219d4896e6c9179d989e870e5f78717",
+      "lfs_pattern": "cybersecurity/Linux Hardening in Hostile Networks. Server Security from TLS to Tor.pdf",
+      "inspect_pages": 8,
+      "page_ranges": [
+        [
+          25,
+          50
+        ]
+      ],
+      "find_terms": [
+        "system hardening",
+        "authentication",
+        "access control",
+        "firewall",
+        "logging"
+      ],
+      "find_after_page": 8,
+      "context_before": 2,
+      "context_after": 10
+    },
+    {
+      "path": "linux/Practical Linux Forensics.pdf",
+      "sha256": "45be002f8884461791fe6c0b02c356ac73e334cf0a1767b3deffc7e266a9df6c",
+      "lfs_pattern": "linux/Practical Linux Forensics.pdf",
+      "inspect_pages": 8,
+      "page_ranges": [
+        [
+          30,
+          55
+        ]
+      ],
+      "find_terms": [
+        "volatile data",
+        "disk image",
+        "file system",
+        "timeline analysis",
+        "evidence acquisition"
+      ],
+      "find_after_page": 8,
+      "context_before": 2,
+      "context_after": 10
+    },
+    {
+      "path": "network/Prentice.Hall.Network.Forensics.Jun.2012.ISBN.0132564718.pdf",
+      "sha256": "1dc573fa40d0a353ef24dca1907698b455bb348bb1f49f90d778cf425d20d338",
+      "lfs_pattern": "network/Prentice.Hall.Network.Forensics.Jun.2012.ISBN.0132564718.pdf",
+      "inspect_pages": 8,
+      "page_ranges": [
+        [
+          35,
+          60
+        ]
+      ],
+      "find_terms": [
+        "network evidence",
+        "packet capture",
+        "network traffic analysis",
+        "flow records",
+        "incident investigation"
+      ],
+      "find_after_page": 8,
+      "context_before": 2,
+      "context_after": 10
+    },
+    {
+      "path": "pentesting/The Penetration Testing Execution Standard Documentation.pdf",
+      "sha256": "44e7600d882746d46e83a95857fbd5ab276f30be41f441c892577054302e3c90",
+      "lfs_pattern": "pentesting/The Penetration Testing Execution Standard Documentation.pdf",
+      "inspect_pages": 8,
+      "page_ranges": [
+        [
+          8,
+          28
+        ]
+      ],
+      "find_terms": [
+        "pre-engagement interactions",
+        "intelligence gathering",
+        "threat modeling",
+        "vulnerability analysis",
+        "reporting"
+      ],
+      "find_after_page": 8,
+      "context_before": 2,
+      "context_after": 10
+    },
+    {
+      "path": "forensics/Forensic Aspects of Various Flash Memory Devices.pdf",
+      "sha256": "dc8774962f4cbcddf89d602252accb02a576959071223889b121594687e670cc",
+      "lfs_pattern": "forensics/Forensic Aspects of Various Flash Memory Devices.pdf",
+      "inspect_pages": 8,
+      "page_ranges": [
+        [
+          25,
+          50
+        ]
+      ],
+      "find_terms": [
+        "flash memory",
+        "wear leveling",
+        "garbage collection",
+        "TRIM",
+        "forensic acquisition"
+      ],
+      "find_after_page": 8,
+      "context_before": 2,
+      "context_after": 10
+    },
+    {
+      "path": "cybersecurity/Dafydd Stuttard, Marcus Pinto - The web application hacker's handbook_ finding and exploiting security flaws-Wiley (2011).pdf",
+      "sha256": "289ca0dd0816e99619b7183f8a2cf05a060dfd4a1ef27645f031c9edae1a99e4",
+      "lfs_pattern": "cybersecurity/Dafydd Stuttard, Marcus Pinto - The web application hacker's handbook_ finding and exploiting security flaws-Wiley (2011).pdf",
+      "inspect_pages": 8,
+      "page_ranges": [
+        [
+          35,
+          60
+        ]
+      ],
+      "find_terms": [
+        "authentication",
+        "session management",
+        "access control",
+        "input validation",
+        "cross-site scripting"
+      ],
+      "find_after_page": 8,
+      "context_before": 2,
+      "context_after": 10
+    }
+  ],
+  "handling": {
+    "source_repository_read_only": true,
+    "no_plaintext_artifact_upload": true,
+    "no_source_pdf_commit": true,
+    "encryption": "CMS AES-256-CBC to the current inspection certificate",
+    "expected_artifact": "cybersecurity-kb-inspection-batch-03-encrypted"
+  },
+  "extraction_focus": "Defensive and analytical knowledge only: risk assessment and security governance; network intrusion evidence and forensic investigation; cyber threat intelligence lifecycle and source evaluation; firewall policy and trust boundaries; Linux system hardening; Linux and network forensic acquisition/analysis; authorized penetration-testing governance and reporting; flash-storage forensic limitations; and web application security controls. Do not extract step-by-step exploitation, persistence, evasion or unauthorized access instructions. Preserve source date, platform, method and coverage boundaries.",
+  "execution_nonce": "batch-03-trigger-1-2026-12-08",
+  "rejected_sources": []
+}

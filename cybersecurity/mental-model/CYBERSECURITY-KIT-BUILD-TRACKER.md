@@ -5,7 +5,7 @@
 **Target repository:** `REMAREMA6/agentic-frameworks`  
 **Execution agent:** `mental-model-agent`  
 **Repository output path:** `cybersecurity/mental-model/`  
-**Tracker status:** COMPLETE FOR THE DECLARED LIMITED SAMPLE — P4 FINAL GATE PASS  
+**Tracker status:** IN PROGRESS — ORIGINAL COMPREHENSIVE OBJECTIVE NOT COMPLETE  
 **Last updated:** 2026-12-07
 
 ## 1. Overall progress
@@ -19,16 +19,16 @@ The Mental Model output is kept separate from the source catalogue. All reconstr
 | P1 — Understand | ACCEPTED FOR P2 BY USER |
 | P1 validation gate | USER-RESOLVED: ADMITTED DESPITE COGNITIVE CONTENT FAIL |
 | GitHub Actions judge runner | IMPLEMENTED; LIVE EXECUTION VERIFIED |
-| P2 — Extract | GATE PASSED FOR LIMITED SAMPLE — 5 PDFs PARTIALLY INSPECTED; 40 EXTRACTION RECORDS; NOT EXHAUSTIVE |
+| P2 — Extract | IN PROGRESS — prior sample gate PASS (5 partially inspected PDFs; 40 records); comprehensive Kit extraction outstanding |
 | P2 validation gate | PASS — UNANIMOUS THREE-JUDGE RESULT IN RUN `47869065249` |
-| P3 — Analyze | GATE PASSED — THREE REQUIRED MODELS; UNANIMOUS RUN 47876527768 |
+| P3 — Analyze | IN PROGRESS — prior models/gate PASS only for limited sample; full-Kit analysis outstanding |
 | P3 validation gate | PASS — UNANIMOUS THREE-JUDGE RESULT IN RUN 47876527768 |
-| P4 — Represent | GATE PASSED — MENTAL MODEL AND BUILD REPORT ACCEPTED |
+| P4 — Represent | IN PROGRESS — prior representation/gate PASS only for limited sample; comprehensive model outstanding |
 | Final validation gate | PASS — UNANIMOUS THREE-JUDGE RESULT IN RUN 47877330625 |
-| Build Report | COMPLETED — BUILD-REPORT.md |
-| Final review | COMPLETED — ARTIFACTS, GATE REPORTS AND LIMITATIONS RECORDED |
+| Build Report | STATUS CORRECTED — BUILD-REPORT.md; see completion-claim incident |
+| Final review | IN PROGRESS — comprehensive source coverage and final model not yet established |
 
-P1's judge disagreement remains in the record. The user explicitly resolved the disagreement by approving admission of the P1 Source Map into P2. This is a user-authorized phase transition, not a retroactive PASS from the Cognitive Content judge. P2's limited document-level extraction was accepted by its unanimous gate. Five PDFs were retrieved and hash-verified, selected pages were read, and 40 page-referenced extraction records were created. None of the five sources was read cover to cover; their different scopes are recorded, and none is treated as representative of the full collection. P3 and P4 subsequently passed their unanimous gates; this build is complete for the declared sample.
+P1's judge disagreement remains in the record. The user explicitly resolved the disagreement by approving admission of the P1 Source Map into P2. This is a user-authorized phase transition, not a retroactive PASS from the Cognitive Content judge. P2's limited document-level extraction was accepted by its unanimous gate. Five PDFs were retrieved and hash-verified, selected pages were read, and 40 page-referenced extraction records were created. None of the five sources was read cover to cover; their different scopes are recorded, and none is treated as representative of the full collection. P3 and P4 subsequently passed their unanimous gates for the declared sample only. This does not complete the user's comprehensive Cybersecurity Kit reconstruction. See `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`.
 
 ## 2. Source inventory
 
@@ -192,12 +192,12 @@ No majority vote is permitted. The P1 disagreement remains visible in the audit 
 
 ## 7. Stop/resume checkpoint
 
-**Repository destination:** `REMAREMA6/agentic-frameworks/cybersecurity/mental-model/`. The source catalogue at `cybersecurity/intent/knowledge-base/` remains unchanged and was not edited as part of reconstruction.
+**Repository destination:** `REMAREMA6/agentic-frameworks/cybersecurity/mental-model/`. The source catalogue at `cybersecurity/intent/knowledge-base/` remains unchanged and must remain read-only.
 
-Current result: P1 admitted by user decision; P2 PASS; P3 PASS; P4 final gate PASS. The build is complete for the explicitly limited five-PDF/40-record sample.
+**Corrected current result:** P1 was admitted by explicit user decision; the P2, P3 and P4 gates passed only for the submitted five-PDF/40-record sample. The original comprehensive objective is NOT COMPLETE. Overall status is IN PROGRESS. The sample-based P4 model is preliminary, not the final Kit model. See `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`.
 
 On resume:
-1. Read this tracker, `Source-Map.md`, `P2-EXTRACTION-LOG.md`, the three P3 model files and `tools/mental-model-judges/README.md`.
+1. Read this tracker, `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`, `BUILD-REPORT.md`, the original reconstruction brief, `Source-Map.md`, `P2-EXTRACTION-LOG.md`, the three P3 model files and `tools/mental-model-judges/README.md`.
 2. Verify the target branch and runner files on GitHub before relying on them.
 3. Preserve the P1 judge report and the user's explicit approval to admit the Source Map into P2.
 4. Use the approved selective Git LFS procedure and encrypted handoff; never publish plaintext PDFs or full extracted book text in Actions artifacts/logs.
@@ -207,8 +207,15 @@ On resume:
 8. Compare source types carefully; do not assume two books establish a collection-wide rule.
 8. Preserve the P1, P2, P3 and P4 gate reports and the user's explicit P1 admission decision.
 9. Do not use majority voting. If a future extension gate disagrees, present the reasons and evidence to the user.
-10. The current limited-sample build is complete. Any expansion to additional catalogue sources is a new scoped extension; inspect additional source material and run the relevant gates before changing the model.
+10. The comprehensive original objective remains in progress. Do not treat additional source inspection as an optional extension; it is required to fulfill the original brief. Reassess scope against the original brief and do not declare completion until its requirements are addressed and validated.
 
-## 8. Final completion
+## 8. Corrected completion status
 
-Build status: COMPLETE FOR THE DECLARED LIMITED SAMPLE. P1 was admitted to P2 by explicit user decision after a mixed gate. P2, P3 and P4 each passed their applicable three-judge gates unanimously. The final P4 run is 47877330625. The Build Report and final gate result are recorded in the repository. Catalogue-wide coverage, SME-evidence, current operational-validation and licensing gaps remain open; they do not invalidate the completed limited-sample build.
+**Overall status: IN PROGRESS — ORIGINAL COMPREHENSIVE OBJECTIVE NOT COMPLETE.** The prior P2, P3 and P4 judge runs passed for their submitted limited-sample artifacts only. They do not establish reconstruction of the complete Cybersecurity Kit knowledge base. The five-PDF/40-record model is preliminary. Catalogue-wide content inspection, knowledge architecture and cross-area relationship reconstruction, agent-application evidence, and any required further validation remain outstanding. See `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`.
+
+The earlier statement that the build was complete was incorrect and is formally withdrawn. Preserve historical judge results without expanding their meaning.
+
+
+## 9. Session 19 — correction of premature completion claim (2026-12-08)
+
+The user challenged whether the requested Mental Model had actually been built from the knowledge base. Re-reading the original brief confirmed that it requires a comprehensive, source-grounded reconstruction of the actual Kit, including knowledge architecture, relationships, procedures, decision logic, judgment criteria, reasoning patterns and agent application. The existing work covered only five partially inspected PDFs and 40 extraction records from a 651-entry catalogue. The earlier completion wording incorrectly equated sample-scoped phase-gate PASS results with completion of the original comprehensive objective. The user had not approved narrowing the objective; their earlier approval only admitted P1 into P2 after a mixed gate. Created `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`; corrected this tracker and the Build Report. Existing sample gate results remain historical and valid only for the submitted limited-sample artifacts. Overall status is IN PROGRESS. Resume by reconstructing the actual knowledge base from its source content, not by treating the sample model as final.

@@ -3,9 +3,13 @@
 - **Subject:** Cybersecurity Kit knowledge base
 - **Subject slug:** cybersecurity-kit
 - **Phase:** P4 — Represent
-- **Status:** ACCEPTED — final P4 gate PASS (run 47877330625)
+- **Status:** PRELIMINARY SAMPLE MODEL — P4 gate PASS applies only to this limited-sample artifact; not the final comprehensive Kit Mental Model
 - **Evidence boundary:** 40 page-traceable extraction records from five partially inspected PDFs
 - **Coverage boundary:** provisional model of the inspected sample; not a model of all 651 catalogue entries or one unified cybersecurity expert.
+
+## IMPORTANT STATUS CORRECTION
+
+This document is a preliminary representation of the five partially inspected source PDFs and 40 extraction records. It is **not** the completed Mental Model requested for the full Cybersecurity Kit knowledge base. The original brief requires comprehensive reconstruction of the Kit's actual knowledge architecture, relationships, procedures, decision logic, judgment criteria, reasoning patterns and agent application. The earlier completion claim was incorrect and has been withdrawn. Continue the work from the original source brief and `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`. The P4 judge PASS validates only this sample-based document and does not establish full-Kit coverage.
 
 ## 1. What this model represents
 

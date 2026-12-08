@@ -1,9 +1,9 @@
 # Cybersecurity Kit — P3 Judgment Criteria Model
 
 - Phase: P3 — Analyze
-- Input: P2 Extraction Log and P2 Batch 05, EX-001–EX-085
-- Evidence scope: selected pages from twenty-five partially inspected PDFs
-- Status: expanded P3 gate PASS for EX-001–EX-085 (run 47990593708)
+- Input: accepted P2 Extraction Log and Batches 05–07, EX-001–EX-103
+- Evidence scope: selected pages from thirty-four partially inspected PDFs
+- Status: P3 extension for EX-086–EX-103 pending independent gate; prior PASS remains scoped to EX-001–EX-085
 - Boundary: source-grounded criteria for evaluating choices and results; not a universal maturity scale or complete standard.
 
 A criterion is a question used to judge whether a proposed choice, method or conclusion fits its purpose. Criteria are not weighted or ranked unless a source supplies a local scoring approach. The NSM impact × probability score is a subjective threat-prioritization aid, not an overall security-effectiveness score.
@@ -310,3 +310,90 @@ The prior P3 gate (run 47987961850) covered fifteen partially inspected PDFs and
 - Consolidated P3 status: PASS
 
 The expanded P3 analysis covers twenty-five partially inspected PDFs and EX-001–EX-085. The result does not establish full coverage of the 651-entry catalogue.
+
+
+## 14. Batch 07 judgment criteria extension — accepted P2 evidence (run 47995374804)
+
+### JC-30 — Is the risk-control design operationally accountable?
+
+**Criteria:** each framework objective maps to a named role, defined activity, timing and review/monitoring responsibility; approval and execution are appropriately separated.
+
+**Failure signals:** generic control statements; no owner; no execution or review timing; control owner reviews their own work without independent oversight.
+
+**Evidence:** EX-086–EX-087; P2 Batch 07, SRC-061, PDF pp. 17–18, 56–59.
+
+### JC-31 — Is log evidence authentic, intact and corroborated?
+
+**Criteria:** record-generation practice is documented; originals are preserved; analysis uses copies; records are moved off potentially compromised hosts; independent logs corroborate key events.
+
+**Failure signals:** only a modifiable local copy exists; time or origin is uncertain; evidence is altered during analysis; a single log is treated as conclusive.
+
+**Evidence:** EX-088–EX-089; P2 Batch 07, SRC-062, PDF pp. 27–35.
+
+### JC-32 — Is network-flow interpretation bounded by collection context?
+
+**Criteria:** sensor placement and supported formats are known; collector clock differences and NAT mappings are accounted for; flow-based hypotheses are corroborated with host or authentication evidence.
+
+**Failure signals:** sensor coverage is assumed; time skew is ignored; translated addresses are treated as distinct hosts; a flow pattern alone is used to claim successful compromise.
+
+**Evidence:** EX-097–EX-098; P2 Batch 07, SRC-067, PDF pp. 212–217.
+
+### JC-33 — Are threat intelligence and document-analysis claims supported by the inspected evidence?
+
+**Criteria:** raw data is assessed before application; PDF internal structure and active content are considered where relevant; conclusions reflect the actual features and pages examined.
+
+**Failure signals:** raw indicators are treated as complete intelligence; visible PDF rendering is treated as the whole document; structure alone is treated as proof of maliciousness.
+
+**Evidence:** EX-090–EX-091; P2 Batch 07, SRC-063, PDF pp. 8–11, 174–178.
+
+### JC-34 — Does the firewall policy match the intended trust boundary?
+
+**Criteria:** permitted traffic has a stated rationale; filtering decisions consider relevant packet context; NAT is not counted as a security control; old implementation examples are validated before reuse.
+
+**Failure signals:** allow rules have no business rationale; NAT is equated with protection; packet direction, interface or connection state is ignored.
+
+**Evidence:** EX-092–EX-093; P2 Batch 07, SRC-064, PDF pp. 52, 134–138.
+
+### JC-35 — Are host privileges and workstation safeguards proportionate to exposure?
+
+**Criteria:** user/service privileges are limited to task need; protections are layered; privileged workstations lock when unattended; suspend/hibernate trade-offs and disk encryption are understood.
+
+**Failure signals:** unnecessary root/admin access; dependence on one control; privileged sessions left exposed; residual memory risks ignored.
+
+**Evidence:** EX-094–EX-095; P2 Batch 07, SRC-065, PDF pp. 16–18, 47–50.
+
+### JC-36 — Are timeline indicators separated from attribution claims?
+
+**Criteria:** journal and hardware-event records are correlated with other evidence; benign infrastructure causes are considered; conclusions identify what the event directly shows and what remains inferred.
+
+**Failure signals:** lid, USB or Ethernet events are used alone to identify a person or intent.
+
+**Evidence:** EX-096, EX-099; P2 Batch 07, SRC-066, PDF pp. 258–266.
+
+### JC-37 — Is the penetration-test activity authorized, scoped and reportable?
+
+**Criteria:** target ownership and authority are established; scope, jurisdictions and rules of engagement are explicit; scope changes are documented; reporting connects findings to the customer's business risk.
+
+**Failure signals:** informal out-of-scope requests; third-party assets assumed to be in scope; reporting omitted from engagement planning.
+
+**Evidence:** EX-100–EX-101; P2 Batch 07, SRC-068, PDF pp. 9–14.
+
+### JC-38 — Does flash-forensic interpretation account for device architecture and experimental controls?
+
+**Criteria:** wear leveling and physical/logical storage differences are considered; baseline images and comparable test conditions are preserved; conclusions are limited to the inspected device sample and study results.
+
+**Failure signals:** logical deletion is equated with physical erasure; uncontrolled before/after states; universal conclusions from a narrow sample.
+
+**Evidence:** EX-102–EX-103; P2 Batch 07, SRC-069, PDF pp. 25–44.
+
+## 15. Expanded criteria non-equivalences — Batch 07
+
+- A documented risk control is not equivalent to an owned and operating control.
+- A log file is not authentic merely because it exists; preservation and corroboration matter.
+- A flow record is not equivalent to a complete application or host event.
+- A raw indicator is not equivalent to assessed threat intelligence.
+- A rendered PDF page is not equivalent to the document's full internal structure.
+- NAT is not equivalent to a firewall policy or security boundary.
+- A system-state event is not equivalent to human identity or intent.
+- Technical ability to test a system is not authorization to test it.
+- Logical deletion is not equivalent to physical sanitization of flash storage.

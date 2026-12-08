@@ -70,7 +70,7 @@ jobs:
 
       - name: Retrieve selected PDFs, verify, and extract page-indexed text
         env:
-          INSPECTION_REQUEST: ${{ contains(github.event.head_commit.message, '[run-inspection-batch-07]') && 'cybersecurity/mental-model/retrieval-requests/inspection-batch-07.json' || (contains(github.event.head_commit.message, '[run-inspection-batch-06]') && 'cybersecurity/mental-model/retrieval-requests/inspection-batch-06.json' || (contains(github.event.head_commit.message, '[run-inspection-batch-05]') && 'cybersecurity/mental-model/retrieval-requests/inspection-batch-05.json') || (contains(github.event.head_commit.message, '[run-inspection-batch-04]') && 'cybersecurity/mental-model/retrieval-requests/inspection-batch-04.json' || (contains(github.event.head_commit.message, '[run-inspection-batch-03]') && 'cybersecurity/mental-model/retrieval-requests/inspection-batch-03.json' || 'cybersecurity/mental-model/retrieval-requests/inspection-batch-02.json')) }}
+          INSPECTION_REQUEST: ${{ contains(github.event.head_commit.message, '[run-inspection-batch-07]') && 'cybersecurity/mental-model/retrieval-requests/inspection-batch-07.json' || contains(github.event.head_commit.message, '[run-inspection-batch-06]') && 'cybersecurity/mental-model/retrieval-requests/inspection-batch-06.json' || contains(github.event.head_commit.message, '[run-inspection-batch-05]') && 'cybersecurity/mental-model/retrieval-requests/inspection-batch-05.json' || contains(github.event.head_commit.message, '[run-inspection-batch-04]') && 'cybersecurity/mental-model/retrieval-requests/inspection-batch-04.json' || contains(github.event.head_commit.message, '[run-inspection-batch-03]') && 'cybersecurity/mental-model/retrieval-requests/inspection-batch-03.json' || 'cybersecurity/mental-model/retrieval-requests/inspection-batch-02.json' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -156,7 +156,7 @@ jobs:
       - name: Upload page-indexed inspection artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ contains(github.event.head_commit.message, '[run-inspection-batch-07]') && 'cybersecurity-kb-inspection-batch-07' || (contains(github.event.head_commit.message, '[run-inspection-batch-06]') && 'cybersecurity-kb-inspection-batch-06' || (contains(github.event.head_commit.message, '[run-inspection-batch-05]') && 'cybersecurity-kb-inspection-batch-05') || (contains(github.event.head_commit.message, '[run-inspection-batch-04]') && 'cybersecurity-kb-inspection-batch-04' || (contains(github.event.head_commit.message, '[run-inspection-batch-03]') && 'cybersecurity-kb-inspection-batch-03' || 'cybersecurity-kb-inspection-batch-02')) }}
+          name: ${{ contains(github.event.head_commit.message, '[run-inspection-batch-07]') && 'cybersecurity-kb-inspection-batch-07' || contains(github.event.head_commit.message, '[run-inspection-batch-06]') && 'cybersecurity-kb-inspection-batch-06' || contains(github.event.head_commit.message, '[run-inspection-batch-05]') && 'cybersecurity-kb-inspection-batch-05' || contains(github.event.head_commit.message, '[run-inspection-batch-04]') && 'cybersecurity-kb-inspection-batch-04' || contains(github.event.head_commit.message, '[run-inspection-batch-03]') && 'cybersecurity-kb-inspection-batch-03' || 'cybersecurity-kb-inspection-batch-02' }}
           path: ${{ runner.temp }}/inspection.tar.gz
           if-no-files-found: error
           retention-days: 1

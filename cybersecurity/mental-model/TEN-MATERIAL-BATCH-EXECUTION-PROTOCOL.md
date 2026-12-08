@@ -66,7 +66,7 @@ Batch 10 is the next ten new sources after the existing 51-PDF sample. It is not
 | 01 | 10 | cryptography | `cryptography/A Introduction to Modern Cryptography.pdf` | `1d45e22df27fa62029e3f8d520b054f6c6158a7faa05f83c25b7d57572f1f5a2` |
 | 02 | 40 | cryptography | `cryptography/Understanding Cryptography.pdf` | `ddffaf5885836e670f98888b4b2d22ee1791b82cfbb097e98737996f9549ddd6` |
 | 03 | 42 | cybersecurity | `cybersecurity/2021-12-08-Legal-Loopholes-and-Data-for-Dollars-Report-final.pdf` | `3ebdcf737e96613c9ef3df1dd05b17eab1663a8330406b7ad77ca6fcd3004df9` |
-| 04 | 47 | cybersecurity | `cybersecurity/A Platform for Confidentiality-Preserving, Trustworthy, and Performant Smart Contracts.pdf` | `2e130343aba35e1d6885dcd86d8490bbbc07f776a34ef4b045e8787de592dc46` |
+| 04 | 46 | cybersecurity | `cybersecurity/A Dynamic Threshold Decryption Scheme Using Bilinear Pairings.pdf` | `081b10ead13449fa3396b132451fd8f3aaf383e6a07d8ac2b57958c2e61bac4a` |
 | 05 | 371 | darknet | `darknet/A Model for Detecting Tor Encrypted Traffic using Supervised Machine Learning.pdf` | `a7b752429312aaabbd6d672978eefd54920065e262bd7705a9ffa9d963dca4c7` |
 | 06 | 449 | ethical-hacking | `ethical-hacking/Advanced Penetration Testing. Hacking the World’s Most Secure Networks.pdf` | `aa971f3c1841e3180b2622399a2069ed84b1e59533fde4acc4c592318429b26f` |
 | 07 | 491 | forensics | `forensics/A Basic Manual on the Detection And Investigation of the Laundering of Crime Proceeds Using Virtual Currencies.pdf` | `d72c7178fd5b6030ee6d6c044d1c97200887db0c76b94a489bf7b4896edc8402` |
@@ -74,7 +74,7 @@ Batch 10 is the next ten new sources after the existing 51-PDF sample. It is not
 | 09 | 558 | network | `network/A Practical Guide to Advanced Networking.pdf` | `5879225755ccf1af7436d9bd318a072b08060b0e75086ebb3977b691b2281148` |
 | 10 | 643 | web | `web/Anonymous_Webs_of_Trust.pdf` | `2ffaacb1e01bf505744da2ee5bca513ca329a389664bfd5cace8c29bdcd8aba2` |
 
-Batch 10 retrieval request: `cybersecurity/mental-model/retrieval-requests/inspection-batch-06.json`.
+Batch 10 retrieval request: `cybersecurity/mental-model/retrieval-requests/inspection-batch-06.json`. The initially selected smart-contract source at manifest line 47 failed SHA-256 verification in run `48005715369` (retrieved `97a127a13a066eaf9e5bef21f286c88fd95592f9b3d785be86fc1b5e5ef50430`, expected `2e130343aba35e1d6885dcd86d8490bbbc07f776a34ef4b045e8787de592dc46`) and is excluded without re-baselining. The replacement at manifest line 46 is now selected.
 
 Safety and interpretation boundary: for ethical-hacking, darknet and financial-crime materials, extract defensive, authorized, analytical, forensic and governance knowledge only. Do not reproduce operational instructions for unauthorized access, credential theft, malware deployment, persistence, evasion, exploitation or criminal activity. Preserve the source's actual context and limitations.
 

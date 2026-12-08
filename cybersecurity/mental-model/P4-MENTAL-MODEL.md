@@ -79,7 +79,7 @@ The table follows the ACTA cognitive-demands representation: difficult cognitive
 
 ## 3. Domain-specific branches
 
-The cross-source demands above are organizing patterns, not a single procedure. The sampled knowledge separates into fifty-eight source-specific branches:
+The cross-source demands above are organizing patterns, not a single procedure. The sampled knowledge separates into fifty-eight branches: fifty-seven source-specific branches and one cross-source synthesis branch:
 
 ### 3.1 Offensive tool-building
 - Fit the script to the task and required protocol/inspection layer.
@@ -495,7 +495,7 @@ The extension preserves ACTA boundaries: cognitive-pressure explanations are ana
 
 ## 14. Batch 10 cognitive-demands extension — P4 gate pending
 
-P2 Batch 10 passed unanimously in run [48008154340](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48008154340), and the expanded P3 analysis passed unanimously in run [48009075596](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48009075596). This working P4 extension adds CD-51–CD-60 and ten source-specific branches for EX-130–EX-152.
+P2 Batch 10 passed unanimously in run [48008154340](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48008154340), and the expanded P3 analysis passed unanimously in run [48009075596](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48009075596). This working P4 extension adds CD-51–CD-60 and nine source-specific branches and one cross-source synthesis branch for EX-130–EX-152.
 
 ### 14.1 Cryptographic foundations and key authenticity
 - Separate cipher, key, implementation and identity-to-key binding.

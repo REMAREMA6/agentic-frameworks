@@ -2,7 +2,7 @@
 
 - **Subject:** Cybersecurity Kit Knowledge Base
 - **Phase:** P2 — Extract
-- **Status:** P2 GATE PASSED FOR THE 25-PDF / 85-RECORD SAMPLE (run 47990159815); all PDFs remain partial inspections and the 651-entry catalogue is not exhaustively covered
+- **Status:** P2 GATE PASSED FOR THE 25-PDF / 85-RECORD SAMPLE (run 47990159815); Batch 07 adds nine verified partial inspections and EX-086–EX-103; expanded 34-PDF / 103-record P2 gate pending
 - **Authorized by:** User approval on 2026-12-07 to admit the P1 Source Map into P2 despite the Cognitive Content judge's FAIL
 - **P1 judge run:** `47839877628`
 - **P1 disposition:** User-admitted to P2. Original judge verdicts remain unchanged: Traceability PASS, Cognitive Content FAIL, Domain Relevance PASS.
@@ -46,11 +46,11 @@ The P1 inventory identifies 651 manifest entries and 5,140,895,519 declared byte
 
 The upstream catalogue README says no licence is specified. The first inspected PDF itself carries a 2015 copyright notice and states that all rights are reserved and reproduction requires prior written permission (PDF p. 6). The current work therefore retains only short derived summaries and page references; it does not copy the book's full text into the repository. This is not a legal determination that broader reuse is permitted.
 
-- Twenty-five PDFs have now been retrieved, hash-verified and partially inspected across the original sample and Batches 05–06.
-- Selected sections from all fifteen books have page-traceable extraction records; none has been read cover to cover.
+- Thirty-four PDFs have now been retrieved, hash-verified and partially inspected across the original sample and Batches 05–07.
+- Selected sections from the 34 inspected PDFs have page-traceable extraction records; none has been read cover to cover.
 - Batch 05 (Actions run `47986480743`) retrieved ten additional PDFs, verified all ten SHA-256 hashes against the request manifest, and created EX-041–EX-063 in [P2-EXTRACTION-BATCH-05.md](P2-EXTRACTION-BATCH-05.md). Batch 06 (Actions run `47989177761`) retrieved ten more PDFs, verified all ten hashes and created EX-064–EX-085 in [P2-EXTRACTION-BATCH-06.md](P2-EXTRACTION-BATCH-06.md). The P2 PASS in run 47987453014 covers only the first fifteen PDFs and EX-001–EX-063; Batch 06 requires a new independent P2 gate.
 - Four books state copyright and all rights reserved. The fifth is a versioned academic draft with no licence identified in the inspected front matter; no redistribution permission has been established for any source.
-- The retrieval handoff used encrypted transfer; each temporary retrieval workflow was removed after its successful run, and the encrypted artifacts have one-day retention.
+- Earlier batches used encrypted transfer. Batch 07 exposed that this created an unnecessary private-key dependency; the workflow was corrected to upload only selected page-indexed text and metadata as a readable one-day artifact. No source PDFs were uploaded or committed.
 - The sample now covers offensive tool-building, enterprise policy/governance, defensive network security monitoring, digital forensics, and cryptographic foundations. It remains a small, non-exhaustive sample of the Cybersecurity Kit.
 
 ### 3.1 Verified selective retrieval test
@@ -961,3 +961,19 @@ The expanded twenty-five-PDF / 85-record basis was evaluated by three independen
 - Consolidated gate status: **PASS**.
 - This gate accepts the 25-PDF / 85-record sample only. It does not establish full coverage of the 651-entry catalogue or complete reading of any source.
 
+
+
+## 11. Batch 07 — nine additional source inspections (2026-12-08)
+
+The first Batch 07 artifact was encrypted, which prevented direct inspection without a matching private key. That was an avoidable workflow decision. The inspection workflow was corrected: encryption and the certificate dependency were removed, and the retry uploaded only the selected page-indexed text and metadata as a one-day artifact. The source PDFs were not uploaded or committed.
+
+- Corrected Actions run [47994567348](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47994567348) completed successfully. The `validate` and `inspect` jobs both passed.
+- Readable artifact: `cybersecurity-kb-inspection-batch-03`, artifact ID `16137059639`, 357,726 bytes; one-day retention. The artifact was downloaded, opened and its nested archive extracted in the analysis workspace.
+- Nine PDFs were retrieved and SHA-256-verified against the request manifest. Their exact paths, sizes, page counts, selected ranges and hashes are recorded in [P2-EXTRACTION-BATCH-07.md](P2-EXTRACTION-BATCH-07.md).
+- Added source IDs SRC-061–SRC-069 and eighteen derived page-traceable records EX-086–EX-103. Coverage includes healthcare risk governance, network-log evidence, CTI and PDF analysis, firewall policy, Linux hardening and forensics, network-flow analysis, authorized penetration-test governance and flash-memory forensics.
+- One additional web-application-security candidate was rejected for a Git LFS SHA-256 mismatch. Its expected manifest digest was not changed and the source was not used.
+- The nine PDFs were partially inspected only. The selected pages do not establish complete coverage of any of the books; source-specific age, jurisdiction, methodology and evidence limitations are recorded.
+- The current working P2 basis is now 34 partially inspected PDFs and 103 records (EX-001–EX-103). The previous P2 PASS in run `47990159815` remains scoped to the 25-PDF / 85-record basis. Batch 07 is not accepted into P3 until a fresh independent three-judge P2 gate passes.
+- The upstream catalogue remains read-only. Licensing remains unresolved; only short derived summaries and page references are committed.
+
+**Current P2 position:** Batch 07 extraction drafted; expanded 34-PDF / 103-record independent P2 gate pending. P3/P4 remain accepted only for the prior 25-PDF / 85-record basis. The comprehensive 651-entry reconstruction remains IN PROGRESS.

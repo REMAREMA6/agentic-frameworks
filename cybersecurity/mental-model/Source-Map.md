@@ -195,3 +195,13 @@ The P1 statements above are preserved as a historical record of what was known a
 - The upstream catalogue remains read-only. Only derived summaries and page references are retained in the target repository. Licensing uncertainty remains unresolved.
 
 This update establishes actual document-level understanding for the selected pages only. It does not establish that the ten books, their full subject areas, or the 651-entry catalogue have been comprehensively reconstructed.
+
+
+## 12. Expanded P2/P3/P4 sample gates (2026-12-08)
+
+The fifteen-PDF / 63-record sample has now passed all three independent gates:
+- P2 extraction: run 47987453014 — Traceability, Cognitive Content and Domain Relevance PASS.
+- P3 analysis: run 47987961850 — Traceability, Cognitive Content and Domain Relevance PASS.
+- P4 representation: run 47988447622 — Traceability, Cognitive Content and Domain Relevance PASS.
+
+These gates validate only the declared sample. The 651-entry source catalogue still has 636 entries outside the current inspection sample. The original P1 Source Map verdict remains unchanged: the user explicitly admitted it into P2 after the P1 Cognitive Content FAIL. The source catalogue remains read-only and upstream licensing remains unresolved.

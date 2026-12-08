@@ -21,8 +21,8 @@ The Mental Model output is kept separate from the source catalogue. All reconstr
 | GitHub Actions judge runner | IMPLEMENTED; LIVE EXECUTION VERIFIED |
 | P2 — ACCEPTED for 61 partially inspected PDFs / 152 records; full-Kit extraction outstanding |
 | P2 validation gate | PASS — unanimous three-judge result in run `48008154340` for 61 PDFs / EX-001–EX-152 |
-| P3 — ACCEPTED for 51 PDFs / EX-001–EX-129; full-Kit analysis outstanding |
-| P3 validation gate | PASS — unanimous three-judge result in run `48000471431` for 51 PDFs / EX-001–EX-129 |
+| P3 — ACCEPTED for 51 PDFs / EX-001–EX-129; Batch 10 extension in progress for 61 PDFs / EX-001–EX-152 |
+| P3 validation gate | Prior PASS for 51 PDFs in run `48000471431`; Batch 10 expanded gate queued in run `48009075596` |
 | P4 — ACCEPTED for 51 PDFs / EX-001–EX-129; comprehensive model outstanding |
 | Final validation gate | PASS — unanimous three-judge result in run `48000883909` for 51 PDFs / EX-001–EX-129 |
 | Build Report | STATUS CORRECTED — BUILD-REPORT.md; see completion-claim incident |
@@ -586,3 +586,15 @@ The working P2 basis is now 51 partially inspected PDFs and 129 records (EX-001�
 - Gate report preserved in `P2-GATE-REPORT-BATCH-10.md`; detailed extraction in `P2-EXTRACTION-BATCH-10.md`.
 - P3 and P4 remain accepted for 51 PDFs / EX-001–EX-129 only. The next work is to extend the three P3 models from EX-130–EX-152 and run the expanded P3 gate, then extend and gate P4.
 - Batch 11 remains blocked until P3 and P4 both pass for 61 PDFs / EX-001–EX-152.
+
+
+## Session 35 — Batch 10 P3 models extended and gate submitted (2026-12-08)
+
+- P2 Batch 10 gate remains PASS: run `48008154340`, all three independent judges PASS.
+- Extended `P3-CUE-STRATEGY-MODEL.md` with CS-50–CS-57.
+- Extended `P3-DECISION-MODEL.md` with D-65–D-74.
+- Extended `P3-JUDGMENT-CRITERIA-MODEL.md` with JC-64–JC-73.
+- Updated `P3-ANALYSIS-WORK-REPORT.md` to describe the 61-PDF / EX-001–EX-152 evidence boundary and the Batch 10 extension.
+- Submitted the expanded P3 basis through `judge-requests/p3-analysis.json`.
+- **P3 gate run:** `48009075596`, queued/in progress.
+- **Exact next action:** verify the three independent P3 verdicts and consolidated gate report. If P3 passes, update the P3 gate report and extend P4 for the 61-PDF / 152-record basis. Do not begin Batch 11.

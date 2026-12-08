@@ -98,8 +98,11 @@ jobs:
               pages = full.decode("utf-8", errors="replace").split("\f")
               while pages and not pages[-1].strip():
                   pages.pop()
-              if len(pages) != page_count:
-                  raise SystemExit("Page-index mismatch after text extraction: " + rel + " expected=" + str(page_count) + " extracted=" + str(len(pages)))
+              if len(pages) > page_count:
+                  raise SystemExit("Page-index overflow after text extraction: " + rel + " expected=" + str(page_count) + " extracted=" + str(len(pages)))
+              if len(pages) < page_count:
+                  # Preserve PDF page numbering when trailing blank/image-only pages have no form-feed text block.
+                  pages.extend([""] * (page_count - len(pages)))
               slug = re.sub(r"[^A-Za-z0-9._-]+", "-", rel).strip("-")
               dest = out / (f"{index:02d}-{slug}.txt")
               page_meta = []

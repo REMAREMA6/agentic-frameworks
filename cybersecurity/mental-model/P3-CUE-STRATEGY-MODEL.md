@@ -1,9 +1,9 @@
 # Cybersecurity Kit — P3 Cue / Strategy Model
 
 - Phase: P3 — Analyze
-- Input: accepted P2 Extraction Log and Batches 05–10, EX-001–EX-152
-- Evidence scope: selected pages from sixty-one partially inspected PDFs
-- Status: P3 PASS for 61 partially inspected PDFs / EX-001–EX-152 in run 48009075596
+- Input: accepted P2 Extraction Log and Batches 05–11, EX-001–EX-180
+- Evidence scope: selected pages from seventy-one partially inspected PDFs
+- Status: working P3 extension for 71 partially inspected PDFs / EX-001–EX-180; previous P3 PASS for 61 PDFs / EX-001–EX-152 in run 48009075596; new P3 gate pending
 - Boundary: provisional cross-source model of the inspected sample, not all 651 catalogue entries and not one unified expert.
 
 A cue is a condition, signal, constraint or question that changes what action is appropriate. A strategy is a source-supported response. Shared patterns are grouped only where the P2 records support the connection.
@@ -807,3 +807,141 @@ The P3 models now cover 34 partially inspected PDFs and EX-001–EX-103. The ear
 - Majority voting: prohibited
 - Consolidated P3 status: **PASS** for 61 partially inspected PDFs / EX-001–EX-152.
 - Full 649-PDF catalogue reconstruction remains IN PROGRESS.
+
+
+## 12. New Execution Batch 2 / repository Batch 11 cross-source patterns — P3 working extension
+
+P2 passed for the expanded 71-PDF / 180-record basis in run [48015337676](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48015337676). The following cue/strategy patterns are working P3 analysis pending the independent P3 gate.
+
+### CS-58 — Treat inspection capacity as part of firewall security
+**Cues:** policy size and complexity; integrated inspection functions; rising traffic volume; packet queues or missed inspection.
+
+**Strategy:** evaluate rule processing, integrated-function load, throughput and inspection coverage together. Do not infer that a logically correct firewall policy is effective if the system cannot process the traffic.
+
+**Evidence:** EX-153–EX-154; SRC-097 PDF pp. 2–3, 10.
+
+**Boundary:** the source is a 2010 Microsoft ISA 2006 experiment, not current product guidance.
+
+### CS-59 — Treat control-data timing as a cyber-physical security property
+**Cues:** delayed sensor/control packets; communication latency; bounded state but possible unsafe operating range.
+
+**Strategy:** include delay in the threat model even when payload integrity is preserved. Assess stability and safety separately, and use the paper's tandem assessment only within a system model and simulation environment that support it.
+
+**Evidence:** EX-155–EX-158; SRC-098 PDF pp. 1–3, 5, 8–11.
+
+**Boundary:** synchronized clocks and high-fidelity simulation are assumptions; the proposed mitigation is specific to the studied AGC model.
+
+### CS-60 — Match OpenPGP interaction and verification to the user's threat model
+**Cues:** confidentiality vs authentication requirements; varying user risk; warning habituation; a signed message whose identity/context may be inconsistent.
+
+**Strategy:** make threat-model assumptions explicit, tune defaults and confirmations to the user's risk, and verify key identity and message context rather than treating a signature alone as complete sender authentication.
+
+**Evidence:** EX-159–EX-162; SRC-099 PDF pp. 9–13, 100–103, 106–112.
+
+**Boundary:** the 2017 advanced introduction is not a complete reference; some OpenPGP criticism sections are incomplete in the sampled pages.
+
+### CS-61 — Treat censorship and bridge reachability as time- and vantage-dependent
+**Cues:** blocking duration, per-IP vs per-port behavior, scanner activity, geography and measurement date.
+
+**Strategy:** record vantage point, observation period and network conditions; repeat measurements before treating a blocking or circumvention result as current.
+
+**Evidence:** EX-163–EX-164; SRC-100 PDF pp. 1–7.
+
+**Boundary:** findings describe a bounded 2018 study, not current global censorship behavior.
+
+### CS-62 — Evaluate privacy leakage across repeated location-dependent relay choices
+**Cues:** guard selection depends on client location; adversary observes choices over time; average-case results hide worst-case outcomes.
+
+**Strategy:** evaluate multiple privacy metrics and worst-case composition across repeated selections. Compare privacy leakage with routing-attack resilience and performance.
+
+**Evidence:** EX-165–EX-167; SRC-101 PDF pp. 1–6, 10–16.
+
+**Boundary:** results depend on the paper's 2017 Tor consensus, CAIDA topology and top-93-AS model.
+
+### CS-63 — Preserve SSD evidence by reasoning about the entire storage path
+**Cues:** TRIM support; operating system and filesystem; controller/firmware; interface; write-blocking acquisition; post-TRIM read behavior.
+
+**Strategy:** establish the host, filesystem, interface and device/controller conditions before interpreting deleted-data recoverability. Do not assume an external write blocker stops internal SSD cleanup.
+
+**Evidence:** EX-168–EX-170; SRC-102 PDF pp. 3–6, 8, 12–19.
+
+**Boundary:** the 2014 vendor paper's device/OS examples are historical and model-dependent.
+
+### CS-64 — Reason about Linux packet filtering through packet path, chain order and state
+**Cues:** intended packet-flow point; table function; ordered match rules; end-of-chain policy; related packets or NAT.
+
+**Strategy:** identify the hook/chain and table, inspect rule order and policy, and distinguish stateless packet matching from connection-tracking context.
+
+**Evidence:** EX-171–EX-173; SRC-103 PDF pp. 6–15, 32–34.
+
+**Boundary:** iptables 1.2.7a and Linux 2.4/most 2.6 are historical; this is not current nftables guidance.
+
+### CS-65 — Review defensive controls for secondary effects on routing and availability
+**Cues:** DoS mitigation, guard selection, fallback behavior and route changes.
+
+**Strategy:** consider how a control changes subsequent client or system behavior, not only whether it blocks the immediate abusive event. Treat preliminary attack concepts as hypotheses requiring stronger validation.
+
+**Evidence:** EX-174–EX-175; SRC-104 PDF pp. 1–2.
+
+**Boundary:** two-page preliminary poster; operational triggering details are not reproduced.
+
+### CS-66 — Evaluate traffic privacy defenses against the observable metadata and their operational cost
+**Cues:** encrypted payloads; packet direction, size and timing; classifier performance; bandwidth and delay overhead.
+
+**Strategy:** assess what metadata remains visible and evaluate defenses in the intended open- or closed-world scenario while reporting privacy effectiveness and overhead.
+
+**Evidence:** EX-176–EX-178; SRC-105 PDF pp. 1–4, 10–13.
+
+**Boundary:** the RBP results are dataset/classifier-specific and do not establish universal effectiveness or overhead.
+
+### CS-67 — Include implementation leakage in cryptographic assurance
+**Cues:** timing, power, processor state or other implementation observations correlate with secret-dependent computation.
+
+**Strategy:** assess the concrete implementation as well as the mathematical primitive. Do not equate abstract cipher strength with resistance to side-channel leakage.
+
+**Evidence:** EX-179–EX-180; SRC-106 PDF pp. 1–3, 12–13.
+
+**Boundary:** historical paper and older product ciphers; no modern countermeasure standard is established by the sampled pages.
+
+## 13. Batch 11 cross-source synthesis and non-equivalences
+
+### CS-68 — Distinguish content confidentiality from timing, traffic and implementation leakage
+**Cues:** encrypted messages or payloads are assumed to conceal all information; timing, packet patterns, path choices or implementation behavior remain observable.
+
+**Strategy:** state the protected property and adversary view explicitly. Evaluate message encryption, traffic-pattern privacy, route privacy and implementation leakage as separate security questions.
+
+**Evidence:** EX-159–EX-162, EX-165–EX-167, EX-176–EX-180.
+
+**Boundary:** these sources address different systems and adversaries; they do not establish a single universal metadata-defense mechanism.
+
+### CS-69 — Treat availability and privacy as properties that can be affected by defensive controls
+**Cues:** inspection overhead, delayed control traffic, load shedding, relay-selection bias, censorship and traffic padding.
+
+**Strategy:** evaluate the security benefit alongside service availability, performance and affected-user cost. Preserve source-specific evidence rather than assuming that a stronger control is always better.
+
+**Evidence:** EX-153–EX-158, EX-163–EX-167, EX-174–EX-178.
+
+**Boundary:** this is a cross-source analytical synthesis, not a common rule prescribed by any one source.
+
+**Status:** CS-58–CS-69 are working P3 analysis for the 71-PDF / EX-001–EX-180 basis. Independent P3 validation is pending.
+
+## 14. Batch 11 source-specific strategy index
+
+| Branch | Strategy focus | Evidence |
+|---|---|---|
+| Firewall performance and inspection coverage | Evaluate throughput, rule complexity and integrated inspection load | EX-153–EX-154 |
+| Cyber-physical timing and safety | Distinguish delay, stability and safety; model mitigation trade-offs | EX-155–EX-158 |
+| GnuPG threat model and message authenticity | Match interaction to user risk; verify key identity and message context | EX-159–EX-162 |
+| Tor censorship measurement | Preserve time, vantage point and reachability context | EX-163–EX-164 |
+| Differentially private guard selection | Measure worst-case leakage across repeated choices | EX-165–EX-167 |
+| SSD forensic acquisition | Establish TRIM, controller and storage-path conditions | EX-168–EX-170 |
+| Linux packet filtering | Trace hooks, rule order, policy and connection state | EX-171–EX-173 |
+| Application-layer routing side effects | Assess defensive-control effects on route and availability | EX-174–EX-175 |
+| Website-fingerprinting defense | Evaluate metadata concealment and bandwidth/delay cost | EX-176–EX-178 |
+| Cryptographic implementation leakage | Assess side-channel exposure beyond the abstract primitive | EX-179–EX-180 |
+
+## 15. Batch 11 gate status
+
+- P2: PASS for 71 PDFs / EX-001–EX-180 in run [48015337676](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48015337676).
+- P3: pending independent three-judge validation for this expanded basis.
+- P4: not started for this extension; wait for P3 PASS.

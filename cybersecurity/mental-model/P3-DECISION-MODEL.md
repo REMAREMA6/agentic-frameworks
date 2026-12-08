@@ -1,8 +1,8 @@
 # Cybersecurity Kit — P3 Decision Model
 
 - Phase: P3 — Analyze
-- Input: P2 Extraction Log, EX-001–EX-040
-- Evidence scope: selected pages from five partially inspected PDFs
+- Input: P2 Extraction Log and P2 Batch 05, EX-001–EX-063
+- Evidence scope: selected pages from fifteen partially inspected PDFs
 - Status: ACCEPTED — independent P3 gate PASS (run 47876527768)
 - Boundary: source-grounded decision points and conditional branches, not one universal workflow.
 
@@ -155,3 +155,115 @@
 | EX-035–040 | Applied Cryptography | pp. 1–3, 18–19, 29–34, 67–68, 366–378, 809–816, 846 | 725–790 |
 
 All decision points are groupings of cited P2 records; no uninspected section is used.
+
+
+## 9. Batch 05 decision extension
+
+The following decision points are added from the independently accepted Batch 05 records. They are conditional branches, not a universal sequence.
+
+### D-16 — Is the proposed adversarial test explicitly authorized and scoped?
+
+**Cues:** written authorization absent; target ranges or exclusions unclear; technique may exceed the rules of engagement.
+
+**Decision:** do not treat technical access as permission. Establish authorized assets, exclusions, statement of work and rules before testing. Use discovery results to guide only in-scope tests.
+
+**Evidence:** EX-041–EX-043, EX-061; PenTest+ PDF pp. 60, 69–73, 81–82; Nmap PDF pp. 77–99. Batch 05 lines 34–72, 294–306.
+
+### D-17 — Which security property is actually required?
+
+**Cues:** “encrypted” is used as the sole security requirement; integrity or peer authentication is not specified; a design has competing latency, battery or availability constraints.
+
+**Decision:** state confidentiality, integrity, authenticity, authorization and availability needs separately. Choose the protection layer and activation policy against the actual use case.
+
+**Evidence:** EX-044, EX-048, EX-057–EX-060; Batch 05 lines 73–85, 125–150, 242–293.
+
+### D-18 — Can the monitoring system observe and respond to the event without causing collateral denial of service?
+
+**Cues:** anomalous traffic or service logs are missing; shared-path congestion; coarse controls may block legitimate devices; no policy/enforcement path exists.
+
+**Decision:** verify telemetry coverage, select relevant indicators, distinguish suspicious from legitimate activity where feasible, and define the policy-to-enforcement path. Protect the management plane.
+
+**Evidence:** EX-045–EX-046, EX-055; Batch 05 lines 86–111, 216–228.
+
+### D-19 — Does the network design create an unintended path across trust domains?
+
+**Cues:** public-facing workload is connected to a corporate network; broad network rules; multi-domain controllers expose unnecessary details.
+
+**Decision:** segment workloads, restrict inbound/outbound paths, and preserve administrative boundaries while exposing only the abstractions required for orchestration.
+
+**Evidence:** EX-047, EX-054; Batch 05 lines 112–124, 203–215.
+
+### D-20 — Is a storage credential or temporary access token broader than the task requires?
+
+**Cues:** shared account key embedded in code; public container; SAS permissions/time/network scope broader than necessary.
+
+**Decision:** avoid embedded shared keys; restrict public access; scope temporary tokens to resource, permission, time and network; rotate credentials after exposure.
+
+**Evidence:** EX-053; Azure Applications PDF pp. 108–114. Batch 05 lines 190–202.
+
+### D-21 — Is the evidence acquisition path inside the suspected compromise boundary?
+
+**Cues:** rootkit/bootkit may hook storage reads; firmware may manipulate software acquisition; guest-installed tools would change the suspect VM.
+
+**Decision:** assess the trust boundary of the acquisition layer. Where feasible, use a collection path outside the suspected compromise boundary and document platform constraints and any state change.
+
+**Evidence:** EX-050–EX-052, EX-063; Batch 05 lines 151–189, 320–332.
+
+### D-22 — Can the evidence collection remain selective and proportionate in a multi-tenant cloud?
+
+**Cues:** host-wide acquisition could expose other tenants; provider cooperation is uncertain; snapshot or suspension changes availability.
+
+**Decision:** prefer selective acquisition of the relevant VM, record provider dependencies, and document the operational/evidentiary trade-off between snapshots and suspension.
+
+**Evidence:** EX-063; Cloud VPS Forensics thesis PDF pp. 43–51. Batch 05 lines 320–332.
+
+### D-23 — Does mobile data protection keep the key separate from the data?
+
+**Cues:** sensitive local data is encrypted but key material is embedded in the application or stored beside ciphertext; device storage can be accessed outside the app's normal isolation.
+
+**Decision:** assess attacker capability and separate key custody from ciphertext. Choose key lifecycle and retrieval based on security needs and usability.
+
+**Evidence:** EX-056; Android Security PDF pp. 65–82. Batch 05 lines 229–241.
+
+### D-24 — Is the client authenticating the intended server and validating untrusted input?
+
+**Cues:** certificate/hostname checks are disabled; encryption is mistaken for identity assurance; network or user input reaches privileged operations.
+
+**Decision:** validate the peer identity and certificate chain; validate all untrusted input before use; constrain privileged code and avoid sensitive exception/log disclosure.
+
+**Evidence:** EX-057, EX-062; Android Security PDF pp. 85–100; Enterprise Web Applications PDF pp. 89–104. Batch 05 lines 242–254, 307–319.
+
+### D-25 — Is the cryptographic claim defined against a bounded adversary and sound randomness?
+
+**Cues:** security is claimed from key length alone; adversary budget or success probability unspecified; non-cryptographic PRNG or API error handling is used.
+
+**Decision:** state the security notion and attacker resources; use a cryptographic random source; handle errors, incomplete reads and unbiased range mapping; account for protocol and key lifecycle.
+
+**Evidence:** EX-058–EX-060; Serious Cryptography PDF pp. 64–84, 346–366. Batch 05 lines 255–293.
+
+### D-26 — Is a host absent, or merely invisible to the chosen discovery probe?
+
+**Cues:** ICMP response absent; firewall behavior differs by probe type; target scope has not been checked.
+
+**Decision:** verify target scope and exclusions; use suitable discovery probes; treat silence as inconclusive where filtering may suppress the probe.
+
+**Evidence:** EX-061; Nmap Network Scanning PDF pp. 77–99. Batch 05 lines 294–306.
+
+### D-27 — Is this recommendation still valid for the target platform and version?
+
+**Cues:** historical product names, APIs, commands or architecture; source inspection covers only selected pages; proposed design is mistaken for deployed evidence.
+
+**Decision:** preserve the source's date/platform boundary and verify current operational details before applying the recommendation. Do not infer absent content from uninspected pages.
+
+**Evidence:** EX-044–EX-063; Batch 05 lines 73–332, 398–410.
+
+## 10. Expanded decision dependencies and non-equivalences
+
+- D-16 establishes authority and target scope before D-26 discovery or any later exploitation; discovery tooling does not grant authorization.
+- D-17 separates confidentiality, integrity and authentication; successful encryption does not prove peer identity or authenticated data.
+- D-18 depends on D-17's property definition and on telemetry being available; monitoring and automated response are distinct capabilities.
+- D-19 and D-20 constrain network reach and credential authority; a secure channel does not compensate for an overbroad network path or shared key.
+- D-21 and D-22 are acquisition decisions: the trustworthiness of the acquisition layer and the privacy/availability consequences must both be considered.
+- D-23 and D-24 are application-layer decisions; transport security does not solve local key custody or unsafe input handling.
+- D-25 evaluates cryptographic claims; it is not interchangeable with ordinary implementation testing or a compliance check.
+- D-27 is a qualification rule for applying historical evidence, not a source-derived security control.

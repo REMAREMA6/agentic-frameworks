@@ -153,35 +153,39 @@ The Batch 1 full-read workflow successfully retrieved and extracted the ten PDFs
 The encrypted artifact from run [48031901307](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48031901307) is not accepted as an inspection deliverable and must not be used to claim progress. Do not attempt another encryption-based handoff.
 
 
-## Execution assessment — builder runtime not yet available (2026-12-08)
+## Execution-process correction — established agent-side build workflow recovered (2026-12-08)
 
-**Status: BLOCKED before P1 content review. No source material is marked inspected or completed.**
+**Status: P1 content review has not started. This correction withdraws the earlier, premature conclusion that a separate builder runtime is required.**
 
-### Verified repository facts
+### Verified prior method
 
-- The latest retrieval workflow run is [48034259522](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48034259522), not only the earlier run 48031901307. It succeeded at selective LFS retrieval, SHA-256 and PDF page-count verification, page-separated text extraction, OCR attempts, encryption, and artifact upload.
-- Run 48034259522 uploaded encrypted artifact ID `16155536668` (7,136,902 bytes; expires 2026-12-09 09:56:45 UTC). It repeats the inaccessible encrypted-package design and is not review evidence.
-- The existing `.github/workflows/mental-model-judges.yml` passes `secrets.KILOCODE_MODEL_FOR_JUDGES` only to the isolated judge jobs, which execute `tools/mental-model-judges/judge.mjs` using `stealth/tinsel-alpha`.
-- The judge runner is not a source-analysis/build runner. The existing Batch 1 full-read workflow has no P1/P2 source-analysis step, no call to the Mental Model Agent, and no use of a builder credential.
-- The Mental Model Agent instructions require the builder to perform P1–P4 itself and use the three judges only as independent gates. A judge-only credential must not silently be repurposed as a builder credential.
-- The repository's existing ops branches for the Actions inspection bot only changed how the retrieval workflow was dispatched; they do not provide a source-analysis runtime or solve the inaccessible encrypted package.
+The preserved build and the Mental Model Agent methodology establish the following division of work:
 
-### Correct status
+1. GitHub Actions selectively retrieves the requested Git-LFS PDFs, verifies SHA-256 and page counts, extracts page-indexed text, and packages a short-retention inspection artifact.
+2. The active Mental Model Agent is the builder. It reads the retrieved source material, performs P1–P4, authors the Source Map, extraction records and analysis models, and writes the project artifacts. A separate builder API or builder secret is not part of this method.
+3. GitHub Actions runs the three independent judges as gates. The judge-only secret `KILOCODE_MODEL_FOR_JUDGES` remains limited to those judge jobs and must not be repurposed as a builder credential.
+4. The builder consumes the three independent verdicts, resolves disagreements through the user where required, and proceeds only after the relevant gate passes.
+
+This is corroborated by the Mental Model Agent instructions in `REMAREMA6/mental-model-agent` and the preserved readable inspection artifact from run [48006756509](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48006756509), artifact `16144270102`. That earlier artifact is evidence of the transfer mechanism only; it contains earlier sampled material and is not evidence for this fresh Batch 1.
+
+### Batch 1 correction required
+
+The current full-read workflow runs [48031901307](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48031901307) and [48034259522](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48034259522) successfully retrieved and extracted all 1,399 pages, but encrypted their artifacts to a certificate for which the active builder did not have the private key. Those artifacts remain unusable for inspection and are not review evidence.
+
+The correct next step is to restore the proven readable, short-retention artifact handoff for this Batch 1, while controlling the contents and chunk sizes so the builder can inspect every page. The original PDFs, complete extracted book text, OCR intermediates and page images must remain temporary; do not commit them or publish full-book text. Persist only permitted derived records, concise supporting excerpts, exact source/page pointers, coverage metadata, and gate results.
+
+### Current verified status — unchanged
 
 | Measure | Verified state |
 |---|---:|
 | PDFs retrieved and integrity-verified | 10/10 |
 | PDF pages extracted into page-separated text | 1,399/1,399 |
 | Pages reviewed by the Mental Model Agent | 0/1,399 |
-| P1 Source Map built from page contents | NOT STARTED |
+| P1 Source Map based on page contents | NOT STARTED |
 | P1 independent gate | NOT STARTED |
 | P2 source-specific extraction | NOT STARTED |
 | P2 independent gate | NOT STARTED |
 | P3 / P4 | NOT STARTED |
 | Materials COMPLETED | 0/10 |
 
-### Required next execution change
-
-Replace the encrypted handoff with an in-run analysis execution that consumes the page contents inside the Actions runner and writes only permitted derived records, exact page references, coverage metadata, and independent judge results. This requires an authorized builder execution path distinct from the judge-only path, or an already-approved agent runtime discovered in the repository. Do not request or assume a new secret until repository decisions and existing credentials/runtime options have been fully checked. Do not use `KILOCODE_MODEL_FOR_JUDGES` as a builder credential without explicit authorization.
-
-No phase or material status is advanced by this assessment. The next action is to implement and execute the approved in-run builder path; the batch remains BLOCKED at P1 content review until that exists.
+No phase or material status advances from this correction. The earlier “builder runtime not yet available” assessment is withdrawn; the actual outstanding issue is the Batch 1 retrieval workflow's unusable encrypted handoff. The next action is to adapt that workflow to the established readable artifact process, retrieve reviewable chunks, and begin P1 with the active Mental Model Agent.

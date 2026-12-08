@@ -1,8 +1,8 @@
 # Cybersecurity Kit — P3 Cue / Strategy Model
 
 - Phase: P3 — Analyze
-- Input: P2 Extraction Log, EX-001–EX-040
-- Evidence scope: selected pages from five partially inspected PDFs
+- Input: P2 Extraction Log and P2 Batch 05, EX-001–EX-063
+- Evidence scope: selected pages from fifteen partially inspected PDFs
 - Status: ACCEPTED — independent P3 gate PASS (run 47876527768)
 - Boundary: provisional cross-source model of the inspected sample, not all 651 catalogue entries and not one unified expert.
 
@@ -112,3 +112,96 @@ A cue is a condition, signal, constraint or question that changes what action is
 ## 4. Analysis status
 
 This is a P3 grouping of P2 evidence, not new source extraction. Every pattern is anchored to P2 extraction IDs and PDF page locations; repository line pointers are in the P2 log. No item without a P2 anchor is admitted.
+
+
+## 5. Batch 05 extension — additional cross-source cues and strategies
+
+The accepted P2 basis now contains fifteen partially inspected PDFs and EX-001–EX-063. The following patterns extend the original five-domain analysis; they do not collapse the new domains into one universal workflow.
+
+### CS-10 — Establish authorization and scope before adversarial testing
+
+**Cues:** a proposed test lacks written authorization, the target set is ambiguous, or the planned technique may exceed the agreed rules of engagement.
+
+**Strategy:** establish the statement of work, authorized assets, exclusions and rules before testing. Use reconnaissance to guide later tests, and convert findings into actionable remediation rather than treating tool output as the final product.
+
+**Evidence:** EX-041–EX-043, EX-061; PenTest+ PDF pp. 60, 69–73, 81–82, 88–89; Nmap Network Scanning PDF pp. 77–99. P2 Batch 05 lines 34–72, 294–306.
+
+**Boundary:** the penetration-testing guide is a certification process model; the Nmap pages cover host discovery only. Neither supplies jurisdiction-specific legal advice or a complete scanning standard.
+
+### CS-11 — Specify confidentiality, integrity and peer authenticity separately
+
+**Cues:** a design is described only as “encrypted”; integrity protection is absent; a client accepts a server without validating its identity; a cryptographic claim has no explicit adversary model.
+
+**Strategy:** identify the exact security property required. Evaluate confidentiality, integrity, authentication and availability independently. For secure channels, validate the peer identity and authenticated records; for cryptographic claims, state the adversary and resource assumptions.
+
+**Evidence:** EX-044, EX-048, EX-056–EX-060; 5G System Design PDF pp. 253–255; Enterprise Network/Security Management PDF pp. 487–489; Android Security PDF pp. 65–100; Serious Cryptography PDF pp. 64–84, 346–366. P2 Batch 05 lines 73–85, 125–150, 229–293.
+
+**Boundary:** a 5G architectural proposal, a legacy Android security book and a cryptography text address different protocol and implementation layers. They support property separation, not one interchangeable configuration.
+
+### CS-12 — Security automation needs observable signals, policy decisions and protected enforcement
+
+**Cues:** network anomalies are visible but no decision/action path exists; monitoring does not receive a service's logs; a proposed automated action could block legitimate users; management/orchestration components are exposed.
+
+**Strategy:** separate monitoring, analysis, policy recommendation and enforcement. Verify that relevant logs and signals are actually collected. Make mitigation selective where legitimate and malicious activity can be distinguished. Protect the control and orchestration plane as a critical asset.
+
+**Evidence:** EX-045, EX-046, EX-055; 5G System Design PDF pp. 254–258; Azure Applications PDF pp. 223–241. P2 Batch 05 lines 86–111, 216–228.
+
+**Boundary:** the 5G loop is proposed architecture, and the Azure monitoring examples use historical product versions. No universal detection threshold or automated response safety case is established.
+
+### CS-13 — Constrain access and network reach across trust boundaries
+
+**Cues:** public-facing and corporate-connected workloads share a network path; storage credentials are broad or embedded; application code has more authority than required; multi-domain controllers expose more detail than necessary.
+
+**Strategy:** apply least privilege to users, applications, tokens and infrastructure. Segment public and private workloads. Scope temporary storage access. Use abstractions that preserve administrative boundaries while allowing necessary end-to-end coordination.
+
+**Evidence:** EX-047–EX-049, EX-053–EX-054, EX-062; 5G System Design PDF pp. 261–273; Enterprise Network/Security Management PDF pp. 489–492; Azure Applications PDF pp. 108–114, 164–166, 180–182; Enterprise Web Applications PDF pp. 89–104. P2 Batch 05 lines 112–150, 190–215, 307–319.
+
+**Boundary:** the Azure and .NET examples are historical. The shared principle is access and trust-boundary reduction; specific product controls require current documentation.
+
+### CS-14 — Assess the trustworthiness of the evidence-acquisition path
+
+**Cues:** a suspected rootkit can intercept storage reads; firmware under examination may control the software acquisition path; a forensic tool must be installed inside the guest; provider-side evidence is incomplete.
+
+**Strategy:** identify the layer from which evidence is acquired and whether that layer may be compromised. Prefer acquisition paths outside the suspected compromise boundary where feasible. Preserve selective scope, tenant privacy, evidence integrity and the operational impact of snapshots or suspension.
+
+**Evidence:** EX-050–EX-052, EX-063; Rootkits and Bootkits PDF pp. 387–419; Cloud VPS Forensics thesis PDF pp. 43–51, 52–70. P2 Batch 05 lines 151–189, 320–332.
+
+**Boundary:** rootkit/firmware examples are platform-specific; the VMI thesis is a historical KVM case study. These sources do not establish one universal acquisition tool or admissibility rule.
+
+### CS-15 — Match application and cryptographic controls to key, input and implementation risks
+
+**Cues:** encrypted local data has a co-located or embedded key; a client encrypts traffic but skips peer validation; untrusted input reaches privileged or dynamic-code paths; random values are generated with a non-cryptographic PRNG.
+
+**Strategy:** separate key custody from ciphertext, validate peer identity, validate untrusted inputs, constrain privileged operations, protect logs and secrets, and use cryptographic randomness with correct API/error handling. Treat TLS protocol security, endpoint security and application authorization as distinct layers.
+
+**Evidence:** EX-056–EX-060, EX-062; Android Security PDF pp. 65–100; Serious Cryptography PDF pp. 64–84, 346–366; Enterprise Web Applications PDF pp. 89–104. P2 Batch 05 lines 229–293, 307–319.
+
+**Boundary:** legacy Android and .NET Framework APIs must not be copied into modern implementations without current platform verification.
+
+### CS-16 — Preserve source age, platform and evidence limits when reusing a recommendation
+
+**Cues:** a command, product name, API or security setting comes from an older platform; a book title implies broad coverage but only a narrow page range was inspected; a proposed architecture is mistaken for an implemented control.
+
+**Strategy:** attach date, platform and inspection-range caveats to the recommendation. Verify current operational details independently. Treat silence in selected pages as an evidence gap, not proof that the source lacks the topic.
+
+**Evidence:** EX-044–EX-063; P2 Batch 05 lines 73–332, 398–410.
+
+**Boundary:** this is an analysis rule across the sampled sources, not a direct prescription from one source.
+
+## 6. Expanded source-specific branches
+
+| Branch | Strategy focus | Evidence |
+|---|---|---|
+| Authorized penetration testing | Written authority, bounded target scope, reconnaissance-to-test dependency, actionable reporting | EX-041–EX-043; PenTest+ PDF pp. 60–89 |
+| 5G security and orchestration | Separate user-plane properties, selective DoS response, monitor/analyze/policy/enforce loop, multi-domain abstraction | EX-044–EX-047; 5G System Design PDF pp. 253–273 |
+| Enterprise defense architecture | Distinct security requirements, layered protection, least privilege, simplicity | EX-048–EX-049; Enterprise Network/Security Management PDF pp. 487–492 |
+| Malware and firmware forensics | Malware-specific parsing, acquisition-path trust, platform-aware firmware acquisition | EX-050–EX-052; Rootkits and Bootkits PDF pp. 387–419 |
+| Cloud application and network security | Storage-key scope, segmentation, corporate-network boundary, logging and posture monitoring | EX-053–EX-055; Azure Applications PDF pp. 106–126, 162–182, 221–241 |
+| Mobile application and cryptographic security | Key custody, peer authentication, input validation, CSPRNG, TLS 1.3 and bounded security claims | EX-056–EX-060; Android Security PDF pp. 63–103; Serious Cryptography PDF pp. 64–84, 346–366 |
+| Network discovery | Authorized target set, probe selection, firewall-aware interpretation of silence | EX-061; Nmap Network Scanning PDF pp. 75–99 |
+| Enterprise web application security | Threat modeling, least privilege, safe input/log/secret handling, serialization and privileged code boundaries | EX-062; Enterprise Web Applications PDF pp. 83–104 |
+| Cloud virtual-machine forensics | Hypervisor-level selective acquisition, guest-state impact, provider dependence and tenant privacy | EX-063; Cloud VPS Forensics thesis PDF pp. 41–70 |
+
+## 7. Updated analysis boundary
+
+P3 now groups accepted evidence from fifteen partially inspected PDFs and 63 extraction records. It remains a sample-based reconstruction, not a complete model of all 651 catalogue entries, not a single unified expert, and not a model of the Cybersecurity Kit's own runtime or routing logic. The original five-source patterns remain valid only within their original evidence boundaries; the new patterns are additions supported by EX-041–EX-063.

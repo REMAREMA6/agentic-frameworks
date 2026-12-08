@@ -73,9 +73,18 @@ All ten sources begin at NOT STARTED. The exact paths, expected hashes, and page
 |---|---|---|---|---|
 | Reset 1 | 2026-12-08 | Backed up previous output state; cleared active Mental Model output; established fresh Batch 1 scope | P1 source reading not yet started | Retrieve and inspect all pages of SRC-087–SRC-096; update per-source page coverage |
 
+## Retrieval execution log
+
+| Run | Status | Result |
+|---|---|---|
+| [48031567257](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48031567257) | BLOCKED | SHA-256 and PDF page-count checks passed for SRC-087–SRC-092; extraction stopped at SRC-093 because pdftotext returned 228 page blocks for a 229-page PDF. No artifact was produced and no material status changed. |
+| [48031901307](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48031901307) | IN PROGRESS | Retry after updating the extractor to preserve missing trailing blank/image-only page slots for OCR/visual review. |
+
+The first run is not accepted as a completed inspection. It does not change any source's 0/N inspected status. The retry must finish all ten sources, preserve every page number, and provide OCR/visual-review flags before page-by-page review begins.
+
 ## Blockers and gaps
 
-- None recorded yet. Retrieval and page-readability checks are pending.
+- The initial full-read attempt encountered a page-index mismatch on SRC-093; the corrected retry is in progress (see Retrieval execution log).
 
 ## Stop / resume
 

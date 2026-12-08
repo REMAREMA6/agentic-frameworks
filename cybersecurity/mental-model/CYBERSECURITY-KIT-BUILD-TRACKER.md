@@ -134,12 +134,12 @@ The Batch 1 full-read workflow successfully retrieved and extracted the ten PDFs
 
 ### Required correction
 
-1. Do not encrypt and upload another source-text package for this task.
-2. Process source contents inside the GitHub Actions runner while the job is running.
+1. Never reuse the inaccessible certificate/keypair from the failed runs. If a temporary artifact is required, create a fresh, short-lived encryption keypair for this execution; keep the private key outside the repository and verify that it decrypts a test payload before running the full retrieval.
+2. Encrypt the temporary page-indexed inspection package before uploading it from this public repository. Do not expose full-book text in logs or readable public artifacts.
 3. Keep original PDFs, full extracted text, page images, and OCR intermediates in the temporary runner workspace only; delete them when the job ends.
-4. Persist only permitted derived extraction records, concise evidence, exact source/page references, coverage metadata, and phase/judge outputs in the repository. Do not publish full-book text.
-5. Ensure the intended analysis step actually consumes the page contents before the runner exits. A successful download, extraction, hash check, or artifact upload is not evidence that a human/agent reviewed the pages.
-6. If the required in-run analysis cannot be executed, report the blocker and leave page-review and material-completion statuses unchanged.
+4. Download and decrypt the resulting artifact in the active builder environment before beginning content review. If decryption or integrity verification fails, stop and leave page-review and material-completion statuses unchanged.
+5. Persist only permitted derived extraction records, concise evidence, exact source/page references, coverage metadata, and phase/judge outputs in the repository. Do not publish full-book text.
+6. Ensure the active Mental Model Agent actually consumes the page contents. A successful download, extraction, hash check, encryption, or artifact upload is not evidence that a page was reviewed.
 7. Mark a material COMPLETED only after full page-by-page review, source-specific extraction, and the required independent gate pass.
 
 ### Incident impact

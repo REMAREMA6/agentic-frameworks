@@ -346,7 +346,7 @@ The assistant acknowledges that its earlier answer was misleading and that the u
 - Added EX-064–EX-085 (22 records) in P2-EXTRACTION-BATCH-06.md. The records include dark-web investigation evidence quality, darknet intelligence, zero trust, cloud shared responsibility/asset governance/incident telemetry, secure code review, web authentication/CSRF/TLS and historical breach-pattern analysis.
 - Expanded P2 judge run [47990159815](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47990159815) passed unanimously: Traceability PASS, Cognitive Content PASS, Domain Relevance PASS; no missing judges; majority voting prohibited.
 - The accepted P2 basis now contains twenty-five partially inspected PDFs and 85 records (EX-001–EX-085). Two sources in Batch 06 have only front-matter/architecture-level evidence; these are explicitly not treated as substantive technical guidance.
-- Next: expand P3 models with EX-064–EX-085, rerun P3, then expand and rerun P4. Continue additional source batches afterward; 626 catalogue entries remain outside the current sample.
+- Historical next action at that checkpoint: expand P3 and P4 for Batch 06, then continue source coverage. This was superseded by later sessions; the full catalogue remains incompletely inspected.
 
 
 ### Session 24 follow-up — Batch 06 P3 gate accepted (2026-12-08)
@@ -355,7 +355,7 @@ The assistant acknowledges that its earlier answer was misleading and that the u
 - The three P3 models now cover EX-001–EX-085 from twenty-five partially inspected PDFs.
 - New patterns include investigative evidence provenance, passive darknet intelligence and correlation, CTI sharing governance, zero-trust identity/device assurance, cloud responsibility/asset/telemetry, secure code review, web authentication/CSRF/TLS and sample-aware breach analytics.
 - P3 is accepted for the current 25-PDF/85-record sample. P4 must now be expanded to the same evidence boundary and pass a fresh independent P4 gate.
-- Full-kit reconstruction remains IN PROGRESS; 626 catalogue entries remain outside the sample.
+- Full-kit reconstruction remains IN PROGRESS; the sample at that historical checkpoint was non-exhaustive.
 
 
 
@@ -383,7 +383,7 @@ The assistant acknowledges that its earlier answer was misleading and that the u
 - P2: ACCEPTED for 25 partially inspected PDFs / EX-001–EX-085.
 - P3: ACCEPTED for 25 partially inspected PDFs / EX-001–EX-085.
 - P4: ACCEPTED for 25 partially inspected PDFs / EX-001–EX-085.
-- The overall Cybersecurity Kit reconstruction remains **IN PROGRESS**, not complete. 626 catalogue entries remain outside the sample. No PDF was read cover to cover. Direct SME validation, current operational validation, the Kit's own runtime/routing analysis and upstream licensing remain unresolved.
+- The overall Cybersecurity Kit reconstruction remains **IN PROGRESS**, not complete. The historical sample was non-exhaustive. No PDF was read cover to cover. Direct SME validation, current operational validation, the Kit's own runtime/routing analysis and upstream licensing remain unresolved.
 
 ### Next work
 
@@ -492,7 +492,7 @@ The working P2 basis is now 43 partially inspected PDFs and 115 records (EX-001�
 ### Current phase disposition
 
 - P2: **PASS** for 43 PDFs / 115 records.
-- P3/P4: **PASS** for the prior 34 PDFs / 103 records; Batch 08 extensions pending.
+- P3/P4: **PASS** for the prior 34 PDFs / 103 records at the time of Session 29; superseded by Session 30, which records the 43-PDF / 115-record passes.
 - Overall Cybersecurity Kit reconstruction remains **IN PROGRESS**. Direct SME validation, current operational validation, analysis of the Kit's own runtime/routing and upstream licensing review remain outstanding.
 
 

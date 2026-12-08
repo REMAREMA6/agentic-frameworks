@@ -50,4 +50,9 @@ P2 Batch 07 passed unanimously in run [47995374804](https://github.com/REMAREMA6
 - authorized penetration-test scope and reporting; and
 - flash-memory architecture and controlled acquisition comparisons.
 
-The P3 extension is a working analysis only until all three independent judges pass. The previous P3 PASS in run 47990593708 remains scoped to EX-001–EX-085. No PDF was read cover to cover; the source-age, jurisdiction, sample and methodology limits remain explicit.
+The P3 extension passed all three independent judges in run 47995752973. The previous P3 PASS in run 47990593708 remains historical for EX-001–EX-085. No PDF was read cover to cover; the source-age, jurisdiction, sample and methodology limits remain explicit.
+
+
+## Final gate result — Batch 07
+
+Run [47995752973](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47995752973) returned Traceability PASS, Cognitive Content PASS and Domain Relevance PASS. No judges were missing; majority voting was prohibited. P3 is accepted for thirty-four partially inspected PDFs / EX-001–EX-103.

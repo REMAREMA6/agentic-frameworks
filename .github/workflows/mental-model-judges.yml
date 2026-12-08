@@ -10,6 +10,7 @@ on:
       - "cybersecurity/mental-model/judge-requests/p2-extraction-batch-06.json"
       - "cybersecurity/mental-model/judge-requests/p2-extraction-batch-07.json"
       - "cybersecurity/mental-model/judge-requests/p2-extraction-batch-08.json"
+      - "cybersecurity/mental-model/judge-requests/p2-extraction-batch-09.json"
       - "cybersecurity/mental-model/judge-requests/p3-analysis.json"
       - "cybersecurity/mental-model/judge-requests/p4-final.json"
   workflow_dispatch:
@@ -99,6 +100,10 @@ jobs:
             elif grep -Fxq "cybersecurity/mental-model/judge-requests/p2-extraction-batch-08.json" <<< "$changed_files"; then
               echo "check_id=p2-extraction-batch-08" >> "$GITHUB_OUTPUT"
               echo "request_file=cybersecurity/mental-model/judge-requests/p2-extraction-batch-08.json" >> "$GITHUB_OUTPUT"
+              echo "reuse_p2=false" >> "$GITHUB_OUTPUT"
+            elif grep -Fxq "cybersecurity/mental-model/judge-requests/p2-extraction-batch-09.json" <<< "$changed_files"; then
+              echo "check_id=p2-extraction-batch-09" >> "$GITHUB_OUTPUT"
+              echo "request_file=cybersecurity/mental-model/judge-requests/p2-extraction-batch-09.json" >> "$GITHUB_OUTPUT"
               echo "reuse_p2=false" >> "$GITHUB_OUTPUT"
             elif grep -Fxq "cybersecurity/mental-model/judge-requests/p2-extraction-batch-05.json" <<< "$changed_files"; then
               echo "check_id=p2-extraction-batch-05" >> "$GITHUB_OUTPUT"

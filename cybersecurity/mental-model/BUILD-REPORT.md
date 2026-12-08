@@ -83,7 +83,7 @@ The build followed the Mental Model Agent's four-phase framework:
 - **P3 Analyze:** group accepted extractions into cues/strategies, decisions and judgment criteria while preserving domain-specific branches and contradictions.
 - **P4 Represent:** consolidate the three P3 models into an ACTA-style cognitive demands table and document scope, provenance and gaps.
 
-The P4 table uses the ACTA headings: difficult cognitive element, why difficult, common errors, and cues/strategies. It currently contains CD-01–CD-60 and 58 source-specific branches for the accepted 61-PDF / 152-record P2/P3 basis; the Batch 10 P4 gate remains pending. Cues and strategies are split into separate columns for readability. The ACTA table structure is a representation method, not a source of cybersecurity claims.
+The P4 table uses the ACTA headings: difficult cognitive element, why difficult, common errors, and cues/strategies. It currently contains CD-01–CD-60 and 58 branches (57 source-specific and one cross-source synthesis) for the accepted 61-PDF / 152-record P2/P3 basis; the Batch 10 P4 gate remains pending. Cues and strategies are split into separate columns for readability. The ACTA table structure is a representation method, not a source of cybersecurity claims.
 
 **Important methodological limitation:** ACTA's original cognitive-demand table is commonly populated from subject-matter-expert interviews and scenario/simulation work. This build used written source material, not direct SME interviews or simulations. Therefore, P4 is a source-grounded reconstruction of cognitive demands implied by the literature; it is not an empirical record of one expert's actual cognition. Any common error marked “inferred” is explicitly identified as analyst synthesis.
 
@@ -312,6 +312,6 @@ Three attempted candidates were excluded for distinct reasons: an LFS digest mis
 
 - **P2:** PASS for 61 partially inspected PDFs / EX-001–EX-152. Run [48008154340](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48008154340); Traceability, Cognitive Content and Domain Relevance all PASS.
 - **P3:** PASS for the same 61-PDF / 152-record basis. Run [48009075596](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48009075596); all three judges PASS.
-- **P4:** Working Mental Model now includes CD-51–CD-60 and ten new source-specific branches. The expanded P4 gate for 61 PDFs / EX-001–EX-152 is pending. The previous P4 PASS in run 48000883909 remains scoped to 51 PDFs / EX-001–EX-129.
+- **P4:** Working Mental Model now includes CD-51–CD-60 and nine new source-specific branches and one cross-source synthesis branch. The expanded P4 gate for 61 PDFs / EX-001–EX-152 is pending. The previous P4 PASS in run 48000883909 remains scoped to 51 PDFs / EX-001–EX-129.
 - The current sample is 61 of 649 catalogue PDFs; 588 PDFs remain outside the sample. The comprehensive reconstruction remains IN PROGRESS.
 

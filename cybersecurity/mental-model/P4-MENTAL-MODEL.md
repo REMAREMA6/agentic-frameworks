@@ -9,7 +9,7 @@
 
 ## IMPORTANT STATUS CORRECTION
 
-This document is a working expanded-sample representation of thirty-four partially inspected source PDFs and 103 extraction records. It is **not** the completed Mental Model requested for the full Cybersecurity Kit knowledge base. The original brief requires comprehensive reconstruction of the Kit's actual knowledge architecture, relationships, procedures, decision logic, judgment criteria, reasoning patterns and agent application. The earlier completion claim was incorrect and has been withdrawn. The expanded P2 and P3 gates now pass for the thirty-four-source / 103-record sample. P2 passed in run 47995374804 and P3 passed in run 47995752973. The P4 PASS in run 47992986042 remains scoped to the twenty-five-source / 85-record artifact; the Batch 07 P4 extension requires a fresh independent gate. Continue the work from the original source brief and `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`.
+This document is a working expanded-sample representation of thirty-four partially inspected source PDFs and 103 extraction records. It is **not** the completed Mental Model requested for the full Cybersecurity Kit knowledge base. The original brief requires comprehensive reconstruction of the Kit's actual knowledge architecture, relationships, procedures, decision logic, judgment criteria, reasoning patterns and agent application. The earlier completion claim was incorrect and has been withdrawn. The expanded P2, P3 and P4 gates now pass for the thirty-four-source / 103-record sample: P2 run 47995374804, P3 run 47995752973 and P4 run 47996137279. The P4 PASS in run 47992986042 remains historical for the twenty-five-source / 85-record artifact. Continue the work from the original source brief and `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`.
 
 ## 1. What this model represents
 
@@ -167,7 +167,7 @@ The cross-source demands above are organizing patterns, not a single procedure. 
 
 - **No single expert:** the catalogue combines different authors, disciplines, genres and purposes. This model does not claim one person's integrated mental model.
 - **No direct SME elicitation:** no subject-matter expert interview or simulation interview was conducted. The cognitive-demand explanations and any row marked inferred are analytical reconstructions from written evidence, not observed expert/novice performance.
-- **Limited source sample:** thirty-four PDFs were partially inspected; 103 records are not a representative sample of all 651 catalogue entries. The other 617 entries remain outside this sample.
+- **Limited source sample:** thirty-four PDFs were partially inspected; 103 records are not a representative sample of all 651 catalogue entries. The other 615 catalogue PDFs remain outside this sample.
 - **Uneven domain coverage:** the Linux Security Cookbook was only inspected at front matter/contents level; formal standards, detailed CTI sharing, incident response, identity governance and other catalogue areas require further justified sampling.
 - **Dated/limited material:** sources include historical Python/runtime tooling, U.S.-focused forensic legal discussion, a Version 0.5 cryptography draft, 2011–2014 darknet data, 2015 OWASP cheat sheets, 2019 cloud guidance and 2021 breach data. Current settings require current verification.
 - **No operational prescription:** this model is not a current incident-response playbook, legal opinion, configuration baseline, cryptographic implementation guide or compliance standard.
@@ -317,7 +317,7 @@ SRC-057's inspected pages are front matter/contents only; SRC-058 is architectur
 
 P2 Batch 07 passed unanimously in run [47995374804](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47995374804), and the expanded P3 analysis passed unanimously in run [47995752973](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47995752973). This working P4 extension adds CD-25–CD-33 and nine domain-specific branches for EX-086–EX-103.
 
-The extension preserves ACTA boundaries: cognitive-pressure explanations are evidence-grounded analytical explanations, common errors are inferred rather than observed novice performance, and no SME interview or simulation has been conducted. The previous P4 PASS in run 47992986042 remains scoped to twenty-five PDFs / 85 records. A fresh P4 three-judge gate is required for thirty-four PDFs / 103 records.
+The extension preserves ACTA boundaries: cognitive-pressure explanations are evidence-grounded analytical explanations, common errors are inferred rather than observed novice performance, and no SME interview or simulation has been conducted. The previous P4 PASS in run 47992986042 remains scoped to twenty-five PDFs / 85 records. The fresh P4 three-judge gate passed for thirty-four PDFs / 103 records in run 47996137279.
 
 
 ## Final P4 gate result — Batch 07

@@ -145,9 +145,9 @@
       "context_after": 10
     },
     {
-      "path": "cybersecurity/Hacking Exposed Linux Security Secrets And Solutions, 3rd Edition.pdf",
-      "sha256": "11b9cea078fb5842450776be17887d9efc60284f3943b716977383a3543a2a3a",
-      "lfs_pattern": "cybersecurity/Hacking Exposed Linux Security Secrets And Solutions, 3rd Edition.pdf",
+      "path": "cybersecurity/Practical Linux Security Cookbook.pdf",
+      "sha256": "307d6c726a4058d3213b511aaf21197f90bcfd4938f632f79dd557784f00c87a",
+      "lfs_pattern": "cybersecurity/Practical Linux Security Cookbook.pdf",
       "inspect_pages": 8,
       "page_ranges": [
         [
@@ -250,5 +250,12 @@
     "expected_artifact": "cybersecurity-kb-inspection-batch-02-encrypted"
   },
   "extraction_focus": "Defensive and analytical knowledge only: investigation governance and evidence handling, intelligence lifecycle and source evaluation, zero-trust trust boundaries, cloud security design, secure code review, collaborative intelligence sharing, Linux hardening, wireless security properties, memory forensics, and breach-pattern interpretation. Avoid operational detail that would enable unauthorized access or evasion.",
-  "execution_nonce": "batch-02-trigger-2026-12-08"
+  "execution_nonce": "batch-02-trigger-retry-2026-12-08",
+  "rejected_sources": [
+    {
+      "path": "cybersecurity/Hacking Exposed Linux Security Secrets And Solutions, 3rd Edition.pdf",
+      "manifest_lfs_oid": "11b9cea078fb5842450776be17887d9efc60284f3943b716977383a3543a2a3a",
+      "reason": "GitHub Actions retrieved bytes whose SHA-256 was 639783f1e879e3707c05e4164a49c0f8c2c2dfe2bc9b9463d1d803facea214c4, not the manifest/upstream LFS pointer OID. Excluded; do not rebaseline or use until the upstream object is repaired."
+    }
+  ]
 }

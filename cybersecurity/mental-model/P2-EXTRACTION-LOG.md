@@ -2,7 +2,7 @@
 
 - **Subject:** Cybersecurity Kit Knowledge Base
 - **Phase:** P2 — Extract
-- **Status:** P2 GATE PASSED FOR 61 PARTIALLY INSPECTED PDFs / 152 RECORDS (run 48008154340); the previous 51-PDF / 129-record P2 PASS in run 48000000463 remains historical
+- **Status:** P2 GATE PASSED FOR 61 PARTIALLY INSPECTED PDFs / 152 RECORDS (run 48008154340); New Execution Batch 2 / repository Batch 11 adds 10 verified partial inspections and 28 working records, with its P2 gate pending
 - **Authorized by:** User approval on 2026-12-07 to admit the P1 Source Map into P2 despite the Cognitive Content judge's FAIL
 - **P1 judge run:** `47839877628`
 - **P1 disposition:** User-admitted to P2. Original judge verdicts remain unchanged: Traceability PASS, Cognitive Content FAIL, Domain Relevance PASS.
@@ -1080,6 +1080,16 @@ EX-116–EX-129 are accepted into the P2 evidence base for the declared 51-PDF /
 | SRC-094 | `linux/Linux Firewalls.pdf` | 1–27 | Yes |
 | SRC-095 | `network/Defending Tor from Network Adversaries.pdf` | 1–17 | Yes |
 | SRC-096 | `web/Anonymous_Webs_of_Trust.pdf` | 1–8, 10–31 | Yes |
+| SRC-097 | `cybersecurity/A study of network security systems.pdf` | 1–10 | Yes |
+| SRC-098 | `cybersecurity/Assessing and Mitigating Impact of Time Delay Attack against Cyber-Physical Systems.pdf` | 1–12 | Yes |
+| SRC-099 | `cybersecurity/An Advanced Introduction to GnuPG.pdf` | 1–28, 100–112 | Yes |
+| SRC-100 | `darknet/Analyzing China’s Blocking of Unpublished Tor Bridges.pdf` | 1–7 | Yes |
+| SRC-101 | `darknet/DPSelect - A Differential Privacy Based Guard Relay Selection Algorithm for Tor.pdf` | 1–19 | Yes |
+| SRC-102 | `forensics/SSD Forensics 2014.pdf` | 1–19 | Yes |
+| SRC-103 | `linux/Linux iptables Pocket Reference.pdf` | 1–35, 51–63 | Yes |
+| SRC-104 | `network/Application-Layer Routing Attacks on Tor.pdf` | 1–2 | Yes |
+| SRC-105 | `web/RBP_a website fingerprinting obfuscation method against intelligent fingerprinting attacks.pdf` | 1–15 | Yes |
+| SRC-106 | `cryptography/Side Channel Cryptanalysis of Product Ciphers.pdf` | 1–15 | Yes |
 
 **Batch 10 exclusions and replacements:**
 - `cybersecurity/A Platform for Confidentiality-Preserving, Trustworthy, and Performant Smart Contracts.pdf`: LFS mismatch; expected OID unchanged; excluded.
@@ -1097,7 +1107,7 @@ Batch 10 adds EX-130–EX-152. Its 23 records, source-specific page anchors, dec
 - Batch 10 P2 gate: PASS — Traceability PASS, Cognitive Content PASS, Domain Relevance PASS; no missing judges; majority voting prohibited (run `48008154340`).
 - P3 passed for the expanded 61-PDF / 152-record basis in run `48009075596`.
 - P4 passed for the expanded 61-PDF / 152-record basis in final corrected run `48010304648`.
-- Batch 10 is complete. Batch 11 has not started and awaits the user's instruction to continue.
+- Batch 10 is complete. New Execution Batch 2 / repository Batch 11 has started; its ten PDFs have passed retrieval and SHA-256 checks, and EX-153–EX-180 are working records pending the independent P2 gate.
 
 
 ### 3.10 Batch 10 P2 gate — unanimous PASS
@@ -1111,7 +1121,7 @@ Batch 10 adds EX-130–EX-152. Its 23 records, source-specific page anchors, dec
 | Cognitive Content | PASS |
 | Domain Relevance | PASS |
 
-No judges were missing. Majority voting was prohibited. The gate accepted the expanded P2 basis of 61 partially inspected PDFs / EX-001–EX-152. P3 passed in run `48009075596` and final corrected P4 passed in run `48010304648` for the same basis. Batch 10 is complete; Batch 11 remains unstarted pending the user's instruction to continue.
+No judges were missing. Majority voting was prohibited. The gate accepted the expanded P2 basis of 61 partially inspected PDFs / EX-001–EX-152. P3 passed in run `48009075596` and final corrected P4 passed in run `48010304648` for the same basis. Batch 10 is complete. New Execution Batch 2 / repository Batch 11 is now in progress; its P2 gate is pending.
 
 
 ### 3.11 Batch 10 P3/P4 completion
@@ -1122,4 +1132,16 @@ No judges were missing. Majority voting was prohibited. The gate accepted the ex
 - Accepted P2/P3/P4 basis: 61 partially inspected PDFs / EX-001–EX-152.
 - P3 gate report: `P3-GATE-REPORT-BATCH-10.md`.
 - P4 gate report: `P4-GATE-REPORT-BATCH-10.md`.
-- Batch 10 is complete. The 649-PDF catalogue remains incomplete; 588 PDFs remain outside the partial-inspection sample. Batch 11 has not started.
+- Batch 10 remains complete on its accepted 61-PDF / 152-record basis. New Execution Batch 2 / repository Batch 11 adds ten partial inspections and 28 working records; its P2 gate is pending. The catalogue has 649 PDFs, of which 71 are now partially inspected and 578 remain outside the sample.
+
+
+### 3.12 New Execution Batch 2 / repository Batch 11 — working extraction (2026-12-08)
+
+The ten selected PDFs were retrieved and verified in GitHub Actions run [48013243694](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48013243694). The one-day artifact `cybersecurity-kb-inspection-batch-07` (ID `16146985960`) contains page-indexed text and metadata only; no source PDFs were uploaded or committed.
+
+The 28 working records EX-153–EX-180 are in [P2-EXTRACTION-BATCH-11.md](P2-EXTRACTION-BATCH-11.md). The batch covers firewall processing, cyber-physical delay attacks, GnuPG, Tor censorship and relay selection, SSD forensics, Linux iptables, Tor application-layer routing, website fingerprinting defense and cryptographic side channels.
+
+- Previously accepted basis: 61 partially inspected PDFs / EX-001–EX-152; P2/P3/final corrected P4 PASS in runs 48008154340, 48009075596 and 48010304648.
+- New working basis: 71 partially inspected PDFs / EX-001–EX-180.
+- Batch 11 P2 gate: PENDING; the new records are not accepted for P3 until all three independent judges pass.
+- No PDF was read cover to cover. Historical source dates, data sets, model assumptions and device/tool limitations remain attached to the records.

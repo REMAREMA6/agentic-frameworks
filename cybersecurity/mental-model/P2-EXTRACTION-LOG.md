@@ -2,7 +2,7 @@
 
 - **Subject:** Cybersecurity Kit Knowledge Base
 - **Phase:** P2 — Extract
-- **Status:** P2 GATE PASSED FOR 61 PARTIALLY INSPECTED PDFs / 152 RECORDS (run 48008154340); New Execution Batch 2 / repository Batch 11 adds 10 verified partial inspections and 28 working records, with its P2 gate pending
+- **Status:** P2 GATE PASSED FOR 71 PARTIALLY INSPECTED PDFs / 180 RECORDS (run 48015337676); the prior 61-PDF / 152-record P2 PASS in run 48008154340 remains historical
 - **Authorized by:** User approval on 2026-12-07 to admit the P1 Source Map into P2 despite the Cognitive Content judge's FAIL
 - **P1 judge run:** `47839877628`
 - **P1 disposition:** User-admitted to P2. Original judge verdicts remain unchanged: Traceability PASS, Cognitive Content FAIL, Domain Relevance PASS.
@@ -1143,5 +1143,20 @@ The 28 working records EX-153–EX-180 are in [P2-EXTRACTION-BATCH-11.md](P2-EXT
 
 - Previously accepted basis: 61 partially inspected PDFs / EX-001–EX-152; P2/P3/final corrected P4 PASS in runs 48008154340, 48009075596 and 48010304648.
 - New working basis: 71 partially inspected PDFs / EX-001–EX-180.
-- Batch 11 P2 gate: PENDING; the new records are not accepted for P3 until all three independent judges pass.
+- Batch 11 P2 gate: PASS — Traceability PASS, Cognitive Content PASS, Domain Relevance PASS; no missing judges; majority voting prohibited (run `48015337676`). EX-153–EX-180 are accepted for P3.
 - No PDF was read cover to cover. Historical source dates, data sets, model assumptions and device/tool limitations remain attached to the records.
+
+
+### 3.13 Batch 11 P2 gate — unanimous PASS
+
+**Gate run:** [48015337676](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48015337676)  
+**Consolidated report artifact:** `mental-model-gate-report`, ID `16147476628`  
+**Gate report:** [P2-GATE-REPORT-BATCH-11.md](P2-GATE-REPORT-BATCH-11.md)
+
+| Judge | Verdict |
+|---|---|
+| Traceability | PASS |
+| Cognitive Content | PASS |
+| Domain Relevance | PASS |
+
+No judges were missing. Majority voting was prohibited. The gate accepted 71 partially inspected PDFs / EX-001–EX-180. P3 and P4 are still accepted only for the prior 61-PDF / EX-001–EX-152 basis; fresh P3 and P4 gates are required for the expanded basis.

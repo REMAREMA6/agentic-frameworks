@@ -169,27 +169,25 @@
       "context_after": 10
     },
     {
-      "path": "cybersecurity/Bulletproof Wireless Security - GSM, UMTS, 802.11, and Ad Hoc Security (Communications Engineering).pdf",
-      "sha256": "b7a60f78d3f33b6671527655b4db4fd44ea21edb691a0aa569e17830cdd56c08",
-      "lfs_pattern": "cybersecurity/Bulletproof Wireless Security - GSM, UMTS, 802.11, and Ad Hoc Security (Communications Engineering).pdf",
+      "path": "network/Virtual WiFi - Bring Virtualization from Wired to Wireless.pdf",
+      "sha256": "756a698fc065a1f4428def2f20e64f2f0aa5870bbbc866fe2c8445b49e57b946",
+      "lfs_pattern": "network/Virtual WiFi - Bring Virtualization from Wired to Wireless.pdf",
       "inspect_pages": 8,
       "page_ranges": [
         [
-          20,
-          30
+          10,
+          20
         ]
       ],
       "find_terms": [
-        "802.11",
-        "WPA",
-        "authentication",
-        "encryption",
-        "integrity",
-        "wireless security",
-        "GSM",
-        "UMTS"
+        "virtual WiFi",
+        "wireless",
+        "virtualization",
+        "security",
+        "access point",
+        "network"
       ],
-      "find_after_page": 10,
+      "find_after_page": 8,
       "context_before": 2,
       "context_after": 10
     },
@@ -250,12 +248,17 @@
     "expected_artifact": "cybersecurity-kb-inspection-batch-02-encrypted"
   },
   "extraction_focus": "Defensive and analytical knowledge only: investigation governance and evidence handling, intelligence lifecycle and source evaluation, zero-trust trust boundaries, cloud security design, secure code review, collaborative intelligence sharing, Linux hardening, wireless security properties, memory forensics, and breach-pattern interpretation. Avoid operational detail that would enable unauthorized access or evasion.",
-  "execution_nonce": "batch-02-trigger-retry-2026-12-08",
+  "execution_nonce": "batch-02-trigger-retry-2-2026-12-08",
   "rejected_sources": [
     {
       "path": "cybersecurity/Hacking Exposed Linux Security Secrets And Solutions, 3rd Edition.pdf",
       "manifest_lfs_oid": "11b9cea078fb5842450776be17887d9efc60284f3943b716977383a3543a2a3a",
       "reason": "GitHub Actions retrieved bytes whose SHA-256 was 639783f1e879e3707c05e4164a49c0f8c2c2dfe2bc9b9463d1d803facea214c4, not the manifest/upstream LFS pointer OID. Excluded; do not rebaseline or use until the upstream object is repaired."
+    },
+    {
+      "path": "cybersecurity/Bulletproof Wireless Security - GSM, UMTS, 802.11, and Ad Hoc Security (Communications Engineering).pdf",
+      "manifest_lfs_oid": "b7a60f78d3f33b6671527655b4db4fd44ea21edb691a0aa569e17830cdd56c08",
+      "reason": "GitHub Actions retrieved bytes whose SHA-256 was 00eb0d74b309f0aee530d210618b2e9626d3457c582d6fe48d6e4b17ba596936, not the manifest/upstream LFS pointer OID. Excluded; do not rebaseline or use until the upstream object is repaired."
     }
   ]
 }

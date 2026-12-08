@@ -34,7 +34,7 @@ The expanded P3 run [47990593708](https://github.com/REMAREMA6/agentic-framework
 
 ## Remaining boundary
 
-P3 is accepted for 43 partially inspected PDFs / 115 records (run 47997959187). The other 606 catalogue PDFs remain outside the current partial-inspection sample. Direct SME validation, current operational validation, licensing review and analysis of the Cybersecurity Kit's own runtime/routing remain outstanding. Overall reconstruction remains IN PROGRESS.
+P3 is accepted for 51 partially inspected PDFs / 129 records (run 48000471431). The other 598 catalogue PDFs remain outside the current partial-inspection sample. Direct SME validation, current operational validation, licensing review and analysis of the Cybersecurity Kit's own runtime/routing remain outstanding. Overall reconstruction remains IN PROGRESS.
 
 
 ## Batch 07 P3 extension — unanimous PASS
@@ -79,7 +79,7 @@ The prior P3 PASS in run 47995752973 remains historical for 34 PDFs / EX-001–E
 Run [47997959187](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47997959187) returned Traceability PASS, Cognitive Content PASS and Domain Relevance PASS. No judges were missing; majority voting was prohibited. P3 is accepted for forty-three partially inspected PDFs / EX-001–EX-115.
 
 
-## Batch 09 P3 extension — pending independent gate
+## Batch 09 P3 extension — unanimous PASS
 
 P2 Batch 09 passed unanimously in run [48000000463](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48000000463), accepting EX-116–EX-129 from eight additional partially inspected PDFs. The three P3 models have been extended with:
 - cross-team strategy ownership, coordination and capability visibility;
@@ -91,4 +91,9 @@ P2 Batch 09 passed unanimously in run [48000000463](https://github.com/REMAREMA6
 - adaptive website-fingerprinting defense evaluation and live-deployment constraints; and
 - reproducible text analytics with class-level model evaluation.
 
-The previous P3 PASS in run 47997959187 remains scoped to 43 PDFs / EX-001–EX-115. The Batch 09 P3 extension is a working analysis only until all three independent judges pass.
+The previous P3 PASS in run 47997959187 remains historical for 43 PDFs / EX-001–EX-115. The Batch 09 P3 extension passed all three independent judges in run 48000471431.
+
+
+## Final gate result — Batch 09
+
+Run [48000471431](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48000471431) returned Traceability PASS, Cognitive Content PASS and Domain Relevance PASS. No judges were missing; majority voting was prohibited. P3 is accepted for fifty-one partially inspected PDFs / EX-001–EX-129.

@@ -1,0 +1,69 @@
+{
+  "batch_id": "cybersecurity-kit-fresh-batch-01-full-read-2026-12-08",
+  "source_repository": "Mr-Infect/cyber-security-books",
+  "source_ref": "master",
+  "target_manifest": "cybersecurity/intent/knowledge-base/manifest.tsv",
+  "inspection_mode": "all-pages",
+  "sources": [
+    {
+      "source_id": "SRC-087",
+      "path": "cryptography/A Introduction to Modern Cryptography.pdf",
+      "expected_pages": 31,
+      "sha256": "1d45e22df27fa62029e3f8d520b054f6c6158a7faa05f83c25b7d57572f1f5a2"
+    },
+    {
+      "source_id": "SRC-088",
+      "path": "cryptography/Understanding Cryptography.pdf",
+      "expected_pages": 382,
+      "sha256": "ddffaf5885836e670f98888b4b2d22ee1791b82cfbb097e98737996f9549ddd6"
+    },
+    {
+      "source_id": "SRC-089",
+      "path": "cybersecurity/2021-12-08-Legal-Loopholes-and-Data-for-Dollars-Report-final.pdf",
+      "expected_pages": 51,
+      "sha256": "3ebdcf737e96613c9ef3df1dd05b17eab1663a8330406b7ad77ca6fcd3004df9"
+    },
+    {
+      "source_id": "SRC-090",
+      "path": "cybersecurity/A Dynamic Threshold Decryption Scheme Using Bilinear Pairings.pdf",
+      "expected_pages": 8,
+      "sha256": "081b10ead13449fa3396b132451fd8f3aaf383e6a07d8ac2b57958c2e61bac4a"
+    },
+    {
+      "source_id": "SRC-091",
+      "path": "darknet/A Model for Detecting Tor Encrypted Traffic using Supervised Machine Learning.pdf",
+      "expected_pages": 15,
+      "sha256": "a7b752429312aaabbd6d672978eefd54920065e262bd7705a9ffa9d963dca4c7"
+    },
+    {
+      "source_id": "SRC-092",
+      "path": "ethical-hacking/Advanced Penetration Testing. Hacking the World’s Most Secure Networks.pdf",
+      "expected_pages": 297,
+      "sha256": "aa971f3c1841e3180b2622399a2069ed84b1e59533fde4acc4c592318429b26f"
+    },
+    {
+      "source_id": "SRC-093",
+      "path": "forensics/A Basic Manual on the Detection And Investigation of the Laundering of Crime Proceeds Using Virtual Currencies.pdf",
+      "expected_pages": 229,
+      "sha256": "d72c7178fd5b6030ee6d6c044d1c97200887db0c76b94a489bf7b4896edc8402"
+    },
+    {
+      "source_id": "SRC-094",
+      "path": "linux/Linux Firewalls.pdf",
+      "expected_pages": 338,
+      "sha256": "3755a77acdb2e37a3bd7c288463808abcc8ac1a832995ae364dbd948b11bc0c4"
+    },
+    {
+      "source_id": "SRC-095",
+      "path": "network/Defending Tor from Network Adversaries.pdf",
+      "expected_pages": 17,
+      "sha256": "234f7111e6e6083d41b7826e60a3619403297dc1c0f8de4201bf6caee6ffdb8c"
+    },
+    {
+      "source_id": "SRC-096",
+      "path": "web/Anonymous_Webs_of_Trust.pdf",
+      "expected_pages": 31,
+      "sha256": "2ffaacb1e01bf505744da2ee5bca513ca329a389664bfd5cace8c29bdcd8aba2"
+    }
+  ]
+}

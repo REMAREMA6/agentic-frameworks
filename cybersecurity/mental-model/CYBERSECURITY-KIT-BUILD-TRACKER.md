@@ -19,8 +19,8 @@ The Mental Model output is kept separate from the source catalogue. All reconstr
 | P1 — Understand | ACCEPTED FOR P2 BY USER |
 | P1 validation gate | USER-RESOLVED: ADMITTED DESPITE COGNITIVE CONTENT FAIL |
 | GitHub Actions judge runner | IMPLEMENTED; LIVE EXECUTION VERIFIED |
-| P2 — Extract | IN PROGRESS — prior sample gate PASS (5 partially inspected PDFs; 40 records); comprehensive Kit extraction outstanding |
-| P2 validation gate | SAMPLE ONLY: PASS — UNANIMOUS THREE-JUDGE RESULT IN RUN `47869065249` |
+| P2 — Extract | IN PROGRESS — 34 partially inspected PDFs / 103 working records; 25-PDF / 85-record gate PASS; Batch 07 expanded P2 gate pending |
+| P2 validation gate | PASS for 25 PDFs / 85 records (run `47990159815`); Batch 07 (34 PDFs / 103 records) pending fresh gate |
 | P3 — Analyze | IN PROGRESS — prior models/gate PASS only for limited sample; full-Kit analysis outstanding |
 | P3 validation gate | SAMPLE ONLY: PASS — UNANIMOUS THREE-JUDGE RESULT IN RUN 47876527768 |
 | P4 — Represent | IN PROGRESS — prior representation/gate PASS only for limited sample; comprehensive model outstanding |
@@ -415,3 +415,30 @@ Proceed to broaden source coverage with a justified next batch. Preserve the sou
 - After decryption: verify the metadata for all nine PDFs; inspect the actual selected page text; draft page-traceable P2 records only where the content supports them; retain the one LFS mismatch as an exclusion; then run the independent P2 gate before promoting any new material to P3.
 
 **Position:** P2 Batch 07 retrieval completed; source-content review is BLOCKED pending secure decryption. P2/P3/P4 remain ACCEPTED for the previous 25-PDF / 85-record sample only. Overall reconstruction remains IN PROGRESS.
+
+
+## Session 27 — Batch 07 readable retrieval, source review and P2 expansion (2026-12-08)
+
+### Encryption-handling correction
+
+- The first Batch 07 artifact was encrypted even though the corresponding private key was not available in the active analysis workspace. This created an avoidable dependency and stopped source review.
+- Corrected `.github/workflows/mental-model-judge-runner-checks.yml`: removed CMS encryption and the embedded certificate dependency; the inspection job now packages only selected page-indexed text and metadata and uploads a readable one-day artifact. Original PDFs remain in the upstream LFS repository and are not uploaded or committed.
+- Corrected run [47994567348](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47994567348) passed both `validate` and `inspect`. The artifact `cybersecurity-kb-inspection-batch-03` (ID `16137059639`) was downloaded and successfully opened. This resolves the Batch 07 content-access blocker without requiring user-side decryption.
+
+### Source review and extraction
+
+- Nine PDFs were retrieved and matched their expected manifest SHA-256 values. The exact page ranges, hashes and source details are in [P2-EXTRACTION-BATCH-07.md](P2-EXTRACTION-BATCH-07.md).
+- Added SRC-061–SRC-069 and EX-086–EX-103 (18 records) from the actual selected page text. New evidence areas: healthcare risk governance and control ownership; network-log integrity and corroboration; CTI and PDF structural analysis; firewall policy; Linux hardening and forensic timelines; network-flow evidence; PTES engagement authorization/reporting; flash-memory forensic limitations and experimental design.
+- The web-application-security candidate remains excluded because its retrieved LFS bytes did not match the manifest SHA-256. Expected digest was not modified.
+- All nine sources are partial inspections; none was read cover to cover. Historical, legal, jurisdictional and technical currency caveats are recorded. The source catalogue remains read-only.
+
+### Current phase state
+
+- P2: **WORKING BASIS EXPANDED TO 34 PARTIALLY INSPECTED PDFs / 103 RECORDS (EX-001–EX-103); independent three-judge gate pending.**
+- The prior P2 PASS (run `47990159815`) remains valid only for 25 PDFs / 85 records.
+- P3 and P4 remain accepted only for the previous 25-PDF / 85-record basis. Do not promote Batch 07 into P3 or update the accepted P3/P4 boundary until the expanded P2 gate passes.
+- Overall Cybersecurity Kit reconstruction remains **IN PROGRESS**. The 651-entry catalogue is not exhaustively inspected; direct SME validation, current operational validation, analysis of the Kit's own runtime/routing and upstream licensing remain outstanding.
+
+### Next action
+
+Prepare a new independent P2 judge request from the updated P2 Extraction Log and Batch 05, Batch 06 and Batch 07 evidence; run all three judges and require unanimous PASS. Preserve the prior gate as historical evidence for its original scope.

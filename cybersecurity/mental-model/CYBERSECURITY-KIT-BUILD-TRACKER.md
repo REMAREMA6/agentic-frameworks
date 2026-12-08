@@ -1,5 +1,8 @@
 # CYBERSECURITY KIT — MENTAL MODEL BUILD TRACKER
 
+> **AUTHORITATIVE EXECUTION COUNT — 2026-12-08 CORRECTION**
+> The current ten-material execution has completed **two batches only**: Execution Batch 1 = 10 materials (historical repository Batch 10); Execution Batch 2 = 10 materials (historical repository Batch 11). **Current execution total: 20 distinct source materials, all only partially page-inspected. None of these 20 is to be described as fully inspected or read cover to cover.** “Batch complete” means the batch workflow and its P2/P3/P4 gates completed for the sampled evidence; it does not mean the source documents were completely inspected. The repository-wide figure of 71 partially inspected PDFs is a cumulative historical sample (51 earlier PDFs + these 20 additions), not the current execution count. The 73 inspected inventory entries include two root metadata files and 71 partially inspected PDFs; do not present 73 as the current execution count. The current P4 file is a cumulative Batch 1 → Batch 2 extension, not two independent batch models. Its use as a batch-specific model is under correction; do not treat it as the final independent model for either batch until the model separation/discard decision is resolved.
+
 **Subject:** Cybersecurity Kit Knowledge Base  
 **Subject slug:** `cybersecurity-kit`  
 **Target repository:** `REMAREMA6/agentic-frameworks`  

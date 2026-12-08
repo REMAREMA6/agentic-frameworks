@@ -169,5 +169,6 @@
   "brain_context": {
     "acting_agent_brain": null,
     "workspace_brain": null
-  }
+  },
+  "execution_nonce": "batch-05-expanded-p2-gate-2026-12-08"
 }

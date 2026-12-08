@@ -4,12 +4,12 @@
 - **Subject slug:** cybersecurity-kit
 - **Phase:** P4 — Represent
 - **Status:** WORKING P4 EXTENSION — P2 and P3 gates passed for forty-three partially inspected PDFs and 115 records (runs 47997579498 and 47997959187); P4 PASS for the same basis in run 47998361957
-- **Evidence boundary:** 115 page-traceable extraction records from forty-three partially inspected PDFs
+- **Evidence boundary:** 129 page-traceable extraction records from fifty-one partially inspected PDFs
 - **Coverage boundary:** provisional model of the inspected sample; not a model of all 651 catalogue entries or one unified cybersecurity expert.
 
 ## IMPORTANT STATUS CORRECTION
 
-This document is a working expanded-sample representation of forty-three partially inspected source PDFs and 115 extraction records. It is **not** the completed Mental Model requested for the full Cybersecurity Kit knowledge base. The original brief requires comprehensive reconstruction of the Kit's actual knowledge architecture, relationships, procedures, decision logic, judgment criteria, reasoning patterns and agent application. The earlier completion claim was incorrect and has been withdrawn. The expanded P2 and P3 gates now pass for the forty-three-source / 115-record sample: P2 run 47997579498 and P3 run 47997959187. The P4 PASS in run 47996137279 remains historical for the thirty-four-source / 103-record artifact; run 47998361957 accepts the current 43-PDF / 115-record basis. Continue the work from the original source brief and `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`.
+This document is a working expanded-sample representation of fifty-one partially inspected source PDFs and 129 extraction records. It is **not** the completed Mental Model requested for the full Cybersecurity Kit knowledge base. The original brief requires comprehensive reconstruction of the Kit's actual knowledge architecture, relationships, procedures, decision logic, judgment criteria, reasoning patterns and agent application. The earlier completion claim was incorrect and has been withdrawn. The expanded P2 and P3 gates now pass for the fifty-one-source / 129-record sample: P2 run 48000000463 and P3 run 48000471431. The P4 PASS in run 47998361957 remains historical for the forty-three-source / 115-record artifact. Continue the work from the original source brief and `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`.
 
 ## 1. What this model represents
 
@@ -57,9 +57,18 @@ The table follows the ACTA cognitive-demands representation: difficult cognitive
 | **CD-41. Assess browser tracking through persistent identifiers, not IP addresses alone** | Third-party cookies can link browsing activity across changing IP addresses; privacy controls reduce some paths but may not eliminate all linkage. | **Inferred:** assuming IP rotation prevents tracking; treating HTTPS as eliminating every identifier leak; presenting historical prevalence as current. | Third-party cookie; request path; identifier leakage; HTTPS; browser privacy controls; cross-origin unlinkability. | Evaluate persistent identifiers and request behavior alongside transport protections; test controls against the studied linkage mechanism. | EX-114; P2 Batch 08, SRC-077 PDF pp. 1–3, 8–10; P3 CS-40, D-55, JC-46. |
 | **CD-42. Separate infrastructure and application-layer DDoS resilience** | Network-level defenses may not stop complex application-layer request floods; origin exposure and observability affect resilience. | **Inferred:** treating a single perimeter control as sufficient; leaving origin paths exposed; omitting request-level visibility. | Attack layer; edge delivery; scaling; request filtering; attack surface; origin protection; logs. | Combine controls matched to infrastructure and application layers, reduce unnecessary exposure, protect the origin and retain visibility. | EX-115; P2 Batch 08, SRC-078 PDF pp. 8–25; P3 CS-41, D-56, JC-47. |
 
+| **CD-43. Coordinate cross-team strategy and capability ownership** | Multiple teams may have overlapping responsibilities and fragmented training/tool resources; a strategy must be implemented, not merely published. | **Inferred:** treating separate team plans as a coordinated strategy; assuming capabilities are available; ignoring duplication or ownership gaps. | Shared objective; unit responsibilities; training and tool resources; overlap; capability gaps; measurable implementation indicators. | Define shared objectives and explicit ownership, make capabilities visible and review duplication and gaps across teams. | EX-116–EX-117; P2 Batch 09, SRC-079 PDF pp. 2–3, 9–20, 22–28, 39–43; P3 CS-42, D-57, JC-56. |
+| **CD-44. Separate visible intervention from durable ecosystem effect** | Forum reactions and service disruption are observable but incomplete proxies for actual user behavior and long-term outcomes. | **Inferred:** equating takedown with deterrence; treating online comments as a market census; omitting deleted posts and unknown contributor identity. | Immediate disruption; observed reaction; displacement; long-term activity; sampling and identity uncertainty. | Combine quantitative indicators and qualitative interpretation; separate immediate disruption from durable effect and state what the evidence cannot prove. | EX-118–EX-119; P2 Batch 09, SRC-080 PDF pp. 1–5, 8–10; P3 CS-43, D-58, JC-57. |
+| **CD-45. Validate ethical-testing findings and connect them to security properties** | Automated scanners can produce false positives; testing must support remediation and address system-specific CIA needs. | **Inferred:** reporting raw alerts as confirmed vulnerabilities; valuing finding count over remediation; ignoring confidentiality, integrity or availability impact. | Authorization and scope; scanner evidence; false positives; remediation; confidentiality; integrity; availability. | Validate scanner output, keep the work within client-defined boundaries and explain the affected security property. | EX-120–EX-121; P2 Batch 09, SRC-081 PDF pp. 13, 21–27, 94–95; P3 CS-44, D-59, JC-58. |
+| **CD-46. Troubleshoot through controlled diagnosis rather than uncontrolled changes** | Multiple simultaneous changes obscure causality; a symptom can disappear without the root cause being understood. | **Inferred:** changing several variables at once; skipping baselines; failing to document or verify the fix. | Symptom; baseline; recent changes; fault domain; one-variable test; observations; verification. | Gather evidence, narrow the fault domain, test one variable at a time, document changes and verify the result. | EX-122; P2 Batch 09, SRC-082 PDF pp. 20–45, 61–90; P3 CS-45, D-60, JC-59. |
+| **CD-47. Interpret mobile messaging artifacts in exact app/device context** | Local app storage may preserve information despite E2EE in transit; artifact layout and behavior vary by app/version. | **Inferred:** assuming E2EE prevents local artifacts; generalizing two apps to all XMPP clients; treating a timestamp as complete attribution. | App and version; Android version; local database; message/account metadata; timestamps; controlled test conditions. | Identify the exact client and device, preserve state, examine app-specific data stores and corroborate artifacts. | EX-123; P2 Batch 09, SRC-083 PDF pp. 1–4, 10–13; P3 CS-46, D-61, JC-60. |
+| **CD-48. Combine asset-impact risk analysis with sensor visibility limits** | Risk depends on asset value, likelihood, impact and recovery cost; sensors only observe traffic within their visibility boundary. | **Inferred:** considering hardware cost alone; assuming IDS sees all switched internal traffic; ignoring time/trust assets or log retention. | Physical/intellectual/time/perception assets; threat likelihood; impact; recovery cost; sensor placement; switched traffic; host-based telemetry; log retention. | Assess assets and consequences, map sensor observation points and address visibility gaps with complementary monitoring. | EX-124–EX-125; P2 Batch 09, SRC-084 PDF pp. 14–16, 175–178; P3 CS-47, D-62, JC-61. |
+| **CD-49. Evaluate privacy defenses against adaptive attackers and deployment constraints** | An attacker may know the defense and train on defended traces; a defense may impose bandwidth overhead or require unavailable real-time data. | **Inferred:** evaluating only against an unaware attacker; omitting overhead; presenting offline results as production-ready. | Attacker knowledge; defended training data; attack accuracy; bandwidth/latency overhead; trace availability; live packet generation. | Test against an informed attacker, report performance and overhead, and assess whether live deployment requirements can be met. | EX-126–EX-127; P2 Batch 09, SRC-085 PDF pp. 1–5, 13–14, 17–18; P3 CS-48, D-63, JC-62. |
+| **CD-50. Preserve corpus and transformation provenance when evaluating text models** | Text-model quality depends on corpus construction and preprocessing; aggregate accuracy can conceal poor rare-class performance. | **Inferred:** undocumented corpus; hidden preprocessing; train/test leakage; accuracy-only model selection; unreported low support. | Corpus provenance; preprocessing; vectorization; cross-validation; precision; recall; F1; support; class imbalance. | Make the corpus and transformations explicit, use held-out/cross-validation evaluation and inspect class-level metrics and support. | EX-128–EX-129; P2 Batch 09, SRC-086 PDF pp. 5–8, 20–50, 58–95, 106–115; P3 CS-49, D-64, JC-63. |
+
 ## 3. Domain-specific branches
 
-The cross-source demands above are organizing patterns, not a single procedure. The sampled knowledge separates into forty source-specific branches:
+The cross-source demands above are organizing patterns, not a single procedure. The sampled knowledge separates into forty-eight source-specific branches:
 
 ### 3.1 Offensive tool-building
 - Fit the script to the task and required protocol/inspection layer.
@@ -178,6 +187,39 @@ The cross-source demands above are organizing patterns, not a single procedure. 
 - Address infrastructure and application-layer failure modes with complementary controls, origin protection and visibility.
 - Evidence: EX-115; AWS Best Practices for DDoS PDF pp. 8–25; P2 Batch 08.
 
+
+### 3.24 Cross-team strategy governance
+- Coordinate shared objectives, explicit ownership, training/tool visibility and evaluation of implementation.
+- Evidence: EX-116–EX-117; DOJ OIG FBI dark-web audit PDF pp. 2–3, 9–20, 22–28, 39–43; P2 Batch 09.
+
+### 3.25 Intervention outcome evaluation
+- Separate immediate disruption, observed reaction, possible displacement and durable effect; preserve sampling and identity limits.
+- Evidence: EX-118–EX-119; law-enforcement approaches study PDF pp. 1–5, 8–10; P2 Batch 09.
+
+### 3.26 Ethical testing and CIA security foundations
+- Validate scanner findings, keep testing remediation-oriented and explain confidentiality, integrity and availability impact.
+- Evidence: EX-120–EX-121; CEH v11 guide PDF pp. 13, 21–27, 94–95; P2 Batch 09.
+
+### 3.27 Operational troubleshooting
+- Gather evidence, isolate fault domains, change one variable at a time and verify the result.
+- Evidence: EX-122; DevOps Troubleshooting PDF pp. 20–45, 61–90; P2 Batch 09.
+
+### 3.28 Mobile messaging forensics
+- Interpret local artifacts in the context of the exact app, version and device; do not equate E2EE in transit with local encryption at rest.
+- Evidence: EX-123; XMPP Android forensics study PDF pp. 1–4, 10–13; P2 Batch 09.
+
+### 3.29 Asset risk and monitoring coverage
+- Consider asset type, likelihood, impact and recovery cost; map the traffic each sensor can observe.
+- Evidence: EX-124–EX-125; Active Defense PDF pp. 14–16, 175–178; P2 Batch 09.
+
+### 3.30 Website-fingerprinting privacy defense
+- Evaluate defenses against informed attackers, report overhead and identify live deployment constraints.
+- Evidence: EX-126–EX-127; Mockingbird PDF pp. 1–5, 13–14, 17–18; P2 Batch 09.
+
+### 3.31 Text analytics and model evaluation
+- Preserve corpus and transformation provenance; evaluate class-level performance and sample support.
+- Evidence: EX-128–EX-129; Applied Text Analysis with Python PDF pp. 5–8, 20–50, 58–95, 106–115; P2 Batch 09.
+
 ## 4. Relationships and non-equivalences
 
 1. **Authority precedes action:** scope and authority frame policy enforcement and case-based forensic acquisition. Organizational policy authority is not legal search/seizure authority.
@@ -222,11 +264,21 @@ The cross-source demands above are organizing patterns, not a single procedure. 
 35. **IP addresses are not the only web identifier:** third-party cookies can support cross-site linkage even when addresses change (EX-114).
 36. **DDoS layers require distinct defenses:** infrastructure protection does not replace application-layer controls (EX-115).
 
+
+37. **Strategy requires implementation governance:** published objectives do not guarantee coordinated responsibilities, capabilities or measurable progress (EX-116–EX-117).
+38. **Disruption is not durable deterrence:** immediate service removal and forum reaction do not establish long-term ecosystem change (EX-118–EX-119).
+39. **Scanner output is not confirmed vulnerability evidence:** validate alerts and connect findings to the system's CIA priorities (EX-120–EX-121).
+40. **Symptom removal is not root-cause diagnosis:** controlled one-variable tests and verification preserve causal understanding (EX-122).
+41. **E2EE in transit is not local at-rest protection:** mobile app databases may retain artifacts under specific versions and device conditions (EX-123).
+42. **Sensor presence is not complete visibility:** topology and placement determine what a network IDS can observe (EX-125).
+43. **Offline privacy performance is not live readiness:** adaptive attacker evaluation and operational constraints matter (EX-126–EX-127).
+44. **Aggregate accuracy is not class-level reliability:** cross-validation and support reveal weak minority-class performance (EX-128–EX-129).
+
 ## 5. Boundaries and unresolved questions
 
 - **No single expert:** the catalogue combines different authors, disciplines, genres and purposes. This model does not claim one person's integrated mental model.
 - **No direct SME elicitation:** no subject-matter expert interview or simulation interview was conducted. The cognitive-demand explanations and any row marked inferred are analytical reconstructions from written evidence, not observed expert/novice performance.
-- **Limited source sample:** thirty-four PDFs were partially inspected; 103 records are not a representative sample of all 651 catalogue entries. The other 606 catalogue PDFs remain outside this sample.
+- **Limited source sample:** thirty-four PDFs were partially inspected; 103 records are not a representative sample of all 651 catalogue entries. The other 598 catalogue PDFs remain outside this sample.
 - **Uneven domain coverage:** the Linux Security Cookbook was only inspected at front matter/contents level; formal standards, detailed CTI sharing, incident response, identity governance and other catalogue areas require further justified sampling.
 - **Dated/limited material:** sources include historical Python/runtime tooling, U.S.-focused forensic legal discussion, a Version 0.5 cryptography draft, 2011–2014 darknet data, 2015 OWASP cheat sheets, 2019 cloud guidance and 2021 breach data. Current settings require current verification.
 - **No operational prescription:** this model is not a current incident-response playbook, legal opinion, configuration baseline, cryptographic implementation guide or compliance standard.
@@ -408,3 +460,10 @@ The extension preserves ACTA boundaries: cognitive-pressure explanations are ana
 - Missing judges: none
 - Majority voting: prohibited
 - Consolidated P4 status: **PASS** for 43 partially inspected PDFs / EX-001–EX-115.
+
+
+## 13. Batch 09 cognitive-demands extension — P4 gate pending
+
+P2 Batch 09 passed unanimously in run [48000000463](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48000000463), and the expanded P3 analysis passed unanimously in run [48000471431](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48000471431). This working P4 extension adds CD-43–CD-50 and eight source-specific branches for EX-116–EX-129.
+
+The extension preserves ACTA boundaries: cognitive-pressure explanations are analytical reconstructions from written sources; common errors are inferred rather than observed novice performance; no SME interview or simulation has been conducted. The previous P4 PASS in run 47998361957 remains scoped to 43 PDFs / 115 records. A fresh P4 three-judge gate is required for 51 PDFs / 129 records.

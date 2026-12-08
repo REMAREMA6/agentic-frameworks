@@ -16,17 +16,17 @@ Process the remaining Cybersecurity Kit source catalogue in small, complete, aud
 The manifest contains 651 entries: two root metadata files and 649 PDF catalogue entries. It records exact source paths, byte sizes and LFS object identifiers.
 
 The current accepted working basis is:
-- 61 PDFs partially inspected.
-- 152 page-traceable P2 extraction records (EX-001–EX-152).
-- P2 gate PASS: run `48008154340`.
-- P3 gate PASS for the 61-PDF / 152-record basis: run `48009075596`.
-- Final corrected P4 gate PASS for the 61-PDF / 152-record basis: run `48010304648`.
+- 71 PDFs partially inspected.
+- 180 page-traceable P2 extraction records (EX-001–EX-180).
+- P2 gate PASS: run `48015337676`.
+- P3 gate PASS for the 71-PDF / 180-record basis: run `48016252720`.
+- Final corrected P4 gate PASS for the 71-PDF / 180-record basis: run `48017948361`.
 - P1 was admitted into P2 by the user's explicit decision after a mixed judge result; its original disagreement remains in the audit record.
 - These passes validate the sampled evidence only; they do not establish complete coverage of the 649-PDF catalogue.
 
-The earlier 25-PDF / 85-record checkpoint is historical and has been superseded by the accepted 51-PDF / 129-record basis. Do not restart from the first catalogue entry or repeat already inspected sources.
+The earlier 25-PDF / 85-record and 51-PDF / 129-record checkpoints are historical and have been superseded by the accepted 71-PDF / 180-record basis. Do not restart from the first catalogue entry or repeat already inspected sources.
 
-Fifty-one of 649 PDFs are partially inspected. The remaining catalogue requires further source selection and inspection. Some candidates previously attempted failed LFS integrity checks and remain excluded until upstream objects are repaired; never silently re-baseline their expected hashes.
+Seventy-one of 649 PDFs are partially inspected. The remaining 578 PDFs require further source selection and inspection. Some candidates previously attempted failed LFS integrity checks and remain excluded until upstream objects are repaired; never silently re-baseline their expected hashes.
 
 ## 3. Permanent batch size
 
@@ -118,14 +118,14 @@ Before any necessary pause, save work and record the exact material slot, phase,
 
 ## 9. Immediate execution checkpoint
 
-Current accepted basis: 61 partially inspected PDFs / EX-001–EX-152. P2, P3 and final corrected P4 gates all pass for this basis.
+Current accepted basis: 71 partially inspected PDFs / EX-001–EX-180. P2, P3 and final corrected P4 gates all pass for this basis.
 
 Execution numbering is independent of historical repository numbering:
 - **New Execution Batch 1 = repository Batch 10 — COMPLETED.**
-- **New Execution Batch 2 = repository Batch 11 — IN PROGRESS.**
+- **New Execution Batch 2 = repository Batch 11 — COMPLETED.**
 - The next future unit after this one will be New Execution Batch 3 = repository Batch 12.
 
-The second execution batch selects ten new catalogue PDFs across cybersecurity, darknet, forensics, Linux, network, web and cryptography. The selected manifest entries and retrieval request are recorded in `retrieval-requests/inspection-batch-07.json`. Retrieve and verify these ten sources, inspect the actual page-indexed text, and complete P2/P3/P4 gates before advancing.
+New Execution Batch 2 / repository Batch 11 is complete. Its ten sources, retrieval request, page-indexed extraction, 28 P2 records and P2/P3/final corrected P4 gates are recorded in `P2-EXTRACTION-BATCH-11.md`, `P2-GATE-REPORT-BATCH-11.md`, `P3-GATE-REPORT-BATCH-11.md` and `P4-GATE-REPORT-BATCH-11.md`. The final corrected P4 run is `48017948361`.
 
 
 ## Final repository Batch 10 checkpoint — 2026-12-08
@@ -136,11 +136,9 @@ The second execution batch selects ten new catalogue PDFs across cybersecurity, 
 - P3 gate: PASS, run `48009075596`.
 - Final corrected P4 gate: PASS, run `48010304648`.
 - All three independent judges passed in each phase; no missing judges; majority voting prohibited.
-- Accepted working sample: 61 partially inspected PDFs / EX-001–EX-152.
-- Remaining catalogue: 588 PDF entries outside the partial-inspection sample.
-- Batch 10 status: **COMPLETED**.
-- Batch 11 status: **NOT STARTED**.
-- Next action: wait for the user's instruction to continue. When authorized, select ten new uninspected PDFs and repeat the complete P2 → P3 → P4 cycle.
+- Accepted working sample after Batch 10: 61 partially inspected PDFs / EX-001–EX-152.
+- Remaining catalogue at that historical checkpoint: 588 PDF entries outside the partial-inspection sample.
+- Batch 10 status: **COMPLETED**. This checkpoint predates the user's instruction to start Batch 11.
 
 
 ## 10. Execution numbering and audit mapping
@@ -150,7 +148,21 @@ The user requested straightforward numbering for work performed under this ten-m
 | New execution number | Historical repository batch | Status |
 |---:|---:|---|
 | Batch 1 | Batch 10 | COMPLETED — P2/P3/P4 gates PASS |
-| Batch 2 | Batch 11 | IN PROGRESS — ten sources selected; retrieval pending |
-| Batch 3 | Batch 12 | NOT STARTED |
+| Batch 2 | Batch 11 | COMPLETED — P2/P3/final corrected P4 gates PASS for 71 PDFs / EX-001–EX-180 |
+| Batch 3 | Batch 12 | NEXT — not started |
 
 Do not describe repository Batches 01–09 as completed ten-material execution batches under this protocol. They are historical extraction groupings. Do not renumber or rewrite their audit records.
+
+
+## 11. Final New Execution Batch 2 checkpoint — 2026-12-08
+
+- New Execution Batch 2 maps to historical repository Batch 11.
+- Ten new PDFs retrieved and verified in Actions run `48013243694`; 10/10 manifest SHA-256 checks passed.
+- P2: PASS, run `48015337676`; 28 new records EX-153–EX-180 accepted.
+- P3: PASS, run `48016252720`; models extended with CS-58–CS-69, D-75–D-85 and JC-74–JC-84.
+- P4: PASS, final corrected run `48017948361`; 70 cognitive demands and 69 branches (67 source-specific plus two cross-source synthesis branches).
+- The first Batch 11 P4 PASS in run `48017363783` was superseded after duplicate domain-summary entries were removed and the corrected model was independently revalidated.
+- All final gates had Traceability PASS, Cognitive Content PASS and Domain Relevance PASS; no missing judges; majority voting prohibited.
+- New Execution Batch 2 / repository Batch 11: **COMPLETED**.
+- Accepted sample: 71 of 649 PDFs partially inspected; 578 remain outside the sample. No PDF was read cover to cover.
+- Next execution unit: New Execution Batch 3 / repository Batch 12. Do not start it until the user asks to continue.

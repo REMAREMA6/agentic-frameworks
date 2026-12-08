@@ -9,7 +9,7 @@
 
 ## 1. Build summary
 
-This report documents preliminary work on a selected sample of the Cybersecurity Kit catalogue. It does **not** fulfill the user's original requirement for a comprehensive, source-grounded Mental Model of the actual Kit. The original brief requires reconstruction of the knowledge architecture, concepts, relationships, methods, decisions, judgment criteria, reasoning patterns, agent application and boundaries. Sixty-one PDFs are now partially inspected and 152 page-traceable records have been drafted. P2 passed unanimously for this 61-PDF / 152-record basis in run 48008154340; P3 passed unanimously for the same basis in run 48009075596. P4 passed for the 61-PDF / 152-record basis in final corrected run 48010304648; the previous 51-PDF / 129-record P4 pass in run 48000883909 is historical. The remaining catalogue content and the Kit's agent-facing behavior have not been comprehensively reconstructed. The earlier claim that the requested build was complete was incorrect and is withdrawn. See `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`.
+This report documents preliminary work on a selected sample of the Cybersecurity Kit catalogue. It does **not** fulfill the user's original requirement for a comprehensive, source-grounded Mental Model of the actual Kit. The original brief requires reconstruction of the knowledge architecture, concepts, relationships, methods, decisions, judgment criteria, reasoning patterns, agent application and boundaries. Seventy-one PDFs are now partially inspected and 180 page-traceable working records have been drafted. The accepted P2/P3/P4 basis remains 61 PDFs / EX-001–EX-152, with P2/P3/P4 passing in runs 48008154340, 48009075596 and 48010304648. New Execution Batch 2 / repository Batch 11 adds ten verified partial inspections and 28 working records EX-153–EX-180; its P2 gate is pending, so the new records are not yet accepted for P3. the previous 51-PDF / 129-record P4 pass in run 48000883909 is historical. The remaining catalogue content and the Kit's agent-facing behavior have not been comprehensively reconstructed. The earlier claim that the requested build was complete was incorrect and is withdrawn. See `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`.
 
 The current sample-based artifacts are:
 1. Source Map
@@ -313,7 +313,7 @@ Three attempted candidates were excluded for distinct reasons: an LFS digest mis
 - **P2:** PASS for 61 partially inspected PDFs / EX-001–EX-152. Run [48008154340](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48008154340); Traceability, Cognitive Content and Domain Relevance all PASS.
 - **P3:** PASS for the same 61-PDF / 152-record basis. Run [48009075596](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48009075596); all three judges PASS.
 - **P4:** Working Mental Model now includes CD-51–CD-60 and nine new source-specific branches and one cross-source synthesis branch. The final corrected expanded P4 gate passed in run 48010304648 for 61 PDFs / EX-001–EX-152. The previous P4 PASS in run 48000883909 remains historical for 51 PDFs / EX-001–EX-129.
-- The current sample is 61 of 649 catalogue PDFs; 588 PDFs remain outside the sample. The comprehensive reconstruction remains IN PROGRESS.
+- The accepted sample is 61 of 649 catalogue PDFs; the current working inspection sample is 71 PDFs, leaving 578 PDFs outside the partial-inspection sample. The comprehensive reconstruction remains IN PROGRESS.
 
 
 
@@ -327,4 +327,26 @@ Three attempted candidates were excluded for distinct reasons: an LFS digest mis
 - **Final P4 gate report:** [P4-GATE-REPORT-BATCH-10.md](P4-GATE-REPORT-BATCH-10.md).
 - The final corrected gate revalidated the exact P4 branch taxonomy: 57 source-specific branches and one cross-source synthesis branch.
 - P2, P3 and P4 now all pass for 61 partially inspected PDFs / EX-001–EX-152. Batch 10 is complete.
-- The 649-PDF catalogue is not complete: 588 PDF entries remain outside the partial-inspection sample. Batch 11 has not started.
+- The 649-PDF catalogue is not complete: 71 PDFs are now partially inspected and 578 remain outside the partial-inspection sample. New Execution Batch 2 / repository Batch 11 is in progress; its P2 gate is pending.
+
+
+## New Execution Batch 2 / repository Batch 11 — working extraction (2026-12-08)
+
+Ten new PDFs were retrieved and verified in Actions run [48013243694](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48013243694). All ten matched their manifest SHA-256 values. The one-day artifact `cybersecurity-kb-inspection-batch-07` (ID `16146985960`) contains page-indexed text and metadata only. The source PDFs were not uploaded or committed.
+
+| Source | Records | Inspected pages | Subject |
+|---|---|---|---|
+| SRC-097 — A Study of Network Security Systems | EX-153–EX-154 | 1–10 | Firewall rule processing and throughput |
+| SRC-098 — Time Delay Attacks against Cyber-Physical Systems | EX-155–EX-158 | 1–12 | Timing, safety, assessment and mitigation |
+| SRC-099 — An Advanced Introduction to GnuPG | EX-159–EX-162 | 1–28, 100–112 | Encryption, authentication and user-facing key verification |
+| SRC-100 — China’s Blocking of Unpublished Tor Bridges | EX-163–EX-164 | 1–7 | Censorship measurement |
+| SRC-101 — DPSelect | EX-165–EX-167 | 1–19 | Differential privacy and Tor guard selection |
+| SRC-102 — SSD Forensics 2014 | EX-168–EX-170 | 1–19 | SSD acquisition and TRIM limitations |
+| SRC-103 — Linux iptables Pocket Reference | EX-171–EX-173 | 1–35, 51–63 | Netfilter and packet filtering |
+| SRC-104 — Application-Layer Routing Attacks on Tor | EX-174–EX-175 | 1–2 | Preliminary application-layer threat model |
+| SRC-105 — RBP website fingerprinting defense | EX-176–EX-178 | 1–15 | Traffic metadata and obfuscation trade-offs |
+| SRC-106 — Side Channel Cryptanalysis of Product Ciphers | EX-179–EX-180 | 1–15 | Implementation leakage |
+
+The 28 records are working P2 evidence only. The independent P2 gate for the 71-PDF / 180-record basis is pending. P3 and P4 remain accepted only for the earlier 61-PDF / 152-record basis until the new P2 and P3 gates pass.
+
+**Source-age and evidence limits:** the firewall and iptables references are historical; the CPS paper is a simulation study; Tor censorship and DPSelect results use 2017–2018 data; the SSD forensics paper is from 2014; the GnuPG text is from 2017; RBP is a 2021 paper with dataset-specific evaluation; the application-layer Tor poster is preliminary; and the side-channel paper concerns older product ciphers. No PDF was read cover to cover.

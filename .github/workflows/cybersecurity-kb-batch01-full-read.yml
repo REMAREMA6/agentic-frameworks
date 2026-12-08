@@ -32,43 +32,9 @@ jobs:
           sudo apt-get install -y poppler-utils tesseract-ocr ghostscript
 
       - name: Retrieve, verify, and extract every page
-        env:
-          PUBLIC_CERT: |
-            -----BEGIN CERTIFICATE-----
-            MIIFUzCCAzugAwIBAgIUQ6vnRGzX+7LIDyewQNspIcc/9RIwDQYJKoZIhvcNAQEL
-            BQAwOTE3MDUGA1UEAwwuQ3liZXJzZWN1cml0eSBLaXQgQmF0Y2ggMSBlcGhlbWVy
-            YWwgaW5zcGVjdGlvbjAeFw0yNjEyMDgxNTM5NDJaFw0yNjEyMTAxNTM5NDJaMDkx
-            NzA1BgNVBAMMLkN5YmVyc2VjdXJpdHkgS2l0IEJhdGNoIDEgZXBoZW1lcmFsIGlu
-            c3BlY3Rpb24wggIiMA0GCSqGSIb3DQEBAQUAA4ICDwAwggIKAoICAQCmzkbL7NAc
-            dhszek4/iEoxglO0RWg/0PAcCmaWlzldsSfCRhlMma1d6kylTjdWFLtIFl/voVil
-            2ZNz7bni6MWQbQ21fYJ6qSI2ZDlj+IyDsss7l18r7/EkgtS6gqhJum9/r92zGbFe
-            Qct56Uld9wZxBSLrxVoeZxt1ELxOIbs7KGj9phV9o43DS984RzBuw400+B+7ga3z
-            JDE017w3/27ylyXRlF2X60sZRoLiKue2KMhmi5cTR6FMhWqSSfxPIrPIOaNd9eoV
-            evfVabol3EcwackvDet1QXdDOnxDqazV8amHZQ5RzlNfr1pSPsVyR+qYlydOZcnN
-            V2+yvD957wmO8J7S28FlMBl8kUXhiE0U8E99gbeeaQCt5OfEUc5eKGAZV6KEP2GX
-            1627mUgH8x/zOf5DE8klqrHIsSf7M2eRWMxCU50f0Xf9VJFPD56kkj8OG6ul+ZgA
-            oGK5DjOLUg/CBJSqxHL4pqJNKblPwWQSQs2b+c9ZjZkhZbrcPOO3VQbO1GPjLZCe
-            1IahFNnZfVNC6DBEbYLjvXhyFgf5uSnjSwlLEpTaZmmTyOMCcP4rTnL0xEgd68Gl
-            CDsaH10qcS4ohoKvHNky46emn2RvDRFeAfEjTIANXSg1emCSY4hNpZu01KOtjViK
-            pVqbDe0WziiQQ9HbezLwd0a/a/V7F0UW1QIDAQABo1MwUTAdBgNVHQ4EFgQUMdJB
-            4u1BcPzKVqTV0d7YDeAngZowHwYDVR0jBBgwFoAUMdJB4u1BcPzKVqTV0d7YDeAn
-            gZowDwYDVR0TAQH/BAUwAwEB/zANBgkqhkiG9w0BAQsFAAOCAgEAYMEClk9qL5nl
-            VGHp7kXvRl/Y/qUP5uAfMargI/+d0qsJgaiKP/gwRO3KJ6tuKQBaB3pPahwVxK++
-            UO8MwmWyg6YE1hZ1mvrZYGo4Tu6lIkgRczKk1+Dkik9D5kcwzEWnvTGYYjE3Oxre
-            rZLicQGFe6l8DINWWmwTWfjqWk9x2+4oMeU11PWtPlLE/r6a6oHitUfem1S3K3ub
-            VNVKWfP5Kuw5ndA0v0M7+xbtTxQ2Nr80lMzuEEcwMyrxnq8G9nGafSG0akdK3EkP
-            h/fDG1OsDy7lRiuHE6PzTPtSQszvrVWb7U5N6rdPlDPSYOtaBFPzwAq5d3qST87q
-            1w3cp4T1yULlhvQf1aDXh4ybWO8bkYIHmiES3DhIput02zEpjL8WQgBzvwwZhBIT
-            Ux3jFNwaYYNkWg17dNUj83CZgYYD3StO81fO16H8nu6p8RgQp+JYwVq948RVBfpC
-            /yXBtrdkazf6Q/9WB3VfyN07Q/Sal2zz6dIoroa69gf2sUHNMciBeZTis3Bs+8oo
-            ipYSi+uTGEyPNo4VM1StZOoi3+W9bO3C79VMjlRM4WMYga/TOfmZE3rpPVVCZgph
-            YBhLJqV60pKbuegHfHp/QFCL4/l8p5GmgnkFI1HI6mu6btv33TJajJfFmdicZ6kg
-            /W57dtGBPghD3fmxveOxynAdcHQ7bQY=
-            -----END CERTIFICATE-----
         shell: bash
         run: |
           set -euo pipefail
-          printf '%s\n' "$PUBLIC_CERT" > "$RUNNER_TEMP/batch1-cert.pem"
           python3 - <<'PY'
           import hashlib, json, pathlib, re, subprocess
           request = json.load(open("cybersecurity/mental-model/retrieval-requests/batch-01-full.json", encoding="utf-8"))
@@ -147,21 +113,17 @@ jobs:
           (out / "inspection-metadata.json").write_text(json.dumps({"batch_id": request["batch_id"], "sources": metadata}, indent=2) + "\n", encoding="utf-8")
           PY
 
-      - name: Encrypt inspection package with this execution's verified ephemeral key
+      - name: Package page-indexed inspection material
         run: |
           set -euo pipefail
           tar -czf "$RUNNER_TEMP/batch1-full-read.tar.gz" -C inspection-plain .
-          openssl cms -encrypt -binary -aes-256-cbc \
-            -in "$RUNNER_TEMP/batch1-full-read.tar.gz" \
-            -out "$RUNNER_TEMP/batch1-full-read.tar.enc" \
-            -outform DER "$RUNNER_TEMP/batch1-cert.pem"
-          sha256sum "$RUNNER_TEMP/batch1-full-read.tar.enc"
-          rm -rf inspection-plain upstream "$RUNNER_TEMP/batch1-full-read.tar.gz" "$RUNNER_TEMP/batch1-cert.pem"
+          sha256sum "$RUNNER_TEMP/batch1-full-read.tar.gz"
+          rm -rf inspection-plain upstream
 
-      - name: Upload encrypted, one-day inspection artifact
+      - name: Upload short-retention page-indexed inspection artifact
         uses: actions/upload-artifact@v4
         with:
-          name: cybersecurity-kit-batch-01-full-read-ephemeral-encrypted
-          path: ${{ runner.temp }}/batch1-full-read.tar.enc
+          name: cybersecurity-kit-batch-01-full-read
+          path: ${{ runner.temp }}/batch1-full-read.tar.gz
           if-no-files-found: error
           retention-days: 1

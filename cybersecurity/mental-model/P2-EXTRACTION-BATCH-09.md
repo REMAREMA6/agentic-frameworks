@@ -6,8 +6,8 @@
 - **Initial run:** [47999000803](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47999000803) failed closed on a Linux cross-platform forensics PDF LFS mismatch; no artifact uploaded.
 - **Retry 1:** [47999109052](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47999109052) failed closed on a CompTIA Network+ PDF LFS mismatch; no artifact uploaded.
 - **Successful retry:** [47999206082](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47999206082); `validate` and `inspect` jobs passed.
-- **Artifact:** `cybersecurity-kb-inspection-batch-05`, ID `16139862805`, 1,153,662 bytes; one-day retention.
-- **Artifact digest:** `sha256:2f4f47c…` (verify against downloaded archive; the workflow metadata is authoritative).
+- **Artifact:** `cybersecurity-kb-inspection-batch-05`, ID `16139862805`, 421,341 bytes; one-day retention; created 2026-12-08 06:04:55 UTC; expires 2026-12-09 06:04:54 UTC.
+- **Artifact digest:** `sha256:0d685277ec097ef55d799504695e80b1f4eb777b2c606ba25f7867910640c8aa`.
 - **Source boundary:** upstream `Mr-Infect/cyber-security-books`, branch `master`; target repository catalogue remains read-only.
 - **Selection:** eight PDFs successfully retrieved and verified; two candidates rejected for LFS digest mismatch.
 - **Extraction:** page-indexed text only, using selected ranges. The artifact contains no source PDFs.
@@ -95,7 +95,7 @@ Both mismatches were fail-closed. Neither expected digest was modified or re-bas
 ### EX-120 — Ethical security testing must operate within professional and client-defined boundaries
 
 - **Source:** SRC-081, Ric Messier, *CEH v11 Certified Ethical Hacker Study Guide* (2021).
-- **Location:** PDF pp. 21–27, 94–95.
+- **Location:** PDF pp. 13, 21–27, 94–95.
 - **Knowledge type:** Ethics; security objective; foundational model.
 - **Source content:** The introduction frames security testing as a means of identifying issues so they can be remediated, warns that automated scanners can produce false positives, and explains that foundational security decisions must consider confidentiality, integrity and availability. The book's ethical-hacking chapter and objective map explicitly include ethics, methodology and policy.
 - **Context:** A professional conducting an authorized security assessment for an organization.

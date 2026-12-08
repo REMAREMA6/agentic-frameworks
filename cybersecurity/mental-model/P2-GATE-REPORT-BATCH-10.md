@@ -31,4 +31,4 @@ The judges executed independently, each with its own isolated input and result a
 
 ## Scope boundary
 
-This PASS accepts only the supplied P2 extraction basis of 61 partially inspected PDFs and 152 records. It does not mean the 649-PDF catalogue is fully inspected, does not validate uninspected pages, and does not complete P3 or P4. The next required work is to extend the Cue/Strategy, Decision and Judgment Criteria models from EX-130–EX-152, then run the independent P3 gate. P4 must then be extended and independently gated. Batch 11 must not begin until both expanded gates pass.
+This PASS accepts only the supplied P2 extraction basis of 61 partially inspected PDFs and 152 records. It does not mean the 649-PDF catalogue is fully inspected, does not validate uninspected pages, and does not complete P3 or P4. The expanded P3 gate passed in run `48009075596` and the final corrected P4 gate passed in run `48010304648`, both for 61 PDFs / EX-001–EX-152. Batch 10 is complete. The 649-PDF catalogue remains incomplete, with 588 PDFs outside the partial-inspection sample; Batch 11 has not started.

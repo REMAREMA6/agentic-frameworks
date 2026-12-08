@@ -2,7 +2,7 @@
 
 - **Subject:** Cybersecurity Kit Knowledge Base
 - **Phase:** P2 — Extract
-- **Status:** P2 GATE PASSED FOR THE 25-PDF / 85-RECORD SAMPLE (run 47990159815); Batch 07 adds nine verified partial inspections and EX-086–EX-103; expanded 34-PDF / 103-record P2 gate pending
+- **Status:** P2 GATE PASSED FOR 34 PARTIALLY INSPECTED PDFs / 103 RECORDS (run 47995374804); Batch 08 adds nine further verified partial inspections and EX-104–EX-115; expanded 43-PDF / 115-record P2 gate pending
 - **Authorized by:** User approval on 2026-12-07 to admit the P1 Source Map into P2 despite the Cognitive Content judge's FAIL
 - **P1 judge run:** `47839877628`
 - **P1 disposition:** User-admitted to P2. Original judge verdicts remain unchanged: Traceability PASS, Cognitive Content FAIL, Domain Relevance PASS.
@@ -990,3 +990,23 @@ The first Batch 07 artifact was encrypted, which prevented direct inspection wit
 - Consolidated gate status: **PASS**
 
 EX-086–EX-103 are accepted into the P2 evidence base for the declared 34-PDF / 103-record sample and may be represented in P3. This does not imply full-book inspection or full catalogue coverage.
+
+
+## 13. Batch 08 — nine additional source inspections (2026-12-08)
+
+### Retrieval and integrity
+
+- Initial run [47996837977](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47996837977) failed closed on a SHA-256 mismatch for `linux/Linux Firewalls Attack Detection and Response with iptables, psad, and fwsnort.pdf`: expected manifest digest `6efb5fb642340730640540329d75cc5f0c7ff04d21691d2a22c4cda432cf0c93`; retrieved digest `85445220d5408e528d2359963cdbed0e52714d556277ff033fda2de11740c13d`. The candidate was excluded; its expected digest was not changed.
+- Retry run [47996944127](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47996944127) completed successfully. The `validate` and `inspect` jobs both passed.
+- Readable artifact: `cybersecurity-kb-inspection-batch-04`, artifact ID `16139986507`, 233,167 bytes; one-day retention; digest `sha256:95fd7f7c18a6892e2b5156229d37ad929a7e952879a6ceb5e7848929a4de5d19`. The archive was downloaded, opened and its nested inspection archive extracted.
+- Nine PDFs were SHA-256-verified and partially inspected. Exact source paths, page ranges, byte sizes and digests are in [P2-EXTRACTION-BATCH-08.md](P2-EXTRACTION-BATCH-08.md). No source PDFs were uploaded or committed.
+
+### Extraction
+
+- Added SRC-070–SRC-078 and twelve derived page-traceable records EX-104–EX-115.
+- Coverage: written authorization and test objectives; web vulnerability impact/triage; crime-script analysis and its evidence limits; Tor encrypted-traffic classification; darknet OSINT pipeline architecture and output validation; SSD TRIM/garbage-collection limitations; structured network APIs and idempotent automation; cookie-based tracking privacy; and layered DDoS resilience.
+- The Linux firewall candidate remains excluded for the LFS mismatch. The expected digest was not changed or re-baselined.
+- The sources are partial inspections. Small research papers were extracted across all PDF pages; the larger books/reports were sampled over selected ranges only. Historical, vendor-specific, legal and methodological limits are recorded.
+- The current working P2 basis is 43 partially inspected PDFs and 115 records (EX-001–EX-115). The accepted P2/P3/P4 basis remains 34 PDFs / EX-001–EX-103 until a fresh P2 gate and subsequent P3/P4 gates pass.
+
+**Current P2 position:** Batch 08 extraction drafted; expanded 43-PDF / 115-record independent P2 gate pending. The comprehensive 651-entry reconstruction remains IN PROGRESS.

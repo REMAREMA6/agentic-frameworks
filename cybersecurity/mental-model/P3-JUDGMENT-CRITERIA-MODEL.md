@@ -1,8 +1,8 @@
 # Cybersecurity Kit — P3 Judgment Criteria Model
 
 - Phase: P3 — Analyze
-- Input: P2 Extraction Log, EX-001–EX-040
-- Evidence scope: selected pages from five partially inspected PDFs
+- Input: P2 Extraction Log and P2 Batch 05, EX-001–EX-063
+- Evidence scope: selected pages from fifteen partially inspected PDFs
 - Status: ACCEPTED — independent P3 gate PASS (run 47876527768)
 - Boundary: source-grounded criteria for evaluating choices and results; not a universal maturity scale or complete standard.
 
@@ -131,3 +131,76 @@ A criterion is a question used to judge whether a proposed choice, method or con
 | EX-035–040 | Applied Cryptography | pp. 1–3, 18–19, 29–34, 67–68, 366–378, 809–816, 846 | 725–790 |
 
 Every criterion groups cited P2 records. No uninspected section is used.
+
+
+## 9. Batch 05 judgment criteria extension
+
+### JC-15 — Is adversarial activity authorized and bounded?
+
+**Criteria:** written authorization exists; target assets and exclusions are explicit; rules of engagement and reporting expectations are defined; discovery and exploitation remain inside the agreed scope.
+
+**Failure signals:** treating tool access as permission; ambiguous target ranges; no clear stop conditions or exclusions.
+
+**Evidence:** EX-041–EX-043, EX-061; Batch 05 lines 34–72, 294–306.
+
+### JC-16 — Are confidentiality, integrity and authenticity assessed independently?
+
+**Criteria:** the required property is named; encryption is not treated as proof of integrity or peer identity; the protocol's authenticated-data and certificate-validation assumptions are explicit.
+
+**Failure signals:** “encrypted” used as a complete security claim; disabled certificate/hostname validation; integrity omitted without a use-case rationale.
+
+**Evidence:** EX-044, EX-048, EX-057–EX-060; Batch 05 lines 73–85, 125–150, 242–293.
+
+### JC-17 — Is the evidence source and acquisition path trustworthy?
+
+**Criteria:** the acquisition layer is identified; possible compromise of that layer is considered; evidence is collected selectively; integrity and any acquisition-induced state changes are documented.
+
+**Failure signals:** relying on OS-level reads despite a suspected low-level hook; software-only firmware acquisition without considering firmware compromise; installing guest tools without accounting for modification.
+
+**Evidence:** EX-050–EX-052, EX-063; Batch 05 lines 151–189, 320–332.
+
+### JC-18 — Is security monitoring complete enough to support the claimed detection and response?
+
+**Criteria:** relevant services actually forward logs; signals and alert rules are defined; response is proportionate; legitimate-user impact is considered; management/orchestration components are protected.
+
+**Failure signals:** empty dashboards interpreted as absence of attack; alerts without analysis/action; broad overload response that blocks legitimate users; unprotected control plane.
+
+**Evidence:** EX-045–EX-046, EX-055; Batch 05 lines 86–111, 216–228.
+
+### JC-19 — Are access rights and trust boundaries constrained?
+
+**Criteria:** storage tokens are scoped; secrets are not embedded in application source; public and corporate-connected workloads are segmented; application privileges are minimized; domain abstractions do not disclose unnecessary internal details.
+
+**Failure signals:** broad shared keys, public storage, unrestricted network bridging, unnecessary privileged code or overexposed control interfaces.
+
+**Evidence:** EX-047–EX-049, EX-053–EX-054, EX-062; Batch 05 lines 112–150, 190–215, 307–319.
+
+### JC-20 — Are application and cryptographic implementations safe under their actual platform assumptions?
+
+**Criteria:** local key custody is addressed; server identity is validated; untrusted input is validated; cryptographic randomness is appropriate and API errors are handled; the security claim states the adversary model and protocol assumptions.
+
+**Failure signals:** co-located key/ciphertext, embedded keys, disabled peer validation, non-cryptographic PRNG, hard-coded secrets, unsafe dynamic-code/serialization boundaries.
+
+**Evidence:** EX-056–EX-060, EX-062; Batch 05 lines 229–293, 307–319.
+
+### JC-21 — Are recommendations current and bounded by the inspected evidence?
+
+**Criteria:** source date, platform, version and page coverage are recorded; historical examples are not silently treated as current defaults; uninspected pages are not treated as evidence of absence.
+
+**Failure signals:** copying old Azure/Android/.NET/Nmap commands into current systems without verification; generalizing one KVM or firmware case to every platform; claiming whole-book coverage from selected pages.
+
+**Evidence:** EX-044–EX-063; Batch 05 lines 73–332, 398–410.
+
+## 10. Expanded criteria that must not be collapsed
+
+- Authorization/scope (JC-15) is not the same as technical feasibility or organizational policy authority.
+- Confidentiality, integrity and authenticity (JC-16) are separate properties; one does not imply the others.
+- Evidence-path trust and chain of custody (JC-17) are not equivalent to a hash match alone.
+- Monitoring completeness and response quality (JC-18) are distinct from the existence of a dashboard or alert rule.
+- Least privilege and segmentation (JC-19) constrain different surfaces: identities, tokens, application code, network paths and administrative domains.
+- Platform correctness and source currency (JC-20/21) are separate from conceptual validity; an old principle may remain useful while its command/API is obsolete.
+- A proposed architecture (EX-046) is not proof of deployed effectiveness; a thesis case study (EX-063) is not a universal forensic standard.
+
+## 11. Expanded evidence boundary
+
+The judgment model now draws on fifteen partially inspected PDFs and 63 accepted P2 extraction records. These criteria extend the original five-source set; they do not establish full coverage of the 651-entry catalogue or a single professional's complete cognitive model. Current implementation guidance, direct subject-matter-expert elicitation and the Cybersecurity Kit's own runtime remain outside the available evidence.

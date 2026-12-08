@@ -2,7 +2,7 @@
 
 - Phase: P3 — Analyze
 - Input: P2 Extraction Log and P2 Batch 05, EX-001–EX-085
-- Evidence scope: selected pages from fifteen partially inspected PDFs
+- Evidence scope: selected pages from twenty-five partially inspected PDFs
 - Status: expanded P3 gate PASS for EX-001–EX-085 (run 47990593708)
 - Boundary: source-grounded criteria for evaluating choices and results; not a universal maturity scale or complete standard.
 
@@ -203,7 +203,7 @@ Every criterion groups cited P2 records. No uninspected section is used.
 
 ## 11. Expanded evidence boundary
 
-The judgment model now draws on fifteen partially inspected PDFs and 63 accepted P2 extraction records. These criteria extend the original five-source set; they do not establish full coverage of the 651-entry catalogue or a single professional's complete cognitive model. Current implementation guidance, direct subject-matter-expert elicitation and the Cybersecurity Kit's own runtime remain outside the available evidence.
+The judgment model now draws on twenty-five partially inspected PDFs and 85 accepted P2 extraction records. These criteria extend the original five-source set; they do not establish full coverage of the 651-entry catalogue or a single professional's complete cognitive model. Current implementation guidance, direct subject-matter-expert elicitation and the Cybersecurity Kit's own runtime remain outside the available evidence.
 
 
 ## Independent P3 gate result
@@ -216,7 +216,7 @@ The judgment model now draws on fifteen partially inspected PDFs and 63 accepted
 - Majority voting: prohibited
 - Consolidated P3 status: PASS
 
-The prior accepted analysis covers fifteen partially inspected PDFs and EX-001–EX-063 only. Batch 06 adds EX-064–EX-085 and requires a new P3 gate. The full 651-entry catalogue remains IN PROGRESS.
+The prior P3 gate (run 47987961850) covered fifteen partially inspected PDFs and EX-001–EX-063 only. It is superseded for current acceptance by the expanded P3 gate (run 47990593708), which covers twenty-five partially inspected PDFs and EX-001–EX-085. The full 651-entry catalogue remains IN PROGRESS.
 
 
 ## 12. Batch 06 judgment criteria extension — P3 gate PASS (run 47990593708)

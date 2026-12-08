@@ -7,6 +7,7 @@
 **Repository output path:** `cybersecurity/mental-model/`  
 **Tracker status:** IN PROGRESS — ORIGINAL COMPREHENSIVE OBJECTIVE NOT COMPLETE  
 **Last updated:** 2026-12-08
+**Execution numbering:** New Execution Batch 1 = historical repository Batch 10 (completed); New Execution Batch 2 = historical repository Batch 11 (in progress). Historical repository batch labels remain unchanged for auditability.
 
 ## 1. Overall progress
 
@@ -647,3 +648,12 @@ The working P2 basis is now 51 partially inspected PDFs and 129 records (EX-001�
 - Batch 10 is complete. The full manifest still contains 649 PDFs; 588 remain outside the partial-inspection sample. No source PDF has been read cover to cover.
 - **Batch 11 status:** NOT STARTED. Do not start until the user instructs continuation.
 - **Next action:** wait for the user's instruction to begin Batch 11; when authorized, select ten new, previously uninspected materials and repeat the full P2 → P3 → P4 cycle.
+
+
+## Session 40 — New Execution Batch 2 started (2026-12-08)
+
+- Execution numbering clarified: New Execution Batch 1 maps to historical repository Batch 10, which is complete; New Execution Batch 2 maps to historical repository Batch 11.
+- Reconciled the accepted basis to 61 partially inspected PDFs / EX-001–EX-152, with P2 PASS run `48008154340`, P3 PASS run `48009075596`, and final corrected P4 PASS run `48010304648`.
+- Selected ten previously uninspected, distinct-LFS-OID PDFs from the live manifest. The selection adds evidence from network-security systems, cyber-physical-system resilience, GnuPG, Tor bridge censorship, differential-privacy relay selection, SSD forensics, Linux firewalling, Tor application-layer routing, website-fingerprinting defense, and cryptographic side channels.
+- Extended the selective GitHub Actions inspection workflow to support request `retrieval-requests/inspection-batch-07.json` and commit marker `[run-inspection-batch-07]`.
+- New Execution Batch 2 / repository Batch 11 is **IN PROGRESS**. No source is admitted to P2 until retrieval, PDF signature, page count and manifest SHA-256 checks pass and the actual page-indexed text is inspected.

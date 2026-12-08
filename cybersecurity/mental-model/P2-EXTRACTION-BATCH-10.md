@@ -2,7 +2,7 @@
 
 - **Phase:** P2 — Extract
 - **Batch:** `kb-inspection-10-ten-materials`
-- **Status:** EXTRACTION COMPLETE — awaiting independent P2 gate
+- **Status:** P2 GATE PASSED — all three independent judges PASS in run `48008154340`; P3/P4 extension pending
 - **Successful Actions inspection run:** [48006756509](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48006756509)
 - **Validation job:** PASS
 - **Inspection job:** PASS
@@ -431,6 +431,25 @@ The three exclusions are distinct: one integrity mismatch, one inspection failur
 
 Batch 10 adds 23 page-traceable extraction records (EX-130–EX-152) from ten hash-verified, partially inspected PDFs. It expands the current sample's evidence across cryptographic design and trust, data-broker privacy and procurement, dynamic threshold decryption, Tor traffic analysis and network-path adversaries, APT assessment, virtual-currency investigation, Linux firewall/IDS layering, and anonymous webs of trust.
 
-The records preserve differences between sources rather than forcing a single universal security model. They are working P2 extractions until the independent three-judge P2 gate passes. P3 and P4 must then be extended and independently validated for the expanded evidence basis before Batch 11 begins.
+The records preserve differences between sources rather than forcing a single universal security model. The independent P2 gate passed unanimously in run `48008154340`: Traceability PASS, Cognitive Content PASS and Domain Relevance PASS; no judges were missing and majority voting was prohibited. P3 and P4 must now be extended and independently validated for the expanded evidence basis before Batch 11 begins.
 
-**Current expanded candidate basis:** 61 partially inspected PDFs / EX-001–EX-152, subject to the P2 gate result. The full 649-PDF catalogue remains incomplete.
+**Current accepted P2 basis:** 61 partially inspected PDFs / EX-001–EX-152 (P2 run `48008154340`). The full 649-PDF catalogue remains incomplete.
+
+
+## 11. P2 gate result
+
+**Workflow run:** [48008154340](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48008154340)  
+**Gate report artifact:** `mental-model-gate-report`, ID `16144341788`  
+**Gate report digest:** `sha256:9ee9981238d1ac0030eb53d35e4610c357acd9221cb2ebc0fb35247615d9f798`
+
+| Independent judge | Verdict | Result summary |
+|---|---|---|
+| Traceability | PASS | Ten source paths, hashes, retrieval run/artifact and EX-130–EX-152 trace to the cited Batch 10 and P2 log content |
+| Cognitive Content | PASS | Records contain decisions/actions, rationale, boundaries, decision-point maps, what-if probes and cross-source trade-off reasoning |
+| Domain Relevance | PASS | Ten sources and 23 records fit the declared 61-PDF Cybersecurity Kit P2 scope; exclusions are documented |
+
+- Missing judges: **none**
+- Majority voting: **PROHIBITED**
+- Consolidated gate: **PASS**
+- Accepted P2 basis after this gate: **61 partially inspected PDFs / EX-001–EX-152**
+- P3 and P4 are still accepted only for the previous 51-PDF / EX-001–EX-129 basis until their expanded gates pass.

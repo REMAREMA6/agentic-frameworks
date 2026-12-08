@@ -9,6 +9,7 @@ on:
       - ".github/workflows/mental-model-judges.yml"
       - ".github/workflows/mental-model-judge-runner-checks.yml"
       - "tools/mental-model-judges/**"
+      - "cybersecurity/mental-model/retrieval-requests/inspection-batch-02.json"
   pull_request:
     paths:
       - ".github/workflows/mental-model-judges.yml"
@@ -40,9 +41,9 @@ jobs:
       - name: Test judge input isolation and gate aggregation
         run: node tools/mental-model-judges/test.mjs
 
-  # Explicitly isolated inspection job, guarded by the PR title marker.
+  # Explicitly isolated inspection job, guarded by a one-shot commit marker.
   inspect:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, '[run-inspection-batch-02]')
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -97,7 +98,7 @@ jobs:
           printf '%s\n' "$PUBLIC_KEY" > "$RUNNER_TEMP/inspection-cert.pem"
           python3 - <<'PY'
           import hashlib, json, pathlib, re, subprocess
-          request = json.load(open("cybersecurity/mental-model/retrieval-requests/inspection-batch-01.json", encoding="utf-8"))
+          request = json.load(open("cybersecurity/mental-model/retrieval-requests/inspection-batch-02.json", encoding="utf-8"))
           sources = request["sources"]
           patterns = ",".join(s["lfs_pattern"] for s in sources)
           subprocess.run(["git", "lfs", "install", "--local"], cwd="upstream", check=True)
@@ -181,7 +182,7 @@ jobs:
       - name: Upload encrypted inspection artifact only
         uses: actions/upload-artifact@v4
         with:
-          name: cybersecurity-kb-inspection-batch-01-encrypted
+          name: cybersecurity-kb-inspection-batch-02-encrypted
           path: ${{ runner.temp }}/inspection.tar.enc
           if-no-files-found: error
           retention-days: 1

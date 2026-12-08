@@ -3,13 +3,13 @@
 - **Subject:** Cybersecurity Kit knowledge base
 - **Subject slug:** cybersecurity-kit
 - **Phase:** P4 — Represent
-- **Status:** EXPANDED SAMPLE MODEL — P2 and P3 gates passed for twenty-five partially inspected PDFs and 85 records; expanded P4 gate pending for this basis; not the final comprehensive Kit Mental Model
+- **Status:** EXPANDED SAMPLE MODEL — P2 and P3 gates passed for twenty-five partially inspected PDFs and 85 records; expanded P4 gate PASS for this basis (run 47992986042); not the final comprehensive Kit Mental Model
 - **Evidence boundary:** 85 page-traceable extraction records from twenty-five partially inspected PDFs
 - **Coverage boundary:** provisional model of the inspected sample; not a model of all 651 catalogue entries or one unified cybersecurity expert.
 
 ## IMPORTANT STATUS CORRECTION
 
-This document is an expanded sample representation of twenty-five partially inspected source PDFs and 85 extraction records. It is **not** the completed Mental Model requested for the full Cybersecurity Kit knowledge base. The original brief requires comprehensive reconstruction of the Kit's actual knowledge architecture, relationships, procedures, decision logic, judgment criteria, reasoning patterns and agent application. The earlier completion claim was incorrect and has been withdrawn. The expanded P2 and P3 gates now pass for the twenty-five-source sample. The earlier P4 judge PASS in run 47988447622 validates only the fifteen-source / 63-record artifact; a new P4 gate is pending for the twenty-five-source / 85-record artifact. Continue the work from the original source brief and `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`.
+This document is an expanded sample representation of twenty-five partially inspected source PDFs and 85 extraction records. It is **not** the completed Mental Model requested for the full Cybersecurity Kit knowledge base. The original brief requires comprehensive reconstruction of the Kit's actual knowledge architecture, relationships, procedures, decision logic, judgment criteria, reasoning patterns and agent application. The earlier completion claim was incorrect and has been withdrawn. The expanded P2 and P3 gates now pass for the twenty-five-source sample. The earlier P4 judge PASS in run 47988447622 validates only the fifteen-source / 63-record artifact; the expanded P4 gate passed unanimously for the twenty-five-source / 85-record artifact in run 47992986042. Continue the work from the original source brief and `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`.
 
 ## 1. What this model represents
 

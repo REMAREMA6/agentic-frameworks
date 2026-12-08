@@ -34,7 +34,7 @@ The expanded P3 run [47990593708](https://github.com/REMAREMA6/agentic-framework
 
 ## Remaining boundary
 
-P3 is accepted for the 34-PDF / 103-record sample. The other 615 catalogue PDFs remain outside the current partial-inspection sample. Direct SME validation, current operational validation, licensing review and analysis of the Cybersecurity Kit's own runtime/routing remain outstanding. Overall reconstruction remains IN PROGRESS.
+P3 is accepted for the 34-PDF / 103-record sample. Batch 08 has expanded the accepted P2 basis to 43 PDFs / 115 records; the new P3 extension is pending. The other 606 catalogue PDFs remain outside the current partial-inspection sample. Direct SME validation, current operational validation, licensing review and analysis of the Cybersecurity Kit's own runtime/routing remain outstanding. Overall reconstruction remains IN PROGRESS.
 
 
 ## Batch 07 P3 extension — unanimous PASS
@@ -56,3 +56,19 @@ The P3 extension passed all three independent judges in run 47995752973. The pre
 ## Final gate result — Batch 07
 
 Run [47995752973](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47995752973) returned Traceability PASS, Cognitive Content PASS and Domain Relevance PASS. No judges were missing; majority voting was prohibited. P3 is accepted for thirty-four partially inspected PDFs / EX-001–EX-103.
+
+
+## Batch 08 P3 extension — pending independent gate
+
+P2 Batch 08 passed unanimously in run [47997579498](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47997579498), accepting EX-104–EX-115 from nine additional partially inspected PDFs. The three P3 models have been extended with:
+- written penetration-test authorization and achievable objectives;
+- web request semantics and impact-based vulnerability triage;
+- crime-script analysis as a bounded prevention method;
+- dataset- and objective-dependent encrypted-traffic classification;
+- staged darknet OSINT pipelines and validation of automated entities;
+- device-specific SSD TRIM/garbage-collection evidence limits;
+- structured network APIs and idempotent automation;
+- third-party cookie tracking and privacy limitations; and
+- infrastructure/application-layer DDoS resilience.
+
+The prior P3 PASS in run 47995752973 remains scoped to 34 PDFs / EX-001–EX-103. The Batch 08 P3 extension is a working analysis only until all three independent judges pass.

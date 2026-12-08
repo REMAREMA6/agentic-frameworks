@@ -1,9 +1,9 @@
 # Cybersecurity Kit — P3 Decision Model
 
 - Phase: P3 — Analyze
-- Input: P2 Extraction Log and P2 Batch 05, EX-001–EX-063
+- Input: P2 Extraction Log and P2 Batch 05, EX-001–EX-085
 - Evidence scope: selected pages from fifteen partially inspected PDFs
-- Status: ACCEPTED — expanded independent P3 gate PASS (run 47987961850)
+- Status: prior P3 PASS for EX-001–EX-063 (run 47987961850); Batch 06 P3 extension pending
 - Boundary: source-grounded decision points and conditional branches, not one universal workflow.
 
 ## 1. Organizational and problem-framing decisions
@@ -279,4 +279,108 @@ The following decision points are added from the independently accepted Batch 05
 - Majority voting: prohibited
 - Consolidated P3 status: PASS
 
-The accepted analysis covers fifteen partially inspected PDFs and EX-001–EX-063 only. It is not a claim of complete coverage of the 651-entry catalogue.
+The prior accepted analysis covers fifteen partially inspected PDFs and EX-001–EX-063 only. Batch 06 adds EX-064–EX-085 and requires a new P3 gate. The full 651-entry catalogue remains IN PROGRESS.
+
+
+## 11. Batch 06 decision extension — P3 gate pending
+
+The following decisions are derived from the newly accepted P2 records EX-064–EX-085. The earlier P3 PASS in run 47987961850 applies only to EX-001–EX-063.
+
+### D-28 — Is investigative collection authorized, attributable and reproducible?
+
+**Cues:** unclear authority; changing collection tools; missing source/time/version; automated association presented as proof of identity.
+
+**Decision:** define authority and scope; preserve raw observations and collection metadata; record transformations; independently validate attribution before reporting.
+
+**Evidence:** EX-064–EX-065; P2 Batch 06 lines 46–71.
+
+### D-29 — What does a passive darknet observation actually indicate?
+
+**Cues:** unsolicited traffic, possible scanning, backscatter or misconfiguration; a single sensor or time window.
+
+**Decision:** classify the observation, compare time/protocol/sensor context, and correlate independent indicators before assigning campaign or actor meaning.
+
+**Evidence:** EX-066–EX-068; P2 Batch 06 lines 72–110.
+
+### D-30 — Are CTI sharing authority and handling rules defined?
+
+**Cues:** government, industry or partner organizations need to exchange threat information; contributor/consumer authority and data handling are unclear.
+
+**Decision:** define roles, authority and handling before technical integration. Keep detailed architecture unresolved until substantive source pages are inspected.
+
+**Evidence:** EX-069; P2 Batch 06 lines 111–123.
+
+### D-31 — Is access based on authenticated identity and device context rather than network location?
+
+**Cues:** internal IP/VPN treated as trusted; device posture unknown; policy and enforcement are coupled or overbroad.
+
+**Decision:** authenticate subject and device, apply resource-specific policy, and enforce only the approved relationship through a protected data-plane mechanism.
+
+**Evidence:** EX-070–EX-071; P2 Batch 06 lines 124–149.
+
+### D-32 — Does device identity include trustworthy key custody and measured-state evidence?
+
+**Cues:** certificate is treated as proof of hardware identity or healthy endpoint; CA/private-key compromise possible; TPM key may be used by compromised software.
+
+**Decision:** distinguish certificate identity, protected private-key custody and remote attestation; evaluate what the verifier trusts and what software state is measured.
+
+**Evidence:** EX-072–EX-073; P2 Batch 06 lines 150–175.
+
+### D-33 — Who owns the cloud control and how is residual risk accepted?
+
+**Cues:** IaaS/PaaS/SaaS responsibility boundary; unclear provider/customer control owner; known risk without documented treatment or approval.
+
+**Decision:** map responsibility for the exact service; choose avoid, mitigate, transfer or accept; document assumptions and stakeholder approval.
+
+**Evidence:** EX-074–EX-075; P2 Batch 06 lines 176–201.
+
+### D-34 — Are cloud assets and telemetry complete enough to support security decisions?
+
+**Cues:** untagged or unknown assets; incomplete scanning; unresolved findings; missing logs; high-volume telemetry; unsynchronized timestamps.
+
+**Decision:** repair the asset inventory pipeline; choose logs and metrics from the threat model; verify forwarding, time synchronization, aggregation and retention.
+
+**Evidence:** EX-076–EX-077; P2 Batch 06 lines 202–227.
+
+### D-35 — Is code review contextual and threat-led?
+
+**Cues:** scanner findings lack reachability/business context; component boundaries unclear; review time limited.
+
+**Decision:** understand the application; map components and trust boundaries; use threat categories to trace paths and root causes; map countermeasures; combine human review with automated tests.
+
+**Evidence:** EX-078–EX-079; P2 Batch 06 lines 228–253.
+
+### D-36 — Are authentication, CSRF and transport protections appropriate and current?
+
+**Cues:** login behavior leaks account existence; state-changing browser requests use ambient credentials; XSS can access tokens; TLS validation is disabled or settings are copied from an old guide.
+
+**Decision:** normalize failure behavior; apply current framework CSRF protection; address XSS; validate peer certificates and private-key custody; check current protocol guidance.
+
+**Evidence:** EX-080–EX-082; P2 Batch 06 lines 254–292.
+
+### D-37 — Can breach statistics be generalized to the current environment?
+
+**Cues:** a report has a defined year, contributor set and inclusion criteria; the claim is repeated as a current forecast.
+
+**Decision:** preserve the dataset and reporting period; use results descriptively; compare with current local telemetry before prioritizing controls.
+
+**Evidence:** EX-084–EX-085; P2 Batch 06 lines 306–331.
+
+### D-38 — Is the source evidence strong enough to support this model item?
+
+**Cues:** inspected pages are front matter/TOC; architecture-only material; failed source integrity; topic inferred from title.
+
+**Decision:** retain the source as a coverage gap; do not promote unsupported claims; revisit after substantive pages and integrity checks are available.
+
+**Evidence:** EX-083; P2 Batch 06 lines 293–305 and 32–42.
+
+## 12. Expanded decision dependencies and non-equivalences
+
+- D-28 authority and provenance precede investigative collection; a tool's availability is not permission.
+- D-29 classifies sensor evidence before D-30 sharing; unvalidated observations should not become trusted intelligence feeds.
+- D-31 identity and device context precede resource authorization; network location alone is not identity.
+- D-32 certificate identity, private-key custody and measured-state attestation are distinct assurances.
+- D-33 assigns control ownership; D-34 checks whether the owned assets and telemetry are observable.
+- D-35 threat-led code review identifies application paths; D-36 evaluates specific browser and transport protections. A secure transport channel does not fix application-layer flaws.
+- D-37 statistical frequency is not deterministic prediction; local telemetry and current context are needed.
+- D-38 is an evidence-quality gate, not a technical control.

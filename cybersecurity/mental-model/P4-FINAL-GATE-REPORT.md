@@ -36,7 +36,7 @@
 
 The current P4 Mental Model and Build Report passed the independent final gate for the twenty-five partially inspected PDFs and EX-001–EX-085. All three independent judges returned PASS; the consolidated report returned PASS; no judge was missing; no majority vote was used.
 
-This is sample-scoped acceptance, not completion of the original comprehensive Cybersecurity Kit objective. The other 626 catalogue entries remained outside the previous 25-PDF / 85-record sample. Direct SME validation, current operational validation, analysis of the Kit's own runtime/routing, and upstream licensing review remain outstanding. Overall reconstruction remains IN PROGRESS.
+This is sample-scoped acceptance, not completion of the original comprehensive Cybersecurity Kit objective. The previous 25-PDF / 85-record sample was non-exhaustive; it did not establish full catalogue coverage. Direct SME validation, current operational validation, analysis of the Kit's own runtime/routing, and upstream licensing review remain outstanding. Overall reconstruction remains IN PROGRESS.
 
 
 ## Batch 07 P4 extension — PASS (2026-12-08)

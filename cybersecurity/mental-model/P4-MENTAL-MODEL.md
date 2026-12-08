@@ -3,13 +3,13 @@
 - **Subject:** Cybersecurity Kit knowledge base
 - **Subject slug:** cybersecurity-kit
 - **Phase:** P4 — Represent
-- **Status:** EXPANDED SAMPLE MODEL — P2 and P3 gates passed for fifteen partially inspected PDFs and 63 records; expanded P4 gate PASS (run 47988447622); not the final comprehensive Kit Mental Model
-- **Evidence boundary:** 63 page-traceable extraction records from fifteen partially inspected PDFs
+- **Status:** EXPANDED SAMPLE MODEL — P2 and P3 gates passed for twenty-five partially inspected PDFs and 85 records; expanded P4 gate pending for this basis; not the final comprehensive Kit Mental Model
+- **Evidence boundary:** 85 page-traceable extraction records from twenty-five partially inspected PDFs
 - **Coverage boundary:** provisional model of the inspected sample; not a model of all 651 catalogue entries or one unified cybersecurity expert.
 
 ## IMPORTANT STATUS CORRECTION
 
-This document is an expanded sample representation of fifteen partially inspected source PDFs and 63 extraction records. It is **not** the completed Mental Model requested for the full Cybersecurity Kit knowledge base. The original brief requires comprehensive reconstruction of the Kit's actual knowledge architecture, relationships, procedures, decision logic, judgment criteria, reasoning patterns and agent application. The earlier completion claim was incorrect and has been withdrawn. The expanded P2 and P3 gates now pass for the fifteen-source sample. The earlier P4 judge PASS validates only the old five-source artifact; the expanded P4 gate passed in run 47988447622. Continue the work from the original source brief and `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`.
+This document is an expanded sample representation of twenty-five partially inspected source PDFs and 85 extraction records. It is **not** the completed Mental Model requested for the full Cybersecurity Kit knowledge base. The original brief requires comprehensive reconstruction of the Kit's actual knowledge architecture, relationships, procedures, decision logic, judgment criteria, reasoning patterns and agent application. The earlier completion claim was incorrect and has been withdrawn. The expanded P2 and P3 gates now pass for the twenty-five-source sample. The earlier P4 judge PASS in run 47988447622 validates only the fifteen-source / 63-record artifact; a new P4 gate is pending for the twenty-five-source / 85-record artifact. Continue the work from the original source brief and `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`.
 
 ## 1. What this model represents
 
@@ -39,7 +39,7 @@ The table follows the ACTA cognitive-demands representation: difficult cognitive
 
 ## 3. Domain-specific branches
 
-The cross-source demands above are organizing patterns, not a single procedure. The sampled knowledge separates into fourteen source-specific branches:
+The cross-source demands above are organizing patterns, not a single procedure. The sampled knowledge separates into twenty-two source-specific branches:
 
 ### 3.1 Offensive tool-building
 - Fit the script to the task and required protocol/inspection layer.
@@ -92,9 +92,9 @@ The cross-source demands above are organizing patterns, not a single procedure. 
 
 - **No single expert:** the catalogue combines different authors, disciplines, genres and purposes. This model does not claim one person's integrated mental model.
 - **No direct SME elicitation:** no subject-matter expert interview or simulation interview was conducted. The cognitive-demand explanations and any row marked inferred are analytical reconstructions from written evidence, not observed expert/novice performance.
-- **Limited source sample:** fifteen PDFs were partially inspected; 63 records are not a representative sample of all 651 catalogue entries. The other 636 entries remain outside this sample.
-- **Uneven domain coverage:** Linux-specific security, formal standards, incident response, identity, governance, secure development and other catalogue areas require further justified sampling.
-- **Dated/limited material:** the forensic legal discussion is U.S.-focused and from 2012; the offensive tooling examples are from an older Python/runtime context; the cryptography source is a Version 0.5 draft.
+- **Limited source sample:** twenty-five PDFs were partially inspected; 85 records are not a representative sample of all 651 catalogue entries. The other 626 entries remain outside this sample.
+- **Uneven domain coverage:** the Linux Security Cookbook was only inspected at front matter/contents level; formal standards, detailed CTI sharing, incident response, identity governance and other catalogue areas require further justified sampling.
+- **Dated/limited material:** sources include historical Python/runtime tooling, U.S.-focused forensic legal discussion, a Version 0.5 cryptography draft, 2011–2014 darknet data, 2015 OWASP cheat sheets, 2019 cloud guidance and 2021 breach data. Current settings require current verification.
 - **No operational prescription:** this model is not a current incident-response playbook, legal opinion, configuration baseline, cryptographic implementation guide or compliance standard.
 - **No agent-runtime model:** the inspected boundary did not establish the Cybersecurity Kit's own agent prompt, runtime, routing or source-selection behavior.
 - **Licensing remains unresolved:** upstream catalogue licensing was not stated; no bulk retrieval or republication of source books is authorized by this model.
@@ -106,6 +106,7 @@ The Mental Model is synthesized from the three expanded P3 analysis models, whic
 Primary evidence paths:
 - cybersecurity/mental-model/P2-EXTRACTION-LOG.md
 - cybersecurity/mental-model/P2-EXTRACTION-BATCH-05.md
+- cybersecurity/mental-model/P2-EXTRACTION-BATCH-06.md
 - cybersecurity/mental-model/P3-CUE-STRATEGY-MODEL.md
 - cybersecurity/mental-model/P3-DECISION-MODEL.md
 - cybersecurity/mental-model/P3-JUDGMENT-CRITERIA-MODEL.md
@@ -122,6 +123,14 @@ The table shape follows the ACTA cognitive-demands-table approach described by L
 | **CD-14. Determine whether the evidence-acquisition path can be trusted** | The operating system, storage stack, firmware or guest environment may itself be compromised or altered by collection. | **Inferred:** trusting OS-level reads despite a suspected bootkit hook; trusting software firmware reads when firmware may be compromised; installing guest tools without accounting for modification. | Suspected rootkit/bootkit; low-level storage hooks; firmware acquisition layer; guest-agent requirement; hypervisor access; tenant privacy; snapshot/suspension impact. | Identify the acquisition layer and whether it lies inside the suspected compromise boundary. Prefer an independent path where feasible. Keep acquisition selective and document state changes and operational impact. | EX-050–EX-052, EX-063; P2 Batch 05 lines 151–189, 320–332; P3 CS-14, D-21, D-22, JC-17. |
 | **CD-15. Protect key custody and cryptographic assumptions** | Data encryption, key storage, randomness, peer validation and protocol lifecycle are separate dependencies. | **Inferred:** embedding keys; using predictable random values; skipping peer validation; assuming protocol security protects compromised endpoints. | Key location; application reverse-engineering; random-source quality; API errors; TLS peer validation; nonce/key lifecycle; adversary budget. | Separate key custody from ciphertext. Use cryptographic randomness with correct error handling. Validate peer identity. State adversary and protocol assumptions; distinguish channel guarantees from endpoint security. | EX-056–EX-060, EX-062; P2 Batch 05 lines 229–293, 307–319; P3 CS-15, D-23–D-25, JC-20. |
 | **CD-16. Qualify recommendations by source age, platform and inspection coverage** | A concept may remain useful while its commands, APIs or defaults become obsolete. Selected-page inspection cannot establish whole-book coverage. | **Inferred:** applying historical commands as current defaults; generalizing one platform-specific case; treating a search miss as proof of absence; treating a proposal as deployed evidence. | Publication era; platform/runtime; API/tool version; exact pages inspected; proposed versus implemented status; licence and reuse constraints. | Preserve date, platform and page-range caveats. Verify current implementation details before operational use. Treat uninspected pages as evidence gaps. | EX-044–EX-063; P2 Batch 05 lines 73–332, 398–410; P3 CS-16, D-27, JC-21. |
+| **CD-17. Preserve authority, provenance and human validation in investigative data** | Investigative sources are volatile and tools may change; automated associations do not prove identity or culpability. | **Inferred:** collecting without clear authority; missing tool/version/time; treating a normalized association as verified identity. | Legal authority; investigative scope; source; timestamp; tool/version; transformation; independent corroboration. | Define the investigative boundary; record source and transformation metadata; preserve raw evidence separately; validate attribution independently. | EX-064–EX-065; P2 Batch 06 lines 46–71; P3 CS-17, D-28, JC-22. |
+| **CD-18. Classify passive network intelligence before correlation or attribution** | Unsolicited traffic can be scanning, backscatter or misconfiguration; sensor viewpoint and time window shape what is visible. | **Inferred:** attributing a campaign from one packet or one sensor; treating historical traffic frequencies as current. | Passive darknet observation; protocol/time distribution; sensor coverage; multiple correlated indicators; possible false positives. | Classify observations, compare temporal/protocol/sensor context, correlate independent indicators and validate before attribution. | EX-066–EX-068; P2 Batch 06 lines 72–110; P3 CS-18, D-29, JC-23. |
+| **CD-19. Treat collaborative CTI as a governed trust relationship** | Cross-sector sharing requires contributor authority, consumer roles and information-handling rules; technical feed integration alone is insufficient. | **Inferred:** assuming that sharing endpoints establish trust; inventing a detailed sharing model from introductory pages. | Government/industry/partner participants; contributor and consumer roles; authority; classification/handling rules. | Define roles and handling boundaries before exchange; keep unsupported schema details open until substantive evidence is inspected. | EX-069; P2 Batch 06 lines 111–123; P3 CS-19, D-30, JC-24. |
+| **CD-20. Evaluate zero-trust identity, policy enforcement and device assurance separately** | Network location, certificate identity, private-key custody and measured device state provide different forms of assurance. | **Inferred:** trusting internal location; treating a certificate as proof of healthy hardware; assuming TPM prevents runtime misuse. | Subject/device identity; resource policy; policy decision and enforcement; CA keys; TPM-backed key; measured state/attestation. | Authenticate subject and device, authorize the specific resource, separate policy decision from enforcement, protect trust anchors and understand attestation limits. | EX-070–EX-073; P2 Batch 06 lines 124–175; P3 CS-20, D-31–D-32, JC-25. |
+| **CD-21. Connect cloud responsibility, asset inventory and incident telemetry** | Provider/customer control boundaries vary by service; unknown assets and missing logs create gaps in both ownership and observability. | **Inferred:** assuming the provider owns customer data access; accepting undocumented risk; scanning only known assets; interpreting missing logs as no event. | IaaS/PaaS/SaaS service boundary; risk treatment; data classification; resource tags; asset pipeline; log/metric coverage; time synchronization. | Map control ownership; document risk treatment; inventory/classify assets; connect inventory to tooling; choose and verify useful telemetry and retention. | EX-074–EX-077; P2 Batch 06 lines 176–227; P3 CS-21, D-33–D-34, JC-26. |
+| **CD-22. Use contextual threat modeling to focus secure code review** | Automated findings require reachability, business context and an understanding of application components and trust boundaries. | **Inferred:** treating scanner output as a complete review; spreading effort evenly; applying one risk score mechanically. | Application architecture/configuration; components; trust boundaries; threat categories; attack paths; root causes; countermeasures. | Decompose the application, trace plausible paths, map threats to countermeasures and combine manual review with automated testing. | EX-078–EX-079; P2 Batch 06 lines 228–253; P3 CS-22, D-35, JC-27. |
+| **CD-23. Separate authentication, request intent and transport identity** | Login responses, browser ambient credentials, XSS, CSRF tokens and TLS peer validation protect different boundaries. | **Inferred:** relying on generic page text while response codes differ; assuming CSRF tokens defeat XSS; treating TLS enablement as peer authentication. | Authentication error behavior; session; state-changing request; CSRF token; XSS; certificate validation; private-key protection; protocol age. | Normalize failure behavior; apply current CSRF controls; address XSS; validate certificate identity; verify current protocol configuration. | EX-080–EX-082; P2 Batch 06 lines 254–292; P3 CS-23, D-36, JC-28. |
+| **CD-24. Qualify statistical and technical claims by source quality and coverage** | A report's dataset may be historical and selective; a title, preface or table of contents does not establish technical content. | **Inferred:** presenting historical frequencies as forecasts; inferring uninspected chapters; using integrity-failed source bytes. | Dataset year/composition; inclusion criteria; inspected page ranges; front matter only; architecture-only material; hash mismatch. | State sample and period; use historical data descriptively; promote only page-supported claims; preserve source-integrity failures and coverage gaps. | EX-083–EX-085; P2 Batch 06 lines 293–331; P3 CS-24, D-37–D-38, JC-29. |
 
 ## 8. Additional source-specific branches
 
@@ -175,9 +184,55 @@ The table shape follows the ACTA cognitive-demands-table approach described by L
 - Document snapshot/suspension trade-offs and provider dependencies.
 - Evidence: EX-063; Cloud VPS Forensics thesis PDF pp. 41–70; P2 Batch 05 lines 320–332.
 
-## 9. Expanded sample gate results
+
+
+## 9. Batch 06 source-specific branches
+
+### 9.1 Dark-web investigative evidence
+- Establish authority and scope; preserve source, timestamp, tool/version and transformations.
+- Separate raw observations from normalized data and identity conclusions.
+- Evidence: EX-064–EX-065; Dark Web Marketplace Investigations PDF pp. 1–8, 10–17; P2 Batch 06 lines 46–71.
+
+### 9.2 Passive darknet threat intelligence
+- Classify scanning, backscatter and misconfiguration before interpreting observations.
+- Compare time, protocol and sensor viewpoint; correlate and validate before attribution.
+- Evidence: EX-066–EX-068; Darknet CTI thesis PDF pp. 75–78, 101–105; P2 Batch 06 lines 72–110.
+
+### 9.3 Collaborative CTI governance
+- Define contributors, consumers, authority and information-handling rules before sharing.
+- The detailed architecture remains a gap because only introductory pages were inspected.
+- Evidence: EX-069; Collaborative CTI thesis PDF pp. 1–30; P2 Batch 06 lines 111–123.
+
+### 9.4 Zero-trust identity and device assurance
+- Do not trust network location alone; authenticate subject/device and authorize each resource.
+- Separate policy decision and enforcement; protect CA/private keys and understand TPM attestation limits.
+- Evidence: EX-070–EX-073; Zero Trust Networks PDF pp. 13–17, 30–42, 45–57, 85–97; P2 Batch 06 lines 124–175.
+
+### 9.5 Cloud responsibility, asset governance and incident telemetry
+- Map provider/customer responsibility for the service; document risk treatment.
+- Inventory and classify assets; connect inventory to tools; choose logs/metrics from the threat model.
+- Evidence: EX-074–EX-077; Practical Cloud Security PDF pp. 14–32, 46–58, 151–163; P2 Batch 06 lines 176–227.
+
+### 9.6 Secure code review and threat modeling
+- Understand application context, decompose components and trust boundaries, trace attack paths and map countermeasures.
+- Use automated scans as complements, not replacements, for contextual review.
+- Evidence: EX-078–EX-079; OWASP Code Review Guide v2 PDF pp. 10–14, 35–40; P2 Batch 06 lines 228–253.
+
+### 9.7 Web authentication, CSRF and transport identity
+- Normalize authentication failure behavior; protect state-changing requests; address XSS; validate TLS peer identity.
+- Do not copy protocol settings from static 2015-era guidance.
+- Evidence: EX-080–EX-082; OWASP Cheat Sheets PDF pp. 12–19, 40–46, 154–166; P2 Batch 06 lines 254–292.
+
+### 9.8 Breach-pattern analysis
+- Describe incidents through actors, actions, assets, security impacts and timelines.
+- Treat report frequencies as historical sample descriptions, not deterministic predictions.
+- Evidence: EX-084–EX-085; 2021 DBIR PDF pp. 6–24; P2 Batch 06 lines 306–331.
+
+SRC-057's inspected pages are front matter/contents only; SRC-058 is architecture context without an established security model. They remain coverage gaps rather than substantive branches.
+
+## 10. Expanded sample gate results
 
 - P2 expanded sample: [47987453014](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47987453014) — Traceability PASS, Cognitive Content PASS, Domain Relevance PASS.
 - P3 expanded sample: [47987961850](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47987961850) — Traceability PASS, Cognitive Content PASS, Domain Relevance PASS.
 - P4 expanded sample: [47988447622](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47988447622) — Traceability PASS, Cognitive Content PASS, Domain Relevance PASS.
-- All three expanded phase gates apply to fifteen partially inspected PDFs and EX-001–EX-063 only; they do not establish full 651-entry catalogue coverage.
+- All three expanded phase gates apply to twenty-five partially inspected PDFs and EX-001–EX-085 only; they do not establish full 651-entry catalogue coverage.

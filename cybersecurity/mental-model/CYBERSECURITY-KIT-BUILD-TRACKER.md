@@ -20,8 +20,8 @@ The Mental Model output is kept separate from the source catalogue. All reconstr
 | P1 — Understand | ACCEPTED FOR P2 BY USER |
 | P1 validation gate | USER-RESOLVED: ADMITTED DESPITE COGNITIVE CONTENT FAIL |
 | GitHub Actions judge runner | IMPLEMENTED; LIVE EXECUTION VERIFIED |
-| P2 — 61 PDFs / 152 records accepted; New Execution Batch 2 adds 10 PDFs / 28 working records pending P2 gate |
-| P2 validation gate | PASS for 61 PDFs / EX-001–EX-152; Batch 11 gate pending for EX-153–EX-180 |
+| P2 — ACCEPTED for 71 partially inspected PDFs / 180 records; full-Kit extraction outstanding |
+| P2 validation gate | PASS — unanimous three-judge result in run `48015337676` for 71 PDFs / EX-001–EX-180 |
 | P3 — ACCEPTED for 61 PDFs / EX-001–EX-152; Batch 11 extension waits for P2 acceptance |
 | P3 validation gate | PASS — unanimous three-judge result in run `48009075596` for 61 PDFs / EX-001–EX-152 |
 | P4 — ACCEPTED for 61 PDFs / EX-001–EX-152; Batch 11 extension waits for P2/P3 acceptance |
@@ -29,7 +29,7 @@ The Mental Model output is kept separate from the source catalogue. All reconstr
 | Build Report | STATUS CORRECTED — BUILD-REPORT.md; see completion-claim incident |
 | Final review | IN PROGRESS — comprehensive source coverage and final model not yet established |
 
-P1's judge disagreement remains in the record. The user explicitly resolved the disagreement by approving admission of the P1 Source Map into P2. This is a user-authorized phase transition, not a retroactive PASS from the Cognitive Content judge. P2 has passed for 61 partially inspected PDFs / 152 records (run 48008154340). P3 has passed for 61 PDFs / EX-001–EX-152 (run 48009075596). P4 passed for 61 PDFs / EX-001–EX-152 in final corrected run 48010304648. New Execution Batch 2 / repository Batch 11 adds ten verified partial inspections and 28 working records (EX-153–EX-180), but its P2 gate is pending; therefore P3/P4 acceptance remains scoped to 61 PDFs / EX-001–EX-152. The earlier P4 PASS in run 48000883909 remains historical for 51 PDFs / EX-001–EX-129. None of the 71 PDFs was read cover to cover; source-specific scopes and limitations remain explicit. This does not complete the comprehensive Cybersecurity Kit reconstruction. See `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`.
+P1's judge disagreement remains in the record. The user explicitly resolved the disagreement by approving admission of the P1 Source Map into P2. This is a user-authorized phase transition, not a retroactive PASS from the Cognitive Content judge. P2 has passed for 71 partially inspected PDFs / EX-001–EX-180 (run 48015337676). P3 and P4 have passed for 61 PDFs / EX-001–EX-152 (runs 48009075596 and 48010304648); fresh P3 and P4 gates are now required for the 71-PDF / 180-record basis. The earlier P4 PASS in run 48000883909 remains historical for 51 PDFs / EX-001–EX-129. None of the 71 PDFs was read cover to cover; source-specific scopes and limitations remain explicit. This does not complete the comprehensive Cybersecurity Kit reconstruction. See `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`.
 
 ## 2. Source inventory
 
@@ -657,7 +657,8 @@ The working P2 basis is now 51 partially inspected PDFs and 129 records (EX-001�
 - Selected ten previously uninspected, distinct-LFS-OID PDFs from the live manifest. The selection adds evidence from network-security systems, cyber-physical-system resilience, GnuPG, Tor bridge censorship, differential-privacy relay selection, SSD forensics, Linux firewalling, Tor application-layer routing, website-fingerprinting defense, and cryptographic side channels.
 - Extended the selective GitHub Actions inspection workflow to support request `retrieval-requests/inspection-batch-07.json` and commit marker `[run-inspection-batch-07]`.
 - Retrieval run `48013243694` passed; all ten PDFs passed signature, page-count and manifest SHA-256 verification. Artifact `16146985960` contains page-indexed text and metadata only.
-- Created 28 source-grounded working records EX-153–EX-180 in `P2-EXTRACTION-BATCH-11.md`; P2 judge workflow support for batch11 has been added. The P2 gate is still pending, so these records are not yet accepted for P3.
+- Created 28 source-grounded records EX-153–EX-180 in `P2-EXTRACTION-BATCH-11.md`; P2 gate passed unanimously in run `48015337676`.
+- The 71-PDF / 180-record basis is accepted for P2. P3 and P4 remain accepted only for the earlier 61-PDF / 152-record basis until fresh gates pass.
 
 
 ## Session 41 — Batch 11 P2 working extraction complete (2026-12-08)
@@ -667,3 +668,12 @@ The working P2 basis is now 51 partially inspected PDFs and 129 records (EX-001�
 - P2 working report: `P2-EXTRACTION-BATCH-11.md`; 28 page-traceable working records EX-153–EX-180.
 - Working inspection count: 71 partially inspected PDFs / EX-001–EX-180. Previously accepted P2/P3/P4 basis remains 61 PDFs / EX-001–EX-152 until the new P2 gate passes.
 - P2 judge workflow extended to recognize `judge-requests/p2-extraction-batch-11.json`; independent three-judge evaluation is the next gate.
+
+
+## Session 42 — Batch 11 P2 accepted (2026-12-08)
+
+- P2 gate run: `48015337676`; Traceability PASS, Cognitive Content PASS and Domain Relevance PASS.
+- Missing judges: none. Majority voting: prohibited.
+- Accepted P2 basis: 71 partially inspected PDFs / EX-001–EX-180.
+- Gate report: `P2-GATE-REPORT-BATCH-11.md`.
+- Next phase: extend all three P3 models to the new accepted records and run a fresh independent P3 gate. Do not extend P4 until P3 passes.

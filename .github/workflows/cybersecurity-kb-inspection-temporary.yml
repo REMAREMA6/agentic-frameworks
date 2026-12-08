@@ -87,7 +87,7 @@ jobs:
               data = pdf.read_bytes()
               digest = hashlib.sha256(data).hexdigest()
               if digest.lower() != source["sha256"].lower():
-                  raise SystemExit("LFS SHA-256 mismatch: " + rel)
+                  raise SystemExit("LFS SHA-256 mismatch: " + rel + " expected=" + source["sha256"] + " actual=" + digest)
               if data[:5] != b"%PDF-":
                   raise SystemExit("Retrieved object is not a PDF: " + rel)
               info = subprocess.check_output(["pdfinfo", str(pdf)], text=True, stderr=subprocess.STDOUT)
@@ -95,18 +95,49 @@ jobs:
               if not match:
                   raise SystemExit("Could not determine page count: " + rel)
               page_count = int(match.group(1))
-              limit = min(int(source.get("inspect_pages", 60)), page_count)
-              raw = subprocess.check_output(["pdftotext", "-layout", "-enc", "UTF-8", "-f", "1", "-l", str(limit), str(pdf), "-"])
-              pages = raw.decode("utf-8", errors="replace").split("\f")
+              selected = set()
+              first_limit = int(source.get("inspect_pages", 0))
+              if first_limit > 0:
+                  selected.update(range(1, min(first_limit, page_count) + 1))
+              for lo, hi in source.get("page_ranges", []):
+                  selected.update(range(max(1, int(lo)), min(page_count, int(hi)) + 1))
+              matches = {}
+              terms = source.get("find_terms", [])
+              if terms:
+                  full = subprocess.check_output(["pdftotext", "-layout", "-enc", "UTF-8", str(pdf), "-"])
+                  full_pages = full.decode("utf-8", errors="replace").split("\f")
+                  min_page = int(source.get("find_after_page", 1))
+                  before = int(source.get("context_before", 1))
+                  after = int(source.get("context_after", 12))
+                  for term in terms:
+                      hits = [n for n, page in enumerate(full_pages, 1) if n >= min_page and term.casefold() in page.casefold()]
+                      matches[term] = hits[:12]
+                      if hits:
+                          chosen = hits[0]
+                          selected.update(range(max(1, chosen-before), min(page_count, chosen+after) + 1))
+                      else:
+                          print(f"FIND TERM NOT FOUND: {rel}: {term}")
+              if not selected:
+                  raise SystemExit("No pages selected for extraction: " + rel)
+              raw = subprocess.check_output(["pdftotext", "-layout", "-enc", "UTF-8", "-f", str(min(selected)), "-l", str(max(selected)), str(pdf), "-"])
+              all_pages = raw.decode("utf-8", errors="replace").split("\f")
+              # pdftotext returns every page in the requested contiguous span; keep only selected pages.
               slug = re.sub(r"[^A-Za-z0-9._-]+", "-", rel).strip("-")
               dest = out / (f"{index:02d}-{slug}.txt")
               with dest.open("w", encoding="utf-8") as handle:
-                  handle.write(f"SOURCE PATH: {rel}\nSHA256: {digest}\nPDF PAGES: {page_count}\nINSPECTED PAGES: 1-{limit}\n")
-                  for page_no, content in enumerate(pages[:limit], 1):
-                      handle.write(f"\n===== PDF PAGE {page_no} =====\n")
-                      handle.write(content.rstrip() + "\n")
-              metadata.append({"path": rel, "sha256": digest, "bytes": len(data), "pdf_pages": page_count, "inspected_pages": f"1-{limit}", "text_file": dest.name})
-              print(f"Verified and extracted {rel}: {page_count} pages; inspected 1-{limit}.")
+                  handle.write(f"SOURCE PATH: {rel}\nSHA256: {digest}\nPDF PAGES: {page_count}\nINSPECTED PDF PAGES: {','.join(map(str, sorted(selected)))}\n")
+                  for page_no, content in enumerate(all_pages, min(selected)):
+                      if page_no in selected:
+                          handle.write(f"\n===== PDF PAGE {page_no} =====\n")
+                          handle.write(content.rstrip() + "\n")
+              ranges = []
+              for n in sorted(selected):
+                  if not ranges or n > ranges[-1][1] + 1:
+                      ranges.append([n, n])
+                  else:
+                      ranges[-1][1] = n
+              metadata.append({"path": rel, "sha256": digest, "bytes": len(data), "pdf_pages": page_count, "inspected_ranges": ranges, "find_matches": matches, "text_file": dest.name})
+              print(f"Verified and extracted {rel}: {page_count} pages; selected {len(selected)} pages in {ranges}.")
           (out / "inspection-metadata.json").write_text(json.dumps({"batch_id": request["batch_id"], "sources": metadata}, indent=2) + "\n", encoding="utf-8")
           PY
 

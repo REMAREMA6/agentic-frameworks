@@ -1,9 +1,9 @@
 # Cybersecurity Kit — P3 Decision Model
 
 - Phase: P3 — Analyze
-- Input: accepted P2 Extraction Log and Batches 05–10, EX-001–EX-152
-- Evidence scope: selected pages from sixty-one partially inspected PDFs
-- Status: P3 PASS for 61 partially inspected PDFs / EX-001–EX-152 in run 48009075596
+- Input: accepted P2 Extraction Log and Batches 05–11, EX-001–EX-180
+- Evidence scope: selected pages from seventy-one partially inspected PDFs
+- Status: working P3 extension for 71 partially inspected PDFs / EX-001–EX-180; previous P3 PASS for 61 PDFs / EX-001–EX-152 in run 48009075596; new P3 gate pending
 - Boundary: source-grounded decision points and conditional branches, not one universal workflow.
 
 ## 1. Organizational and problem-framing decisions
@@ -860,3 +860,121 @@ The decision model now covers 34 partially inspected PDFs and EX-001–EX-103. T
 - Majority voting: prohibited
 - Consolidated P3 status: **PASS** for 61 partially inspected PDFs / EX-001–EX-152.
 - Full 649-PDF catalogue reconstruction remains IN PROGRESS.
+
+
+## 21. Batch 11 decision extensions — P3 working analysis
+
+### D-75 — Can the firewall inspect the offered traffic rate without creating an availability or visibility gap?
+**Cues:** rule count/complexity; integrated functions; traffic volume; packet queues or missed inspection.
+
+**Decision:** assess processing capacity and inspection coverage together. If the policy or added functions exceed capacity, test the actual architecture and record the possibility of queueing, delay, packet loss or uninspected traffic.
+
+**Evidence:** EX-153–EX-154; SRC-097 PDF pp. 2–3, 10.
+
+**Boundary:** 2010 Microsoft ISA 2006 test environment; not current product guidance.
+
+### D-76 — Is the control data delayed, and is the system both stable and safe?
+**Cues:** measured control-data delay; state boundedness; operating point relative to safety limits.
+
+**Decision:** include timing in the threat model. Assess stability and safety separately; if using the paper's proposed method, preserve its simulation and clock assumptions.
+
+**Evidence:** EX-155–EX-157; SRC-098 PDF pp. 1–3, 5, 8.
+
+**Boundary:** research model; synchronized clocks and high-fidelity simulation assumed.
+
+### D-77 — Which OpenPGP security profile matches the user's threat model?
+**Cues:** confidentiality, authentication, deniability, forward-secrecy requirements; user tolerance for confirmations; warning fatigue.
+
+**Decision:** state the threat model and match defaults and user interactions to it. Avoid assuming that encryption supplies every security property or that more prompts always improve security.
+
+**Evidence:** EX-159–EX-161; SRC-099 PDF pp. 9–13, 100–101.
+
+**Boundary:** 2017 design recommendations; not a universal UX standard.
+
+### D-78 — Does the signed message establish the intended sender and message context?
+**Cues:** verified signing key; From address; verified user ID; signature timestamp; transformed email format.
+
+**Decision:** check key verification, sender-to-key binding and timestamp/context. Treat ambiguous or unexpected message structures conservatively.
+
+**Evidence:** EX-162; SRC-099 PDF pp. 110–112.
+
+**Boundary:** mailing lists may rewrite headers; the source does not resolve every transport transformation.
+
+### D-79 — Is a Tor censorship or bridge-reachability claim current for the relevant vantage point?
+**Cues:** observation date; geography; relay type; block duration; scanning behavior.
+
+**Decision:** preserve the measurement conditions and repeat observation before generalizing.
+
+**Evidence:** EX-163–EX-164; SRC-100 PDF pp. 1–7.
+
+**Boundary:** bounded 2018 study.
+
+### D-80 — Does a location-dependent guard-selection algorithm leak client information over time?
+**Cues:** relay choices correlate with client AS; repeated observations; average-case vs worst-case metrics.
+
+**Decision:** evaluate worst-case information leakage and composition across selections, then compare privacy with routing resilience and performance.
+
+**Evidence:** EX-165–EX-167; SRC-101 PDF pp. 1–6, 10–16.
+
+**Boundary:** 2017 Tor/CAIDA data and the paper's top-93-AS model.
+
+### D-81 — What storage-path conditions affect SSD deletion and acquisition?
+**Cues:** TRIM state; OS/filesystem; SATA/USB/NAS path; controller and firmware; write-blocker use.
+
+**Decision:** establish the complete storage path and device-specific state before inferring whether deleted data remain accessible. Do not treat write-blocking as a control over internal garbage collection.
+
+**Evidence:** EX-168–EX-170; SRC-102 PDF pp. 3–6, 8, 12–19.
+
+**Boundary:** 2014 vendor research; historical compatibility examples.
+
+### D-82 — Which iptables table, chain and policy govern the packet's path?
+**Cues:** packet direction; hook point; filter/NAT/mangle purpose; rule order; connection state.
+
+**Decision:** trace the packet path, identify the relevant table and chain, inspect rule order and end-of-chain policy, and distinguish packet matches from connection-tracking context.
+
+**Evidence:** EX-171–EX-173; SRC-103 PDF pp. 6–15, 32–34.
+
+**Boundary:** iptables 1.2.7a and Linux 2.4/most 2.6; not current nftables guidance.
+
+### D-83 — Could a defensive DoS control create a secondary route-selection or availability effect?
+**Cues:** abuse mitigation changes connection acceptance or client fallback behavior.
+
+**Decision:** assess secondary routing and availability effects; treat preliminary concepts as hypotheses pending stronger validation.
+
+**Evidence:** EX-174–EX-175; SRC-104 PDF pp. 1–2.
+
+**Boundary:** two-page preliminary poster; no operational attack procedure is reproduced.
+
+### D-84 — Does the traffic defense reduce the relevant fingerprinting signal at acceptable cost?
+**Cues:** packet size/direction/timing features; classifier type; open- vs closed-world scenario; bandwidth and delay overhead.
+
+**Decision:** evaluate the defense against the intended adversary and scenario, and report effectiveness alongside bandwidth and latency cost.
+
+**Evidence:** EX-176–EX-178; SRC-105 PDF pp. 1–4, 10–13.
+
+**Boundary:** paper-specific datasets and classifiers; results not universal.
+
+### D-85 — Does cryptographic assurance include the concrete implementation?
+**Cues:** timing, power or processor-state information correlates with internal cryptographic computation.
+
+**Decision:** assess implementation leakage in addition to the abstract primitive and key parameters.
+
+**Evidence:** EX-179–EX-180; SRC-106 PDF pp. 1–3, 12–13.
+
+**Boundary:** historical side-channel paper on older ciphers; no current standard is established.
+
+## 22. Batch 11 decision dependencies and non-equivalences
+
+- D-75: a correct firewall policy is not proof that all traffic is inspected under load.
+- D-76: delayed but unmodified control data can be harmful; stability is not equivalent to safety.
+- D-77: encryption does not automatically provide authentication, deniability or forward secrecy; warning volume is not a proxy for security.
+- D-78: a valid signature is not sufficient without sender identity and message-context checks.
+- D-79: a historical censorship measurement is not a current global reachability claim.
+- D-80: average entropy is not a worst-case privacy guarantee; repeated choices compose.
+- D-81: a write blocker is not a way to stop internal SSD garbage collection; physical persistence is not logical accessibility.
+- D-82: a packet's table/hook path and connection state are distinct reasoning dimensions.
+- D-83: a defensive control's intended effect does not prove it has no secondary routing effect.
+- D-84: classifier accuracy alone is not sufficient without scenario and overhead context.
+- D-85: mathematical cipher strength is not equivalent to side-channel resistance of an implementation.
+
+**Status:** D-75–D-85 are working P3 decisions for 71 PDFs / EX-001–EX-180; the independent P3 gate is pending.

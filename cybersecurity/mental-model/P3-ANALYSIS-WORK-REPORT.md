@@ -4,8 +4,8 @@
 - **Date:** 2026-12-08
 - **Accepted P2 gate:** [48008154340](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48008154340), unanimous PASS for 61 PDFs / EX-001–EX-152
 - **Accepted P3 gate:** [48009075596](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48009075596), unanimous PASS for 61 PDFs / EX-001–EX-152
-- **Current evidence boundary:** sixty-one partially inspected PDFs; 152 accepted P2 extraction records, EX-001–EX-152
-- **Status:** ACCEPTED for 61 partially inspected PDFs / EX-001–EX-152; full-Kit analysis remains outstanding.
+- **Current evidence boundary:** seventy-one partially inspected PDFs; 180 accepted P2 extraction records, EX-001–EX-180
+- **Status:** Batch 11 P3 working extension for 71 partially inspected PDFs / EX-001–EX-180; prior P3 PASS remains scoped to 61 PDFs / EX-001–EX-152 until the new gate passes.
 
 ## Work performed
 
@@ -128,3 +128,23 @@ Run [48009075596](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/4
 ## P4 completion confirmation — Batch 10
 
 The final corrected P4 gate passed in run [48010304648](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48010304648): Traceability PASS, Cognitive Content PASS and Domain Relevance PASS; no missing judges and no majority voting. P2, P3 and P4 are now accepted for 61 partially inspected PDFs / EX-001–EX-152. Batch 10 is complete. Batch 11 remains unstarted pending the user's instruction to continue.
+
+
+## New Execution Batch 2 / repository Batch 11 P3 extension — working models ready, gate pending
+
+P2 passed unanimously for 71 partially inspected PDFs / EX-001–EX-180 in run [48015337676](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48015337676). The three P3 models have been extended with:
+
+- firewall throughput as part of inspection coverage and availability;
+- delayed control data, stability/safety separation and model-specific mitigation;
+- GnuPG threat-model profiles, user-interaction trade-offs and sender/message-context verification;
+- time- and vantage-dependent Tor censorship measurement;
+- worst-case privacy leakage and composition in location-dependent guard selection;
+- SSD TRIM, controller behavior and acquisition-path limits;
+- Netfilter tables/chains, rule order, policy and connection tracking;
+- secondary routing/availability effects of defensive DoS controls;
+- website-fingerprinting defense and bandwidth/delay evaluation; and
+- cryptographic implementation leakage beyond the abstract primitive.
+
+The Cue/Strategy Model adds CS-58–CS-69, including ten source-specific branches and two cross-source synthesis patterns. The Decision Model adds D-75–D-85. The Judgment Criteria Model adds JC-74–JC-84. Source dates, data sets, simulation assumptions, device/tool versions and preliminary research status are retained. Offensive and scanner-evasion procedures are not reproduced.
+
+**P3 gate:** PENDING for the 71-PDF / 180-record basis. The earlier P3 PASS in run 48009075596 remains historical for 61 PDFs / EX-001–EX-152. P4 must not be extended until this new P3 gate passes.

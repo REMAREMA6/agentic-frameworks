@@ -4,12 +4,12 @@
 - **Subject slug:** cybersecurity-kit
 - **Target repository:** REMAREMA6/agentic-frameworks
 - **Build date:** 2026-12-08
-- **Overall status:** IN PROGRESS — ORIGINAL COMPREHENSIVE OBJECTIVE NOT COMPLETE; P2 and P3 now pass for thirty-four partially inspected PDFs and 103 records (P2 run 47995374804; P3 run 47995752973); P4 now passes for the 34-PDF / 103-record basis in run 47996137279; the earlier run 47992986042 remains historical for the previous 25-PDF / 85-record basis; full catalogue reconstruction remains incomplete
+- **Overall status:** IN PROGRESS — ORIGINAL COMPREHENSIVE OBJECTIVE NOT COMPLETE; P2, P3 and P4 now pass for forty-three partially inspected PDFs and 115 records (P2 run 47997579498; P3 run 47997959187; P4 run 47998361957); earlier runs remain historical for their smaller sample scopes; full catalogue reconstruction remains incomplete
 - **Source catalogue:** cybersecurity/intent/knowledge-base/
 
 ## 1. Build summary
 
-This report documents preliminary work on a selected sample of the Cybersecurity Kit catalogue. It does **not** fulfill the user's original requirement for a comprehensive, source-grounded Mental Model of the actual Kit. The original brief requires reconstruction of the knowledge architecture, concepts, relationships, methods, decisions, judgment criteria, reasoning patterns, agent application and boundaries. Thirty-four PDFs are now partially inspected and 103 records have been drafted. P2 passed unanimously for this 34-PDF / 103-record basis in run 47995374804; P3 passed unanimously for the same basis in run 47995752973. P4 passed for the 34-PDF / 103-record basis in run 47996137279. The earlier P4 PASS in run 47992986042 remains historical for the prior 25-PDF / 85-record basis. The remaining catalogue content and the Kit's agent-facing behavior have not been comprehensively reconstructed. The earlier claim that the requested build was complete was incorrect and is withdrawn. See `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`.
+This report documents preliminary work on a selected sample of the Cybersecurity Kit catalogue. It does **not** fulfill the user's original requirement for a comprehensive, source-grounded Mental Model of the actual Kit. The original brief requires reconstruction of the knowledge architecture, concepts, relationships, methods, decisions, judgment criteria, reasoning patterns, agent application and boundaries. Forty-three PDFs are now partially inspected and 115 records have been drafted. P2 passed unanimously for this 43-PDF / 115-record basis in run 47997579498; P3 passed unanimously for the same basis in run 47997959187; P4 passed in run 47998361957. Earlier gate runs remain historical for their smaller sample scopes. The remaining catalogue content and the Kit's agent-facing behavior have not been comprehensively reconstructed. The earlier claim that the requested build was complete was incorrect and is withdrawn. See `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`.
 
 The current sample-based artifacts are:
 1. Source Map
@@ -248,7 +248,7 @@ GitHub Actions run [47994567348](https://github.com/REMAREMA6/agentic-frameworks
 - **P2:** PASS for 34 partially inspected PDFs / EX-001–EX-103. Run [47995374804](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47995374804); all three judges PASS.
 - **P3:** PASS for the same 34-PDF / 103-record basis. Run [47995752973](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47995752973); all three judges PASS.
 - **P4:** PASS for the same basis in run [47996137279](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47996137279); all three judges PASS. The previous P4 PASS in run 47992986042 remains historical for 25 PDFs / 85 records.
-- The current sample contains 34 of 649 catalogue PDFs, with 615 PDFs remaining outside the sample; the two root metadata entries have also been inspected. The comprehensive reconstruction remains IN PROGRESS.
+- The current sample contains 43 of 649 catalogue PDFs, with 606 PDFs remaining outside the sample; the two root metadata entries have also been inspected. The comprehensive reconstruction remains IN PROGRESS.
 
 
 ## Batch 07 final phase-gate disposition
@@ -259,14 +259,14 @@ All three independent phase gates passed unanimously for thirty-four partially i
 - P3 — [47995752973](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47995752973): Traceability PASS, Cognitive Content PASS, Domain Relevance PASS.
 - P4 — [47996137279](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47996137279): Traceability PASS, Cognitive Content PASS, Domain Relevance PASS.
 
-No judges were missing; majority voting was prohibited. The accepted sample is 34 of 651 catalogue entries; 617 entries remain outside the inspected sample. The original comprehensive reconstruction remains IN PROGRESS.
+No judges were missing; majority voting was prohibited. The accepted Batch 07 sample was 34 of 649 PDFs / 103 records; 615 PDFs remained outside that historical checkpoint. The original comprehensive reconstruction remains IN PROGRESS.
 
 
 ## Batch 08 phase-gate progression
 
 - **P2:** PASS for 43 partially inspected PDFs / EX-001–EX-115. Run [47997579498](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47997579498); all three judges PASS.
 - **P3:** PASS for the same 43-PDF / 115-record basis. Run [47997959187](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47997959187); all three judges PASS.
-- **P4:** the Mental Model now includes CD-34–CD-42 and nine additional source-specific branches. The P4 gate for this expanded basis is pending. The previous P4 PASS in run 47996137279 remains scoped to 34 PDFs / 103 records.
+- **P4:** PASS for the 43-PDF / 115-record basis in run [47998361957](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47998361957). The previous P4 PASS in run 47996137279 remains historical for 34 PDFs / 103 records.
 - The current sample is 43 of 649 catalogue PDFs; 606 PDFs remain outside the sample. The comprehensive reconstruction remains IN PROGRESS.
 
 

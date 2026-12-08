@@ -268,3 +268,14 @@ No judges were missing; majority voting was prohibited. The accepted sample is 3
 - **P3:** PASS for the same 43-PDF / 115-record basis. Run [47997959187](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47997959187); all three judges PASS.
 - **P4:** the Mental Model now includes CD-34–CD-42 and nine additional source-specific branches. The P4 gate for this expanded basis is pending. The previous P4 PASS in run 47996137279 remains scoped to 34 PDFs / 103 records.
 - The current sample is 43 of 649 catalogue PDFs; 606 PDFs remain outside the sample. The comprehensive reconstruction remains IN PROGRESS.
+
+
+## Batch 08 final phase-gate disposition
+
+All three independent phase gates passed unanimously for forty-three partially inspected PDFs and 115 page-traceable records:
+
+- P2 — [47997579498](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47997579498): Traceability PASS, Cognitive Content PASS, Domain Relevance PASS.
+- P3 — [47997959187](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47997959187): Traceability PASS, Cognitive Content PASS, Domain Relevance PASS.
+- P4 — [47998361957](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47998361957): Traceability PASS, Cognitive Content PASS, Domain Relevance PASS.
+
+No judges were missing; majority voting was prohibited. The current sample is 43 of 649 catalogue PDFs; 606 PDFs remain outside the sample. The comprehensive reconstruction remains IN PROGRESS.

@@ -216,3 +216,10 @@ Newly inspected areas include dark-web investigative evidence quality, passive d
 Three candidate source objects were excluded because the retrieved bytes did not match the catalogue's Git LFS digests. Their expected digests were preserved; no re-baselining occurred. The Linux security cookbook pages inspected in this batch were front matter/contents only, and the Virtual WiFi paper pages did not establish a security model. These gaps remain explicit.
 
 Across the original sample and Batches 05–06, twenty-five PDFs have been partially inspected and 85 extraction records drafted. The first fifteen PDFs / 63 records passed P2, P3 and P4 gates; Batch 06 still requires a fresh P2 gate. The remaining 626 catalogue entries are outside the current inspection sample.
+
+
+## 14. Batch 06 P2 gate result (2026-12-08)
+
+The expanded twenty-five-PDF / 85-record P2 basis passed the independent three-judge gate in run [47990159815](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47990159815): Traceability PASS, Cognitive Content PASS and Domain Relevance PASS. No judges were missing; majority voting was prohibited.
+
+Across the original sample and Batches 05–06, twenty-five PDFs have been partially inspected. The P2 records EX-001–EX-085 are accepted for P3 analysis. This does not validate uninspected pages, the full 651-entry catalogue, or the three candidate PDFs excluded for LFS integrity mismatch. The remaining 626 catalogue entries are outside the current sample.

@@ -1,0 +1,155 @@
+name: Cybersecurity Kit Batch 1 — Full PDF Inspection
+run-name: "Batch 1 full read — ten source PDFs"
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "cybersecurity/mental-model/retrieval-requests/batch-01-full.json"
+
+permissions:
+  contents: read
+
+jobs:
+  full-inspection:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout target repository and request
+        uses: actions/checkout@v4
+
+      - name: Checkout upstream source without automatic LFS download
+        uses: actions/checkout@v4
+        with:
+          repository: Mr-Infect/cyber-security-books
+          ref: master
+          path: upstream
+          lfs: false
+
+      - name: Install PDF and OCR tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils tesseract-ocr
+
+      - name: Retrieve, verify, and extract every page
+        env:
+          PUBLIC_CERT: |
+            -----BEGIN CERTIFICATE-----
+            MIIETzCCAregAwIBAgIUCIRuL+0kMa27+Ide7zXtapdz21IwDQYJKoZIhvcNAQEL
+            BQAwNzE1MDMGA1UEAwwsQ3liZXJzZWN1cml0eSBL
+            aXQgQmF0Y2ggMSBQcml2YXRlIEluc3BlY3Rpb24wHhcNMjYxMjA4MDkyOTI3WhcN
+            MjYxMjEwMDkyOTI3WjA3MTUwMwYDVQQDDCxDeWJlcnNlY3VyaXR5IEtpdCBCYXRj
+            aCAxIFByaXZhdGUgSW5zcGVjdGlvbjCCAaIwDQYJKoZIhvcNAQEBBQADggGPADCC
+            AYoCggGBANUPgn881UQDa8RJgQLUu+Bf+dxASf6eq9gd8UGYJBgKrMY5LaXi1BWT
+            N3FCLvcIK2+ZoOOLp/nVDc7pZThjfAsjXlLv+Y2EtME8uy/+fTOqdKW85w7DSXUu
+            NxQ+gM13Diklev8xQKtggmF/PHKMu08rBPg4FxyakphaSxLUq+RU3MwullhrDT3r
+            wjbTh6hxNcQ8ftlZcyc5LX4sELNOLLi9kyXEAp1phEvoTK+FcskN4vSu1dVuxTz
+            BH4kUR0t6pwWwagmXg7BGpyWLK8n3o914xiOpjw7SIKSg96ym2UaXm2J0gcxX+O6
+            CQQc0wPkQdz/uku5WdDqrNNIgbKClITDv8RqhsJbNS+f5uwRPnSjpq4HrT7MTEZ
+            QgIDTuQ8/h1CMTUyNqxoObMRZ/r5YdgiV4oqD8f/kIt8fItU6iNFR7dk7Xouy4Tf
+            PhoPFly+5LdzHwkpCOetJbiLY3ftZs4CnW6ssJEU8zU9qkHkk4H9tz72kkeYwIko
+            KMS0siSTwPLQIDAQABo1MwUTAdBgNVHQ4EFgQU9URJFgBrzNnxaHSRXTojJZ2ra+4
+            wHwYDVR0jBBgwFoAU9URJFgBrzNnxaHSRXTojJZ2ra+4wDwYDVR0TAQH/BAUwAwEB
+            /zANBgkqhkiG9w0BAQsFAAOCAYEAflvJ/QvFoC4wzHkvGYLEMQL4ZhzPrCZtw7CId
+            BMXeN1BPAc1lC8JDUs8n1N7HY4DiRgy+EQzNC7iDjyqlXGIMZu1MPqctjMhVG7b9
+            AT+cuyDyyFOcALYch8dX8g3eNXFip8D5L84p1lnX1Xgg/c4WpkLeO9pCfBoYE0eD
+            RkG70kQa0Mgq+nz89QVDCPdksbUW+plax68IdkClPDdWI6DDtx+9kegvJgW6zyvk
+            cEL7IpGMS4pezwe0NaUCimMyy4/sZlcEATGPR1OFMKXjiPArQqWgAAqB/NbbZhb
+            ckJWcVyZH4HQ0qPZdbD4KK1KcTPMhTgDi69zBbQNJBoPmC0ThffOzGntD3WSKvF9
+            TWM8RbfaMbSKM9HnO08I1oUK/j11lTwhXFJZTjCrUpyKh0uyT3CyIoj2CT/TElUF
+            sll2r1WufhRIYuLN7MKwFTX1ouwZbwaesaDwpS1GInEXRTjVeUliIXD+Ar1IRzv3
+            +Dx/PbqYGuz/SkvnzJmDI7uF2+VM
+            -----END CERTIFICATE-----
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf '%s\n' "$PUBLIC_CERT" > "$RUNNER_TEMP/batch1-cert.pem"
+          python3 - <<'PY'
+          import hashlib, json, pathlib, re, subprocess
+          request = json.load(open("cybersecurity/mental-model/retrieval-requests/batch-01-full.json", encoding="utf-8"))
+          sources = request["sources"]
+          patterns = ",".join(s["path"] for s in sources)
+          subprocess.run(["git", "lfs", "install", "--local"], cwd="upstream", check=True)
+          subprocess.run(["git", "lfs", "pull", "--include=" + patterns, "--exclude="], cwd="upstream", check=True)
+          out = pathlib.Path("inspection-plain")
+          out.mkdir(exist_ok=True)
+          image_dir = out / "low-text-pages"
+          image_dir.mkdir(exist_ok=True)
+          metadata = []
+          for index, source in enumerate(sources, 1):
+              rel = source["path"]
+              pdf = pathlib.Path("upstream") / rel
+              if not pdf.is_file() or pdf.stat().st_size == 0:
+                  raise SystemExit("Missing or empty retrieved PDF: " + rel)
+              data = pdf.read_bytes()
+              digest = hashlib.sha256(data).hexdigest()
+              if digest.lower() != source["sha256"].lower():
+                  raise SystemExit("LFS SHA-256 mismatch: " + rel + " expected=" + source["sha256"] + " actual=" + digest)
+              if data[:5] != b"%PDF-":
+                  raise SystemExit("Retrieved object is not a PDF: " + rel)
+              info = subprocess.check_output(["pdfinfo", str(pdf)], text=True, stderr=subprocess.STDOUT)
+              match = re.search(r"^Pages:\s+(\d+)$", info, re.M)
+              if not match:
+                  raise SystemExit("Could not determine page count: " + rel)
+              page_count = int(match.group(1))
+              if page_count != int(source["expected_pages"]):
+                  raise SystemExit("PDF page-count mismatch: " + rel + " expected=" + str(source["expected_pages"]) + " actual=" + str(page_count))
+              full = subprocess.check_output(["pdftotext", "-layout", "-enc", "UTF-8", str(pdf), "-"])
+              pages = full.decode("utf-8", errors="replace").split("\f")
+              while pages and not pages[-1].strip():
+                  pages.pop()
+              if len(pages) != page_count:
+                  raise SystemExit("Page-index mismatch after text extraction: " + rel + " expected=" + str(page_count) + " extracted=" + str(len(pages)))
+              slug = re.sub(r"[^A-Za-z0-9._-]+", "-", rel).strip("-")
+              dest = out / (f"{index:02d}-{slug}.txt")
+              page_meta = []
+              with dest.open("w", encoding="utf-8") as handle:
+                  handle.write(f"SOURCE PATH: {rel}\nSHA256: {digest}\nPDF PAGES: {page_count}\nINSPECTION: ALL PAGES EXTRACTED; PAGE-BY-PAGE REVIEW REQUIRED\n")
+                  for page_no, original in enumerate(pages, 1):
+                      page_text = original
+                      compact = re.sub(r"\s+", "", page_text)
+                      ocr_used = False
+                      if len(compact) < 50:
+                          prefix = image_dir / (source["source_id"] + "-page-" + str(page_no))
+                          subprocess.run(["pdftoppm", "-f", str(page_no), "-l", str(page_no), "-r", "200", "-singlefile", "-png", str(pdf), str(prefix)], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                          image = pathlib.Path(str(prefix) + ".png")
+                          if image.exists():
+                              ocr = subprocess.check_output(["tesseract", str(image), "stdout", "-l", "eng", "--psm", "3"], stderr=subprocess.DEVNULL).decode("utf-8", errors="replace")
+                              if len(re.sub(r"\s+", "", ocr)) > len(compact):
+                                  page_text = ocr
+                                  compact = re.sub(r"\s+", "", page_text)
+                                  ocr_used = True
+                              if len(compact) < 30:
+                                  page_meta.append({"page": page_no, "chars": len(compact), "ocr_used": ocr_used, "visual_review_required": True, "image": image.name})
+                              else:
+                                  image.unlink(missing_ok=True)
+                          else:
+                              page_meta.append({"page": page_no, "chars": len(compact), "ocr_used": False, "visual_review_required": True, "image": None})
+                      handle.write(f"\n===== PDF PAGE {page_no} =====\n")
+                      handle.write(page_text.rstrip() + "\n")
+                      if not any(x["page"] == page_no for x in page_meta):
+                          page_meta.append({"page": page_no, "chars": len(compact), "ocr_used": ocr_used, "visual_review_required": False, "image": None})
+              unresolved = [x["page"] for x in page_meta if x["visual_review_required"]]
+              metadata.append({"source_id": source["source_id"], "path": rel, "sha256": digest, "bytes": len(data), "pdf_pages": page_count, "pages_extracted": page_count, "pages_requiring_visual_review": unresolved, "page_metadata": page_meta, "text_file": dest.name})
+              print("Verified " + source["source_id"] + ": " + rel + "; " + str(page_count) + "/" + str(page_count) + " pages extracted; visual review required on " + str(len(unresolved)) + " page(s).")
+          (out / "inspection-metadata.json").write_text(json.dumps({"batch_id": request["batch_id"], "sources": metadata}, indent=2) + "\n", encoding="utf-8")
+          PY
+
+      - name: Encrypt full inspection package for private analysis
+        run: |
+          set -euo pipefail
+          tar -czf "$RUNNER_TEMP/batch1-full-read.tar.gz" -C inspection-plain .
+          openssl cms -encrypt -binary -aes-256-cbc \
+            -in "$RUNNER_TEMP/batch1-full-read.tar.gz" \
+            -out "$RUNNER_TEMP/batch1-full-read.tar.enc" \
+            -outform DER "$RUNNER_TEMP/batch1-cert.pem"
+          sha256sum "$RUNNER_TEMP/batch1-full-read.tar.enc"
+          rm -rf inspection-plain upstream "$RUNNER_TEMP/batch1-full-read.tar.gz" "$RUNNER_TEMP/batch1-cert.pem"
+
+      - name: Upload encrypted full inspection artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: cybersecurity-kit-batch-01-full-read-encrypted
+          path: ${{ runner.temp }}/batch1-full-read.tar.enc
+          if-no-files-found: error
+          retention-days: 1

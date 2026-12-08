@@ -1,5 +1,8 @@
 # Cybersecurity Kit — P2 Extraction Log
 
+> **CURRENT EXECUTION COUNT — CORRECTION (2026-12-08)**
+> Execution Batch 1: 10 source materials, partial page inspection only. Execution Batch 2: 10 source materials, partial page inspection only. Current execution total: **20 distinct materials partially inspected**. No complete-document inspection is claimed for these 20. The P2 cumulative basis of 71 partially inspected PDFs includes 51 earlier repository materials and the 20 current-execution additions; it is a historical repository aggregate, not the current execution count. A P2 gate PASS validates the extraction records and declared sample only; it does not certify complete inspection of the PDFs.
+
 - **Subject:** Cybersecurity Kit Knowledge Base
 - **Phase:** P2 — Extract
 - **Status:** P2 GATE PASSED FOR 71 PARTIALLY INSPECTED PDFs / 180 RECORDS (run 48015337676); the prior 61-PDF / 152-record P2 PASS in run 48008154340 remains historical

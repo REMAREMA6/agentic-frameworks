@@ -22,14 +22,14 @@ The Mental Model output is kept separate from the source catalogue. All reconstr
 | GitHub Actions judge runner | IMPLEMENTED; LIVE EXECUTION VERIFIED |
 | P2 — ACCEPTED for 71 partially inspected PDFs / 180 records; full-Kit extraction outstanding |
 | P2 validation gate | PASS — unanimous three-judge result in run `48015337676` for 71 PDFs / EX-001–EX-180 |
-| P3 — ACCEPTED for 61 PDFs / EX-001–EX-152; Batch 11 extension waits for P2 acceptance |
-| P3 validation gate | PASS — unanimous three-judge result in run `48009075596` for 61 PDFs / EX-001–EX-152 |
+| P3 — ACCEPTED for 71 PDFs / EX-001–EX-180; full-Kit analysis outstanding |
+| P3 validation gate | PASS — unanimous three-judge result in run `48016252720` for 71 PDFs / EX-001–EX-180 |
 | P4 — ACCEPTED for 61 PDFs / EX-001–EX-152; Batch 11 extension waits for P2/P3 acceptance |
 | Final validation gate | PASS — final corrected three-judge result in run `48010304648` for 61 PDFs / EX-001–EX-152 |
 | Build Report | STATUS CORRECTED — BUILD-REPORT.md; see completion-claim incident |
 | Final review | IN PROGRESS — comprehensive source coverage and final model not yet established |
 
-P1's judge disagreement remains in the record. The user explicitly resolved the disagreement by approving admission of the P1 Source Map into P2. This is a user-authorized phase transition, not a retroactive PASS from the Cognitive Content judge. P2 has passed for 71 partially inspected PDFs / EX-001–EX-180 (run 48015337676). P3 and P4 have passed for 61 PDFs / EX-001–EX-152 (runs 48009075596 and 48010304648); fresh P3 and P4 gates are now required for the 71-PDF / 180-record basis. The earlier P4 PASS in run 48000883909 remains historical for 51 PDFs / EX-001–EX-129. None of the 71 PDFs was read cover to cover; source-specific scopes and limitations remain explicit. This does not complete the comprehensive Cybersecurity Kit reconstruction. See `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`.
+P1's judge disagreement remains in the record. The user explicitly resolved the disagreement by approving admission of the P1 Source Map into P2. This is a user-authorized phase transition, not a retroactive PASS from the Cognitive Content judge. P2 has passed for 71 partially inspected PDFs / EX-001–EX-180 (run 48015337676). P3 has passed for 71 PDFs / EX-001–EX-180 (run 48016252720). P4 remains accepted for 61 PDFs / EX-001–EX-152 (run 48010304648); a fresh P4 gate is required for the expanded basis. The earlier P4 PASS in run 48000883909 remains historical for 51 PDFs / EX-001–EX-129. None of the 71 PDFs was read cover to cover; source-specific scopes and limitations remain explicit. This does not complete the comprehensive Cybersecurity Kit reconstruction. See `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`.
 
 ## 2. Source inventory
 
@@ -677,3 +677,12 @@ The working P2 basis is now 51 partially inspected PDFs and 129 records (EX-001�
 - Accepted P2 basis: 71 partially inspected PDFs / EX-001–EX-180.
 - Gate report: `P2-GATE-REPORT-BATCH-11.md`.
 - Next phase: extend all three P3 models to the new accepted records and run a fresh independent P3 gate. Do not extend P4 until P3 passes.
+
+
+## Session 43 — Batch 11 P3 accepted (2026-12-08)
+
+- P3 gate run: `48016252720`; Traceability PASS, Cognitive Content PASS and Domain Relevance PASS.
+- Missing judges: none. Majority voting: prohibited.
+- Accepted P3 basis: 71 partially inspected PDFs / EX-001–EX-180.
+- Gate report: `P3-GATE-REPORT-BATCH-11.md`.
+- Next phase: extend the P4 Mental Model for the new evidence and run a fresh independent P4 gate. Do not call Batch 2 complete until P4 passes.

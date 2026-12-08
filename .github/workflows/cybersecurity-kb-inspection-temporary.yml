@@ -71,23 +71,23 @@ jobs:
               if data[:5] != b"%PDF-":
                   raise SystemExit("Retrieved object is not a PDF: " + rel)
               info = subprocess.check_output(["pdfinfo", str(pdf)], text=True, stderr=subprocess.STDOUT)
-              match = re.search(r"^Pages:\\s+(\\d+)$", info, re.M)
+              match = re.search(r"^Pages:\s+(\d+)$", info, re.M)
               if not match:
                   raise SystemExit("Could not determine page count: " + rel)
               page_count = int(match.group(1))
               limit = min(int(source.get("inspect_pages", 60)), page_count)
               raw = subprocess.check_output(["pdftotext", "-layout", "-enc", "UTF-8", "-f", "1", "-l", str(limit), str(pdf), "-"])
-              pages = raw.decode("utf-8", errors="replace").split("\\f")
+              pages = raw.decode("utf-8", errors="replace").split("\f")
               slug = re.sub(r"[^A-Za-z0-9._-]+", "-", rel).strip("-")
               dest = out / (f"{index:02d}-{slug}.txt")
               with dest.open("w", encoding="utf-8") as handle:
-                  handle.write(f"SOURCE PATH: {rel}\\nSHA256: {digest}\\nPDF PAGES: {page_count}\\nINSPECTED PAGES: 1-{limit}\\n")
+                  handle.write(f"SOURCE PATH: {rel}\nSHA256: {digest}\nPDF PAGES: {page_count}\nINSPECTED PAGES: 1-{limit}\n")
                   for page_no, content in enumerate(pages[:limit], 1):
-                      handle.write(f"\\n===== PDF PAGE {page_no} =====\\n")
-                      handle.write(content.rstrip() + "\\n")
+                      handle.write(f"\n===== PDF PAGE {page_no} =====\n")
+                      handle.write(content.rstrip() + "\n")
               metadata.append({"path": rel, "sha256": digest, "bytes": len(data), "pdf_pages": page_count, "inspected_pages": f"1-{limit}", "text_file": dest.name})
               print(f"Verified and extracted {rel}: {page_count} pages; inspected 1-{limit}.")
-          (out / "inspection-metadata.json").write_text(json.dumps({"batch_id": request["batch_id"], "sources": metadata}, indent=2) + "\\n", encoding="utf-8")
+          (out / "inspection-metadata.json").write_text(json.dumps({"batch_id": request["batch_id"], "sources": metadata}, indent=2) + "\n", encoding="utf-8")
           PY
 
       - name: Encrypt inspection material for private analysis

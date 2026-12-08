@@ -2,8 +2,8 @@
 
 - **Phase:** P3 — Analyze
 - **Date:** 2026-12-08
-- **Accepted P2 gate:** [47990159815](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47990159815), unanimous PASS
-- **Accepted P3 gate:** [47990593708](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47990593708), unanimous PASS
+- **Accepted P2 gate:** [48008154340](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48008154340), unanimous PASS for 61 PDFs / EX-001–EX-152
+- **Accepted P3 gate:** [48009075596](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48009075596), unanimous PASS for 61 PDFs / EX-001–EX-152
 - **Current evidence boundary:** sixty-one partially inspected PDFs; 152 accepted P2 extraction records, EX-001–EX-152
 - **Status:** ACCEPTED for 61 partially inspected PDFs / EX-001–EX-152; full-Kit analysis remains outstanding.
 

@@ -2,7 +2,7 @@
 
 - **Phase:** P2 — Extract
 - **Batch:** `kb-inspection-05-session-encrypted`
-- **Status:** CONTENT RETRIEVED AND HASH-VERIFIED; extraction records created; independent P2 review pending
+- **Status:** CONTENT RETRIEVED AND HASH-VERIFIED; 23 records created; independent P2 gate PASS (run 47987453014)
 - **Actions run:** [47986480743](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47986480743)
 - **Encrypted artifact:** `cybersecurity-kb-inspection-batch-01-encrypted`, artifact ID `16134133938`, 256,245 bytes
 - **Source boundary:** upstream `Mr-Infect/cyber-security-books`, branch `master`; target repository catalogue remains read-only
@@ -412,4 +412,17 @@ The batch does not establish that these sources are representative of the whole 
 
 This batch expands the inspected sample from five to fifteen partially inspected PDFs and adds EX-041–EX-063 (23 new records). It introduces telecom security/orchestration, enterprise defense architecture, malware/firmware forensics, cloud application/network/monitoring security, Android application security, cryptographic security and TLS, network discovery, enterprise web application security, and cloud virtual-machine forensics.
 
-**This is an expanded P2 working extraction, not yet a validated P2 gate result.** The prior P2 PASS applies only to the earlier five-PDF / 40-record sample. Batch 05 must be included in a new independent P2 judge run before the new records are accepted into P3.
+**This expanded P2 extraction passed its independent three-judge gate** in run [47987453014](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47987453014): Traceability PASS, Cognitive Content PASS, Domain Relevance PASS, no missing judges, majority voting prohibited. The accepted basis is still a partial, non-exhaustive sample of fifteen PDFs and 63 records, not the complete 651-entry catalogue.
+
+
+## 9. Independent P2 validation
+
+- Run: [47987453014](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47987453014)
+- Traceability: PASS
+- Cognitive Content: PASS
+- Domain Relevance: PASS
+- Missing judges: none
+- Majority voting: prohibited
+- Consolidated gate status: PASS
+
+Batch 05 is accepted into the P2 evidence base. Promotion to P3 is now permitted for these 23 records, with their individual scope and temporal limitations preserved.

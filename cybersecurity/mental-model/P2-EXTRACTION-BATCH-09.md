@@ -2,7 +2,7 @@
 
 - **Phase:** P2 — Extract
 - **Batch:** `kb-inspection-09-readable-retry-02`
-- **Status:** CONTENT RETRIEVED, HASH-VERIFIED AND REVIEWED; 14 page-traceable records EX-116–EX-129 drafted; independent P2 gate pending
+- **Status:** ACCEPTED P2 EXTRACTION — 14 page-traceable records; unanimous P2 PASS in run 48000000463
 - **Initial run:** [47999000803](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47999000803) failed closed on a Linux cross-platform forensics PDF LFS mismatch; no artifact uploaded.
 - **Retry 1:** [47999109052](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47999109052) failed closed on a CompTIA Network+ PDF LFS mismatch; no artifact uploaded.
 - **Successful retry:** [47999206082](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47999206082); `validate` and `inspect` jobs passed.
@@ -292,3 +292,16 @@ Both mismatches were fail-closed. Neither expected digest was modified or re-bas
 Batch 09 adds fourteen derived records (EX-116–EX-129) from eight hash-verified partial inspections. It broadens coverage into organizational strategy and oversight, intervention evaluation, ethical testing, troubleshooting, mobile forensics, risk analysis, network monitoring, website-fingerprinting privacy defense and text-analytics evaluation.
 
 These are working P2 extractions only until the independent three-judge P2 gate passes. The accepted P2/P3/P4 basis remains 43 PDFs / EX-001–EX-115 until a fresh P2 gate and subsequent P3/P4 extensions pass. The comprehensive 651-entry Cybersecurity Kit reconstruction remains IN PROGRESS.
+
+
+## 10. Independent P2 gate — PASS
+
+- Run: [48000000463](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48000000463)
+- Traceability: PASS
+- Cognitive Content: PASS
+- Domain Relevance: PASS
+- Missing judges: none
+- Majority voting: prohibited
+- Consolidated result: **PASS**
+
+EX-116–EX-129 are accepted into the P2 basis for fifty-one partially inspected PDFs. The previous P2/P3/P4 acceptance for 43 PDFs / 115 records remains historical for that smaller basis. This does not imply full-book inspection or full catalogue coverage.

@@ -1,5 +1,8 @@
 # Cybersecurity Kit — Mental Model
 
+> **MODEL LINEAGE WARNING — 2026-12-08 CORRECTION**
+> This file currently contains a cumulative representation: Batch 2 material was added by extending the model that already contained Batch 1. It is therefore **not** two independent batch-specific Mental Models. The intended output requires distinct models for Execution Batch 1 and Execution Batch 2. Until the derivative model is separated/rebuilt and the intended discard is confirmed, do not use this cumulative file as the final model for either batch. Its existing judge PASS is an audit result for the cumulative input that was submitted; it does not resolve the model-lineage requirement. All 20 current-execution source materials remain partial page inspections only.
+
 - **Subject:** Cybersecurity Kit knowledge base
 - **Subject slug:** cybersecurity-kit
 - **Phase:** P4 — Represent

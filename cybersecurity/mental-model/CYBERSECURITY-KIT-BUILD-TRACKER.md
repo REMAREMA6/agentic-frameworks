@@ -229,3 +229,8 @@ The user challenged whether the requested Mental Model had actually been built f
 - The two GitHub API-created commits did not execute the inspection job (both runs have zero jobs). The workflow is active, but a user-originated push or a manually dispatched run is required to execute it. No plaintext source material was published.
 - **Current checkpoint:** nine-source inspection request is staged on `main`; retrieval/decryption/reading has not yet occurred for this batch. Existing five-source/40-record P2/P3/P4 artifacts remain preliminary and sample-scoped.
 - **Next action requiring user input:** trigger the active workflow from GitHub Actions after a user-originated push, or authorize adding a `workflow_dispatch` trigger and manually start it. Once the run produces an encrypted artifact, the session-held private key can decrypt it for page-grounded inspection and extraction.
+
+
+### Session 20 follow-up — manual dispatch enabled
+
+Added `workflow_dispatch` to `.github/workflows/cybersecurity-kb-inspection-temporary.yml`. The workflow is now available for a manual run from the GitHub Actions UI. The request remains staged as `kb-inspection-04-session-encrypted`; the next action is to click **Run workflow** for “Temporary Cybersecurity Knowledge Base Inspection” on branch `main`. After the run completes, continue with artifact retrieval, decryption, page inspection and source-grounded extraction.

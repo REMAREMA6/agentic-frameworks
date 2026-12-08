@@ -9,7 +9,7 @@
 
 ## 1. Build summary
 
-This report documents preliminary work on a selected sample of the Cybersecurity Kit catalogue. It does **not** fulfill the user's original requirement for a comprehensive, source-grounded Mental Model of the actual Kit. The original brief requires reconstruction of the knowledge architecture, concepts, relationships, methods, decisions, judgment criteria, reasoning patterns, agent application and boundaries. Forty-three PDFs are now partially inspected and 115 records have been drafted. P2 passed unanimously for this 43-PDF / 115-record basis in run 47997579498; P3 passed unanimously for the same basis in run 47997959187; P4 passed in run 47998361957. Earlier gate runs remain historical for their smaller sample scopes. The remaining catalogue content and the Kit's agent-facing behavior have not been comprehensively reconstructed. The earlier claim that the requested build was complete was incorrect and is withdrawn. See `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`.
+This report documents preliminary work on a selected sample of the Cybersecurity Kit catalogue. It does **not** fulfill the user's original requirement for a comprehensive, source-grounded Mental Model of the actual Kit. The original brief requires reconstruction of the knowledge architecture, concepts, relationships, methods, decisions, judgment criteria, reasoning patterns, agent application and boundaries. Fifty-one PDFs are now partially inspected and 129 records have been drafted. P2 passed unanimously for this 51-PDF / 129-record basis in run 48000000463; P3 passed unanimously for the same basis in run 48000471431. P4 remains accepted for the prior 43-PDF / 115-record basis (run 47998361957); the Batch 09 P4 extension is pending. The remaining catalogue content and the Kit's agent-facing behavior have not been comprehensively reconstructed. The earlier claim that the requested build was complete was incorrect and is withdrawn. See `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`.
 
 The current sample-based artifacts are:
 1. Source Map
@@ -248,7 +248,7 @@ GitHub Actions run [47994567348](https://github.com/REMAREMA6/agentic-frameworks
 - **P2:** PASS for 34 partially inspected PDFs / EX-001–EX-103. Run [47995374804](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47995374804); all three judges PASS.
 - **P3:** PASS for the same 34-PDF / 103-record basis. Run [47995752973](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47995752973); all three judges PASS.
 - **P4:** PASS for the same basis in run [47996137279](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47996137279); all three judges PASS. The previous P4 PASS in run 47992986042 remains historical for 25 PDFs / 85 records.
-- The current sample contains 43 of 649 catalogue PDFs, with 606 PDFs remaining outside the sample; the two root metadata entries have also been inspected. The comprehensive reconstruction remains IN PROGRESS.
+- The current sample contains 51 of 649 catalogue PDFs, with 598 PDFs remaining outside the sample; the two root metadata entries have also been inspected. The comprehensive reconstruction remains IN PROGRESS.
 
 
 ## Batch 07 final phase-gate disposition
@@ -279,3 +279,11 @@ All three independent phase gates passed unanimously for forty-three partially i
 - P4 — [47998361957](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47998361957): Traceability PASS, Cognitive Content PASS, Domain Relevance PASS.
 
 No judges were missing; majority voting was prohibited. The current sample is 43 of 649 catalogue PDFs; 606 PDFs remain outside the sample. The comprehensive reconstruction remains IN PROGRESS.
+
+
+## Batch 09 phase-gate progression
+
+- **P2:** PASS for 51 partially inspected PDFs / EX-001–EX-129. Run [48000000463](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48000000463); all three judges PASS.
+- **P3:** PASS for the same 51-PDF / 129-record basis. Run [48000471431](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48000471431); all three judges PASS.
+- **P4:** the Mental Model now includes CD-43–CD-50 and eight additional source-specific branches. The P4 gate for this expanded basis is pending. The previous P4 PASS in run 47998361957 remains scoped to 43 PDFs / 115 records.
+- The current sample is 51 of 649 catalogue PDFs; 598 PDFs remain outside the sample. The comprehensive reconstruction remains IN PROGRESS.

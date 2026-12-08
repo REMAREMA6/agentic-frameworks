@@ -47,7 +47,7 @@ jobs:
 
   # Explicitly isolated inspection job, guarded by a one-shot commit marker.
   inspect:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && (contains(github.event.head_commit.message, '[run-inspection-batch-02]') || contains(github.event.head_commit.message, '[run-inspection-batch-03]') || contains(github.event.head_commit.message, '[run-inspection-batch-04]') || contains(github.event.head_commit.message, '[run-inspection-batch-05]'))
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && (contains(github.event.head_commit.message, '[run-inspection-batch-02]') || contains(github.event.head_commit.message, '[run-inspection-batch-03]') || contains(github.event.head_commit.message, '[run-inspection-batch-04]') || contains(github.event.head_commit.message, '[run-inspection-batch-05]') || contains(github.event.head_commit.message, '[run-inspection-batch-06]'))
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:

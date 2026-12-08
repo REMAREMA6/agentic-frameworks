@@ -973,7 +973,20 @@ The first Batch 07 artifact was encrypted, which prevented direct inspection wit
 - Added source IDs SRC-061–SRC-069 and eighteen derived page-traceable records EX-086–EX-103. Coverage includes healthcare risk governance, network-log evidence, CTI and PDF analysis, firewall policy, Linux hardening and forensics, network-flow analysis, authorized penetration-test governance and flash-memory forensics.
 - One additional web-application-security candidate was rejected for a Git LFS SHA-256 mismatch. Its expected manifest digest was not changed and the source was not used.
 - The nine PDFs were partially inspected only. The selected pages do not establish complete coverage of any of the books; source-specific age, jurisdiction, methodology and evidence limitations are recorded.
-- The current working P2 basis is now 34 partially inspected PDFs and 103 records (EX-001–EX-103). The previous P2 PASS in run `47990159815` remains scoped to the 25-PDF / 85-record basis. Batch 07 is not accepted into P3 until a fresh independent three-judge P2 gate passes.
+- The current P2 basis is 34 partially inspected PDFs and 103 records (EX-001–EX-103). Batch 07 passed its independent three-judge P2 gate in run `47995374804`; the earlier P2 PASS in run `47990159815` remains historical for the 25-PDF / 85-record basis.
 - The upstream catalogue remains read-only. Licensing remains unresolved; only short derived summaries and page references are committed.
 
 **Current P2 position:** Batch 07 extraction drafted; expanded 34-PDF / 103-record independent P2 gate pending. P3/P4 remain accepted only for the prior 25-PDF / 85-record basis. The comprehensive 651-entry reconstruction remains IN PROGRESS.
+
+
+## 12. Batch 07 independent P2 validation — PASS
+
+- Run: [47995374804](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47995374804)
+- Traceability: PASS
+- Cognitive Content: PASS
+- Domain Relevance: PASS
+- Missing judges: none
+- Majority voting: prohibited
+- Consolidated gate status: **PASS**
+
+EX-086–EX-103 are accepted into the P2 evidence base for the declared 34-PDF / 103-record sample and may be represented in P3. This does not imply full-book inspection or full catalogue coverage.

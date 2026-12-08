@@ -77,3 +77,18 @@ The prior P3 PASS in run 47995752973 remains historical for 34 PDFs / EX-001–E
 ## Final gate result — Batch 08
 
 Run [47997959187](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47997959187) returned Traceability PASS, Cognitive Content PASS and Domain Relevance PASS. No judges were missing; majority voting was prohibited. P3 is accepted for forty-three partially inspected PDFs / EX-001–EX-115.
+
+
+## Batch 09 P3 extension — pending independent gate
+
+P2 Batch 09 passed unanimously in run [48000000463](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48000000463), accepting EX-116–EX-129 from eight additional partially inspected PDFs. The three P3 models have been extended with:
+- cross-team strategy ownership, coordination and capability visibility;
+- intervention evaluation, sampling limits and the difference between disruption and durable deterrence;
+- ethical testing, scanner false-positive validation and CIA impact;
+- evidence-led Linux troubleshooting;
+- application/version-specific mobile messaging artifacts and local storage limits;
+- asset-impact risk analysis and IDS sensor visibility;
+- adaptive website-fingerprinting defense evaluation and live-deployment constraints; and
+- reproducible text analytics with class-level model evaluation.
+
+The previous P3 PASS in run 47997959187 remains scoped to 43 PDFs / EX-001–EX-115. The Batch 09 P3 extension is a working analysis only until all three independent judges pass.

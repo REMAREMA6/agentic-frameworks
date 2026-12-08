@@ -1159,7 +1159,7 @@ The 28 working records EX-153–EX-180 are in [P2-EXTRACTION-BATCH-11.md](P2-EXT
 | Cognitive Content | PASS |
 | Domain Relevance | PASS |
 
-No judges were missing. Majority voting was prohibited. The gate accepted 71 partially inspected PDFs / EX-001–EX-180. P3 passed for 71 PDFs / EX-001–EX-180 in run 48016252720. P4 remains accepted only for the prior 61-PDF / EX-001–EX-152 basis; a fresh P4 gate is required.
+No judges were missing. Majority voting was prohibited. The gate accepted 71 partially inspected PDFs / EX-001–EX-180. P3 passed for 71 PDFs / EX-001–EX-180 in run 48016252720. P4 passed for 71 PDFs / EX-001–EX-180 in final corrected run 48017948361.
 
 
 ### 3.14 Batch 11 P3 gate — unanimous PASS
@@ -1173,4 +1173,18 @@ No judges were missing. Majority voting was prohibited. The gate accepted 71 par
 | Cognitive Content | PASS |
 | Domain Relevance | PASS |
 
-No judges were missing. Majority voting was prohibited. P3 is accepted for 71 partially inspected PDFs / EX-001–EX-180. P4 remains accepted only for 61 PDFs / EX-001–EX-152 until the new P4 gate passes.
+No judges were missing. Majority voting was prohibited. P3 is accepted for 71 partially inspected PDFs / EX-001–EX-180. P4 passed for 71 PDFs / EX-001–EX-180 in final corrected run 48017948361.
+
+
+### 3.15 Batch 11 P4 gate — final corrected unanimous PASS
+
+**Final corrected gate run:** [48017948361](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48017948361)  
+**Gate report:** [P4-GATE-REPORT-BATCH-11.md](P4-GATE-REPORT-BATCH-11.md)
+
+| Judge | Verdict |
+|---|---|
+| Traceability | PASS |
+| Cognitive Content | PASS |
+| Domain Relevance | PASS |
+
+No judges were missing. Majority voting was prohibited. P4 is accepted for 71 partially inspected PDFs / EX-001–EX-180. The first Batch 11 P4 PASS in run 48017363783 was superseded after a duplicate domain-summary block was removed; the corrected model passed this fresh independent gate. New Execution Batch 2 / repository Batch 11 is complete for the inspected sample.

@@ -141,7 +141,7 @@ The current expanded sample supports twenty-four cross-source cognitive demands:
 23. Separate authentication, request intent and transport identity.
 24. Qualify statistical and technical claims by source quality and coverage.
 
-These are organizing abstractions across the sample. They are not a universal workflow. The Mental Model preserves twenty-two source-specific branches across offensive tool-building, enterprise policy/governance, defensive network monitoring, digital forensics, cryptographic foundations, penetration testing, 5G security/orchestration, enterprise defense architecture, malware/firmware forensics, cloud security operations, mobile application security, network discovery, web application security and cloud VM forensics.
+These are organizing abstractions across the sample. They are not a universal workflow. The Mental Model preserves twenty-two source-specific branches across offensive tool-building, enterprise policy/governance, defensive network monitoring, digital forensics, cryptographic foundations, authorized penetration testing, network discovery, 5G security/orchestration, enterprise defense architecture, malware/firmware forensics, cloud security operations, mobile application/cryptographic security, web application security, cloud VM forensics, dark-web investigative evidence, passive darknet intelligence, collaborative CTI governance, zero-trust identity/device assurance, cloud responsibility/incident telemetry, secure code review and historical breach-pattern analysis.
 
 The model deliberately keeps distinct:
 - threat prioritization and security-outcome measurement;
@@ -193,6 +193,7 @@ The model deliberately keeps distinct:
 | Source Map | cybersecurity/mental-model/Source-Map.md | P1 catalogue and source boundary |
 | Extraction Log | cybersecurity/mental-model/P2-EXTRACTION-LOG.md | P2 methodology, original sample and gate history |
 | Batch 05 Extraction | cybersecurity/mental-model/P2-EXTRACTION-BATCH-05.md | Ten additional sources and EX-041–EX-063 |
+| Batch 06 Extraction | cybersecurity/mental-model/P2-EXTRACTION-BATCH-06.md | Ten additional sources and EX-064–EX-085, with integrity exclusions and evidence gaps |
 | Batch 06 Extraction | cybersecurity/mental-model/P2-EXTRACTION-BATCH-06.md | Ten additional sources and EX-064–EX-085, including integrity exclusions |
 | Cue / Strategy Model | cybersecurity/mental-model/P3-CUE-STRATEGY-MODEL.md | P3 cues and source-supported strategies |
 | Decision Model | cybersecurity/mental-model/P3-DECISION-MODEL.md | P3 decisions and conditional branches |

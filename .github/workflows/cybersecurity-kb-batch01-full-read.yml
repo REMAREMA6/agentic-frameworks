@@ -112,7 +112,7 @@ jobs:
                       page_text = original
                       compact = re.sub(r"\s+", "", page_text)
                       ocr_used = False
-                      if len(compact) < 50:
+                      if len(compact) < 150:
                           prefix = image_dir / (source["source_id"] + "-page-" + str(page_no))
                           image = pathlib.Path(str(prefix) + ".png")
                           subprocess.run(["gs", "-q", "-dSAFER", "-dBATCH", "-dNOPAUSE", "-sDEVICE=png16m", "-r200", "-dFirstPage=" + str(page_no), "-dLastPage=" + str(page_no), "-sOutputFile=" + str(image), str(pdf)], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -126,7 +126,7 @@ jobs:
                                   page_text = ocr
                                   compact = re.sub(r"\s+", "", page_text)
                                   ocr_used = True
-                              if len(compact) < 30:
+                              if len(compact) < 150:
                                   page_meta.append({"page": page_no, "chars": len(compact), "ocr_used": ocr_used, "visual_review_required": True, "image": image.name})
                               else:
                                   image.unlink(missing_ok=True)

@@ -35,30 +35,35 @@ jobs:
         env:
           PUBLIC_CERT: |
             -----BEGIN CERTIFICATE-----
-            MIIETzCCAregAwIBAgIUCIRuL+0kMa27+Ide7zXtapdz21IwDQYJKoZIhvcNAQEL
-            BQAwNzE1MDMGA1UEAwwsQ3liZXJzZWN1cml0eSBL
-            aXQgQmF0Y2ggMSBQcml2YXRlIEluc3BlY3Rpb24wHhcNMjYxMjA4MDkyOTI3WhcN
-            MjYxMjEwMDkyOTI3WjA3MTUwMwYDVQQDDCxDeWJlcnNlY3VyaXR5IEtpdCBCYXRj
-            aCAxIFByaXZhdGUgSW5zcGVjdGlvbjCCAaIwDQYJKoZIhvcNAQEBBQADggGPADCC
-            AYoCggGBANUPgn881UQDa8RJgQLUu+Bf+dxASf6eq9gd8UGYJBgKrMY5LaXi1BWT
-            N3FCLvcIK2+ZoOOLp/nVDc7pZThjfAsjXlLv+Y2EtME8uy/+fTOqdKW85w7DSXUu
-            NxQ+gM13Diklev8xQKtggmF/PHKMu08rBPg4FxyakphaSxLUq+RU3MwullhrDT3r
-            wjbTh6hxNcQ8ftlZcyc5LX4sELNOLLi9kyXEAp1phEvoTK+FcskN4vSu1dVuxTz
-            BH4kUR0t6pwWwagmXg7BGpyWLK8n3o914xiOpjw7SIKSg96ym2UaXm2J0gcxX+O6
-            CQQc0wPkQdz/uku5WdDqrNNIgbKClITDv8RqhsJbNS+f5uwRPnSjpq4HrT7MTEZ
-            QgIDTuQ8/h1CMTUyNqxoObMRZ/r5YdgiV4oqD8f/kIt8fItU6iNFR7dk7Xouy4Tf
-            PhoPFly+5LdzHwkpCOetJbiLY3ftZs4CnW6ssJEU8zU9qkHkk4H9tz72kkeYwIko
-            KMS0siSTwPLQIDAQABo1MwUTAdBgNVHQ4EFgQU9URJFgBrzNnxaHSRXTojJZ2ra+4
-            wHwYDVR0jBBgwFoAU9URJFgBrzNnxaHSRXTojJZ2ra+4wDwYDVR0TAQH/BAUwAwEB
-            /zANBgkqhkiG9w0BAQsFAAOCAYEAflvJ/QvFoC4wzHkvGYLEMQL4ZhzPrCZtw7CId
-            BMXeN1BPAc1lC8JDUs8n1N7HY4DiRgy+EQzNC7iDjyqlXGIMZu1MPqctjMhVG7b9
-            AT+cuyDyyFOcALYch8dX8g3eNXFip8D5L84p1lnX1Xgg/c4WpkLeO9pCfBoYE0eD
-            RkG70kQa0Mgq+nz89QVDCPdksbUW+plax68IdkClPDdWI6DDtx+9kegvJgW6zyvk
-            cEL7IpGMS4pezwe0NaUCimMyy4/sZlcEATGPR1OFMKXjiPArQqWgAAqB/NbbZhb
-            ckJWcVyZH4HQ0qPZdbD4KK1KcTPMhTgDi69zBbQNJBoPmC0ThffOzGntD3WSKvF9
-            TWM8RbfaMbSKM9HnO08I1oUK/j11lTwhXFJZTjCrUpyKh0uyT3CyIoj2CT/TElUF
-            sll2r1WufhRIYuLN7MKwFTX1ouwZbwaesaDwpS1GInEXRTjVeUliIXD+Ar1IRzv3
-            +Dx/PbqYGuz/SkvnzJmDI7uF2+VM
+            MIIFUzCCAzugAwIBAgIUQ6vnRGzX+7LIDyewQNspIcc/9RIwDQYJKoZIhvcNAQEL
+            BQAwOTE3MDUGA1UEAwwuQ3liZXJzZWN1cml0eSBLaXQgQmF0Y2ggMSBlcGhlbWVy
+            YWwgaW5zcGVjdGlvbjAeFw0yNjEyMDgxNTM5NDJaFw0yNjEyMTAxNTM5NDJaMDkx
+            NzA1BgNVBAMMLkN5YmVyc2VjdXJpdHkgS2l0IEJhdGNoIDEgZXBoZW1lcmFsIGlu
+            c3BlY3Rpb24wggIiMA0GCSqGSIb3DQEBAQUAA4ICDwAwggIKAoICAQCmzkbL7NAc
+            dhszek4/iEoxglO0RWg/0PAcCmaWlzldsSfCRhlMma1d6kylTjdWFLtIFl/voVil
+            2ZNz7bni6MWQbQ21fYJ6qSI2ZDlj+IyDsss7l18r7/EkgtS6gqhJum9/r92zGbFe
+            Qct56Uld9wZxBSLrxVoeZxt1ELxOIbs7KGj9phV9o43DS984RzBuw400+B+7ga3z
+            JDE017w3/27ylyXRlF2X60sZRoLiKue2KMhmi5cTR6FMhWqSSfxPIrPIOaNd9eoV
+            evfVabol3EcwackvDet1QXdDOnxDqazV8amHZQ5RzlNfr1pSPsVyR+qYlydOZcnN
+            V2+yvD957wmO8J7S28FlMBl8kUXhiE0U8E99gbeeaQCt5OfEUc5eKGAZV6KEP2GX
+            1627mUgH8x/zOf5DE8klqrHIsSf7M2eRWMxCU50f0Xf9VJFPD56kkj8OG6ul+ZgA
+            oGK5DjOLUg/CBJSqxHL4pqJNKblPwWQSQs2b+c9ZjZkhZbrcPOO3VQbO1GPjLZCe
+            1IahFNnZfVNC6DBEbYLjvXhyFgf5uSnjSwlLEpTaZmmTyOMCcP4rTnL0xEgd68Gl
+            CDsaH10qcS4ohoKvHNky46emn2RvDRFeAfEjTIANXSg1emCSY4hNpZu01KOtjViK
+            pVqbDe0WziiQQ9HbezLwd0a/a/V7F0UW1QIDAQABo1MwUTAdBgNVHQ4EFgQUMdJB
+            4u1BcPzKVqTV0d7YDeAngZowHwYDVR0jBBgwFoAUMdJB4u1BcPzKVqTV0d7YDeAn
+            gZowDwYDVR0TAQH/BAUwAwEB/zANBgkqhkiG9w0BAQsFAAOCAgEAYMEClk9qL5nl
+            VGHp7kXvRl/Y/qUP5uAfMargI/+d0qsJgaiKP/gwRO3KJ6tuKQBaB3pPahwVxK++
+            UO8MwmWyg6YE1hZ1mvrZYGo4Tu6lIkgRczKk1+Dkik9D5kcwzEWnvTGYYjE3Oxre
+            rZLicQGFe6l8DINWWmwTWfjqWk9x2+4oMeU11PWtPlLE/r6a6oHitUfem1S3K3ub
+            VNVKWfP5Kuw5ndA0v0M7+xbtTxQ2Nr80lMzuEEcwMyrxnq8G9nGafSG0akdK3EkP
+            h/fDG1OsDy7lRiuHE6PzTPtSQszvrVWb7U5N6rdPlDPSYOtaBFPzwAq5d3qST87q
+            1w3cp4T1yULlhvQf1aDXh4ybWO8bkYIHmiES3DhIput02zEpjL8WQgBzvwwZhBIT
+            Ux3jFNwaYYNkWg17dNUj83CZgYYD3StO81fO16H8nu6p8RgQp+JYwVq948RVBfpC
+            /yXBtrdkazf6Q/9WB3VfyN07Q/Sal2zz6dIoroa69gf2sUHNMciBeZTis3Bs+8oo
+            ipYSi+uTGEyPNo4VM1StZOoi3+W9bO3C79VMjlRM4WMYga/TOfmZE3rpPVVCZgph
+            YBhLJqV60pKbuegHfHp/QFCL4/l8p5GmgnkFI1HI6mu6btv33TJajJfFmdicZ6kg
+            /W57dtGBPghD3fmxveOxynAdcHQ7bQY=
             -----END CERTIFICATE-----
         shell: bash
         run: |
@@ -142,7 +147,7 @@ jobs:
           (out / "inspection-metadata.json").write_text(json.dumps({"batch_id": request["batch_id"], "sources": metadata}, indent=2) + "\n", encoding="utf-8")
           PY
 
-      - name: Encrypt full inspection package for private analysis
+      - name: Encrypt inspection package with this execution's verified ephemeral key
         run: |
           set -euo pipefail
           tar -czf "$RUNNER_TEMP/batch1-full-read.tar.gz" -C inspection-plain .
@@ -153,10 +158,10 @@ jobs:
           sha256sum "$RUNNER_TEMP/batch1-full-read.tar.enc"
           rm -rf inspection-plain upstream "$RUNNER_TEMP/batch1-full-read.tar.gz" "$RUNNER_TEMP/batch1-cert.pem"
 
-      - name: Upload encrypted full inspection artifact
+      - name: Upload encrypted, one-day inspection artifact
         uses: actions/upload-artifact@v4
         with:
-          name: cybersecurity-kit-batch-01-full-read-encrypted
+          name: cybersecurity-kit-batch-01-full-read-ephemeral-encrypted
           path: ${{ runner.temp }}/batch1-full-read.tar.enc
           if-no-files-found: error
           retention-days: 1

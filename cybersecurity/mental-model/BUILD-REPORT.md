@@ -4,12 +4,12 @@
 - **Subject slug:** cybersecurity-kit
 - **Target repository:** REMAREMA6/agentic-frameworks
 - **Build date:** 2026-12-08
-- **Overall status:** IN PROGRESS — ORIGINAL COMPREHENSIVE OBJECTIVE NOT COMPLETE; expanded P2/P3 gates now cover fifteen partially inspected PDFs and 63 records; expanded P4 gate pending; full catalogue reconstruction remains incomplete
+- **Overall status:** IN PROGRESS — ORIGINAL COMPREHENSIVE OBJECTIVE NOT COMPLETE; expanded P2/P3 gates now cover twenty-five partially inspected PDFs and 85 records; expanded P4 gate pending for this basis; full catalogue reconstruction remains incomplete
 - **Source catalogue:** cybersecurity/intent/knowledge-base/
 
 ## 1. Build summary
 
-This report documents preliminary work on a selected sample of the Cybersecurity Kit catalogue. It does **not** fulfill the user's original requirement for a comprehensive, source-grounded Mental Model of the actual Kit. The original brief requires reconstruction of the knowledge architecture, concepts, relationships, methods, decisions, judgment criteria, reasoning patterns, agent application and boundaries. Fifteen PDFs are now partially inspected and 63 records have been extracted. The expanded P2 and P3 gates passed unanimously; the P4 representation is being expanded and requires its own new gate. The remaining catalogue content and the Kit's agent-facing behavior have not been comprehensively reconstructed. The earlier claim that the requested build was complete was incorrect and is withdrawn. See `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`.
+This report documents preliminary work on a selected sample of the Cybersecurity Kit catalogue. It does **not** fulfill the user's original requirement for a comprehensive, source-grounded Mental Model of the actual Kit. The original brief requires reconstruction of the knowledge architecture, concepts, relationships, methods, decisions, judgment criteria, reasoning patterns, agent application and boundaries. Twenty-five PDFs are now partially inspected and 85 records have been extracted. The expanded P2 and P3 gates passed unanimously for this basis; the P4 representation is being expanded and requires its own new gate. The remaining catalogue content and the Kit's agent-facing behavior have not been comprehensively reconstructed. The earlier claim that the requested build was complete was incorrect and is withdrawn. See `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`.
 
 The current sample-based artifacts are:
 1. Source Map
@@ -19,7 +19,7 @@ The current sample-based artifacts are:
 5. P3 Judgment Criteria Model
 6. P4 Mental Model (cognitive demands table)
 
-The three independent phase gates for P1, P2 and P3 have produced the following history and outcomes.
+The independent phase gates have produced the following history and outcomes. P1 remains a user-admitted mixed result; P2 and P3 now pass for the 25-PDF/85-record sample; P4 is pending for that same basis.
 
 ## 2. Source boundary and sample
 
@@ -33,7 +33,7 @@ The three independent phase gates for P1, P2 and P3 have produced the following 
 
 ### Material actually inspected
 
-Fifteen PDFs have been partially inspected, not read cover to cover. Exact SHA-256 values, page ranges and source paths are recorded in the P2 log and Batch 05 extraction file.
+Twenty-five PDFs have been partially inspected, not read cover to cover. Exact SHA-256 values, page ranges and source paths are recorded in the P2 log and Batch 05/06 extraction files.
 
 | Source | Extraction records | Inspected PDF pages | Domain represented |
 |---|---:|---|---|
@@ -52,8 +52,18 @@ Fifteen PDFs have been partially inspected, not read cover to cover. Exact SHA-2
 | network/Nmap Network Scanning.pdf | EX-061 | Selected pages 75–99 | Network host discovery |
 | web/Securing_Enterprise_Web_Applications_at_the_Source.pdf | EX-062 | Selected pages 83–104 | Enterprise web application security |
 | forensics/Digital Forensic Acquisition of Virtual Private Servers Hosted in Cloud Providers that Use KVM as a Hypervisor.pdf | EX-063 | Selected pages 41–70 | Cloud virtual-machine forensics |
+| darknet/A Framework for More Effective Dark Web Marketplace Investigations.pdf | EX-064–EX-065 | Selected pages 1–8, 10–17 | Investigative evidence quality |
+| cybersecurity/Darknet as a Source of Cyber Threat Intelligence.pdf | EX-066–EX-068 | Selected pages 75–87, 93–105 | Passive darknet intelligence |
+| cybersecurity/Collaborative cyber threat intelligence detecting and responding to advanced cyber attacks on national level.pdf | EX-069 | Selected pages 1–30 | CTI collaboration (introductory only) |
+| network/Zero trust networks building secure systems in untrusted networks.pdf | EX-070–EX-073 | Selected pages 13–17, 30–42, 45–57, 85–97 | Zero-trust identity and device assurance |
+| cybersecurity/Practical Cloud Security A Guide for Secure Design and Deployment.pdf | EX-074–EX-077 | Selected pages 14–32, 46–58, 151–163 | Cloud responsibility, asset governance and incident telemetry |
+| cybersecurity/OWASP_Code_Review_Guide_v2.pdf | EX-078–EX-079 | Selected pages 10–14, 35–40 | Secure code review and threat modeling |
+| cybersecurity/Practical Linux Security Cookbook.pdf | EX-083 | Selected pages 1–8, 14–32 | Front matter/contents only; no substantive chapter claims |
+| network/Virtual WiFi - Bring Virtualization from Wired to Wireless.pdf | EX-083 | Selected pages 1–34 | Wireless virtualization architecture; no security model established |
+| cybersecurity/OWASP Cheat Sheets.pdf | EX-080–EX-082 | Selected pages 12–19, 40–46, 154–166 | Authentication, CSRF and transport-security guidance |
+| forensics/2021-data-breach-investigations-report.pdf | EX-084–EX-085 | Selected pages 6–24 | Historical breach-pattern analysis |
 
-The P2 Extraction Log records the original five-source sample; P2-EXTRACTION-BATCH-05.md records EX-041–EX-063, exact page locations, SHA-256 values, source boundaries and caveats. The sample is non-exhaustive: 636 of the 651 catalogue entries remain uninspected.
+The P2 Extraction Log records the phase history; P2-EXTRACTION-BATCH-05.md records EX-041–EX-063; P2-EXTRACTION-BATCH-06.md records EX-064–EX-085, exact page locations, SHA-256 values, source integrity exclusions, source boundaries and caveats. The sample is non-exhaustive: 626 of the 651 catalogue entries remain outside the inspection sample.
  
 ## 3. Method applied
 
@@ -77,8 +87,11 @@ The P4 table uses the ACTA headings: difficult cognitive element, why difficult,
 | P2 expanded sample (15 PDFs / 63 records) | [47987453014](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47987453014) | PASS | PASS | PASS | PASS |
 | P3 original sample (5 PDFs / 40 records) | 47876527768 | PASS | PASS | PASS | PASS |
 | P3 expanded sample (15 PDFs / 63 records) | [47987961850](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47987961850) | PASS | PASS | PASS | PASS |
+| P2 current sample (25 PDFs / 85 records) | [47990159815](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47990159815) | PASS | PASS | PASS | PASS |
+| P3 current sample (25 PDFs / 85 records) | [47990593708](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47990593708) | PASS | PASS | PASS | PASS |
 | P4 original sample (5 PDFs / 40 records) | [47877330625](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47877330625) | PASS | PASS | PASS | PASS; limited to old artifact |
 | P4 expanded sample (15 PDFs / 63 records) | [47988447622](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47988447622) | PASS | PASS | PASS | PASS |
+| P4 current sample (25 PDFs / 85 records) | Pending | — | — | — | P4 gate not yet run |
 
 ### P1 user decision
 The P1 Cognitive Content judge rejected the Source Map because it was a catalogue inventory rather than evidence of expert cognition. The user explicitly approved admitting the Source Map into P2. This did not alter the original judge verdict or convert P1 into a unanimous PASS. The decision is preserved in the tracker.
@@ -98,11 +111,11 @@ The first P3 push selected the P2 retry configuration instead of the P3 request.
 
 ### P4 final gate result
 
-The earlier P4 gate completed in run 47877330625. It accepted the five-PDF/40-record artifact only. It does not validate the expanded fifteen-PDF/63-record P4 artifact now being prepared; a fresh P4 gate is required.
+The earlier P4 gate in run 47877330625 accepted the five-PDF/40-record artifact only. The expanded P4 gate in run 47988447622 accepted the fifteen-PDF/63-record artifact only. Neither validates the current twenty-five-PDF/85-record P4 artifact; a fresh P4 gate is required.
 
 ## 5. Main reconstructed patterns
 
-The expanded sample supports sixteen cross-source cognitive demands:
+The current expanded sample supports twenty-four cross-source cognitive demands:
 1. Establish authority, scope and operating context.
 2. Translate goals into threats and explicit security properties.
 3. Prioritize competing threats under uncertainty.
@@ -119,8 +132,16 @@ The expanded sample supports sixteen cross-source cognitive demands:
 14. Determine whether the evidence-acquisition path can be trusted.
 15. Protect key custody and cryptographic assumptions.
 16. Qualify recommendations by source age, platform and inspection coverage.
+17. Preserve authority, provenance and human validation in investigative data.
+18. Classify passive network intelligence before correlation or attribution.
+19. Treat collaborative CTI as a governed trust relationship.
+20. Evaluate zero-trust identity, policy enforcement and device assurance separately.
+21. Connect cloud responsibility, asset inventory and incident telemetry.
+22. Use contextual threat modeling to focus secure code review.
+23. Separate authentication, request intent and transport identity.
+24. Qualify statistical and technical claims by source quality and coverage.
 
-These are organizing abstractions across the sample. They are not a universal workflow. The Mental Model preserves fourteen source-specific branches across offensive tool-building, enterprise policy/governance, defensive network monitoring, digital forensics, cryptographic foundations, penetration testing, 5G security/orchestration, enterprise defense architecture, malware/firmware forensics, cloud security operations, mobile application security, network discovery, web application security and cloud VM forensics.
+These are organizing abstractions across the sample. They are not a universal workflow. The Mental Model preserves twenty-two source-specific branches across offensive tool-building, enterprise policy/governance, defensive network monitoring, digital forensics, cryptographic foundations, penetration testing, 5G security/orchestration, enterprise defense architecture, malware/firmware forensics, cloud security operations, mobile application security, network discovery, web application security and cloud VM forensics.
 
 The model deliberately keeps distinct:
 - threat prioritization and security-outcome measurement;
@@ -133,9 +154,11 @@ The model deliberately keeps distinct:
 ## 6. Gaps and limitations
 
 ### Coverage gaps
-- Fifteen of the 651 catalogue entries were partially inspected; the remaining 636 entries are not represented by EX-001–EX-063.
+- Twenty-five of the 651 catalogue entries were partially inspected; the remaining 626 entries are not represented by EX-001–EX-085.
 - Linux-specific security, formal standards, incident response, identity, governance, secure development and other areas need separate, justified sampling.
 - The Nmap source inspection covers host discovery pages only; the title does not imply full port-scanning or scripting-engine coverage.
+- The Linux Security Cookbook pages in Batch 06 were front matter/contents only; the Virtual WiFi pages do not establish a security model.
+- Three additional candidate PDFs failed Git LFS integrity checks and were excluded without changing expected digests.
 - The catalogue is heterogeneous; its categories and filenames do not establish the contents or relevance of uninspected files.
 
 ### Cognitive evidence gaps
@@ -154,10 +177,11 @@ The model deliberately keeps distinct:
 - Current legal, accreditation, tool and operational requirements need independent verification before real-world use.
 - The Cybersecurity Kit's own agent prompt, runtime, routing and source-selection behavior were not found in the inspected source boundary.
 - The upstream licence remains unstated. No bulk retrieval, full-text publication or source redistribution is authorized by this report.
+- The 2011–2014 darknet thesis data and 2021 DBIR are historical; their frequencies are not current threat baselines.
 
 ### What the model must not be used to claim
 - That all catalogue sources agree.
-- That the fifteen-source sample represents the whole kit.
+- That the twenty-five-source sample represents the whole kit.
 - That a single cybersecurity expert follows this exact integrated model.
 - That the model is a current incident-response, forensic, legal, cryptographic or compliance standard.
 - That a tool, control or programme is effective merely because it appears in the source material.
@@ -169,6 +193,7 @@ The model deliberately keeps distinct:
 | Source Map | cybersecurity/mental-model/Source-Map.md | P1 catalogue and source boundary |
 | Extraction Log | cybersecurity/mental-model/P2-EXTRACTION-LOG.md | P2 methodology, original sample and gate history |
 | Batch 05 Extraction | cybersecurity/mental-model/P2-EXTRACTION-BATCH-05.md | Ten additional sources and EX-041–EX-063 |
+| Batch 06 Extraction | cybersecurity/mental-model/P2-EXTRACTION-BATCH-06.md | Ten additional sources and EX-064–EX-085, including integrity exclusions |
 | Cue / Strategy Model | cybersecurity/mental-model/P3-CUE-STRATEGY-MODEL.md | P3 cues and source-supported strategies |
 | Decision Model | cybersecurity/mental-model/P3-DECISION-MODEL.md | P3 decisions and conditional branches |
 | Judgment Criteria Model | cybersecurity/mental-model/P3-JUDGMENT-CRITERIA-MODEL.md | P3 evaluation criteria |
@@ -182,15 +207,15 @@ The model deliberately keeps distinct:
 
 ## 8. Corrected completion state
 
-**The original comprehensive objective is NOT COMPLETE. Overall status: IN PROGRESS.** The expanded P2 and P3 three-judge gates passed for the fifteen-PDF/63-record sample. The earlier P4 gate passed only for the old five-PDF/40-record artifact. The expanded P4 gate also passed, but only for the fifteen-PDF/63-record sample. These results do not establish comprehensive reconstruction of the 651-entry Cybersecurity Kit. The user's original brief did not authorize replacing the comprehensive objective with this limited sample. The user's earlier approval concerned only admitting P1 into P2 after a mixed P1 gate. The earlier assistant completion claim was incorrect and is formally withdrawn.
+**The original comprehensive objective is NOT COMPLETE. Overall status: IN PROGRESS.** The expanded P2 and P3 three-judge gates passed for the current twenty-five-PDF/85-record sample. The earlier P4 gate passed for the fifteen-PDF/63-record sample only; a new P4 gate is pending for the current 25/85 basis. These results do not establish comprehensive reconstruction of the 651-entry Cybersecurity Kit. The user's original brief did not authorize replacing the comprehensive objective with this limited sample. The user's earlier approval concerned only admitting P1 into P2 after a mixed P1 gate. The earlier assistant completion claim was incorrect and is formally withdrawn.
 
 Required work remains: inspect and reconstruct the actual knowledge base's content and organization; identify and evidence its knowledge areas and relationships; capture its principles, methods, procedures, decisions, judgment criteria and reasoning patterns; inspect agent-facing instructions and integration evidence where present; record true coverage boundaries; revise the preliminary model as needed; and pass the required gates for the comprehensive deliverable. See `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md` for the incident and resume instructions. No majority voting was used.
 
 
 ## 9. Expanded sample update — 2026-12-08
 
-The expanded P2 extraction now contains fifteen partially inspected PDFs and 63 records. P2 run 47987453014 and P3 run 47987961850 both passed unanimously across Traceability, Cognitive Content and Domain Relevance. The P4 Mental Model has been extended with seven additional cognitive demands (CD-10–CD-16) and new domain-specific branches. The expanded P4 gate passed in run 47988447622: Traceability PASS, Cognitive Content PASS, Domain Relevance PASS; no judges were missing and majority voting was prohibited.
+The expanded P2 extraction now contains twenty-five partially inspected PDFs and 85 records. P2 run 47990159815 and P3 run 47990593708 passed unanimously across Traceability, Cognitive Content and Domain Relevance. The P4 Mental Model has been extended to 24 cognitive demands (CD-01–CD-24) and 22 source-specific branches. The earlier P4 gate passed in run 47988447622 for the 15/63 artifact only; the 25/85 P4 gate is pending.
 
-The source sample now covers authorized penetration testing, 5G security and orchestration, enterprise defense architecture, malware/firmware forensics, cloud security operations, Android application security, cryptographic security/TLS, network discovery, enterprise web application security and cloud VM forensics in addition to the original five domains.
+The source sample now also covers dark-web investigative evidence, passive darknet intelligence, CTI collaboration, zero-trust identity and device assurance, cloud responsibility and incident telemetry, secure code review, web authentication/CSRF/TLS and historical breach-pattern analysis. Sources with front matter or architecture-only pages are retained as explicit gaps.
 
-The original full-kit objective remains IN PROGRESS. The 651-entry catalogue has 636 entries outside the current sample; no direct SME interview or simulation was conducted; the Cybersecurity Kit's own runtime/routing behavior has not been established; and upstream licensing remains unresolved.
+The original full-kit objective remains IN PROGRESS. The 651-entry catalogue has 626 entries outside the current sample; no direct SME interview or simulation was conducted; the Cybersecurity Kit's own runtime/routing behavior has not been established; and upstream licensing remains unresolved.

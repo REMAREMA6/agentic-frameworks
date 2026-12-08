@@ -1,9 +1,9 @@
 # Cybersecurity Kit — P3 Judgment Criteria Model
 
 - Phase: P3 — Analyze
-- Input: accepted P2 Extraction Log and Batches 05–07, EX-001–EX-103
-- Evidence scope: selected pages from thirty-four partially inspected PDFs
-- Status: P3 PASS for EX-001–EX-115 in run 47997959187
+- Input: accepted P2 Extraction Log and Batches 05–10, EX-001–EX-152
+- Evidence scope: selected pages from sixty-one partially inspected PDFs
+- Status: prior P3 PASS for EX-001–EX-129 in run 48000471431; Batch 10 extension pending independent P3 gate
 - Boundary: source-grounded criteria for evaluating choices and results; not a universal maturity scale or complete standard.
 
 A criterion is a question used to judge whether a proposed choice, method or conclusion fits its purpose. Criteria are not weighted or ranked unless a source supplies a local scoring approach. The NSM impact × probability score is a subjective threat-prioritization aid, not an overall security-effectiveness score.
@@ -597,3 +597,121 @@ The judgment-criteria model now covers 34 partially inspected PDFs and EX-001–
 - Missing judges: none
 - Majority voting: prohibited
 - Consolidated P3 status: **PASS** for 51 partially inspected PDFs / EX-001–EX-129.
+
+
+## 20. Batch 10 judgment criteria — P3 extension pending gate
+
+### JC-64 — Is the public-key identity binding authenticated?
+
+**Criteria:** the key source and trust anchor are established; the binding between the intended identity and public key is verified; certificate authority compromise/substitution is considered.
+
+**Failure signals:** accepting a key from an untrusted directory; assuming encryption alone proves recipient identity; treating a certificate authority as infallible.
+
+**Evidence:** EX-130–EX-131; SRC-087 PDF pp. 4, 7, 15–20.
+
+**Limit:** the introductory slides do not define a complete certificate-validation or revocation procedure.
+
+### JC-65 — Does the cryptographic strength assessment cover the actual weakest link?
+
+**Criteria:** the best known attack is identified; key-space arguments are distinguished from analytical attacks; implementation leakage, side channels and human key handling are considered; symmetric and asymmetric key lengths are not compared naively.
+
+**Failure signals:** key length is the only evidence of strength; algorithm secrecy is treated as the security boundary; implementation and social engineering are ignored.
+
+**Evidence:** EX-132–EX-133; SRC-088 PDF pp. 10–12.
+
+**Limit:** the textbook's key-size estimates and computational forecasts are historical.
+
+### JC-66 — Are data provenance, re-identification and public-availability claims substantiated?
+
+**Criteria:** original collector, intermediaries, broker, buyer, purpose and legal basis are identified; linkage risks are considered; “open source” and “publicly available” claims are checked against actual availability and tailoring.
+
+**Failure signals:** direct identifiers removed but linkage ignored; procurement label accepted without examining source; public-document sample presented as a complete market count.
+
+**Evidence:** EX-134–EX-137; SRC-089 PDF pp. 5, 7–14, 15–22.
+
+**Limit:** the report is U.S.-focused and based on public records available up to 2021.
+
+### JC-67 — Does threshold-member removal address old-share retention and collusion?
+
+**Criteria:** threshold and membership assumptions are explicit; removed members' retained shares are considered; refresh/revocation invalidates old material where required; malicious coalition assumptions are stated.
+
+**Failure signals:** participant removed from a list but old shares remain usable; threshold security claimed without addressing former members; protection claimed against a coalition that meets or exceeds the stated threshold.
+
+**Evidence:** EX-138–EX-139; SRC-090 PDF pp. 1–2, 6–8.
+
+**Limit:** the failure analysis is specific to schemes discussed in the 2015 paper.
+
+### JC-68 — Does traffic-classifier evaluation support its claimed target and generalization?
+
+**Criteria:** observer vantage point and prior knowledge are explicit; traffic classes and ground truth are defined; capture separation and label quality are checked; false positives/negatives and independent evaluation are reported.
+
+**Failure signals:** same-dataset cross-validation presented as real-world generalization; generated traffic treated as representative of all users; aggregate accuracy alone; encryption classification described as content decryption.
+
+**Evidence:** EX-140–EX-142; SRC-091 PDF pp. 2–15.
+
+**Limit:** study results are from a controlled 2015 environment and are not current Tor performance guarantees.
+
+### JC-69 — Are network-adversary estimates based on measured paths and realistic availability constraints?
+
+**Criteria:** predicted AS/IX paths are distinguished from traceroute measurements; inference error and data coverage are stated; path-selection mitigation is evaluated for both adversary exposure and circuit availability.
+
+**Failure signals:** route inference treated as ground truth; measurement data from a limited relay set generalized to the current network; privacy benefit reported without circuit-failure cost.
+
+**Evidence:** EX-149–EX-150; SRC-095 PDF pp. 1–15.
+
+**Limit:** the paper's measurements are from 2014 and 28 volunteer relays.
+
+### JC-70 — Are APT resilience and containment claims supported by corroborated evidence?
+
+**Criteria:** compliance and signature detection are not treated as sufficient; behavior and data-flow anomalies are investigated; isolated indicators are corroborated; containment claims consider evidence beyond removal of an obvious artifact.
+
+**Failure signals:** compliance presented as proof of security; one signature or malware artifact treated as the whole intrusion; incident declared contained without corroboration.
+
+**Evidence:** EX-143–EX-144; SRC-092 PDF pp. 13–20.
+
+**Limit:** source examples are scenario-driven and do not constitute a complete incident-response standard.
+
+### JC-71 — Are virtual-currency findings bounded by system type, off-chain evidence and lawful authority?
+
+**Criteria:** value system is correctly classified; intermediaries and jurisdictions are identified; available off-chain records are distinguished from ledger data; legal basis for evidence collection is established.
+
+**Failure signals:** virtual currency conflated with e-money; ledger address treated as a real-world identity; 2014 legal examples presented as current or universal.
+
+**Evidence:** EX-145–EX-146; SRC-093 PDF pp. 8–18, 24–35, 44–56.
+
+**Limit:** the manual is historical and jurisdiction-specific; it is not current Nigerian legal guidance.
+
+### JC-72 — Are firewall and IDS responsibilities distinct and complementary?
+
+**Criteria:** filtering, logging, observation, alert analysis and response roles are distinguished; monitoring coverage is not assumed from firewall presence alone.
+
+**Failure signals:** firewall rules treated as complete detection; firewall logging treated as equivalent to dedicated IDS analysis; historical tools presented as current best practice.
+
+**Evidence:** EX-147–EX-148; SRC-094 PDF pp. 9–14, 23–27.
+
+**Limit:** source tooling and examples date from 2007.
+
+### JC-73 — Does the trust model separate identity validity from trust and preserve the required anonymity?
+
+**Criteria:** key-to-identity validity is distinguished from belief in the owner's signing policy; transitivity and trust levels are explicit; proof disclosure is limited to what the verifier needs; chain structure/length leakage is considered.
+
+**Failure signals:** valid key treated as automatically trusted; signer policy ignored; chain length or multiple paths reveal a unique sender; trust evidence is increased without evaluating anonymity loss.
+
+**Evidence:** EX-151–EX-152; SRC-096 PDF pp. 2–8, 12–15, 22–24.
+
+**Limit:** the model and implementation are specific to the paper's 2010 OpenPGP-based design and formal assumptions.
+
+## 21. Batch 10 criteria non-equivalences
+
+- Authenticated public-key binding is not the same as secrecy of the encryption algorithm.
+- A large key space is not the same as overall cryptographic strength.
+- Removal of direct identifiers is not the same as resistance to re-identification.
+- Current threshold membership is not the same as invalidation of retained old shares.
+- Within-dataset cross-validation is not the same as external model validity.
+- Predicted AS/IX paths are not the same as measured network paths.
+- Compliance or one indicator is not the same as APT resilience or verified containment.
+- Ledger visibility is not the same as identity attribution or lawful access to off-chain records.
+- Firewall policy/logging is not the same as complete intrusion detection.
+- Key validity is not the same as trust in the key owner; stronger trust disclosure may reduce anonymity.
+
+**Status note:** JC-64–JC-73 are working P3 criteria derived from the P2-accepted Batch 10 records. They remain pending the independent P3 gate for 61 PDFs / EX-001–EX-152.

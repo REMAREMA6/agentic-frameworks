@@ -100,7 +100,7 @@ The first attempt failed at this integrity check after extracting some earlier s
 - **Context:** Research or defensive monitoring that attempts to classify encrypted Tor-related traffic.
 - **Decision / action:** Define the classification objective and dataset before comparing methods. Evaluate both detection quality and false positives, and consider processing cost; do not assume one algorithm is best across all traffic environments.
 - **Rationale:** A method's measured result depends on its labels, features, dataset and target granularity; resource-intensive methods may be unsuitable for some real-time contexts.
-- **Boundaries:** This is an 2018 survey of earlier studies, not a current Tor implementation assessment. Traffic classification does not imply that encryption has been broken or that a user's identity or destination is known.
+- **Boundaries:** This is a 2018 survey of earlier studies, not a current Tor implementation assessment. Traffic classification does not imply that encryption has been broken or that a user's identity or destination is known.
 - **Evidence status:** Directly stated.
 - **Cross-references:** EX-090, EX-097–EX-098.
 
@@ -252,7 +252,7 @@ The first attempt failed at this integrity check after extracting some earlier s
 - SRC-070 is a quiz-style study guide. It supports the authorization and objective-setting point but is not a legal standard.
 - SRC-071 is a bug-hunting casebook. The records preserve defensive design and triage lessons only; exploit payloads and target-specific instructions are intentionally omitted.
 - SRC-072 is a criminology systematic review. Its sample is restricted by publication date and terminology and is not a representative catalogue of all cybercrime processes.
-- SRC-073 is an 2018 survey of earlier encrypted-traffic classification research; current Tor behavior and classifier performance were not tested.
+- SRC-073 is a 2018 survey of earlier encrypted-traffic classification research; current Tor behavior and classifier performance were not tested.
 - SRC-074 is a 2017 proof-of-concept with historical tools. Its own conclusion identifies small-sample and model-tuning limits; operational commands are not reproduced.
 - SRC-075 is a 2014 practitioner article; device, firmware and operating-system examples require current validation.
 - SRC-076 is a network-automation book with version- and vendor-specific examples. The selected pages do not establish a current operational baseline.

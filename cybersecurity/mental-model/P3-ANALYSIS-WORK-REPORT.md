@@ -5,7 +5,7 @@
 - **Accepted P2 gate:** [47990159815](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47990159815), unanimous PASS
 - **Accepted P3 gate:** [47990593708](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47990593708), unanimous PASS
 - **Current evidence boundary:** sixty-one partially inspected PDFs; 152 accepted P2 extraction records, EX-001–EX-152
-- **Status:** previous P3 basis accepted for 51 PDFs / EX-001–EX-129; Batch 10 extension is pending the independent P3 gate for 61 PDFs / EX-001–EX-152.
+- **Status:** ACCEPTED for 61 partially inspected PDFs / EX-001–EX-152; full-Kit analysis remains outstanding.
 
 ## Work performed
 
@@ -115,4 +115,11 @@ P2 Batch 10 passed unanimously in run [48008154340](https://github.com/REMAREMA6
 
 The extension adds CS-50–CS-57, D-65–D-74 and JC-64–JC-73. It preserves source-specific branches and historical/jurisdictional limitations rather than creating one universal cybersecurity workflow.
 
-**Current scope:** 61 partially inspected PDFs / EX-001–EX-152. The previous P3 PASS in run 48000471431 remains valid only for 51 PDFs / EX-001–EX-129. A fresh three-judge P3 gate is required. No direct SME elicitation or full-PDF reading is claimed. Batch 11 must wait for the expanded P3 and P4 gates.
+**Current scope:** 61 partially inspected PDFs / EX-001–EX-152. The fresh three-judge P3 gate passed in run 48009075596. The previous P3 PASS in run 48000471431 remains historical for 51 PDFs / EX-001–EX-129. No direct SME elicitation or full-PDF reading is claimed. Batch 11 must wait for the expanded P4 gate.
+
+
+## Final gate result — Batch 10
+
+Run [48009075596](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48009075596) returned Traceability PASS, Cognitive Content PASS and Domain Relevance PASS. No judges were missing; majority voting was prohibited. P3 is accepted for sixty-one partially inspected PDFs / EX-001–EX-152. The previous P3 PASS in run 48000471431 remains historical for 51 PDFs / EX-001–EX-129.
+
+**Gate report:** [P3-GATE-REPORT-BATCH-10.md](P3-GATE-REPORT-BATCH-10.md). The next phase is P4 representation for the expanded evidence basis. Full Cybersecurity Kit reconstruction remains IN PROGRESS.

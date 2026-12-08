@@ -2,7 +2,7 @@
 
 - **Phase:** P2 — Extract
 - **Batch:** `kb-inspection-06-session-encrypted`
-- **Status:** CONTENT RETRIEVED AND HASH-VERIFIED; 22 new page-traceable records drafted; independent P2 review pending
+- **Status:** CONTENT RETRIEVED AND HASH-VERIFIED; 22 new page-traceable records drafted; independent P2 gate PASS (run 47990159815)
 - **Actions run:** [47989177761](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47989177761)
 - **Encrypted artifact:** `cybersecurity-kb-inspection-batch-02-encrypted`, artifact ID `16136560525`, 280,927 bytes
 - **Source boundary:** upstream `Mr-Infect/cyber-security-books`, branch `master`; target repository catalogue remains read-only
@@ -410,4 +410,17 @@ Batch 06 adds several areas to the sample, but the evidence strength differs by 
 
 Batch 06 adds 22 records (EX-064–EX-085) from ten retrieved PDFs, with three additional candidates explicitly rejected for LFS integrity mismatch. The batch adds dark-web investigation evidence quality, passive darknet intelligence, zero-trust policy and device identity, cloud shared responsibility and asset governance, cloud incident monitoring, secure code review, web authentication/CSRF/transport boundaries, and historical breach-pattern analysis.
 
-This is a P2 working extraction only. The three independent P2 judges must evaluate the expanded basis before EX-064–EX-085 are accepted into P3. No source was read cover to cover; the complete 651-entry catalogue remains IN PROGRESS.
+This Batch 06 extraction passed the independent P2 gate in run [47990159815](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47990159815): Traceability PASS, Cognitive Content PASS, Domain Relevance PASS; no missing judges; majority voting prohibited. EX-064–EX-085 are accepted into P3 with their source-specific limitations preserved. No source was read cover to cover; the complete 651-entry catalogue remains IN PROGRESS.
+
+
+## 10. Independent P2 validation
+
+- Run: [47990159815](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47990159815)
+- Traceability: PASS
+- Cognitive Content: PASS
+- Domain Relevance: PASS
+- Missing judges: none
+- Majority voting: prohibited
+- Consolidated gate status: PASS
+
+Batch 06 is accepted into the P2 evidence base. Promotion of EX-064–EX-085 into P3 is permitted, with the source-specific evidence boundaries and three LFS integrity exclusions retained.

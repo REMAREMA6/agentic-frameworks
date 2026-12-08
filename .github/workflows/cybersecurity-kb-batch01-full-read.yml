@@ -29,7 +29,7 @@ jobs:
       - name: Install PDF and OCR tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y poppler-utils tesseract-ocr
+          sudo apt-get install -y poppler-utils tesseract-ocr ghostscript
 
       - name: Retrieve, verify, and extract every page
         env:
@@ -114,10 +114,14 @@ jobs:
                       ocr_used = False
                       if len(compact) < 50:
                           prefix = image_dir / (source["source_id"] + "-page-" + str(page_no))
-                          subprocess.run(["pdftoppm", "-f", str(page_no), "-l", str(page_no), "-r", "200", "-singlefile", "-png", str(pdf), str(prefix)], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
                           image = pathlib.Path(str(prefix) + ".png")
+                          subprocess.run(["gs", "-q", "-dSAFER", "-dBATCH", "-dNOPAUSE", "-sDEVICE=png16m", "-r200", "-dFirstPage=" + str(page_no), "-dLastPage=" + str(page_no), "-sOutputFile=" + str(image), str(pdf)], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
                           if image.exists():
-                              ocr = subprocess.check_output(["tesseract", str(image), "stdout", "-l", "eng", "--psm", "3"], stderr=subprocess.DEVNULL).decode("utf-8", errors="replace")
+                              ocr_candidates = []
+                              for psm in ["3", "4", "6"]:
+                                  candidate = subprocess.check_output(["tesseract", str(image), "stdout", "-l", "eng", "--psm", psm], stderr=subprocess.DEVNULL).decode("utf-8", errors="replace")
+                                  ocr_candidates.append(candidate)
+                              ocr = max(ocr_candidates, key=lambda value: len(re.sub(r"\s+", "", value)))
                               if len(re.sub(r"\s+", "", ocr)) > len(compact):
                                   page_text = ocr
                                   compact = re.sub(r"\s+", "", page_text)

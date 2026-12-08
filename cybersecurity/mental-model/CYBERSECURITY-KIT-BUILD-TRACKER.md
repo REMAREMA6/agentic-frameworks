@@ -23,12 +23,12 @@ The Mental Model output is kept separate from the source catalogue. All reconstr
 | P2 validation gate | PASS — unanimous three-judge result in run `48008154340` for 61 PDFs / EX-001–EX-152 |
 | P3 — ACCEPTED for 61 PDFs / EX-001–EX-152; full-Kit analysis outstanding |
 | P3 validation gate | PASS — unanimous three-judge result in run `48009075596` for 61 PDFs / EX-001–EX-152 |
-| P4 — ACCEPTED for 51 PDFs / EX-001–EX-129; Batch 10 extension in progress for 61 PDFs / EX-001–EX-152 |
-| Final validation gate | Previous PASS for 51 PDFs in run `48000883909`; Batch 10 final corrected P4 gate in progress in run `48010304648` |
+| P4 — ACCEPTED for 61 PDFs / EX-001–EX-152; full-Kit representation outstanding |
+| Final validation gate | PASS — final corrected three-judge result in run `48010304648` for 61 PDFs / EX-001–EX-152 |
 | Build Report | STATUS CORRECTED — BUILD-REPORT.md; see completion-claim incident |
 | Final review | IN PROGRESS — comprehensive source coverage and final model not yet established |
 
-P1's judge disagreement remains in the record. The user explicitly resolved the disagreement by approving admission of the P1 Source Map into P2. This is a user-authorized phase transition, not a retroactive PASS from the Cognitive Content judge. P2 has passed for 61 partially inspected PDFs / 152 records (run 48008154340). P3 has passed for 61 PDFs / EX-001–EX-152 (run 48009075596). P4 remains accepted for 51 PDFs / EX-001–EX-129 (run 48000883909); the Batch 10 P4 extension for 61 PDFs / EX-001–EX-152 is queued in run 48009942068. None of the 51 PDFs was read cover to cover; source-specific scopes and limitations remain explicit. This does not complete the comprehensive Cybersecurity Kit reconstruction. This does not complete the user's comprehensive Cybersecurity Kit reconstruction. See `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`.
+P1's judge disagreement remains in the record. The user explicitly resolved the disagreement by approving admission of the P1 Source Map into P2. This is a user-authorized phase transition, not a retroactive PASS from the Cognitive Content judge. P2 has passed for 61 partially inspected PDFs / 152 records (run 48008154340). P3 has passed for 61 PDFs / EX-001–EX-152 (run 48009075596). P4 passed for 61 PDFs / EX-001–EX-152 in final corrected run 48010304648. The earlier P4 PASS in run 48000883909 remains historical for 51 PDFs / EX-001–EX-129. None of the 61 PDFs was read cover to cover; source-specific scopes and limitations remain explicit. This does not complete the comprehensive Cybersecurity Kit reconstruction. See `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`.
 
 ## 2. Source inventory
 
@@ -51,7 +51,7 @@ P1's judge disagreement remains in the record. The user explicitly resolved the 
 | `web` | 10 | 4 | Partial inspection | Previous three sources plus Anonymous Webs of Trust; 6 other entries not inspected |
 | **Total** | **651** | **63** | **Partial document-level extraction** | Two root metadata files plus 61 partially inspected PDFs; no PDF read cover to cover |
 
-The grouped table does not replace the manifest's exact path-level inventory. No PDF has been marked fully inspected; fifty-one PDFs remain partially inspected.
+The grouped table does not replace the manifest's exact path-level inventory. No PDF has been marked fully inspected; sixty-one PDFs remain partially inspected.
 
 ## 3. Phase progress
 
@@ -632,3 +632,18 @@ The working P2 basis is now 51 partially inspected PDFs and 129 records (EX-001�
 - Submitted the corrected P4 basis for final independent revalidation.
 - **Final corrected P4 gate run:** `48010304648`, in progress.
 - **Exact next action:** inspect the three independent verdicts and consolidated report for run `48010304648`. If all pass, mark Batch 10 complete, update the Build Report and tracker, and then start Batch 11. Do not begin Batch 11 before the corrected P4 gate passes.
+
+
+## Session 39 — Batch 10 fully complete (2026-12-08)
+
+- Final corrected P4 gate run: `48010304648`.
+- Traceability: PASS.
+- Cognitive Content: PASS.
+- Domain Relevance: PASS.
+- Missing judges: none. Majority voting: prohibited. Consolidated P4 gate: PASS.
+- Accepted P2, P3 and P4 basis: 61 partially inspected PDFs / EX-001–EX-152.
+- Final gate report: `P4-GATE-REPORT-BATCH-10.md`.
+- Build Report, P2 Extraction Log, P3 Work Report, P4 Mental Model and ten-material protocol updated to record completion.
+- Batch 10 is complete. The full manifest still contains 649 PDFs; 588 remain outside the partial-inspection sample. No source PDF has been read cover to cover.
+- **Batch 11 status:** NOT STARTED. Do not start until the user instructs continuation.
+- **Next action:** wait for the user's instruction to begin Batch 11; when authorized, select ten new, previously uninspected materials and repeat the full P2 → P3 → P4 cycle.

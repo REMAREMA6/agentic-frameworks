@@ -180,3 +180,18 @@ The manifest is the exhaustive file-level inventory for the 651 entries. The tab
 - Mental Model Agent gate skill: https://github.com/REMAREMA6/mental-model-agent/blob/main/payload/skills/mental-model-gates/SKILL.md
 - Mental Model Agent README: https://github.com/REMAREMA6/mental-model-agent/blob/main/README.md
 - Judge definitions: `judge-traceability/live-global/agent/judge-traceability.md`, `judge-cognitive-content/live-global/agent/judge-cognitive-content.md`, and `judge-domain-relevance/live-global/agent/judge-domain-relevance.md` in the target repository.
+
+
+## 11. P2 content inspection update — Batch 05 (2026-12-08)
+
+The P1 statements above are preserved as a historical record of what was known at P1 completion. Subsequent P2 work has now retrieved and partially inspected ten additional PDFs.
+
+- Actions run: [47986480743](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47986480743); validate and inspect jobs passed.
+- Ten additional PDF files were retrieved from the upstream catalogue, verified against the manifest SHA-256 values, and inspected using selected page ranges.
+- The ten sources cover penetration testing, 5G security and orchestration, enterprise network/security management, rootkit/bootkit and firmware forensics, Azure application security, Android application security, cryptography/TLS, Nmap host discovery, enterprise web application security, and cloud VPS forensics.
+- The content-derived notes and page-level evidence are in [P2-EXTRACTION-BATCH-05.md](P2-EXTRACTION-BATCH-05.md), with records EX-041–EX-063.
+- Across the original sample and Batch 05, fifteen PDFs have now been partially inspected. None of the fifteen has been read cover to cover.
+- The original P2 judge PASS applies only to the first five PDFs and EX-001–EX-040. Batch 05 remains pending independent P2 validation.
+- The upstream catalogue remains read-only. Only derived summaries and page references are retained in the target repository. Licensing uncertainty remains unresolved.
+
+This update establishes actual document-level understanding for the selected pages only. It does not establish that the ten books, their full subject areas, or the 651-entry catalogue have been comprehensively reconstructed.

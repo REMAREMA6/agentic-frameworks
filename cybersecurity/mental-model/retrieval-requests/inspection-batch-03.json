@@ -2,7 +2,7 @@
   "batch_id": "kb-inspection-07-session-encrypted",
   "upstream_repository": "Mr-Infect/cyber-security-books",
   "upstream_ref": "master",
-  "inspection_method": "Retrieve only the ten explicitly listed Git LFS PDFs; verify SHA-256 against the target manifest OIDs; extract page-indexed text from the initial pages, specified page ranges and first matching context windows; upload encrypted extraction only.",
+  "inspection_method": "Retrieve only the nine explicitly listed Git LFS PDFs; verify SHA-256 against the target manifest OIDs; extract page-indexed text from the initial pages, specified page ranges and first matching context windows; upload only the page-limited text and metadata as a short-lived GitHub Actions artifact. Do not upload source PDFs or commit extracted text.",
   "sources": [
     {
       "path": "cybersecurity/Building a HIPAA-Compliant Cybersecurity Program Using NIST 800-30 and CSF to Secure Protected Health Information by Eric C. Thompson (auth.) (z-lib.org).pdf",
@@ -205,13 +205,15 @@
   ],
   "handling": {
     "source_repository_read_only": true,
-    "no_plaintext_artifact_upload": true,
-    "no_source_pdf_commit": true,
-    "encryption": "CMS AES-256-CBC to the current inspection certificate",
-    "expected_artifact": "cybersecurity-kb-inspection-batch-03-encrypted"
+    "source_pdfs_uploaded": false,
+    "plaintext_page_limited_artifact": true,
+    "repository_commit_of_extracted_text": false,
+    "artifact_retention_days": 1,
+    "encryption": "none; no decryption key required",
+    "expected_artifact": "cybersecurity-kb-inspection-batch-03"
   },
   "extraction_focus": "Defensive and analytical knowledge only: risk assessment and security governance; network intrusion evidence and forensic investigation; cyber threat intelligence lifecycle and source evaluation; firewall policy and trust boundaries; Linux system hardening; Linux and network forensic acquisition/analysis; authorized penetration-testing governance and reporting; flash-storage forensic limitations; and web application security controls. Do not extract step-by-step exploitation, persistence, evasion or unauthorized access instructions. Preserve source date, platform, method and coverage boundaries.",
-  "execution_nonce": "batch-03-trigger-retry-1-2026-12-08",
+  "execution_nonce": "batch-03-plaintext-retry-2026-12-08",
   "rejected_sources": [
     {
       "path": "cybersecurity/Dafydd Stuttard, Marcus Pinto - The web application hacker's handbook_ finding and exploiting security flaws-Wiley (2011).pdf",

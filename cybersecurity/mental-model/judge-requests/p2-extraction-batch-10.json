@@ -69,7 +69,7 @@
     "acting_agent_brain": null,
     "workspace_brain": null
   },
-  "execution_nonce": "p2-batch-10-61pdf-152records-2026-12-08",
+  "execution_nonce": "p2-batch-10-61pdf-152records-2026-12-08-dispatch-1",
   "workflow_trigger_revision": "batch-10-expanded-p2-trigger-1",
   "rejected_sources": [
     {

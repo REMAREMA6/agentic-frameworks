@@ -15,6 +15,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
+      - name: Checkout target repository and inspection request
+        uses: actions/checkout@v4
+
       - name: Checkout upstream catalogue without automatic LFS download
         uses: actions/checkout@v4
         with:

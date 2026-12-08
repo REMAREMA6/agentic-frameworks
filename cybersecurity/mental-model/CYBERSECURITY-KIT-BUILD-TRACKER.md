@@ -356,3 +356,35 @@ The assistant acknowledges that its earlier answer was misleading and that the u
 - New patterns include investigative evidence provenance, passive darknet intelligence and correlation, CTI sharing governance, zero-trust identity/device assurance, cloud responsibility/asset/telemetry, secure code review, web authentication/CSRF/TLS and sample-aware breach analytics.
 - P3 is accepted for the current 25-PDF/85-record sample. P4 must now be expanded to the same evidence boundary and pass a fresh independent P4 gate.
 - Full-kit reconstruction remains IN PROGRESS; 626 catalogue entries remain outside the sample.
+
+
+
+## Session 25 — Expanded P4 gate accepted for 25-PDF / 85-record sample (2026-12-08)
+
+### P3/P4 basis alignment
+
+- Corrected P3 model headers and stale interim statements so the current accepted basis is explicit: twenty-five partially inspected PDFs and EX-001–EX-085.
+- Replaced the outdated P3 work report with a current report documenting the three expanded P3 models, Batch 06 promotion and accepted run 47990593708.
+- Updated P4 provenance to reference all 85 accepted records, including P2 Batch 06 EX-064–EX-085, and corrected the P2/P3 run references.
+- Updated the general Build Report's current gate history and historical-scope labels. Earlier 15-PDF/63-record P2/P3/P4 runs remain historical evidence for that smaller basis.
+
+### P4 request and independent execution
+
+- Rebuilt `judge-requests/p4-final.json` from the current P4 Mental Model, current Build Report, three expanded P3 models, P3 work report and Batch 06 evidence. The request now explicitly supplies the 25-PDF/85-record boundary and P2 run 47990159815 / P3 run 47990593708.
+- GitHub Actions run [47992986042](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47992986042) executed the P4 gate from the request-file push.
+- Prepare job succeeded and produced three isolated judge input packages.
+- Traceability: PASS; Cognitive Content: PASS; Domain Relevance: PASS.
+- All three judge jobs completed successfully. Consolidation produced `mental-model-gate-report` (artifact ID 16137267594) and passed the explicit unanimous-pass assertion.
+- Missing judges: none. Majority voting: prohibited.
+- The detailed gate result is recorded in [P4-FINAL-GATE-REPORT.md](P4-FINAL-GATE-REPORT.md).
+
+### Current phase state
+
+- P2: ACCEPTED for 25 partially inspected PDFs / EX-001–EX-085.
+- P3: ACCEPTED for 25 partially inspected PDFs / EX-001–EX-085.
+- P4: ACCEPTED for 25 partially inspected PDFs / EX-001–EX-085.
+- The overall Cybersecurity Kit reconstruction remains **IN PROGRESS**, not complete. 626 catalogue entries remain outside the sample. No PDF was read cover to cover. Direct SME validation, current operational validation, the Kit's own runtime/routing analysis and upstream licensing remain unresolved.
+
+### Next work
+
+Proceed to broaden source coverage with a justified next batch. Preserve the source manifest and expected hashes; reject integrity failures without changing expected digests. Continue page-traceable P2 extraction and independent P2/P3/P4 gates for each accepted expansion. Do not repeat P2/P3/P4 gates for the current 25/85 sample unless its artifacts or evidence basis change.

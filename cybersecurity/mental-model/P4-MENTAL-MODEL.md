@@ -4,12 +4,12 @@
 - **Subject slug:** cybersecurity-kit
 - **Phase:** P4 — Represent
 - **Status:** WORKING P4 EXTENSION — P2 and P3 gates passed for thirty-four partially inspected PDFs and 103 records; P4 gate PASS remains scoped to the prior twenty-five-PDF / 85-record basis (run 47992986042); Batch 07 P4 PASS in run 47996137279
-- **Evidence boundary:** 103 page-traceable extraction records from thirty-four partially inspected PDFs
+- **Evidence boundary:** 115 page-traceable extraction records from forty-three partially inspected PDFs
 - **Coverage boundary:** provisional model of the inspected sample; not a model of all 651 catalogue entries or one unified cybersecurity expert.
 
 ## IMPORTANT STATUS CORRECTION
 
-This document is a working expanded-sample representation of thirty-four partially inspected source PDFs and 103 extraction records. It is **not** the completed Mental Model requested for the full Cybersecurity Kit knowledge base. The original brief requires comprehensive reconstruction of the Kit's actual knowledge architecture, relationships, procedures, decision logic, judgment criteria, reasoning patterns and agent application. The earlier completion claim was incorrect and has been withdrawn. The expanded P2, P3 and P4 gates now pass for the thirty-four-source / 103-record sample: P2 run 47995374804, P3 run 47995752973 and P4 run 47996137279. The P4 PASS in run 47992986042 remains historical for the twenty-five-source / 85-record artifact. Continue the work from the original source brief and `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`.
+This document is a working expanded-sample representation of forty-three partially inspected source PDFs and 115 extraction records. It is **not** the completed Mental Model requested for the full Cybersecurity Kit knowledge base. The original brief requires comprehensive reconstruction of the Kit's actual knowledge architecture, relationships, procedures, decision logic, judgment criteria, reasoning patterns and agent application. The earlier completion claim was incorrect and has been withdrawn. The expanded P2 and P3 gates now pass for the forty-three-source / 115-record sample: P2 run 47997579498 and P3 run 47997959187. The P4 PASS in run 47996137279 remains historical for the thirty-four-source / 103-record artifact. Continue the work from the original source brief and `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`.
 
 ## 1. What this model represents
 
@@ -47,9 +47,19 @@ The table follows the ACTA cognitive-demands representation: difficult cognitive
 | **CD-32. Establish authorization and scope as part of penetration-test reasoning** | Technical capability does not establish legal authority; third-party ownership, jurisdiction and scope changes can alter what is permitted. | **Inferred:** testing an unconfirmed asset; treating an informal request as authorization; postponing reporting until the end. | Written authority; asset owner; third-party provider; jurisdiction; target list; rules of engagement; scope change; business-risk finding. | Confirm authority, ownership, jurisdiction, scope and rules of engagement before testing; plan reporting around customer business risk. | EX-100–EX-101; P2 Batch 07, SRC-068 PDF pp. 9–14; P3 CS-31, D-46, JC-37. |
 | **CD-33. Account for flash-memory architecture when interpreting deletion and recovery** | Logical filesystem state does not fully describe physical flash behavior; wear leveling and device-specific acquisition methods complicate comparison. | **Inferred:** equating logical deletion with physical sanitization; generalizing a single-device result; comparing uncontrolled test states. | Flash translation; wear leveling; overprovisioned capacity; device type; filesystem; baseline image; post-deletion/format image. | Account for device architecture, preserve baseline images and compare controlled before/after states. Bound conclusions to the tested devices and inspected results. | EX-102–EX-103; P2 Batch 07, SRC-069 PDF pp. 25–44; P3 CS-32, D-47, JC-38. |
 
+| **CD-34. Establish written test authority and achievable objectives** | A penetration test must be authorized and aligned to clear, achievable client goals before technical work begins. | **Inferred:** treating a verbal request or technical access as authorization; starting without agreed goals; failing to resolve infeasible objectives during preparation. | Signed authorization; target ownership; scope; objectives; client expectations; feasibility constraints. | Confirm written authority and agree on achievable objectives before testing. Resolve infeasible goals in preparation and document alternatives. | EX-104; P2 Batch 08, SRC-070 PDF pp. 14–15; P3 CS-33, D-48, JC-39. |
+| **CD-35. Distinguish web request semantics from demonstrated vulnerability impact** | A GET request may be triggered by ordinary browser behavior; the practical severity of a web flaw depends on its effect and prerequisites. | **Inferred:** treating state-changing GET as harmless; equating a rendering issue with confirmed compromise; omitting user-interaction requirements. | HTTP method; server-side state change; CSRF context; impact; user action; exploit prerequisites. | Treat state-changing GET behavior as a design warning. Assess actual server-side effect, prerequisites and user interaction before prioritizing. | EX-105–EX-106; P2 Batch 08, SRC-071 PDF pp. 97–100, 104–109; P3 CS-34, D-49, JC-40. |
+| **CD-36. Use crime-script models as bounded prevention tools** | Process models can reveal stages and intervention points, but a limited literature review cannot establish a universal crime pathway. | **Inferred:** treating one script as representative of all offenders; inventing stages beyond the reviewed evidence; ignoring review search bias. | Script stages; conditions; variations; intervention points; publication dates; terminology and sample limits. | Map the stages supported by the evidence, compare variations and identify prevention opportunities while preserving review limitations. | EX-107; P2 Batch 08, SRC-072 PDF pp. 8–16; P3 CS-35, D-50, JC-41. |
+| **CD-37. Evaluate encrypted-traffic classifiers for their dataset and intended target** | Classification quality depends on the target and dataset; false positives and computational cost can matter as much as headline accuracy. | **Inferred:** selecting a classifier from accuracy alone; generalizing results across datasets; describing classification as decryption. | Target granularity; labels; dataset; accuracy; F-measure; TPR/FPR; precision/recall; training time; compute. | Define the target and dataset, compare appropriate metrics and account for operational resource constraints. | EX-108; P2 Batch 08, SRC-073 PDF pp. 2–6; P3 CS-36, D-51, JC-42. |
+| **CD-38. Validate automated OSINT entities and relationships** | A multi-stage OSINT pipeline can produce plausible but non-actionable entities when collection scope is small or models are poorly tuned. | **Inferred:** treating extracted names or links as verified identities; confusing a working prototype with reliable intelligence; overlooking data coverage. | Collection scope; data ingestion; entity extraction; model tuning; source context; analyst corroboration. | Separate collection, storage, enrichment and link analysis; validate outputs against source context and record model/data limitations. | EX-109–EX-110; P2 Batch 08, SRC-074 PDF pp. 8–9, 20–24, 39–42; P3 CS-37, D-52, JC-43. |
+| **CD-39. Make SSD recovery judgments device-specific** | TRIM, garbage collection, firmware and controller behavior can produce different outcomes across SSDs and over time. | **Inferred:** claiming all deleted SSD data is recoverable or unrecoverable; applying old firmware examples as current guarantees. | Device model; controller; firmware; OS; interface; TRIM support; deterministic read-after-TRIM behavior; timing. | Identify the actual device/system context and bound recovery expectations to the evidence; avoid universal claims. | EX-111; P2 Batch 08, SRC-075 PDF pp. 1–7; P3 CS-38, D-53, JC-44. |
+| **CD-40. Design network automation around structured data and repeatable state convergence** | CLI text parsing is fragile; inventory and device differences must be modeled; repeated execution should not create unnecessary changes. | **Inferred:** brittle parsing; duplicated templates; implicit device assumptions; treating idempotence as a substitute for validation. | Structured API; inventory; host/group variables; reusable templates; idempotent tasks; device/vendor differences. | Prefer structured APIs where supported; model inventory and variables; separate templates from device data; use idempotent tasks and validate platform behavior. | EX-112–EX-113; P2 Batch 08, SRC-076 PDF pp. 32–33, 203–204, 379–391; P3 CS-39, D-54, JC-45. |
+| **CD-41. Assess browser tracking through persistent identifiers, not IP addresses alone** | Third-party cookies can link browsing activity across changing IP addresses; privacy controls reduce some paths but may not eliminate all linkage. | **Inferred:** assuming IP rotation prevents tracking; treating HTTPS as eliminating every identifier leak; presenting historical prevalence as current. | Third-party cookie; request path; identifier leakage; HTTPS; browser privacy controls; cross-origin unlinkability. | Evaluate persistent identifiers and request behavior alongside transport protections; test controls against the studied linkage mechanism. | EX-114; P2 Batch 08, SRC-077 PDF pp. 1–3, 8–10; P3 CS-40, D-55, JC-46. |
+| **CD-42. Separate infrastructure and application-layer DDoS resilience** | Network-level defenses may not stop complex application-layer request floods; origin exposure and observability affect resilience. | **Inferred:** treating a single perimeter control as sufficient; leaving origin paths exposed; omitting request-level visibility. | Attack layer; edge delivery; scaling; request filtering; attack surface; origin protection; logs. | Combine controls matched to infrastructure and application layers, reduce unnecessary exposure, protect the origin and retain visibility. | EX-115; P2 Batch 08, SRC-078 PDF pp. 8–25; P3 CS-41, D-56, JC-47. |
+
 ## 3. Domain-specific branches
 
-The cross-source demands above are organizing patterns, not a single procedure. The sampled knowledge separates into thirty-one source-specific branches:
+The cross-source demands above are organizing patterns, not a single procedure. The sampled knowledge separates into forty source-specific branches:
 
 ### 3.1 Offensive tool-building
 - Fit the script to the task and required protocol/inspection layer.
@@ -130,6 +140,44 @@ The cross-source demands above are organizing patterns, not a single procedure. 
 - Preserve baseline images and compare controlled states; do not generalize limited study results.
 - Evidence: EX-102–EX-103; Flash Memory Forensics PDF pp. 25–44; P2 Batch 07.
 
+
+### 3.15 Authorized penetration testing
+- Confirm written authority and clear, achievable objectives before technical testing.
+- Resolve infeasible goals during preparation.
+- Evidence: EX-104; Pen Testing and Ethical Hacking Study Guide PDF pp. 14–15; P2 Batch 08.
+
+### 3.16 Web vulnerability review and impact triage
+- Treat state-changing GET requests as a design warning; assess actual impact and user-interaction prerequisites.
+- Evidence: EX-105–EX-106; Real-World Bug Hunting PDF pp. 97–100, 104–109; P2 Batch 08.
+
+### 3.17 Crime-script analysis
+- Use bounded process models to identify intervention points; preserve the review's search and representativeness limits.
+- Evidence: EX-107; Crime scripting systematic review PDF pp. 8–16; P2 Batch 08.
+
+### 3.18 Encrypted-traffic classification
+- Evaluate the target, dataset, false-positive trade-off and compute cost; classification is not decryption.
+- Evidence: EX-108; Tor Encrypted Traffic Monitoring survey PDF pp. 2–6; P2 Batch 08.
+
+### 3.19 Darknet OSINT pipeline quality
+- Separate collection, storage, enrichment and link analysis; validate automated entities and relationships against source context.
+- Evidence: EX-109–EX-110; Data Mining in the Dark PDF pp. 8–9, 20–24, 39–42; P2 Batch 08.
+
+### 3.20 SSD forensic recovery limits
+- Account for TRIM, garbage collection, firmware, controller and timing differences before estimating recoverability.
+- Evidence: EX-111; SSD/TRIM article PDF pp. 1–7; P2 Batch 08.
+
+### 3.21 Network programmability and automation
+- Prefer structured APIs, explicit inventory, reusable templates and idempotent tasks; validate vendor-specific behavior.
+- Evidence: EX-112–EX-113; Network Programmability and Automation PDF pp. 32–33, 203–204, 379–391; P2 Batch 08.
+
+### 3.22 Web tracking privacy
+- Assess third-party identifiers and request behavior alongside IP addresses and HTTPS; preserve historical-study boundaries.
+- Evidence: EX-114; Cookies That Give You Away PDF pp. 1–3, 8–10; P2 Batch 08.
+
+### 3.23 DDoS resilience
+- Address infrastructure and application-layer failure modes with complementary controls, origin protection and visibility.
+- Evidence: EX-115; AWS Best Practices for DDoS PDF pp. 8–25; P2 Batch 08.
+
 ## 4. Relationships and non-equivalences
 
 1. **Authority precedes action:** scope and authority frame policy enforcement and case-based forensic acquisition. Organizational policy authority is not legal search/seizure authority.
@@ -163,11 +211,22 @@ The cross-source demands above are organizing patterns, not a single procedure. 
 26. **Testing authorization precedes testing capability:** ownership, scope and rules of engagement are independent constraints; reporting connects findings to business risk (EX-100–EX-101).
 27. **Logical deletion is not physical sanitization:** flash translation and wear leveling require device-aware acquisition and controlled comparison (EX-102–EX-103).
 
+
+28. **Authorization precedes testing:** a client's objective and signed authority are prerequisites, not details inferred from technical reach (EX-104).
+29. **Request semantics and impact are separate:** a state-changing GET is a design warning; severity depends on demonstrated effect and prerequisites (EX-105–EX-106).
+30. **Crime scripts are bounded models:** intervention points can support prevention, but a limited review does not prove a universal process (EX-107).
+31. **Traffic classification is dataset-dependent:** classifier output and resource cost are conditional; classification is not decryption (EX-108).
+32. **Automated OSINT output requires validation:** collection and NLP stages can generate plausible but non-actionable results (EX-109–EX-110).
+33. **SSD deletion and physical recovery differ:** TRIM and garbage collection make recovery device- and timing-dependent (EX-111).
+34. **Automation should converge on intended state:** structured APIs and idempotent tasks reduce fragility but do not remove validation needs (EX-112–EX-113).
+35. **IP addresses are not the only web identifier:** third-party cookies can support cross-site linkage even when addresses change (EX-114).
+36. **DDoS layers require distinct defenses:** infrastructure protection does not replace application-layer controls (EX-115).
+
 ## 5. Boundaries and unresolved questions
 
 - **No single expert:** the catalogue combines different authors, disciplines, genres and purposes. This model does not claim one person's integrated mental model.
 - **No direct SME elicitation:** no subject-matter expert interview or simulation interview was conducted. The cognitive-demand explanations and any row marked inferred are analytical reconstructions from written evidence, not observed expert/novice performance.
-- **Limited source sample:** thirty-four PDFs were partially inspected; 103 records are not a representative sample of all 651 catalogue entries. The other 615 catalogue PDFs remain outside this sample.
+- **Limited source sample:** thirty-four PDFs were partially inspected; 103 records are not a representative sample of all 651 catalogue entries. The other 606 catalogue PDFs remain outside this sample.
 - **Uneven domain coverage:** the Linux Security Cookbook was only inspected at front matter/contents level; formal standards, detailed CTI sharing, incident response, identity governance and other catalogue areas require further justified sampling.
 - **Dated/limited material:** sources include historical Python/runtime tooling, U.S.-focused forensic legal discussion, a Version 0.5 cryptography draft, 2011–2014 darknet data, 2015 OWASP cheat sheets, 2019 cloud guidance and 2021 breach data. Current settings require current verification.
 - **No operational prescription:** this model is not a current incident-response playbook, legal opinion, configuration baseline, cryptographic implementation guide or compliance standard.
@@ -331,3 +390,10 @@ The extension preserves ACTA boundaries: cognitive-pressure explanations are evi
 - Consolidated P4 status: **PASS**
 
 The ACTA-style Mental Model now covers 34 partially inspected PDFs and EX-001–EX-103. The earlier P4 PASS in run 47992986042 remains historical for the 25-PDF / 85-record basis. Full Cybersecurity Kit reconstruction remains IN PROGRESS.
+
+
+## 12. Batch 08 cognitive-demands extension — P4 gate pending
+
+P2 Batch 08 passed unanimously in run [47997579498](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47997579498), and the expanded P3 analysis passed unanimously in run [47997959187](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47997959187). This working P4 extension adds CD-34–CD-42 and nine source-specific branches for EX-104–EX-115.
+
+The extension preserves ACTA boundaries: cognitive-pressure explanations are analytical reconstructions from written sources; common errors are inferred rather than observed novice performance; no SME interview or simulation has been conducted. The previous P4 PASS in run 47996137279 remains scoped to 34 PDFs / 103 records. A fresh P4 three-judge gate is required for 43 PDFs / 115 records.

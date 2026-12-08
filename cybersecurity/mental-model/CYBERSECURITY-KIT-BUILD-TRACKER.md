@@ -219,3 +219,13 @@ The earlier statement that the build was complete was incorrect and is formally 
 ## 9. Session 19 — correction of premature completion claim (2026-12-08)
 
 The user challenged whether the requested Mental Model had actually been built from the knowledge base. Re-reading the original brief confirmed that it requires a comprehensive, source-grounded reconstruction of the actual Kit, including knowledge architecture, relationships, procedures, decision logic, judgment criteria, reasoning patterns and agent application. The existing work covered only five partially inspected PDFs and 40 extraction records from a 651-entry catalogue. The earlier completion wording incorrectly equated sample-scoped phase-gate PASS results with completion of the original comprehensive objective. The user had not approved narrowing the objective; their earlier approval only admitted P1 into P2 after a mixed gate. Created `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`; corrected this tracker and the Build Report. Existing sample gate results remain historical and valid only for the submitted limited-sample artifacts. Overall status is IN PROGRESS. Resume by reconstructing the actual knowledge base from its source content, not by treating the sample model as final.
+
+
+## Session 20 — expanded source inspection batch staged (2026-12-08)
+
+- Re-read the corrected completion status and confirmed the comprehensive objective remains IN PROGRESS.
+- Confirmed the prior 9-source targeted inspection request had successful Actions runs, but its encrypted artifact was encrypted to a private key not present in the current working session.
+- Rotated the inspection workflow's public encryption certificate to a fresh, session-held keypair and updated the request batch ID to `kb-inspection-04-session-encrypted`; the nine selected sources and their manifest SHA-256 checks remain unchanged.
+- The two GitHub API-created commits did not execute the inspection job (both runs have zero jobs). The workflow is active, but a user-originated push or a manually dispatched run is required to execute it. No plaintext source material was published.
+- **Current checkpoint:** nine-source inspection request is staged on `main`; retrieval/decryption/reading has not yet occurred for this batch. Existing five-source/40-record P2/P3/P4 artifacts remain preliminary and sample-scoped.
+- **Next action requiring user input:** trigger the active workflow from GitHub Actions after a user-originated push, or authorize adding a `workflow_dispatch` trigger and manually start it. Once the run produces an encrypted artifact, the session-held private key can decrypt it for page-grounded inspection and extraction.

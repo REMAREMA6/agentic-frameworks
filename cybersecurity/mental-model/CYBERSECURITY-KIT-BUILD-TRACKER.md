@@ -20,16 +20,16 @@ The Mental Model output is kept separate from the source catalogue. All reconstr
 | P1 — Understand | ACCEPTED FOR P2 BY USER |
 | P1 validation gate | USER-RESOLVED: ADMITTED DESPITE COGNITIVE CONTENT FAIL |
 | GitHub Actions judge runner | IMPLEMENTED; LIVE EXECUTION VERIFIED |
-| P2 — ACCEPTED for 61 partially inspected PDFs / 152 records; full-Kit extraction outstanding |
-| P2 validation gate | PASS — unanimous three-judge result in run `48008154340` for 61 PDFs / EX-001–EX-152 |
-| P3 — ACCEPTED for 61 PDFs / EX-001–EX-152; full-Kit analysis outstanding |
+| P2 — 61 PDFs / 152 records accepted; New Execution Batch 2 adds 10 PDFs / 28 working records pending P2 gate |
+| P2 validation gate | PASS for 61 PDFs / EX-001–EX-152; Batch 11 gate pending for EX-153–EX-180 |
+| P3 — ACCEPTED for 61 PDFs / EX-001–EX-152; Batch 11 extension waits for P2 acceptance |
 | P3 validation gate | PASS — unanimous three-judge result in run `48009075596` for 61 PDFs / EX-001–EX-152 |
-| P4 — ACCEPTED for 61 PDFs / EX-001–EX-152; full-Kit representation outstanding |
+| P4 — ACCEPTED for 61 PDFs / EX-001–EX-152; Batch 11 extension waits for P2/P3 acceptance |
 | Final validation gate | PASS — final corrected three-judge result in run `48010304648` for 61 PDFs / EX-001–EX-152 |
 | Build Report | STATUS CORRECTED — BUILD-REPORT.md; see completion-claim incident |
 | Final review | IN PROGRESS — comprehensive source coverage and final model not yet established |
 
-P1's judge disagreement remains in the record. The user explicitly resolved the disagreement by approving admission of the P1 Source Map into P2. This is a user-authorized phase transition, not a retroactive PASS from the Cognitive Content judge. P2 has passed for 61 partially inspected PDFs / 152 records (run 48008154340). P3 has passed for 61 PDFs / EX-001–EX-152 (run 48009075596). P4 passed for 61 PDFs / EX-001–EX-152 in final corrected run 48010304648. The earlier P4 PASS in run 48000883909 remains historical for 51 PDFs / EX-001–EX-129. None of the 61 PDFs was read cover to cover; source-specific scopes and limitations remain explicit. This does not complete the comprehensive Cybersecurity Kit reconstruction. See `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`.
+P1's judge disagreement remains in the record. The user explicitly resolved the disagreement by approving admission of the P1 Source Map into P2. This is a user-authorized phase transition, not a retroactive PASS from the Cognitive Content judge. P2 has passed for 61 partially inspected PDFs / 152 records (run 48008154340). P3 has passed for 61 PDFs / EX-001–EX-152 (run 48009075596). P4 passed for 61 PDFs / EX-001–EX-152 in final corrected run 48010304648. New Execution Batch 2 / repository Batch 11 adds ten verified partial inspections and 28 working records (EX-153–EX-180), but its P2 gate is pending; therefore P3/P4 acceptance remains scoped to 61 PDFs / EX-001–EX-152. The earlier P4 PASS in run 48000883909 remains historical for 51 PDFs / EX-001–EX-129. None of the 71 PDFs was read cover to cover; source-specific scopes and limitations remain explicit. This does not complete the comprehensive Cybersecurity Kit reconstruction. See `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`.
 
 ## 2. Source inventory
 
@@ -40,19 +40,19 @@ P1's judge disagreement remains in the record. The user explicitly resolved the 
 | `(root)` | 2 | 2 | Metadata inspected | README and `.gitattributes`; both read |
 | `blackhat` | 2 | 2 | Partial inspection | BlackHat Python and Rootkits and Bootkits selected pages read |
 | `comptia` | 2 | 1 | Partial inspection | CompTIA PenTest+ Study Guide selected pages read; one entry not inspected |
-| `cryptography` | 34 | 4 | Partial inspection | Applied Cryptography, Serious Cryptography, A Introduction to Modern Cryptography and Understanding Cryptography selected pages read; 30 other entries not inspected |
-| `cybersecurity` | 327 | 20 | Partial inspection | Twenty PDFs across governance, monitoring, 5G, enterprise defense, Android, CTI, cloud, Linux hardening, DDoS resilience, network security, code review, data-broker privacy and threshold decryption; 307 other entries not inspected |
-| `darknet` | 78 | 6 | Partial inspection | Previous five sources plus Tor encrypted-traffic classification; 72 other entries not inspected |
+| `cryptography` | 34 | 5 | Partial inspection | Five distinct sources partially inspected; 29 other entries not inspected |
+| `cybersecurity` | 327 | 23 | Partial inspection | Twenty-three selected sources partially inspected, including cyber-physical delay attacks and GnuPG; 304 other entries not inspected |
+| `darknet` | 78 | 8 | Partial inspection | Eight selected sources partially inspected, including Tor censorship and privacy-preserving guard selection; 70 other entries not inspected |
 | `ethical-hacking` | 42 | 4 | Partial inspection | Previous three sources plus Advanced Penetration Testing selected defensive/context pages; 38 other entries not inspected |
-| `forensics` | 11 | 7 | Partial inspection | Previous six sources plus the UNODC virtual-currency investigation manual; 4 other entries not inspected |
-| `linux` | 57 | 3 | Partial inspection | Previous two sources plus Linux Firewalls selected pages; 54 other entries not inspected |
-| `network` | 51 | 6 | Partial inspection | Previous five sources plus Defending Tor from Network Adversaries; 45 other entries not inspected |
+| `forensics` | 11 | 8 | Partial inspection | Eight selected sources partially inspected, including SSD forensics; 3 other entries not inspected |
+| `linux` | 57 | 4 | Partial inspection | Four selected sources partially inspected, including the historical iptables reference; 53 other entries not inspected |
+| `network` | 51 | 7 | Partial inspection | Seven selected sources partially inspected, including a preliminary Tor application-layer routing poster; 44 other entries not inspected |
 | `pentesting` | 3 | 2 | Partial inspection | PenTest+ Study Guide and PTES Documentation selected pages read; one entry not inspected |
 | `python` | 32 | 2 | Partial inspection | Crime scripting systematic review and Applied Text Analysis with Python selected pages read; category label does not imply both are Python-security manuals |
-| `web` | 10 | 4 | Partial inspection | Previous three sources plus Anonymous Webs of Trust; 6 other entries not inspected |
-| **Total** | **651** | **63** | **Partial document-level extraction** | Two root metadata files plus 61 partially inspected PDFs; no PDF read cover to cover |
+| `web` | 10 | 5 | Partial inspection | Five selected sources partially inspected, including RBP website-fingerprinting defense; 5 other entries not inspected |
+| **Total** | **651** | **73** | **Partial document-level extraction** | Two root metadata files plus 71 partially inspected PDFs; no PDF read cover to cover |
 
-The grouped table does not replace the manifest's exact path-level inventory. No PDF has been marked fully inspected; sixty-one PDFs remain partially inspected.
+The grouped table does not replace the manifest's exact path-level inventory. No PDF has been marked fully inspected; seventy-one PDFs are partially inspected.
 
 ## 3. Phase progress
 
@@ -656,4 +656,14 @@ The working P2 basis is now 51 partially inspected PDFs and 129 records (EX-001�
 - Reconciled the accepted basis to 61 partially inspected PDFs / EX-001–EX-152, with P2 PASS run `48008154340`, P3 PASS run `48009075596`, and final corrected P4 PASS run `48010304648`.
 - Selected ten previously uninspected, distinct-LFS-OID PDFs from the live manifest. The selection adds evidence from network-security systems, cyber-physical-system resilience, GnuPG, Tor bridge censorship, differential-privacy relay selection, SSD forensics, Linux firewalling, Tor application-layer routing, website-fingerprinting defense, and cryptographic side channels.
 - Extended the selective GitHub Actions inspection workflow to support request `retrieval-requests/inspection-batch-07.json` and commit marker `[run-inspection-batch-07]`.
-- New Execution Batch 2 / repository Batch 11 is **IN PROGRESS**. No source is admitted to P2 until retrieval, PDF signature, page count and manifest SHA-256 checks pass and the actual page-indexed text is inspected.
+- Retrieval run `48013243694` passed; all ten PDFs passed signature, page-count and manifest SHA-256 verification. Artifact `16146985960` contains page-indexed text and metadata only.
+- Created 28 source-grounded working records EX-153–EX-180 in `P2-EXTRACTION-BATCH-11.md`; P2 judge workflow support for batch11 has been added. The P2 gate is still pending, so these records are not yet accepted for P3.
+
+
+## Session 41 — Batch 11 P2 working extraction complete (2026-12-08)
+
+- Retrieval and integrity: PASS, Actions run `48013243694`; ten of ten selected PDFs matched their manifest SHA-256 digests and passed PDF signature/page-count checks.
+- Artifact: `cybersecurity-kb-inspection-batch-07`, ID `16146985960`, one-day retention; extracted page-indexed text only, no source PDFs uploaded or committed.
+- P2 working report: `P2-EXTRACTION-BATCH-11.md`; 28 page-traceable working records EX-153–EX-180.
+- Working inspection count: 71 partially inspected PDFs / EX-001–EX-180. Previously accepted P2/P3/P4 basis remains 61 PDFs / EX-001–EX-152 until the new P2 gate passes.
+- P2 judge workflow extended to recognize `judge-requests/p2-extraction-batch-11.json`; independent three-judge evaluation is the next gate.

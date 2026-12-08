@@ -1,49 +1,37 @@
 # P3 Analysis Work Report — Cybersecurity Kit
 
 - **Phase:** P3 — Analyze
-- **Date:** 2026-12-07
-- **Input artifact:** `cybersecurity/mental-model/P2-EXTRACTION-LOG.md`
-- **Accepted P2 gate:** run [47869065249](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47869065249), unanimous PASS
-- **Status:** ACCEPTED — independent P3 gate PASS (run 47876527768)
+- **Date:** 2026-12-08
+- **Accepted P2 gate:** [47990159815](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47990159815), unanimous PASS
+- **Accepted P3 gate:** [47990593708](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47990593708), unanimous PASS
+- **Evidence boundary:** twenty-five partially inspected PDFs; 85 accepted extraction records, EX-001–EX-085
+- **Status:** ACCEPTED for the current 25-PDF / 85-record sample; not a complete reconstruction of the 651-entry catalogue.
 
 ## Work performed
 
-The P2 Extraction Log contains 40 extraction records (EX-001–EX-040) derived from selected pages in five partially inspected PDFs. The P2 gate accepted this evidence basis. P3 grouped those records into three required outputs:
+P3 groups the accepted P2 evidence into three complementary models:
 
-1. **Cue / Strategy Model** — identifies recurring cues and source-supported responses, while keeping five domain-specific strategy branches distinct.
-2. **Decision Model** — groups the source-supported decision points into conditional branches, including explicit unresolved choices.
-3. **Judgment Criteria Model** — states the tests the sources use or imply when evaluating scope, relevance, reliability, integrity, trade-offs and outcomes.
+1. **Cue / Strategy Model** — recurring cues and source-supported responses, with cross-source patterns and domain-specific boundaries.
+2. **Decision Model** — conditional decisions, cues, actions, evidence references and dependencies.
+3. **Judgment Criteria Model** — criteria and failure signals for evaluating whether a method, conclusion or recommendation fits its purpose.
 
-## Analysis method
+The models include the Batch 06 extension EX-064–EX-085: investigative evidence provenance; passive darknet intelligence; CTI sharing governance; zero-trust identity and device assurance; cloud responsibility, asset inventory and incident telemetry; contextual secure code review; authentication, CSRF and TLS peer identity; and source/sample-aware breach analysis.
 
-- Grouped related P2 extraction records where their evidence supports a recurring pattern.
-- Distinguished cross-source patterns from source-specific branches.
-- Preserved source terminology and scope differences.
-- Kept the NSM impact × probability score separate from security-outcome measurement.
-- Kept continuous NSM collection separate from case-based forensic acquisition.
-- Kept technical tool validation, forensic defensibility, operational outcome validation and cryptographic proof separate.
-- Preserved the live-versus-dead forensic acquisition disagreement as unresolved.
-- Did not add a universal threat taxonomy, risk scale, control hierarchy, maturity model or Cybersecurity Kit agent-routing logic.
-- Marked the sample as provisional: five PDFs partially inspected; no PDF read cover to cover; the other 646 manifest entries are not represented by this sample.
+## Analysis method and limits
 
-## Output files
+- Grouped records only where the P2 evidence supports a recurring pattern.
+- Preserved source terminology, page references, heterogeneous domains and source-specific limits.
+- Distinguished direct source statements from analyst synthesis and inferred failure modes.
+- Kept authority, technical feasibility, identity, authorization, confidentiality, integrity, authenticity, monitoring and outcome validation distinct.
+- Kept historical statistics and platform-specific guidance time-bounded.
+- Retained CTI, Linux security and virtual WiFi coverage gaps where inspected pages do not support substantive claims.
+- Did not invent a universal workflow, weighted risk scale, control hierarchy, maturity model or Cybersecurity Kit runtime/routing behavior.
+- No PDFs were read cover to cover and no direct SME elicitation was performed.
 
-- `P3-CUE-STRATEGY-MODEL.md`
-- `P3-DECISION-MODEL.md`
-- `P3-JUDGMENT-CRITERIA-MODEL.md`
+## Gate evidence
 
-## Traceability basis
+The expanded P3 run [47990593708](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47990593708) completed all three independent judges—Traceability, Cognitive Content and Domain Relevance—with PASS. The consolidated gate passed unanimously; no judge was missing and majority voting was prohibited. The earlier P3 run 47987961850 remains historical evidence for the smaller 15-PDF / 63-record basis only.
 
-Each model item cites P2 extraction IDs, the original PDF page locations and the exact line range of the corresponding extraction record in `P2-EXTRACTION-LOG.md`. The independent judge request includes the three complete P3 model files and the exact P2 extraction-record text for EX-001–EX-040.
+## Remaining boundary
 
-## Known limits and gaps
-
-- The sample is not representative evidence for every subject area in the 651-entry catalogue.
-- Additional web-security, Linux/network-security and formal-standard sources have not been inspected.
-- The source set does not reveal the Cybersecurity Kit agent's runtime, routing rules or actual operational behavior.
-- Dated legal/tooling recommendations and the draft cryptography source require separate current verification before operational use.
-- No source-backed common numeric weighting exists for the judgment criteria.
-
-## Gate rule
-
-P3 is not complete until all three independent judges return valid PASS verdicts and the consolidated gate report says PASS. Missing results remain BLOCKED; disagreement is presented to the user; no majority voting is permitted. P4 must not start before P3 passes.
+P3 acceptance applies only to the current 25-PDF / 85-record sample. The other 626 catalogue entries remain outside the sample. Direct SME validation, current operational validation, licensing review and analysis of the Cybersecurity Kit's own runtime/routing remain outstanding. Overall reconstruction remains IN PROGRESS.

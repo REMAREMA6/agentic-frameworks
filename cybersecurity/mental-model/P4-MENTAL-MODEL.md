@@ -3,13 +3,13 @@
 - **Subject:** Cybersecurity Kit knowledge base
 - **Subject slug:** cybersecurity-kit
 - **Phase:** P4 — Represent
-- **Status:** EXPANDED SAMPLE MODEL — P2 and P3 gates passed for fifteen partially inspected PDFs and 63 records; expanded P4 gate pending; not the final comprehensive Kit Mental Model
+- **Status:** EXPANDED SAMPLE MODEL — P2 and P3 gates passed for fifteen partially inspected PDFs and 63 records; expanded P4 gate PASS (run 47988447622); not the final comprehensive Kit Mental Model
 - **Evidence boundary:** 63 page-traceable extraction records from fifteen partially inspected PDFs
 - **Coverage boundary:** provisional model of the inspected sample; not a model of all 651 catalogue entries or one unified cybersecurity expert.
 
 ## IMPORTANT STATUS CORRECTION
 
-This document is an expanded sample representation of fifteen partially inspected source PDFs and 63 extraction records. It is **not** the completed Mental Model requested for the full Cybersecurity Kit knowledge base. The original brief requires comprehensive reconstruction of the Kit's actual knowledge architecture, relationships, procedures, decision logic, judgment criteria, reasoning patterns and agent application. The earlier completion claim was incorrect and has been withdrawn. The expanded P2 and P3 gates now pass for the fifteen-source sample. The earlier P4 judge PASS validates only the old five-source artifact; the expanded P4 gate remains pending. Continue the work from the original source brief and `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`.
+This document is an expanded sample representation of fifteen partially inspected source PDFs and 63 extraction records. It is **not** the completed Mental Model requested for the full Cybersecurity Kit knowledge base. The original brief requires comprehensive reconstruction of the Kit's actual knowledge architecture, relationships, procedures, decision logic, judgment criteria, reasoning patterns and agent application. The earlier completion claim was incorrect and has been withdrawn. The expanded P2 and P3 gates now pass for the fifteen-source sample. The earlier P4 judge PASS validates only the old five-source artifact; the expanded P4 gate passed in run 47988447622. Continue the work from the original source brief and `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`.
 
 ## 1. What this model represents
 
@@ -179,4 +179,5 @@ The table shape follows the ACTA cognitive-demands-table approach described by L
 
 - P2 expanded sample: [47987453014](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47987453014) — Traceability PASS, Cognitive Content PASS, Domain Relevance PASS.
 - P3 expanded sample: [47987961850](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47987961850) — Traceability PASS, Cognitive Content PASS, Domain Relevance PASS.
-- These results apply to fifteen partially inspected PDFs and EX-001–EX-063 only. The expanded P4 gate is evaluated separately.
+- P4 expanded sample: [47988447622](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47988447622) — Traceability PASS, Cognitive Content PASS, Domain Relevance PASS.
+- All three expanded phase gates apply to fifteen partially inspected PDFs and EX-001–EX-063 only; they do not establish full 651-entry catalogue coverage.

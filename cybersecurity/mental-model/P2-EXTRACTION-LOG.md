@@ -2,7 +2,7 @@
 
 - **Subject:** Cybersecurity Kit Knowledge Base
 - **Phase:** P2 — Extract
-- **Status:** P2 GATE PASSED FOR 34 PARTIALLY INSPECTED PDFs / 103 RECORDS (run 47995374804); Batch 08 adds nine further verified partial inspections and EX-104–EX-115; the expanded 43-PDF / 115-record P2 gate passed in run 47997579498
+- **Status:** P2 GATE PASSED FOR 43 PARTIALLY INSPECTED PDFs / 115 RECORDS (run 47997579498); the prior 34-PDF / 103-record P2 PASS in run 47995374804 remains historical
 - **Authorized by:** User approval on 2026-12-07 to admit the P1 Source Map into P2 despite the Cognitive Content judge's FAIL
 - **P1 judge run:** `47839877628`
 - **P1 disposition:** User-admitted to P2. Original judge verdicts remain unchanged: Traceability PASS, Cognitive Content FAIL, Domain Relevance PASS.

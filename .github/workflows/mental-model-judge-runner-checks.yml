@@ -42,7 +42,7 @@ jobs:
 
   # Explicitly isolated inspection job, guarded by the PR title marker.
   inspect:
-    if: github.event_name == 'pull_request' && contains(github.event.pull_request.title, '[dispatch-kb-inspection]')
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:

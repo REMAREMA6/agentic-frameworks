@@ -1,9 +1,9 @@
 # Cybersecurity Kit — P3 Cue / Strategy Model
 
 - Phase: P3 — Analyze
-- Input: P2 Extraction Log and P2 Batch 05, EX-001–EX-063
+- Input: P2 Extraction Log and P2 Batch 05, EX-001–EX-085
 - Evidence scope: selected pages from fifteen partially inspected PDFs
-- Status: ACCEPTED — expanded independent P3 gate PASS (run 47987961850)
+- Status: prior P3 PASS for EX-001–EX-063 (run 47987961850); Batch 06 P3 extension pending
 - Boundary: provisional cross-source model of the inspected sample, not all 651 catalogue entries and not one unified expert.
 
 A cue is a condition, signal, constraint or question that changes what action is appropriate. A strategy is a source-supported response. Shared patterns are grouped only where the P2 records support the connection.
@@ -217,4 +217,104 @@ P3 now groups accepted evidence from fifteen partially inspected PDFs and 63 ext
 - Majority voting: prohibited
 - Consolidated P3 status: PASS
 
-The accepted analysis covers fifteen partially inspected PDFs and EX-001–EX-063 only. It is not a claim of complete coverage of the 651-entry catalogue.
+The prior accepted analysis covers fifteen partially inspected PDFs and EX-001–EX-063 only. Batch 06 adds EX-064–EX-085 and requires a new P3 gate. The full 651-entry catalogue remains IN PROGRESS.
+
+
+## 8. Batch 06 extension — accepted P2 evidence, P3 gate pending
+
+Batch 06 adds ten retrieved PDFs and EX-064–EX-085. The expanded P2 gate passed in run 47990159815. The earlier P3 PASS (run 47987961850) applies only to the previous fifteen-PDF / 63-record basis. The new P3 extension below is not accepted until its own three-judge gate passes.
+
+### CS-17 — Preserve authority, provenance and human validation in investigative data
+
+**Cues:** collection tool availability or version changes; online source data is volatile; automated associations are treated as proof of identity; collection authority is unclear.
+
+**Strategy:** define the legal and investigative boundary; record source, time, tool/version and transformations; preserve raw evidence separately from normalized/correlated output; independently validate identity and attribution claims.
+
+**Evidence:** EX-064–EX-065; Dark Web Marketplace Investigations PDF pp. 1–8, 10–17. P2 Batch 06 lines 46–71.
+
+**Boundary:** the source is a case study. Operational collection mechanics are intentionally not reproduced; derived evidence-handling safeguards are identified as analyst controls.
+
+### CS-18 — Classify passive network intelligence before correlating or attributing it
+
+**Cues:** unsolicited traffic observed by a darknet sensor; scan/backscatter/misconfiguration ambiguity; time or protocol distribution changes; multiple sensors show similar activity.
+
+**Strategy:** classify observations; compare time, protocol and sensor viewpoint; correlate independent signals; validate clusters before campaign or actor attribution.
+
+**Evidence:** EX-066–EX-068; Darknet CTI thesis PDF pp. 75–78, 101–105. P2 Batch 06 lines 72–110.
+
+**Boundary:** source data is from 2011–2014. Historical traffic frequencies and protocol rankings are not current baselines or attribution evidence.
+
+### CS-19 — Treat CTI sharing as a governance and trust problem, not merely feed integration
+
+**Cues:** multiple organizations or sectors need to exchange threat information; contributor authority, classification or handling rules are undefined.
+
+**Strategy:** define contributors, consumers, authority and information-handling rules before designing technical exchange. Keep the detailed sharing schema open until the source's substantive framework is inspected.
+
+**Evidence:** EX-069; Collaborative CTI thesis PDF pp. 1–30. P2 Batch 06 lines 111–123.
+
+**Boundary:** only introductory pages were inspected; no detailed sharing architecture, trust model or data schema is established.
+
+### CS-20 — Make access decisions using identity and device assurance, with policy separated from enforcement
+
+**Cues:** trust is granted based on network location; device identity is assumed from a certificate alone; CA signing authority or private keys are weakly protected; endpoint posture is not evaluated.
+
+**Strategy:** authenticate subject and device; apply resource-specific policy; separate policy decision from data-plane enforcement; protect CA keys; distinguish certificate identity, hardware-backed key custody and measured-state attestation.
+
+**Evidence:** EX-070–EX-073; Zero Trust Networks PDF pp. 13–17, 30–42, 45–57, 85–97. P2 Batch 06 lines 124–175.
+
+**Boundary:** this is one architectural book's design position. Its criticism of VPNs and its PKI/TPM examples are not a universal standard or current deployment guide.
+
+### CS-21 — Assign cloud responsibility and connect asset inventory to incident telemetry
+
+**Cues:** cloud service model obscures control ownership; asset inventory misses resources; risk acceptance is undocumented; logs/metrics are noisy, missing or unsynchronized.
+
+**Strategy:** map provider/customer responsibilities for the specific service; document risk treatment and stakeholder acceptance; inventory and classify assets; connect inventory to tooling; choose logs/metrics from the threat model; synchronize, aggregate and retain useful telemetry.
+
+**Evidence:** EX-074–EX-077; Practical Cloud Security PDF pp. 14–32, 46–58, 151–163. P2 Batch 06 lines 176–227.
+
+**Boundary:** 2019 cloud product examples are historical. The book provides a conceptual model, not current provider-specific configuration.
+
+### CS-22 — Use threat modeling to focus contextual secure code review
+
+**Cues:** automated scan output lacks business context; reviewers do not understand component boundaries; review effort is spread evenly across low- and high-risk paths.
+
+**Strategy:** understand application architecture and configuration; decompose components and trust boundaries; apply threat categories; trace attack paths and root causes; map threats to countermeasures; combine manual review with automated testing and penetration testing.
+
+**Evidence:** EX-078–EX-079; OWASP Code Review Guide v2 PDF pp. 10–14, 35–40. P2 Batch 06 lines 228–253.
+
+**Boundary:** the guide is historical and its specific scoring models are not universal current defaults.
+
+### CS-23 — Separate account, request-intent and transport-identity protections
+
+**Cues:** login responses reveal account existence; browser requests carry ambient session credentials; XSS can access CSRF state; TLS is enabled without correct certificate validation.
+
+**Strategy:** normalize authentication failure behavior; protect state-changing requests with an appropriate CSRF mechanism; address XSS as a bypass risk; validate certificate identity and protect private keys; verify current protocol settings rather than copying old static guidance.
+
+**Evidence:** EX-080–EX-082; OWASP Cheat Sheets PDF pp. 12–19, 40–46, 154–166. P2 Batch 06 lines 254–292.
+
+**Boundary:** static 2015-era cheat sheets are not a current protocol or framework configuration baseline.
+
+### CS-24 — Qualify conclusions by evidence quality, sample design and inspected coverage
+
+**Cues:** source pages are only a preface or table of contents; architecture material is mistaken for security evaluation; breach statistics are repeated without their dataset period or selection rules.
+
+**Strategy:** promote only claims supported by inspected pages; record source and page limits; state dataset period and composition; use breach reports descriptively rather than as deterministic forecasts.
+
+**Evidence:** EX-083–EX-085; P2 Batch 06 lines 293–331.
+
+**Boundary:** SRC-056's detailed CTI framework and SRC-057's Linux security chapters remain uninspected. SRC-058 does not establish a security model. The DBIR data is historical.
+
+## 9. Additional source-specific branches
+
+| Branch | Strategy focus | Evidence |
+|---|---|---|
+| Dark-web investigative evidence | Authority, provenance, tool reliability, independent validation and attribution restraint | EX-064–EX-065 |
+| Passive darknet intelligence | Classify traffic, compare sensor/time/protocol context, correlate and validate | EX-066–EX-068 |
+| Collaborative CTI | Cross-sector governance and handling rules; detailed model remains a gap | EX-069 |
+| Zero-trust identity and device assurance | Per-resource identity/policy, separate enforcement, PKI and measured-state assurance | EX-070–EX-073 |
+| Cloud responsibility and response | Service-boundary ownership, explicit risk treatment, asset inventory, telemetry and log handling | EX-074–EX-077 |
+| Secure code review | Contextual review, threat modeling, attack paths and countermeasure mapping | EX-078–EX-079 |
+| Web authentication and request protection | Account enumeration, CSRF, XSS and certificate-validation boundaries | EX-080–EX-082 |
+| Breach-pattern analysis | Sample-aware interpretation of actor/action/asset/impact/timeline dimensions | EX-084–EX-085 |
+
+SRC-057 and SRC-058 are retained in the coverage ledger but do not currently support substantive security branches: SRC-057's inspected pages are front matter/contents, and SRC-058's inspected pages are architecture-only.

@@ -115,68 +115,55 @@ Primary evidence paths:
 The table shape follows the ACTA cognitive-demands-table approach described by Laura G. Militello and Robert J. B. Hutton, *Applied Cognitive Task Analysis (ACTA): A Practitioner's Toolkit for Understanding Cognitive Task Demands* (1998), which recommends consolidating difficult cognitive elements, why they are difficult, common errors, and cues/strategies. This citation supports the representation format only; it is not cybersecurity evidence.
 
 
-### CD-10. Authorize and bound adversarial testing before discovery or exploitation
-| **Inferred:** treating technical reachability as permission; scanning ambiguous ranges; continuing after an exclusion or stop condition. | Written authorization; statement of work; target range; exclusions; rules of engagement; reconnaissance output. | Establish authorized assets and exclusions before testing. Use reconnaissance to guide only in-scope tests and report actionable remediation. Use a non-packet target-list check where appropriate to confirm the intended set. | EX-041–EX-043, EX-061; P2 Batch 05 lines 34–72, 294–306; P3 CS-10, D-16, D-26, JC-15. |
+| **CD-10. Authorize and bound adversarial testing** | Written authority, target scope, exclusions and stop conditions must be clear before testing. Reconnaissance and discovery outputs must be interpreted within that boundary. | **Inferred:** treating technical reachability as permission; scanning ambiguous ranges; continuing beyond an exclusion. | Written authorization; statement of work; target range; exclusions; rules of engagement; reconnaissance output. | Establish authorized assets and exclusions before testing. Use reconnaissance to guide only in-scope tests and report actionable remediation. Confirm target lists before scanning. | EX-041–EX-043, EX-061; P2 Batch 05 lines 34–72, 294–306; P3 CS-10, D-16, D-26, JC-15. |
+| **CD-11. Separate confidentiality, integrity and peer authenticity** | Encryption does not automatically provide integrity or authenticate the intended peer. Use-case constraints may affect where and how protections are enabled. | **Inferred:** treating encryption as a complete guarantee; assuming a protected channel authenticates the correct peer; omitting integrity without evaluating the use case. | Required security property; latency/battery limits; integrity activation; certificate chain and hostname validation; adversary model. | State the property required. Evaluate confidentiality, integrity, authentication and availability separately. Validate peer identity and authenticated records; explain any use-case trade-off. | EX-044, EX-048, EX-057–EX-060; P2 Batch 05 lines 73–85, 125–150, 242–293; P3 CS-11, D-17, D-25, JC-16. |
+| **CD-12. Build an observable monitor–analyze–policy–enforce path** | Monitoring, analysis, policy and enforcement are separate functions. Missing telemetry and indiscriminate mitigation can create blind spots or collateral denial of service. | **Inferred:** assuming a dashboard sees every service; treating an alert as a confirmed incident; blocking legitimate users; leaving the management plane unprotected. | Traffic anomalies; missing service logs; detection rules; policy recommendation; legitimate-user impact; management/orchestration exposure. | Verify telemetry collection. Separate monitoring, analysis, policy and enforcement. Use selective mitigation where feasible and protect the control plane. | EX-045–EX-046, EX-055; P2 Batch 05 lines 86–111, 216–228; P3 CS-12, D-18, JC-18. |
+| **CD-13. Constrain access and reach across trust boundaries** | Network paths, credentials, application privileges and administrative domains create different routes to sensitive resources. | **Inferred:** public workloads bridge into corporate networks; shared storage keys are overbroad; applications hold unnecessary privilege; controllers expose unnecessary detail. | Public/private workload placement; network rules; corporate connectivity; storage-key and SAS scope; application privilege; administrative-domain boundary. | Segment workloads, restrict network paths, scope tokens, avoid embedded secrets and apply least privilege. Use abstractions that enable necessary coordination without erasing administrative boundaries. | EX-047–EX-049, EX-053–EX-054, EX-062; P2 Batch 05 lines 112–150, 190–215, 307–319; P3 CS-13, D-19, D-20, JC-19. |
+| **CD-14. Determine whether the evidence-acquisition path can be trusted** | The operating system, storage stack, firmware or guest environment may itself be compromised or altered by collection. | **Inferred:** trusting OS-level reads despite a suspected bootkit hook; trusting software firmware reads when firmware may be compromised; installing guest tools without accounting for modification. | Suspected rootkit/bootkit; low-level storage hooks; firmware acquisition layer; guest-agent requirement; hypervisor access; tenant privacy; snapshot/suspension impact. | Identify the acquisition layer and whether it lies inside the suspected compromise boundary. Prefer an independent path where feasible. Keep acquisition selective and document state changes and operational impact. | EX-050–EX-052, EX-063; P2 Batch 05 lines 151–189, 320–332; P3 CS-14, D-21, D-22, JC-17. |
+| **CD-15. Protect key custody and cryptographic assumptions** | Data encryption, key storage, randomness, peer validation and protocol lifecycle are separate dependencies. | **Inferred:** embedding keys; using predictable random values; skipping peer validation; assuming protocol security protects compromised endpoints. | Key location; application reverse-engineering; random-source quality; API errors; TLS peer validation; nonce/key lifecycle; adversary budget. | Separate key custody from ciphertext. Use cryptographic randomness with correct error handling. Validate peer identity. State adversary and protocol assumptions; distinguish channel guarantees from endpoint security. | EX-056–EX-060, EX-062; P2 Batch 05 lines 229–293, 307–319; P3 CS-15, D-23–D-25, JC-20. |
+| **CD-16. Qualify recommendations by source age, platform and inspection coverage** | A concept may remain useful while its commands, APIs or defaults become obsolete. Selected-page inspection cannot establish whole-book coverage. | **Inferred:** applying historical commands as current defaults; generalizing one platform-specific case; treating a search miss as proof of absence; treating a proposal as deployed evidence. | Publication era; platform/runtime; API/tool version; exact pages inspected; proposed versus implemented status; licence and reuse constraints. | Preserve date, platform and page-range caveats. Verify current implementation details before operational use. Treat uninspected pages as evidence gaps. | EX-044–EX-063; P2 Batch 05 lines 73–332, 398–410; P3 CS-16, D-27, JC-21. |
 
-### CD-11. Separate confidentiality, integrity and peer authenticity
-| **Inferred:** treating encryption as a complete security guarantee; assuming a protected channel authenticates the correct peer; omitting integrity without evaluating the use case. | Required security property; user-plane latency/battery limits; integrity activation; certificate chain and hostname validation; adversary model. | State the property required. Evaluate confidentiality, integrity, authentication and availability separately. Validate peer identity and authenticated records; explain any use-case trade-off. | EX-044, EX-048, EX-057–EX-060; P2 Batch 05 lines 73–85, 125–150, 242–293; P3 CS-11, D-17, D-25, JC-16. |
-
-### CD-12. Build an observable monitor–analyze–policy–enforce path
-| **Inferred:** assuming a dashboard sees every service; treating an alert as a confirmed incident; selecting an automated response that blocks legitimate users; leaving the management plane unprotected. | Traffic anomalies; missing service logs; detection rules; policy recommendation; legitimate-user impact; management/orchestration exposure. | Verify that relevant telemetry is collected. Separate monitoring, analysis, policy and enforcement. Use selective mitigation where feasible and protect the control plane. | EX-045–EX-046, EX-055; P2 Batch 05 lines 86–111, 216–228; P3 CS-12, D-18, JC-18. |
-
-### CD-13. Constrain access and reach across network, application and administrative boundaries
-| **Inferred:** public workloads bridge into corporate networks; shared storage keys are overbroad; applications hold unnecessary privilege; domain controllers expose more detail than required. | Public/private workload placement; network security rules; corporate connectivity; storage-key and SAS scope; application privilege; administrative-domain boundary. | Segment workloads, restrict network paths, scope tokens, avoid embedded secrets and apply least privilege. Use abstractions that enable necessary coordination without erasing administrative boundaries. | EX-047–EX-049, EX-053–EX-054, EX-062; P2 Batch 05 lines 112–150, 190–215, 307–319; P3 CS-13, D-19, D-20, JC-19. |
-
-### CD-14. Determine whether the evidence-acquisition path can be trusted
-| **Inferred:** trusting OS-level reads when a bootkit may hook the storage path; trusting software firmware reads when firmware may be compromised; installing tools inside a suspect VM without accounting for alteration. | Suspected rootkit/bootkit; low-level storage hooks; firmware acquisition layer; guest-agent requirement; hypervisor access; tenant privacy; snapshot/suspension impact. | Identify the layer from which evidence is collected and whether it lies inside the suspected compromise boundary. Prefer an independent acquisition path where feasible. Keep acquisition selective and document state changes and operational impact. | EX-050–EX-052, EX-063; P2 Batch 05 lines 151–189, 320–332; P3 CS-14, D-21, D-22, JC-17. |
-
-### CD-15. Protect key custody and cryptographic implementation assumptions
-| **Inferred:** encrypting local data while embedding its key; using predictable random values; skipping peer validation; applying protocol security without considering endpoint or key lifecycle risks. | Key location; application reverse-engineering; random-source quality; API errors; TLS peer validation; nonce/key lifecycle; cryptographic adversary budget. | Separate key custody from ciphertext. Use cryptographic randomness with correct error handling. Validate peer identity. State the adversary model and protocol assumptions; distinguish protocol guarantees from endpoint security. | EX-056–EX-060, EX-062; P2 Batch 05 lines 229–293, 307–319; P3 CS-15, D-23–D-25, JC-20. |
-
-### CD-16. Qualify recommendations by source date, platform and inspection coverage
-| **Inferred:** applying historical commands or APIs as current defaults; generalizing one platform-specific case; assuming an uninspected chapter lacks a topic; treating proposed architecture as proven deployment. | Publication era; platform/runtime; API/tool version; exact pages inspected; proposed versus implemented status; source licence and reuse constraints. | Preserve date, platform and page-range caveats. Verify current implementation details before operational use. Treat a search miss as an evidence gap, not proof of absence. | EX-044–EX-063; P2 Batch 05 lines 73–332, 398–410; P3 CS-16, D-27, JC-21. |
-
-## 3.6 Authorized penetration testing and network discovery
+## 9.1 Authorized penetration testing and network discovery
 - Establish written authority, target scope and exclusions before testing.
 - Use reconnaissance to guide later tests; convert findings into actionable remediation.
 - Confirm target lists before scanning and interpret silence in light of probe filtering.
 - Evidence: EX-041–EX-043, EX-061; PenTest+ PDF pp. 60–89; Nmap PDF pp. 75–99; P2 Batch 05 lines 34–72, 294–306.
 
-## 3.7 5G security and network orchestration
+## 9.2 5G security and network orchestration
 - Evaluate user-plane confidentiality, integrity and authenticity separately.
 - Monitor availability threats and avoid indiscriminate mitigation where legitimate devices may be blocked.
 - Separate monitoring, analytics, policy recommendation and enforcement; protect the management/orchestration plane.
 - Preserve administrative domains while coordinating end-to-end services through abstractions.
 - Evidence: EX-044–EX-047; 5G System Design PDF pp. 253–273; P2 Batch 05 lines 73–124.
 
-## 3.8 Enterprise network defense architecture
+## 9.3 Enterprise network defense architecture
 - Map distinct security requirements to suitable controls.
 - Layer controls, limit authority and prefer operable designs.
 - Evidence: EX-048–EX-049; Enterprise Network/Security Management PDF pp. 487–492; P2 Batch 05 lines 125–150.
 
-## 3.9 Malware, firmware and acquisition-path forensics
+## 9.4 Malware, firmware and acquisition-path forensics
 - Treat hidden malware storage as family/version-specific evidence.
 - Assess whether storage or firmware acquisition can be manipulated by the suspected compromise.
 - Evidence: EX-050–EX-052; Rootkits and Bootkits PDF pp. 387–419; P2 Batch 05 lines 151–189.
 
-## 3.10 Cloud application, network and monitoring security
+## 9.5 Cloud application, network and monitoring security
 - Protect storage credentials and scope temporary access.
 - Segment public-facing and corporate-connected workloads.
 - Verify log forwarding, alert coverage and recurring posture checks.
 - Evidence: EX-053–EX-055; Azure Applications PDF pp. 106–126, 162–182, 221–241; P2 Batch 05 lines 190–228.
 
-## 3.11 Mobile application and cryptographic security
+## 9.6 Mobile application and cryptographic security
 - Protect key custody separately from local encrypted data.
 - Authenticate the server and validate untrusted input.
 - Use cryptographic randomness and reason about TLS key establishment, authenticated records and key lifecycle.
 - Evidence: EX-056–EX-060; Android Security PDF pp. 63–103; Serious Cryptography PDF pp. 64–84, 346–366; P2 Batch 05 lines 229–293.
 
-## 3.12 Enterprise web application security
+## 9.7 Enterprise web application security
 - Identify privileged code and trust boundaries.
 - Validate untrusted input, protect logs and secrets, and constrain serialization/dynamic-code paths.
 - Evidence: EX-062; Enterprise Web Applications PDF pp. 83–104; P2 Batch 05 lines 307–319.
 
-## 3.13 Cloud virtual-machine forensics
+## 9.8 Cloud virtual-machine forensics
 - Consider hypervisor-level selective acquisition to reduce guest modification and tenant privacy impact.
 - Document snapshot/suspension trade-offs and provider dependencies.
 - Evidence: EX-063; Cloud VPS Forensics thesis PDF pp. 41–70; P2 Batch 05 lines 320–332.

@@ -513,3 +513,108 @@ The expanded P3 analysis covers twenty-five partially inspected PDFs and EX-001�
 - Consolidated P3 status: **PASS**
 
 The decision model now covers 34 partially inspected PDFs and EX-001–EX-103. The earlier P3 PASS in run 47990593708 remains historical for the 25-PDF / 85-record basis.
+
+
+## 15. Batch 08 decision extension — accepted P2 evidence (run 47997579498)
+
+### D-48 — Is the test authorized and are its objectives achievable?
+
+**Cues:** no signed authorization; uncertain target ownership; ambiguous or infeasible client goals.
+
+**Decision:** obtain written authority and agree on achievable objectives before testing. Resolve infeasible goals during preparation rather than improvising after testing starts.
+
+**Evidence:** EX-104; P2 Batch 08, SRC-070, PDF pp. 14–15.
+
+**Boundary:** the source is a study guide, not a legal template.
+
+### D-49 — Does a web request change server state, and what impact is demonstrated?
+
+**Cues:** GET requests perform state changes; a rendering issue is ranked without documenting prerequisites or user interaction.
+
+**Decision:** treat state-changing GET behavior as a design defect for review; assess practical impact and required user action before prioritizing the report.
+
+**Evidence:** EX-105–EX-106; P2 Batch 08, SRC-071, PDF pp. 97–100, 104–109.
+
+**Boundary:** the source examples do not establish a universal severity scoring scheme.
+
+### D-50 — Does a crime-script model expose an intervention point without overstating representativeness?
+
+**Cues:** process stages are missing from the incident analysis; a limited literature review is treated as universal.
+
+**Decision:** map the stages and conditions described by the evidence, compare variations and identify candidate prevention points while recording the review's sampling limits.
+
+**Evidence:** EX-107; P2 Batch 08, SRC-072, PDF pp. 8–16.
+
+**Boundary:** this is criminology research, not a universal cybercrime sequence.
+
+### D-51 — Is an encrypted-traffic classifier suitable for the target, dataset and operating constraints?
+
+**Cues:** a classifier is chosen by headline accuracy alone; false positives, target granularity, training time or compute cost are omitted.
+
+**Decision:** define the target and dataset, compare methods using suitable metrics and include operational cost. Do not infer decryption or identity from a classification result.
+
+**Evidence:** EX-108; P2 Batch 08, SRC-073, PDF pp. 2–6.
+
+**Boundary:** survey findings are historical and dataset-dependent.
+
+### D-52 — Are OSINT pipeline outputs validated before they become intelligence?
+
+**Cues:** extracted entities appear plausible but the collection sample is small or NLP models are untuned.
+
+**Decision:** validate entities and links against source context, assess coverage and model tuning, and keep automated extraction distinct from confirmed facts.
+
+**Evidence:** EX-109–EX-110; P2 Batch 08, SRC-074, PDF pp. 8–9, 20–24, 39–42.
+
+**Boundary:** the 2017 proof-of-concept does not establish current tool performance or universal pipeline quality.
+
+### D-53 — What device behavior governs SSD recovery expectations?
+
+**Cues:** TRIM/garbage collection, firmware, controller, interface or elapsed time since deletion are unknown.
+
+**Decision:** identify the specific storage and system context before making a recovery estimate; do not generalize from one SSD model or case.
+
+**Evidence:** EX-111; P2 Batch 08, SRC-075, PDF pp. 1–7.
+
+**Boundary:** historical examples require current device-specific validation.
+
+### D-54 — Does the network automation approach reduce parsing fragility and repeated-change risk?
+
+**Cues:** CLI text parsing breaks when output changes; device-specific configuration is duplicated; repeated runs may alter state unnecessarily.
+
+**Decision:** use structured APIs where supported, explicit inventory and variables, reusable templates and idempotent tasks.
+
+**Evidence:** EX-112–EX-113; P2 Batch 08, SRC-076, PDF pp. 32–33, 203–204, 379–391.
+
+**Boundary:** automation does not remove the need for validation, change control or platform-specific review.
+
+### D-55 — Can third-party identifiers link activity despite IP changes?
+
+**Cues:** privacy review assumes IP rotation or HTTPS alone prevents linkage; third-party cookies are ignored.
+
+**Decision:** evaluate the actual identifiers and request paths and assess privacy controls against the studied linkage mechanism.
+
+**Evidence:** EX-114; P2 Batch 08, SRC-077, PDF pp. 1–3, 8–10.
+
+**Boundary:** results are from a historical web environment and do not establish current prevalence.
+
+### D-56 — Are DDoS defenses matched to both network and application-layer failure modes?
+
+**Cues:** infrastructure-layer protection is assumed to stop application request floods; origin exposure and request visibility are ignored.
+
+**Decision:** combine infrastructure and application-layer defenses, reduce unnecessary exposure, protect the origin and retain logging/visibility.
+
+**Evidence:** EX-115; P2 Batch 08, SRC-078, PDF pp. 8–25.
+
+**Boundary:** AWS-specific vendor guidance requires current service validation.
+
+## 16. Expanded decision dependencies and non-equivalences — Batch 08
+
+- D-48 authorization is a precondition; technical capability does not grant permission.
+- D-49 separates a request-method design flaw from the impact and prerequisites of a reported vulnerability.
+- D-50 treats a crime script as a bounded prevention model, not a universal sequence.
+- D-51 separates classification from decryption and requires dataset-specific evaluation.
+- D-52 separates automated extraction from validated intelligence.
+- D-53 separates logical deletion from device-specific physical storage behavior.
+- D-54 separates automation capability from reliable, validated change execution.
+- D-55 distinguishes IP address from persistent browser identifiers.
+- D-56 distinguishes infrastructure-layer mitigation from application-layer resilience.

@@ -252,4 +252,9 @@ The independent P2 gate passed unanimously in run [48015337676](https://github.c
 
 ## 17. Batch 11 P3 gate result (2026-12-08)
 
-The independent P3 gate passed unanimously in run [48016252720](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48016252720): Traceability PASS, Cognitive Content PASS and Domain Relevance PASS. No judges were missing; majority voting was prohibited. P3 is accepted for 71 partially inspected PDFs / EX-001–EX-180. P4 remains accepted only for 61 PDFs / EX-001–EX-152 until the expanded P4 gate passes.
+The independent P3 gate passed unanimously in run [48016252720](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48016252720): Traceability PASS, Cognitive Content PASS and Domain Relevance PASS. No judges were missing; majority voting was prohibited. P3 is accepted for 71 partially inspected PDFs / EX-001–EX-180. P4 is accepted for 71 PDFs / EX-001–EX-180 in final corrected run 48017948361.
+
+
+## 18. Batch 11 P4 gate result — final corrected (2026-12-08)
+
+The corrected P4 representation passed unanimously in run [48017948361](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48017948361): Traceability PASS, Cognitive Content PASS and Domain Relevance PASS. No judges were missing; majority voting was prohibited. P4 is accepted for 71 partially inspected PDFs / EX-001–EX-180. The first Batch 11 P4 PASS in run 48017363783 was superseded after removal of duplicate domain-summary entries; the corrected model was independently revalidated. New Execution Batch 2 / repository Batch 11 is complete for the inspected sample.

@@ -21,10 +21,10 @@ The Mental Model output is kept separate from the source catalogue. All reconstr
 | GitHub Actions judge runner | IMPLEMENTED; LIVE EXECUTION VERIFIED |
 | P2 — ACCEPTED for 51 partially inspected PDFs / 129 records; full-Kit extraction outstanding |
 | P2 validation gate | PASS — unanimous three-judge result in run `48000000463` for 51 PDFs / EX-001–EX-129 |
-| P3 — ACCEPTED for 43 PDFs / EX-001–EX-115; full-Kit analysis outstanding |
-| P3 validation gate | PASS — unanimous three-judge result in run `47997959187` for 43 PDFs / EX-001–EX-115 |
-| P4 — ACCEPTED for 43 PDFs / EX-001–EX-115; comprehensive model outstanding |
-| Final validation gate | PASS — unanimous three-judge result in run `47998361957` for 43 PDFs / EX-001–EX-115 |
+| P3 — ACCEPTED for 51 PDFs / EX-001–EX-129; full-Kit analysis outstanding |
+| P3 validation gate | PASS — unanimous three-judge result in run `48000471431` for 51 PDFs / EX-001–EX-129 |
+| P4 — ACCEPTED for 51 PDFs / EX-001–EX-129; comprehensive model outstanding |
+| Final validation gate | PASS — unanimous three-judge result in run `48000883909` for 51 PDFs / EX-001–EX-129 |
 | Build Report | STATUS CORRECTED — BUILD-REPORT.md; see completion-claim incident |
 | Final review | IN PROGRESS — comprehensive source coverage and final model not yet established |
 
@@ -545,3 +545,19 @@ The working P2 basis is now 51 partially inspected PDFs and 129 records (EX-001�
 - P2: **PASS** for 51 PDFs / 129 records.
 - P3/P4: **PASS** for the prior 43 PDFs / 115 records; Batch 09 extensions pending.
 - Overall Cybersecurity Kit reconstruction remains **IN PROGRESS**. The 598 remaining PDFs have not been inspected; direct SME validation, current operational validation, analysis of the Kit's own runtime/routing and upstream licensing review remain outstanding.
+
+
+## Session 32 — ten-material batch protocol adopted and Batch 10 started (2026-12-08)
+
+- Re-verified the live `main` branch rather than relying on the older P1-only continuation note.
+- Confirmed the current accepted sample is 51 partially inspected PDFs / EX-001–EX-129. The historical 25-PDF / 85-record checkpoint is superseded.
+- Verified the Batch 09 P3 extension: run `48000471431`, all three judges PASS, no missing judges, no majority voting.
+- Verified the Batch 09 P4 extension: run `48000883909`, all three judges PASS, no missing judges, no majority voting.
+- Created `TEN-MATERIAL-BATCH-EXECUTION-PROTOCOL.md` on `main`. Ten new, previously uninspected PDFs is now the permanent batch size; each batch must complete P2, P3 and P4 gates before the next begins.
+- Selected ten new candidate sources for Batch 10 from underrepresented knowledge areas and recorded their exact manifest paths/OIDs in the protocol and `retrieval-requests/inspection-batch-06.json`.
+- Extended the existing Actions inspection runner to support the Batch 10 request. Validation run `48005596074` passed, but the first request commit's inspection job was skipped because the guarded job condition had not been updated. Corrected the condition.
+- Batch 10 attempt `48005715369` failed closed on the smart-contract candidate's LFS digest mismatch: expected `2e130343aba35e1d6885dcd86d8490bbbc07f776a34ef4b045e8787de592dc46`, retrieved `97a127a13a066eaf9e5bef21f286c88fd95592f9b3d785be86fc1b5e5ef50430`. The candidate was excluded without changing the expected digest and replaced with the Dynamic Threshold Decryption Scheme PDF.
+- Retry `48005841367` passed validation but failed during source inspection after six earlier materials had been processed. The failure occurred while moving to `linux/A cryptographic file system for unix.pdf`; no artifact was uploaded and no verified inspection result was recorded for that source. It is excluded pending diagnosis, not classified as an LFS mismatch, and replaced with `linux/Linux Firewalls.pdf`.
+- Current retry run: `48006144500`. It is in progress. No Batch 10 source has yet been admitted to the P2 Extraction Log; do not count the partial attempts as completed material.
+- **Exact next action:** verify run `48006144500` jobs and integrity results. If successful, download and inspect the page-indexed artifact, create ten page-traceable source records and the Batch 10 report, then run the expanded P2, P3 and P4 gates. If another source fails, preserve the failure and replace it without re-baselining.
+

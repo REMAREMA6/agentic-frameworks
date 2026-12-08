@@ -472,11 +472,14 @@ These are analyst cross-source relationships, not claims that the sources share 
 - The catalogue README does not state a licence. SRC-099 identifies CC BY 4.0 in its inspected front matter; SRC-105 includes Springer Nature terms on PDF p. 15. Other rights remain unresolved. This report stores only derived summaries and page pointers, not source chapters or full extracted text.
 - Offensive or circumvention procedures are not reproduced. The Tor attack material is represented at a defensive threat-model and evidence-quality level.
 
-## 8. Batch 11 status
+## 8. Batch 11 final status
 
-- Ten sources retrieved and SHA-256-verified: **10/10**.
-- Working records created: **28**, EX-153–EX-180.
-- Current working basis: **71 partially inspected PDFs / EX-001–EX-180**.
-- P2 independent gate: **PENDING**.
-- P3 and P4: **NOT STARTED for this extension**.
-- Do not treat the ten sources or 28 records as accepted until the three independent P2 judges pass. Do not begin the next execution batch before Batch 2 completes P2, P3 and P4.
+- Ten sources retrieved and SHA-256-verified: **10/10** in run [48013243694](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48013243694).
+- Accepted P2 records: **28**, EX-153–EX-180; P2 PASS in run [48015337676](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48015337676).
+- P3 PASS for 71 partially inspected PDFs / EX-001–EX-180 in run [48016252720](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48016252720).
+- Final corrected P4 PASS for the same basis in run [48017948361](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48017948361).
+- P4 taxonomy: 70 cognitive demands; 67 source-specific branches and two cross-source synthesis branches, 69 total.
+- Missing judges: **none** in the final P2/P3/P4 gates. Majority voting: **prohibited**.
+- The first Batch 11 P4 PASS in run 48017363783 was superseded after duplicate domain-summary entries were removed; the corrected model passed fresh independent validation in run 48017948361.
+- New Execution Batch 2 / repository Batch 11 is **COMPLETE** for the inspected sample. The complete 649-PDF catalogue remains in progress; 578 PDFs remain outside the partial-inspection sample.
+- No PDF was read cover to cover.

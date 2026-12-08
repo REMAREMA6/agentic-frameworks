@@ -3,13 +3,13 @@
 - **Subject:** Cybersecurity Kit knowledge base
 - **Subject slug:** cybersecurity-kit
 - **Phase:** P4 — Represent
-- **Status:** P4 PASS for 61 partially inspected PDFs / EX-001–EX-152 in final corrected run 48010304648; full 649-PDF catalogue reconstruction remains in progress
-- **Evidence boundary:** 152 page-traceable extraction records from sixty-one partially inspected PDFs
+- **Status:** working P4 extension for 71 partially inspected PDFs / EX-001–EX-180; prior P4 PASS for 61 PDFs / EX-001–EX-152 in final corrected run 48010304648; expanded P4 gate pending
+- **Evidence boundary:** 180 page-traceable extraction records from seventy-one partially inspected PDFs
 - **Coverage boundary:** provisional model of the inspected sample; not a model of all 651 catalogue entries or one unified cybersecurity expert.
 
 ## IMPORTANT STATUS CORRECTION
 
-This document is a working expanded-sample representation of sixty-one partially inspected source PDFs and 152 extraction records. It is **not** the completed Mental Model requested for the full Cybersecurity Kit knowledge base. The original brief requires comprehensive reconstruction of the Kit's actual knowledge architecture, relationships, procedures, decision logic, judgment criteria, reasoning patterns and agent application. The earlier completion claim was incorrect and has been withdrawn. The expanded P2 gate passes for 61 PDFs / EX-001–EX-152 in run 48008154340, the expanded P3 gate passes for the same basis in run 48009075596, and the final corrected expanded P4 gate passes in run 48010304648. The earlier P4 PASS in run 48000883909 remains historical for 51 PDFs / EX-001–EX-129. Continue the work from the original source brief and `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`.
+This document is a working expanded-sample representation of seventy-one partially inspected source PDFs and 180 extraction records. It is **not** the completed Mental Model requested for the full Cybersecurity Kit knowledge base. The original brief requires comprehensive reconstruction of the Kit's actual knowledge architecture, relationships, procedures, decision logic, judgment criteria, reasoning patterns and agent application. The earlier completion claim was incorrect and has been withdrawn. The expanded P2 gate passes for 71 PDFs / EX-001–EX-180 in run 48015337676, and the expanded P3 gate passes for the same basis in run 48016252720. The final corrected P4 PASS in run 48010304648 remains valid only for 61 PDFs / EX-001–EX-152; the expanded P4 gate is pending. Continue the work from the original source brief and `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`.
 
 ## 1. What this model represents
 
@@ -75,11 +75,21 @@ The table follows the ACTA cognitive-demands representation: difficult cognitive
 | **CD-58. Classify virtual-currency systems and identify lawful off-chain evidence** | Ledger visibility does not automatically identify a person; providers, records, intermediaries and jurisdictions vary. | **Inferred:** conflating virtual currency with e-money; treating an address as a real-world identity; using historical legal examples as current law. | Currency type; centralization; exchange/provider; intermediary; off-chain record; jurisdiction; legal authority; record retention. | Classify the system first, map the relevant providers and jurisdictions, identify possible off-chain records and establish legal authority before attribution. | EX-145–EX-146; P2 Batch 10 SRC-093 PDF pp. 8–18, 24–35, 44–56; P3 CS-55, D-72, JC-71. |
 | **CD-59. Separate firewall enforcement/logging from dedicated detection and analysis** | A firewall can constrain and log traffic, while IDS and analysis tools provide different observation and interpretation capabilities. | **Inferred:** treating firewall presence as complete monitoring; replacing IDS visibility with packet-filter rules; treating logging and alert analysis as the same function. | Firewall policy; packet logs; IDS sensor; alert analysis; response tool; traffic coverage; tool age/version. | Map enforcement, logging, observation and analysis roles separately. Use firewall telemetry as a complementary layer and time-bound historical tooling claims. | EX-147–EX-148; P2 Batch 10 SRC-094 PDF pp. 9–14, 23–27; P3 CS-56, D-73, JC-72. |
 | **CD-60. Separate key validity from trust and manage anonymity leakage in proof disclosure** | A valid key binding does not establish that its owner is trusted; stronger proof of trust may reveal chain structure that identifies the sender. | **Inferred:** treating validity as trust; disclosing chain length or multiple paths without assessing identity leakage; assuming zero-knowledge means no metadata is revealed. | Key validity; signer policy; trust level/transitivity; chain length; recipient key; message hash; partial disclosure; expiration; multiple paths. | Evaluate validity and trust separately. Specify exactly what the verifier must learn, minimize disclosure and assess whether chain structure or length is identifying. | EX-151–EX-152; P2 Batch 10 SRC-096 PDF pp. 2–8, 12–15, 22–24; P3 CS-57, D-74, JC-73. |
+| **CD-61. Evaluate firewall performance without losing inspection coverage** | A firewall policy can be logically correct while rule complexity and integrated functions exceed packet-processing capacity. | **Inferred:** treating policy correctness as proof of full inspection; ignoring queues, packet loss, delay or traffic passing without inspection. | Rule count and order; integrated functions; offered traffic rate; throughput; queues; missed inspection; network service requirements. | Evaluate policy complexity and processing capacity together. Test the actual architecture and report both performance and inspection coverage. | EX-153–EX-154; SRC-097 PDF pp. 2–3, 10; P3 CS-58, D-75, JC-74. |
+| **CD-62. Distinguish delayed control data, stability and safety** | Authentic control data can arrive too late; a bounded system state may still violate its safe operating range. | **Inferred:** assuming unmodified data is harmless; treating stability as proof of safety; applying a simulated AGC mitigation directly to a live system. | Packet delay; clock synchronization; BIBO stability; safety boundary; system operating point; simulator fidelity; mitigation impact. | Model timing as a threat, assess stability and safety separately and preserve the simulation and clock assumptions behind any mitigation. | EX-155–EX-158; SRC-098 PDF pp. 1–3, 5, 8–11; P3 CS-59, D-76, JC-75. |
+| **CD-63. Match message protection and authenticity checks to the user's threat model** | Encryption, authentication, deniability and forward secrecy are distinct properties; interaction can protect high-risk users but excessive prompts create habituation. | **Inferred:** equating encryption with all security properties; treating a valid signature as complete sender authentication; using one warning/default profile for every user. | Threat model; confidentiality; signature/key validity; sender identity; message timestamp; confirmation prompts; warning habituation; email transformation. | State the required properties, match defaults to the threat model and verify sender/key/message context. Handle unexpected message structures conservatively. | EX-159–EX-162; SRC-099 PDF pp. 9–13, 100–103, 110–112; P3 CS-60, D-77–D-78, JC-76–JC-77. |
+| **CD-64. Interpret censorship findings within their measurement context** | Blocking behavior changes over time and may vary by geography, relay type and vantage point. | **Inferred:** treating a dated observation as current/global; generalizing from a small deployment; ignoring the measurement window. | Date; country/vantage; bridge vs public relay; blocking duration; scanning behavior; deployed network topology. | Preserve measurement date, vantage point and relay setup; repeat observations before drawing current reachability conclusions. | EX-163–EX-164; SRC-100 PDF pp. 1–7; P3 CS-61, D-79, JC-78. |
+| **CD-65. Assess worst-case privacy leakage across repeated guard selections** | A location-dependent relay choice can leak probabilistic information; repeated observations accumulate leakage, and average metrics may conceal worst-case behavior. | **Inferred:** relying only on average entropy; ignoring composition; evaluating routing resilience without privacy leakage or performance. | Client AS; guard-selection distribution; repeated observations; Shannon/min/guessing entropy; Max-Divergence; BGP resilience; network snapshot. | State the adversary model, evaluate worst-case metrics and composition, and compare privacy with routing resilience and performance. | EX-165–EX-167; SRC-101 PDF pp. 1–6, 10–16; P3 CS-62, D-80, JC-79. |
+| **CD-66. Preserve SSD evidence under controller-side cleanup** | TRIM and garbage collection depend on the full storage path and can continue internally after external write-blocking. | **Inferred:** assuming a write blocker prevents internal cleanup; applying old OS/device compatibility claims to modern SSDs; equating physical remnants with logical recoverability. | OS; filesystem; interface; controller; firmware; TRIM; garbage collection; DRAT/DZAT; acquisition timing. | Establish the actual host and device configuration before interpreting recoverability. Separate physical persistence from data accessible through the acquisition interface. | EX-168–EX-170; SRC-102 PDF pp. 3–6, 8, 12–19; P3 CS-63, D-81, JC-80. |
+| **CD-67. Reason through packet-flow hooks, rule order and connection state** | Tables, chains and hook points describe different dimensions; individual packet matching differs from stateful connection context. | **Inferred:** confusing tables with chains; ignoring default policy or rule order; treating packet filtering as equivalent to connection tracking. | Packet direction; Netfilter hook; table function; chain; rule order; built-in policy; connection state; NAT. | Trace the packet path, identify the table and chain, inspect rule order and end policy, and distinguish packet matches from connection tracking. | EX-171–EX-173; SRC-103 PDF pp. 6–15, 32–34; P3 CS-64, D-82, JC-81. |
+| **CD-68. Consider secondary routing and availability effects of defensive controls** | A control intended to reject abusive behavior may change connection acceptance or subsequent route selection. | **Inferred:** assuming the intended effect is the only effect; treating a preliminary poster as production validation; overlooking fallback and availability behavior. | DoS mitigation; connection rejection; client fallback; guard selection; route exposure; study maturity. | Review control side effects on routing and availability; preserve the evidence maturity and test limitations. | EX-174–EX-175; SRC-104 PDF pp. 1–2; P3 CS-65, D-83, JC-82. |
+| **CD-69. Evaluate website-fingerprinting defenses with scenario-specific overhead** | Encrypted traffic can retain size, direction and timing signals; defense performance varies by classifier and open/closed-world assumptions, while padding has operational cost. | **Inferred:** treating encryption as metadata privacy; reporting accuracy without scenario/false-positive context; omitting bandwidth and delay overhead. | Observer vantage; packet features; classifier; dataset; open/closed world; TPR/FPR/F1; bandwidth; latency. | State the observable features and scenario; evaluate against the intended classifier and report privacy effectiveness with bandwidth and delay cost. | EX-176–EX-178; SRC-105 PDF pp. 1–4, 10–13; P3 CS-66, D-84, JC-83. |
+| **CD-70. Include implementation leakage in cryptographic assurance** | A mathematically strong primitive may leak information through timing, power or processor behavior in a concrete implementation. | **Inferred:** assuming abstract cipher strength proves implementation resistance; ignoring observable correlations and implementation context. | Cipher model; implementation; timing; power; processor state; side-channel observations; attacker capability. | Assess the concrete implementation as well as the abstract primitive. Keep historical examples separate from current assurance standards. | EX-179–EX-180; SRC-106 PDF pp. 1–3, 12–13; P3 CS-67, D-85, JC-84. |
 
 
 ## 3. Domain-specific branches
 
-The cross-source demands above are organizing patterns, not a single procedure. The sampled knowledge separates into fifty-eight branches: fifty-seven source-specific branches and one cross-source synthesis branch:
+The cross-source demands above are organizing patterns, not a single procedure. The expanded sampled knowledge separates into sixty-nine branches: sixty-seven source-specific branches and two cross-source synthesis branches:
 
 ### 3.1 Offensive tool-building
 - Fit the script to the task and required protocol/inspection layer.
@@ -230,6 +240,46 @@ The cross-source demands above are organizing patterns, not a single procedure. 
 ### 3.31 Text analytics and model evaluation
 - Preserve corpus and transformation provenance; evaluate class-level performance and sample support.
 - Evidence: EX-128–EX-129; Applied Text Analysis with Python PDF pp. 5–8, 20–50, 58–95, 106–115; P2 Batch 09.
+
+### 3.32 Firewall performance and inspection coverage
+- Evaluate policy complexity and processing capacity together; distinguish rule correctness from traffic actually inspected.
+- Evidence: EX-153–EX-154; SRC-097 PDF pp. 2–3, 10; P2 Batch 11.
+
+### 3.33 Cyber-physical timing and safety
+- Model delayed control data as a threat; distinguish stability from safety and preserve the simulation assumptions behind mitigation.
+- Evidence: EX-155–EX-158; SRC-098 PDF pp. 1–3, 5, 8–11; P2 Batch 11.
+
+### 3.34 GnuPG message protection and authenticity
+- Separate encryption from authentication and other properties; match user interaction to threat model and verify sender/message context.
+- Evidence: EX-159–EX-162; SRC-099 PDF pp. 9–13, 100–103, 110–112; P2 Batch 11.
+
+### 3.35 Tor censorship and bridge reachability
+- Preserve observation date, geography, relay type and measurement conditions when evaluating blocking.
+- Evidence: EX-163–EX-164; SRC-100 PDF pp. 1–7; P2 Batch 11.
+
+### 3.36 Privacy-preserving guard selection
+- Evaluate worst-case information leakage and repeated-observation composition alongside routing resilience.
+- Evidence: EX-165–EX-167; SRC-101 PDF pp. 1–6, 10–16; P2 Batch 11.
+
+### 3.37 SSD forensic acquisition
+- Establish the host/storage path and controller behavior before estimating deleted-data recoverability.
+- Evidence: EX-168–EX-170; SRC-102 PDF pp. 3–6, 8, 12–19; P2 Batch 11.
+
+### 3.38 Linux packet filtering and connection tracking
+- Trace Netfilter hooks, tables and chains; inspect rule order and policy; distinguish packet matches from connection state.
+- Evidence: EX-171–EX-173; SRC-103 PDF pp. 6–15, 32–34; P2 Batch 11.
+
+### 3.39 Application-layer routing and defensive-control side effects
+- Consider how denial-of-service controls may affect route selection and availability; retain the poster's preliminary status.
+- Evidence: EX-174–EX-175; SRC-104 PDF pp. 1–2; P2 Batch 11.
+
+### 3.40 Website fingerprinting and RBP
+- Distinguish encrypted payloads from observable traffic metadata; evaluate the proposed defense with scenario-specific overhead.
+- Evidence: EX-176–EX-178; SRC-105 PDF pp. 1–4, 10–13; P2 Batch 11.
+
+### 3.41 Side-channel cryptanalysis and implementation security
+- Assess observable implementation leakage separately from the mathematical primitive.
+- Evidence: EX-179–EX-180; SRC-106 PDF pp. 1–3, 12–13; P2 Batch 11.
 
 ## 4. Relationships and non-equivalences
 
@@ -563,3 +613,56 @@ The extension preserves ACTA boundaries: cognitive-pressure explanations are ana
 - Detailed verdicts and artifact hashes: [P4-GATE-REPORT-BATCH-10.md](P4-GATE-REPORT-BATCH-10.md).
 
 **Batch 10 completion:** P2, P3 and P4 have all passed for the expanded 61-PDF / 152-record basis. The complete 649-PDF catalogue remains IN PROGRESS; 588 PDFs remain outside the partial-inspection sample. Batch 11 has not started.
+
+
+## 16. New Execution Batch 2 / repository Batch 11 cognitive-demands extension — P4 working model
+
+P2 passed unanimously for 71 partially inspected PDFs / EX-001–EX-180 in run [48015337676](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48015337676). P3 passed unanimously for the same basis in run [48016252720](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48016252720). This working P4 extension adds CD-61–CD-70 and ten source-specific branches plus one cross-source synthesis branch.
+
+### 16.1 Firewall performance and inspection coverage
+- Evaluate throughput and policy complexity together; distinguish correct rules from effective inspection under load.
+- Evidence: EX-153–EX-154; SRC-097; P3 CS-58, D-75, JC-74.
+
+### 16.2 Cyber-physical timing, stability and safety
+- Treat delay as a security threat even when payloads remain intact; assess stability and safety separately.
+- Evidence: EX-155–EX-158; SRC-098; P3 CS-59, D-76, JC-75.
+
+### 16.3 GnuPG threat-model and sender-authenticity decisions
+- Match user interaction to risk; distinguish encryption from authentication; verify key identity and message context.
+- Evidence: EX-159–EX-162; SRC-099; P3 CS-60, D-77–D-78, JC-76–JC-77.
+
+### 16.4 Tor censorship measurement
+- Preserve the time, geography, relay type and vantage point of blocking observations.
+- Evidence: EX-163–EX-164; SRC-100; P3 CS-61, D-79, JC-78.
+
+### 16.5 Differentially private Tor guard selection
+- Evaluate worst-case leakage and repeated observations alongside routing resilience and performance.
+- Evidence: EX-165–EX-167; SRC-101; P3 CS-62, D-80, JC-79.
+
+### 16.6 SSD forensic acquisition
+- Account for TRIM, garbage collection, controller/firmware and full storage-path dependencies.
+- Evidence: EX-168–EX-170; SRC-102; P3 CS-63, D-81, JC-80.
+
+### 16.7 Linux packet filtering and stateful context
+- Trace packet-flow hooks and chains; inspect rule order and default policy; separate packet matches from connection state.
+- Evidence: EX-171–EX-173; SRC-103; P3 CS-64, D-82, JC-81.
+
+### 16.8 Application-layer defensive-control side effects
+- Review whether DoS mitigation affects route selection and availability; preserve the preliminary nature of the evidence.
+- Evidence: EX-174–EX-175; SRC-104; P3 CS-65, D-83, JC-82.
+
+### 16.9 Website-fingerprinting defense and overhead
+- Assess visible traffic metadata and evaluate the defense in its intended scenario with bandwidth and delay cost.
+- Evidence: EX-176–EX-178; SRC-105; P3 CS-66, D-84, JC-83.
+
+### 16.10 Cryptographic implementation leakage
+- Assess timing, power and processor-state leakage separately from abstract cipher strength.
+- Evidence: EX-179–EX-180; SRC-106; P3 CS-67, D-85, JC-84.
+
+### 16.11 Cross-source observability and control-cost synthesis
+- Encryption does not automatically conceal traffic metadata or implementation leakage. Defensive controls can also affect availability, latency, bandwidth and route selection.
+- Evidence: EX-153–EX-180; P3 CS-68–CS-69.
+
+The expanded taxonomy now contains **67 source-specific branches and two cross-source synthesis branches (69 total)**. The ACTA boundary remains unchanged: cognitive-pressure explanations are analytical reconstructions from written sources, common errors are inferred rather than observed novice performance, and no direct SME interview or simulation was conducted. Historical source, data, model, device and tool limitations remain explicit.
+
+**P4 gate:** pending independent three-judge validation for 71 PDFs / EX-001–EX-180. The prior P4 PASS in run 48010304648 remains valid only for 61 PDFs / EX-001–EX-152.

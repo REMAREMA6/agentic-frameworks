@@ -78,7 +78,7 @@ The P4 table uses the ACTA headings: difficult cognitive element, why difficult,
 | P3 original sample (5 PDFs / 40 records) | 47876527768 | PASS | PASS | PASS | PASS |
 | P3 expanded sample (15 PDFs / 63 records) | [47987961850](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47987961850) | PASS | PASS | PASS | PASS |
 | P4 original sample (5 PDFs / 40 records) | [47877330625](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47877330625) | PASS | PASS | PASS | PASS; limited to old artifact |
-| P4 expanded sample (15 PDFs / 63 records) | Pending | — | — | — | P4 gate not yet run |
+| P4 expanded sample (15 PDFs / 63 records) | [47988447622](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47988447622) | PASS | PASS | PASS | PASS |
 
 ### P1 user decision
 The P1 Cognitive Content judge rejected the Source Map because it was a catalogue inventory rather than evidence of expert cognition. The user explicitly approved admitting the Source Map into P2. This did not alter the original judge verdict or convert P1 into a unanimous PASS. The decision is preserved in the tracker.
@@ -177,19 +177,19 @@ The model deliberately keeps distinct:
 | P2 incident report | cybersecurity/mental-model/P2-JUDGE-EXECUTION-INCIDENT.md | Failed attempts and corrected P2 execution |
 | P3 work report | cybersecurity/mental-model/P3-ANALYSIS-WORK-REPORT.md | P3 analysis procedure and boundaries |
 | P3 gate report | cybersecurity/mental-model/P3-GATE-REPORT.md | Independent P3 verdicts and execution correction |
-| P4 final gate report | cybersecurity/mental-model/P4-FINAL-GATE-REPORT.md | Independent verdicts for the limited-sample P4 artifact only |
+| P4 final gate report | cybersecurity/mental-model/P4-FINAL-GATE-REPORT.md | Independent verdicts for both the original and expanded sample artifacts |
 | Completion-claim correction | cybersecurity/mental-model/COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md | Documents premature completion claim, corrected status and required continuation |
 
 ## 8. Corrected completion state
 
-**The original comprehensive objective is NOT COMPLETE. Overall status: IN PROGRESS.** The expanded P2 and P3 three-judge gates passed for the fifteen-PDF/63-record sample. The earlier P4 gate passed only for the old five-PDF/40-record artifact; the expanded P4 gate is pending. These results do not establish comprehensive reconstruction of the 651-entry Cybersecurity Kit. The user's original brief did not authorize replacing the comprehensive objective with this limited sample. The user's earlier approval concerned only admitting P1 into P2 after a mixed P1 gate. The earlier assistant completion claim was incorrect and is formally withdrawn.
+**The original comprehensive objective is NOT COMPLETE. Overall status: IN PROGRESS.** The expanded P2 and P3 three-judge gates passed for the fifteen-PDF/63-record sample. The earlier P4 gate passed only for the old five-PDF/40-record artifact. The expanded P4 gate also passed, but only for the fifteen-PDF/63-record sample. These results do not establish comprehensive reconstruction of the 651-entry Cybersecurity Kit. The user's original brief did not authorize replacing the comprehensive objective with this limited sample. The user's earlier approval concerned only admitting P1 into P2 after a mixed P1 gate. The earlier assistant completion claim was incorrect and is formally withdrawn.
 
 Required work remains: inspect and reconstruct the actual knowledge base's content and organization; identify and evidence its knowledge areas and relationships; capture its principles, methods, procedures, decisions, judgment criteria and reasoning patterns; inspect agent-facing instructions and integration evidence where present; record true coverage boundaries; revise the preliminary model as needed; and pass the required gates for the comprehensive deliverable. See `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md` for the incident and resume instructions. No majority voting was used.
 
 
 ## 9. Expanded sample update — 2026-12-08
 
-The expanded P2 extraction now contains fifteen partially inspected PDFs and 63 records. P2 run 47987453014 and P3 run 47987961850 both passed unanimously across Traceability, Cognitive Content and Domain Relevance. The P4 Mental Model has been extended with seven additional cognitive demands (CD-10–CD-16) and new domain-specific branches. The expanded P4 judge request must evaluate this revised artifact before it is accepted.
+The expanded P2 extraction now contains fifteen partially inspected PDFs and 63 records. P2 run 47987453014 and P3 run 47987961850 both passed unanimously across Traceability, Cognitive Content and Domain Relevance. The P4 Mental Model has been extended with seven additional cognitive demands (CD-10–CD-16) and new domain-specific branches. The expanded P4 gate passed in run 47988447622: Traceability PASS, Cognitive Content PASS, Domain Relevance PASS; no judges were missing and majority voting was prohibited.
 
 The source sample now covers authorized penetration testing, 5G security and orchestration, enterprise defense architecture, malware/firmware forensics, cloud security operations, Android application security, cryptographic security/TLS, network discovery, enterprise web application security and cloud VM forensics in addition to the original five domains.
 

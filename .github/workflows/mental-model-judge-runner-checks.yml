@@ -67,37 +67,9 @@ jobs:
       - name: Retrieve selected PDFs, verify, and extract page-indexed text
         env:
           INSPECTION_REQUEST: ${{ contains(github.event.head_commit.message, '[run-inspection-batch-03]') && 'cybersecurity/mental-model/retrieval-requests/inspection-batch-03.json' || 'cybersecurity/mental-model/retrieval-requests/inspection-batch-02.json' }}
-          PUBLIC_KEY: |
-            -----BEGIN CERTIFICATE-----
-            MIIETTCCArWgAwIBAgIUYPWn5kuEm0R1tlCKcqWAu5sapSEwDQYJKoZIhvcNAQEL
-            BQAwNjE0MDIGA1UEAwwrQ3liZXJzZWN1cml0eSBLQiBwcml2YXRlIGluc3BlY3Rp
-            b24gc2Vzc2lvbjAeFw0yNjEyMDgwNDAzNTFaFw0yNjEyMTAwNDAzNTFaMDYxNDAy
-            BgNVBAMMK0N5YmVyc2VjdXJpdHkgS0IgcHJpdmF0ZSBpbnNwZWN0aW9uIHNlc3Np
-            b24wggGiMA0GCSqGSIb3DQEBAQUAA4IBjwAwggGKAoIBgQDSOEATCRkwW0iii0jr
-            d5jweECtpMLxK0BkpaBREMlpBxdndRTAhYr49wgUnvP/WUNycdLJ12utPVzBIuM+
-            lFOViu/8KP9EJ8UtZTHtpAIy2V+PzpuHSlXOjYvou3NccFAAtpG2bWlBbLs84nNr
-            xzXrN3EryDJWpNZv/1glRWlGJNAZ4iTXRyY2qqBk3bq0Fd75sE0pvfy0uzTJ7Iux
-            OE9f39mM9DWGTsD4FPR6HW2A2DDmgti3hzRWXOgVHm13eMJT5He1IYFFQxWmLptb
-            QlcbsXe1NCyiKSwrIM8rIL7nxQUagrnYsCvblglsnb62Iyt8p3PQvRLhU7QwbLjB
-            LLqIE2ni+UKohttAsQTYxiGMm+QXDfZdOV8+vMo4gGV60iLAMdcVd2qBWtHZnhjW
-            iybu8q7uCRxQ7LoGyuB0F4IY53AQuotd5EBV1RVXJMW5POUOylMQnZwrKUC+69Jx
-            tujffqlxwMPV2F5VwTnKrn4M7fcRyC363zo6tqcFHUhRn3cCAwEAAaNTMFEwHQYD
-            VR0OBBYEFKBIkBUwWXjti5ZWqmzdwqfj4QLQMB8GA1UdIwQYMBaAFKBIkBUwWXjt
-            i5ZWqmzdwqfj4QLQMA8GA1UdEwEB/wQFMAMBAf8wDQYJKoZIhvcNAQELBQADggGB
-            ALx9s14C9MeYiobo5EV30yF/OUOM1NDLTuQFSdJSE98ouhATsswK+91vhKdM2TKx
-            YXSpulImp7B7WfdoZFUEFpEkHu/ZMqzdajbotAMI56tWAfsZI2S/SKPltei4bonC
-            AL+UpvZUmMZnHq+lWa/CwVaakv6/N6TEebV/BvY73E7SNWUdFIx4Y4SEQAcMbK25
-            53885PqZcHOs07Q3CxprlAUKn7+YLWoDWoAw2NZHtH8IQGPMI6kXLjPngYTwgLHy
-            gd6XlDGuwpFBeSBS4mD/03a+U1Pc5MThFYvuE9sXpwO9C/qazRfDyjr5Y9R3CKRg
-            MYZsrMOmlrC4h7SMqPw+vcJa8dnulIbq8wphvqyBIVDxnE7lbU06iO4zyha5UUIb
-            GzQcwmsvZg99jE6f0/9DzpMFRWKAeGOMbYKjAzo+bKYloiJlfJYr67K1QZ0FaFA5
-            ek4E1R7FYHBQDUyCXEa05Zs48m/LIyTpHNbuBO3BT6qP+IP67VciNQ4uOYNkoZR5
-            vA==
-            -----END CERTIFICATE-----
         shell: bash
         run: |
           set -euo pipefail
-          printf '%s\n' "$PUBLIC_KEY" > "$RUNNER_TEMP/inspection-cert.pem"
           python3 - <<'PY'
           import hashlib, json, os, pathlib, re, subprocess
           request = json.load(open(os.environ["INSPECTION_REQUEST"], encoding="utf-8"))
@@ -175,7 +147,7 @@ jobs:
           set -euo pipefail
           tar -czf "$RUNNER_TEMP/inspection.tar.gz" -C inspection-plain .
           sha256sum "$RUNNER_TEMP/inspection.tar.gz"
-          rm -rf inspection-plain upstream "$RUNNER_TEMP/inspection-cert.pem"
+          rm -rf inspection-plain upstream
 
       - name: Upload page-indexed inspection artifact
         uses: actions/upload-artifact@v4

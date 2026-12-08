@@ -31,4 +31,4 @@ The judges executed independently with isolated inputs and separate result artif
 
 ## Scope boundary
 
-This PASS accepts the P3 Cue/Strategy, Decision and Judgment Criteria models for the 61-PDF / EX-001–EX-152 sample only. It does not validate uninspected pages, establish complete 649-PDF catalogue coverage, or complete the overall Mental Model. P4 must now be extended and independently gated for the same evidence basis. Batch 11 must not begin until the expanded P4 gate also passes.
+This PASS accepts the P3 Cue/Strategy, Decision and Judgment Criteria models for the 61-PDF / EX-001–EX-152 sample only. It does not validate uninspected pages, establish complete 649-PDF catalogue coverage, or complete the overall Mental Model. The final corrected P4 gate passed in run `48010304648` for the same evidence basis. Batch 10 is complete; Batch 11 has not started.

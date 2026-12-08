@@ -277,3 +277,14 @@ The inspection run is particularly important: it completed its actual `inspect` 
 The assistant acknowledges that its earlier answer was misleading and that the user was right to challenge it. Future capability statements must distinguish the exact unavailable operation from alternative supported ways to achieve the outcome, and must be grounded in live repository evidence.
 
 **Status:** correction documented. This incident does not change the cybersecurity reconstruction status: the comprehensive original objective remains IN PROGRESS, and sample-scoped P2/P3/P4 gates must not be represented as full-kit completion.
+
+
+## Session 23 — encrypted artifact mismatch and manual dispatch checkpoint (2026-12-08)
+
+- Retrieved the encrypted artifact from successful inspection run `47982576728` (artifact ID `16133178223`, 256,237 bytes). The run's `inspect` job completed successfully and uploaded only the encrypted archive.
+- Attempted decryption with the private key currently present in the working session. Decryption failed because the artifact was encrypted before the currently installed certificate became valid; the certificate currently in the workflow is not the recipient certificate used by that earlier run. No plaintext source material was recovered from that artifact.
+- Confirmed the active workflow `.github/workflows/cybersecurity-kb-inspection-temporary.yml` declares both `workflow_dispatch` and the scoped push trigger, and is enabled on `main`.
+- Changed the request batch ID to `kb-inspection-05-session-encrypted` in commit `8f92ee99fadfa2a8db2ee33ff677c21380082b80` to request a fresh run using the currently installed certificate. GitHub recorded run `47985216700`, but that run contains zero jobs and no artifact; it is not an inspection execution and must not be counted as one.
+- Confirmed the current session has the matching private key and public certificate for the certificate now embedded in the workflow. The current certificate is valid 2026-12-08 04:03:51 UTC through 2026-12-10 04:03:51 UTC.
+- The connected GitHub actions expose repository writes, run/job reads, artifact downloads and reruns, but no manual workflow-dispatch operation. Repository commits made through this connection have produced zero-job workflow records for this inspection workflow. The remaining required action is a real manual dispatch from GitHub Actions UI (workflow: **Temporary Cybersecurity Knowledge Base Inspection**, branch: `main`). Once that run completes with an `inspect` job and a fresh encrypted artifact, decrypt it with the session-held key and continue source-grounded inspection.
+- The comprehensive reconstruction remains IN PROGRESS. Do not infer source contents from filenames or treat a zero-job run as execution.

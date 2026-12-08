@@ -1,0 +1,189 @@
+{
+  "batch_id": "kb-inspection-10-ten-materials",
+  "upstream_repository": "Mr-Infect/cyber-security-books",
+  "upstream_ref": "master",
+  "inspection_method": "Retrieve only the ten explicitly listed Git LFS PDFs; verify SHA-256 against the target manifest OIDs; extract page-indexed text from the initial pages and first matching context windows for the listed search terms; upload only page-limited text and metadata as a short-lived readable GitHub Actions artifact. Do not upload source PDFs or commit extracted text.",
+  "sources": [
+    {
+      "path": "cryptography/A Introduction to Modern Cryptography.pdf",
+      "sha256": "1d45e22df27fa62029e3f8d520b054f6c6158a7faa05f83c25b7d57572f1f5a2",
+      "inspect_pages": 8,
+      "find_terms": [
+        "cryptographic security",
+        "adversary",
+        "encryption",
+        "security definition",
+        "proof",
+        "key"
+      ],
+      "lfs_pattern": "cryptography/A Introduction to Modern Cryptography.pdf",
+      "find_after_page": 8,
+      "context_before": 2,
+      "context_after": 10
+    },
+    {
+      "path": "cryptography/Understanding Cryptography.pdf",
+      "sha256": "ddffaf5885836e670f98888b4b2d22ee1791b82cfbb097e98737996f9549ddd6",
+      "inspect_pages": 8,
+      "find_terms": [
+        "symmetric encryption",
+        "public-key cryptography",
+        "hash functions",
+        "digital signatures",
+        "cryptographic protocols",
+        "security"
+      ],
+      "lfs_pattern": "cryptography/Understanding Cryptography.pdf",
+      "find_after_page": 8,
+      "context_before": 2,
+      "context_after": 10
+    },
+    {
+      "path": "cybersecurity/2021-12-08-Legal-Loopholes-and-Data-for-Dollars-Report-final.pdf",
+      "sha256": "3ebdcf737e96613c9ef3df1dd05b17eab1663a8330406b7ad77ca6fcd3004df9",
+      "inspect_pages": 8,
+      "find_terms": [
+        "data privacy",
+        "data brokers",
+        "legal framework",
+        "data breach",
+        "consumer protection",
+        "surveillance"
+      ],
+      "lfs_pattern": "cybersecurity/2021-12-08-Legal-Loopholes-and-Data-for-Dollars-Report-final.pdf",
+      "find_after_page": 8,
+      "context_before": 2,
+      "context_after": 10
+    },
+    {
+      "path": "cybersecurity/A Platform for Confidentiality-Preserving, Trustworthy, and Performant Smart Contracts.pdf",
+      "sha256": "2e130343aba35e1d6885dcd86d8490bbbc07f776a34ef4b045e8787de592dc46",
+      "inspect_pages": 8,
+      "find_terms": [
+        "confidentiality",
+        "trustworthy",
+        "privacy",
+        "smart contracts",
+        "security",
+        "performance"
+      ],
+      "lfs_pattern": "cybersecurity/A Platform for Confidentiality-Preserving, Trustworthy, and Performant Smart Contracts.pdf",
+      "find_after_page": 8,
+      "context_before": 2,
+      "context_after": 10
+    },
+    {
+      "path": "darknet/A Model for Detecting Tor Encrypted Traffic using Supervised Machine Learning.pdf",
+      "sha256": "a7b752429312aaabbd6d672978eefd54920065e262bd7705a9ffa9d963dca4c7",
+      "inspect_pages": 8,
+      "find_terms": [
+        "encrypted traffic",
+        "classification",
+        "machine learning",
+        "dataset",
+        "evaluation",
+        "false positive"
+      ],
+      "lfs_pattern": "darknet/A Model for Detecting Tor Encrypted Traffic using Supervised Machine Learning.pdf",
+      "find_after_page": 8,
+      "context_before": 2,
+      "context_after": 10
+    },
+    {
+      "path": "ethical-hacking/Advanced Penetration Testing. Hacking the World’s Most Secure Networks.pdf",
+      "sha256": "aa971f3c1841e3180b2622399a2069ed84b1e59533fde4acc4c592318429b26f",
+      "inspect_pages": 8,
+      "find_terms": [
+        "authorization",
+        "scope",
+        "rules of engagement",
+        "risk assessment",
+        "reporting",
+        "defensive controls"
+      ],
+      "lfs_pattern": "ethical-hacking/Advanced Penetration Testing. Hacking the World’s Most Secure Networks.pdf",
+      "find_after_page": 8,
+      "context_before": 2,
+      "context_after": 10
+    },
+    {
+      "path": "forensics/A Basic Manual on the Detection And Investigation of the Laundering of Crime Proceeds Using Virtual Currencies.pdf",
+      "sha256": "d72c7178fd5b6030ee6d6c044d1c97200887db0c76b94a489bf7b4896edc8402",
+      "inspect_pages": 8,
+      "find_terms": [
+        "detection",
+        "investigation",
+        "virtual currencies",
+        "indicators",
+        "evidence",
+        "reporting"
+      ],
+      "lfs_pattern": "forensics/A Basic Manual on the Detection And Investigation of the Laundering of Crime Proceeds Using Virtual Currencies.pdf",
+      "find_after_page": 8,
+      "context_before": 2,
+      "context_after": 10
+    },
+    {
+      "path": "linux/A cryptographic file system for unix.pdf",
+      "sha256": "4dd791759dc7492712d1e0d863e92fe3bf4f091901f4177c839f2fa57a19eb9b",
+      "inspect_pages": 8,
+      "find_terms": [
+        "cryptographic file system",
+        "encryption",
+        "key management",
+        "access control",
+        "integrity",
+        "Unix"
+      ],
+      "lfs_pattern": "linux/A cryptographic file system for unix.pdf",
+      "find_after_page": 8,
+      "context_before": 2,
+      "context_after": 10
+    },
+    {
+      "path": "network/A Practical Guide to Advanced Networking.pdf",
+      "sha256": "5879225755ccf1af7436d9bd318a072b08060b0e75086ebb3977b691b2281148",
+      "inspect_pages": 8,
+      "find_terms": [
+        "network architecture",
+        "routing",
+        "protocols",
+        "network security",
+        "monitoring",
+        "troubleshooting"
+      ],
+      "lfs_pattern": "network/A Practical Guide to Advanced Networking.pdf",
+      "find_after_page": 8,
+      "context_before": 2,
+      "context_after": 10
+    },
+    {
+      "path": "web/Anonymous_Webs_of_Trust.pdf",
+      "sha256": "2ffaacb1e01bf505744da2ee5bca513ca329a389664bfd5cace8c29bdcd8aba2",
+      "inspect_pages": 8,
+      "find_terms": [
+        "trust",
+        "identity",
+        "authentication",
+        "anonymity",
+        "reputation",
+        "privacy"
+      ],
+      "lfs_pattern": "web/Anonymous_Webs_of_Trust.pdf",
+      "find_after_page": 8,
+      "context_before": 2,
+      "context_after": 10
+    }
+  ],
+  "handling": {
+    "source_repository_read_only": true,
+    "source_pdfs_uploaded": false,
+    "plaintext_page_limited_artifact": true,
+    "repository_commit_of_extracted_text": false,
+    "artifact_retention_days": 1,
+    "encryption": "none; no decryption key required",
+    "expected_artifact": "cybersecurity-kb-inspection-batch-06"
+  },
+  "extraction_focus": "Source-grounded defensive, authorized, analytical, governance and forensic knowledge only. For ethical-hacking, darknet and financial-crime materials, exclude operational instructions for unauthorized access, credential theft, exploitation, malware deployment, persistence, evasion or criminal activity. Focus on authorization, scope, risk, controls, detection, evaluation, evidence integrity, investigation boundaries, privacy, security properties and stated limitations. Preserve source dates, jurisdictions, study datasets and technical assumptions.",
+  "execution_nonce": "batch-10-ten-materials-2026-12-08"
+}

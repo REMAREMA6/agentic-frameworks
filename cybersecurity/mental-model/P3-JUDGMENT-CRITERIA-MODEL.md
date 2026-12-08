@@ -3,7 +3,7 @@
 - Phase: P3 — Analyze
 - Input: accepted P2 Extraction Log and Batches 05–10, EX-001–EX-152
 - Evidence scope: selected pages from sixty-one partially inspected PDFs
-- Status: prior P3 PASS for EX-001–EX-129 in run 48000471431; Batch 10 extension pending independent P3 gate
+- Status: P3 PASS for 61 partially inspected PDFs / EX-001–EX-152 in run 48009075596
 - Boundary: source-grounded criteria for evaluating choices and results; not a universal maturity scale or complete standard.
 
 A criterion is a question used to judge whether a proposed choice, method or conclusion fits its purpose. Criteria are not weighted or ranked unless a source supplies a local scoring approach. The NSM impact × probability score is a subjective threat-prioritization aid, not an overall security-effectiveness score.
@@ -714,4 +714,16 @@ The judgment-criteria model now covers 34 partially inspected PDFs and EX-001–
 - Firewall policy/logging is not the same as complete intrusion detection.
 - Key validity is not the same as trust in the key owner; stronger trust disclosure may reduce anonymity.
 
-**Status note:** JC-64–JC-73 are working P3 criteria derived from the P2-accepted Batch 10 records. They remain pending the independent P3 gate for 61 PDFs / EX-001–EX-152.
+**Status note:** JC-64–JC-73 passed the independent P3 gate for 61 PDFs / EX-001–EX-152 in run `48009075596`.
+
+
+## Final P3 gate result — Batch 10
+
+- Run: [48009075596](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48009075596)
+- Traceability: PASS
+- Cognitive Content: PASS
+- Domain Relevance: PASS
+- Missing judges: none
+- Majority voting: prohibited
+- Consolidated P3 status: **PASS** for 61 partially inspected PDFs / EX-001–EX-152.
+- Full 649-PDF catalogue reconstruction remains IN PROGRESS.

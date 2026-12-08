@@ -110,7 +110,7 @@ The cross-source demands above are organizing patterns, not a single procedure. 
 
 ## 6. Provenance
 
-The Mental Model is synthesized from the three expanded P3 analysis models, which group accepted P2 extraction records EX-001–EX-063 from fifteen partially inspected PDFs. Each cognitive-demand row points to exact P2 record IDs and page locations; the original five-source records are in P2-EXTRACTION-LOG.md and Batch 05 records EX-041–EX-063 are in P2-EXTRACTION-BATCH-05.md.
+The Mental Model is synthesized from the three expanded P3 analysis models, which group accepted P2 extraction records EX-001–EX-085 from twenty-five partially inspected PDFs. Each cognitive-demand row points to exact P2 record IDs and page locations; the original five-source records are in P2-EXTRACTION-LOG.md, Batch 05 records EX-041–EX-063 are in P2-EXTRACTION-BATCH-05.md, and Batch 06 records EX-064–EX-085 are in P2-EXTRACTION-BATCH-06.md.
 
 Primary evidence paths:
 - cybersecurity/mental-model/P2-EXTRACTION-LOG.md
@@ -241,7 +241,7 @@ SRC-057's inspected pages are front matter/contents only; SRC-058 is architectur
 
 ## 10. Expanded sample gate results
 
-- P2 expanded sample: [47987453014](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47987453014) — Traceability PASS, Cognitive Content PASS, Domain Relevance PASS.
-- P3 expanded sample: [47987961850](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47987961850) — Traceability PASS, Cognitive Content PASS, Domain Relevance PASS.
-- P4 expanded sample: [47988447622](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47988447622) — Traceability PASS, Cognitive Content PASS, Domain Relevance PASS.
+- P2 expanded sample: [47990159815](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47990159815) — Traceability PASS, Cognitive Content PASS, Domain Relevance PASS.
+- P3 expanded sample: [47990593708](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47990593708) — Traceability PASS, Cognitive Content PASS, Domain Relevance PASS.
+- Earlier P4 run [47988447622](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47988447622) validated only the previous fifteen-PDF / 63-record artifact; it is not acceptance evidence for this expanded 25-PDF / 85-record model. A fresh P4 gate is required.
 - All three expanded phase gates apply to twenty-five partially inspected PDFs and EX-001–EX-085 only; they do not establish full 651-entry catalogue coverage.

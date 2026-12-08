@@ -2,7 +2,7 @@
 
 - **Subject:** Cybersecurity Kit Knowledge Base
 - **Phase:** P2 — Extract
-- **Status:** PRIOR P2 GATE PASSED FOR THE ORIGINAL 5-PDF / 40-RECORD SAMPLE; Batch 05 adds 10 more partially inspected PDFs and 23 records, pending a new independent P2 judge gate
+- **Status:** P2 GATE PASSED FOR THE EXPANDED 15-PDF / 63-RECORD SAMPLE (run 47987453014); all fifteen PDFs remain partial inspections and the 651-entry catalogue is not exhaustively covered
 - **Authorized by:** User approval on 2026-12-07 to admit the P1 Source Map into P2 despite the Cognitive Content judge's FAIL
 - **P1 judge run:** `47839877628`
 - **P1 disposition:** User-admitted to P2. Original judge verdicts remain unchanged: Traceability PASS, Cognitive Content FAIL, Domain Relevance PASS.
@@ -912,3 +912,20 @@ GitHub Actions run [47986480743](https://github.com/REMAREMA6/agentic-frameworks
 - The source catalogue remains read-only. The ten PDFs were only partially inspected; no claim of full-book review is made.
 - The earlier P2 judge result (run `47869065249`) remains valid for the original five-PDF / 40-record package only. Batch 05 is not yet judge-accepted and must be included in a fresh three-judge P2 run before promotion to P3.
 - The source catalogue's licensing uncertainty remains unresolved; repository outputs contain derived summaries and page references only.
+
+
+## 8. Expanded P2 independent judge result — run 47987453014
+
+The expanded fifteen-PDF / 63-record basis was evaluated by three independent judges using the dedicated Actions workflow. The run [47987453014](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47987453014) completed successfully.
+
+| Judge | Verdict | Evidence basis |
+|---|---|---|
+| Traceability | **PASS** | Run 47986480743, ten hash-verified PDFs, EX-041–EX-063 and the fifteen-source / 63-record total trace to the P2 log and Batch 05 file |
+| Cognitive Content | **PASS** | Decision-point maps, decision/rationale/boundary fields, analyst synthesis, what-if probes and cross-source trade-offs are present |
+| Domain Relevance | **PASS** | The new ten-source batch and resulting 23 records align with the declared P2 extraction scope |
+ 
+- Missing judges: none.
+- Majority voting: prohibited; all three independent judges returned PASS.
+- Consolidated gate status: **PASS**.
+- This gate accepts the expanded sample only. It does not certify complete coverage of all 651 catalogue entries, and it does not mean any of the fifteen PDFs was read cover to cover.
+

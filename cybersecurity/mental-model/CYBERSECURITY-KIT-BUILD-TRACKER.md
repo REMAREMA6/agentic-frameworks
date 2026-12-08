@@ -6,7 +6,7 @@
 **Execution agent:** `mental-model-agent`  
 **Repository output path:** `cybersecurity/mental-model/`  
 **Tracker status:** IN PROGRESS  
-**Last updated:** 2026-12-07
+**Last updated:** 2026-12-08
 
 ## 1. Overall progress
 
@@ -159,3 +159,36 @@ On resume:
 ## 8. Final completion
 
 The tracker must remain `IN PROGRESS` until all phases and gates are complete. No phase or final validation may be marked complete based solely on a draft artifact.
+
+
+## 9. Ten-material batch execution
+
+**Execution protocol:** `cybersecurity/mental-model/TEN-MATERIAL-BATCH-EXECUTION-PROTOCOL.md`
+
+- [x] User-approved processing batch size: 10 catalogue PDF entries.
+- [x] Documented batch completion criteria, per-material tracking, duplicate handling, verification, evidence, gate requirements, and stop/resume rules.
+- [x] Confirmed the catalogue contains 651 manifest entries, including two root metadata files and 649 PDF catalogue entries.
+- [x] Recorded that the manifest's first ten PDF entries include two CompTIA paths sharing one LFS OID; preserve both catalogue records and do not download identical bytes twice.
+- [ ] B001 — first ten PDF catalogue entries: NOT STARTED.
+- [ ] B001 retrieval, PDF verification, content inspection, extraction, validation, and artifact checkpoint: NOT STARTED.
+
+**Batch sizing clarification:** Ten is the processing batch size. The user's mention of 25-material groups does not change this. The current manifest/tracker establishes 651 total entries, not a separate 25-item processing unit. The two root metadata entries are not counted as PDF materials. Recalculate the total batch count only if inventory verification changes the PDF count.
+
+**Current phase dependency:** B001 is reserved but cannot start until the P1 Source Map gate passes. P1 remains IN PROGRESS and its gate remains BLOCKED. The next action is live execution of the three independent P1 judges.
+
+## 10. Session log — 2026-12-08
+
+| Session | Date | Work completed | Current position | Next action |
+|---|---|---|---|---|
+| 6 | 2026-12-08 | Re-verified working branch head; re-read current tracker, Source Map, manifest beginning, knowledge-base README, Mental Model Agent recipe and gate skill; confirmed judge workflow exists on default branch and reusable runner/dispatcher files exist on working branch; created ten-material batch execution protocol | P1 gate remains BLOCKED; B001 not started; batch protocol committed | Dispatch the P1 Source Map to the three independent GitHub Actions judges, inspect all individual verdicts and consolidated report, and resolve any disagreement before P2 |
+
+## 11. Current exact checkpoint
+
+- Working branch: `cybersecurity-mental-model-p1`
+- Latest protocol commit: `051daa6d5e1f16b8a0a8edc645fe7e2d3cee8b0a`
+- Batch protocol: `cybersecurity/mental-model/TEN-MATERIAL-BATCH-EXECUTION-PROTOCOL.md`
+- P1: IN PROGRESS
+- P1 gate: BLOCKED — live judge results not yet verified
+- P2: NOT STARTED
+- B001: NOT STARTED
+- Next action: execute the P1 gate; do not retrieve or extract B001 before P1 passes.

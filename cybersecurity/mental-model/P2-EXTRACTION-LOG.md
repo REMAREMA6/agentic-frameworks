@@ -1095,8 +1095,9 @@ Batch 10 adds EX-130–EX-152. Its 23 records, source-specific page anchors, dec
 - Previous accepted P2 basis: 51 partially inspected PDFs / EX-001–EX-129; PASS in run `48000000463`.
 - Batch 10 working basis: 61 partially inspected PDFs / EX-001–EX-152.
 - Batch 10 P2 gate: PASS — Traceability PASS, Cognitive Content PASS, Domain Relevance PASS; no missing judges; majority voting prohibited (run `48008154340`).
-- P3 and P4 remain accepted only for the previous 51-PDF / 129-record basis until their expanded gates pass.
-- Do not begin Batch 11 until the Batch 10 P2 gate and subsequent P3/P4 gates pass.
+- P3 passed for the expanded 61-PDF / 152-record basis in run `48009075596`.
+- P4 passed for the expanded 61-PDF / 152-record basis in final corrected run `48010304648`.
+- Batch 10 is complete. Batch 11 has not started and awaits the user's instruction to continue.
 
 
 ### 3.10 Batch 10 P2 gate — unanimous PASS
@@ -1110,7 +1111,7 @@ Batch 10 adds EX-130–EX-152. Its 23 records, source-specific page anchors, dec
 | Cognitive Content | PASS |
 | Domain Relevance | PASS |
 
-No judges were missing. Majority voting was prohibited. The gate accepted the expanded P2 basis of 61 partially inspected PDFs / EX-001–EX-152. P3 and P4 must now be extended and independently validated for this basis. Batch 11 remains blocked until both expanded gates pass.
+No judges were missing. Majority voting was prohibited. The gate accepted the expanded P2 basis of 61 partially inspected PDFs / EX-001–EX-152. P3 passed in run `48009075596` and final corrected P4 passed in run `48010304648` for the same basis. Batch 10 is complete; Batch 11 remains unstarted pending the user's instruction to continue.
 
 
 ### 3.11 Batch 10 P3/P4 completion

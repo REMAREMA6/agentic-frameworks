@@ -4,8 +4,8 @@
 - **Date:** 2026-12-08
 - **Accepted P2 gate:** [47990159815](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47990159815), unanimous PASS
 - **Accepted P3 gate:** [47990593708](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47990593708), unanimous PASS
-- **Evidence boundary:** twenty-five partially inspected PDFs; 85 accepted extraction records, EX-001–EX-085
-- **Status:** ACCEPTED for the current 25-PDF / 85-record sample; not a complete reconstruction of the 651-entry catalogue.
+- **Current evidence boundary:** sixty-one partially inspected PDFs; 152 accepted P2 extraction records, EX-001–EX-152
+- **Status:** previous P3 basis accepted for 51 PDFs / EX-001–EX-129; Batch 10 extension is pending the independent P3 gate for 61 PDFs / EX-001–EX-152.
 
 ## Work performed
 
@@ -97,3 +97,22 @@ The previous P3 PASS in run 47997959187 remains historical for 43 PDFs / EX-001�
 ## Final gate result — Batch 09
 
 Run [48000471431](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48000471431) returned Traceability PASS, Cognitive Content PASS and Domain Relevance PASS. No judges were missing; majority voting was prohibited. P3 is accepted for fifty-one partially inspected PDFs / EX-001–EX-129.
+
+
+## Batch 10 P3 extension — working models ready, gate pending
+
+P2 Batch 10 passed unanimously in run [48008154340](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48008154340), accepting EX-130–EX-152 from ten additional SHA-256-verified, partially inspected PDFs. The three P3 models have been extended with:
+
+- cryptographic key secrecy, authenticated public-key identity binding, weakest-link analysis and key-length limits;
+- data-broker provenance, re-identification risk, procurement-label ambiguity and public-record sampling limitations;
+- threshold decryption membership changes, retained shares and revocation assumptions;
+- Tor traffic-fingerprinting threat models, ground-truth requirements and cross-validation/generalization limits;
+- measured versus inferred AS/IX network paths and privacy/availability trade-offs;
+- high-level APT resilience, compliance limitations and corroboration of indicators;
+- virtual-currency classification, off-chain evidence and jurisdictional/legal boundaries;
+- Linux firewall/IDS complementary roles and historical tool boundaries; and
+- distinction between key validity and signer trust, plus zero-knowledge trust proofs and anonymity leakage.
+
+The extension adds CS-50–CS-57, D-65–D-74 and JC-64–JC-73. It preserves source-specific branches and historical/jurisdictional limitations rather than creating one universal cybersecurity workflow.
+
+**Current scope:** 61 partially inspected PDFs / EX-001–EX-152. The previous P3 PASS in run 48000471431 remains valid only for 51 PDFs / EX-001–EX-129. A fresh three-judge P3 gate is required. No direct SME elicitation or full-PDF reading is claimed. Batch 11 must wait for the expanded P3 and P4 gates.

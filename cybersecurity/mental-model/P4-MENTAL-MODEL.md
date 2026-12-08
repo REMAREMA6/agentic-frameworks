@@ -3,7 +3,7 @@
 - **Subject:** Cybersecurity Kit knowledge base
 - **Subject slug:** cybersecurity-kit
 - **Phase:** P4 — Represent
-- **Status:** working P4 extension for 71 partially inspected PDFs / EX-001–EX-180; prior P4 PASS for 61 PDFs / EX-001–EX-152 in final corrected run 48010304648; expanded P4 gate pending
+- **Status:** working P4 extension for 71 partially inspected PDFs / EX-001–EX-180; prior P4 PASS for 61 PDFs / EX-001–EX-152 in final corrected run 48010304648; Batch 11 P4 pass run 48017363783 is provisional pending taxonomy correction and fresh revalidation
 - **Evidence boundary:** 180 page-traceable extraction records from seventy-one partially inspected PDFs
 - **Coverage boundary:** provisional model of the inspected sample; not a model of all 651 catalogue entries or one unified cybersecurity expert.
 
@@ -240,46 +240,6 @@ The cross-source demands above are organizing patterns, not a single procedure. 
 ### 3.31 Text analytics and model evaluation
 - Preserve corpus and transformation provenance; evaluate class-level performance and sample support.
 - Evidence: EX-128–EX-129; Applied Text Analysis with Python PDF pp. 5–8, 20–50, 58–95, 106–115; P2 Batch 09.
-
-### 3.32 Firewall performance and inspection coverage
-- Evaluate policy complexity and processing capacity together; distinguish rule correctness from traffic actually inspected.
-- Evidence: EX-153–EX-154; SRC-097 PDF pp. 2–3, 10; P2 Batch 11.
-
-### 3.33 Cyber-physical timing and safety
-- Model delayed control data as a threat; distinguish stability from safety and preserve the simulation assumptions behind mitigation.
-- Evidence: EX-155–EX-158; SRC-098 PDF pp. 1–3, 5, 8–11; P2 Batch 11.
-
-### 3.34 GnuPG message protection and authenticity
-- Separate encryption from authentication and other properties; match user interaction to threat model and verify sender/message context.
-- Evidence: EX-159–EX-162; SRC-099 PDF pp. 9–13, 100–103, 110–112; P2 Batch 11.
-
-### 3.35 Tor censorship and bridge reachability
-- Preserve observation date, geography, relay type and measurement conditions when evaluating blocking.
-- Evidence: EX-163–EX-164; SRC-100 PDF pp. 1–7; P2 Batch 11.
-
-### 3.36 Privacy-preserving guard selection
-- Evaluate worst-case information leakage and repeated-observation composition alongside routing resilience.
-- Evidence: EX-165–EX-167; SRC-101 PDF pp. 1–6, 10–16; P2 Batch 11.
-
-### 3.37 SSD forensic acquisition
-- Establish the host/storage path and controller behavior before estimating deleted-data recoverability.
-- Evidence: EX-168–EX-170; SRC-102 PDF pp. 3–6, 8, 12–19; P2 Batch 11.
-
-### 3.38 Linux packet filtering and connection tracking
-- Trace Netfilter hooks, tables and chains; inspect rule order and policy; distinguish packet matches from connection state.
-- Evidence: EX-171–EX-173; SRC-103 PDF pp. 6–15, 32–34; P2 Batch 11.
-
-### 3.39 Application-layer routing and defensive-control side effects
-- Consider how denial-of-service controls may affect route selection and availability; retain the poster's preliminary status.
-- Evidence: EX-174–EX-175; SRC-104 PDF pp. 1–2; P2 Batch 11.
-
-### 3.40 Website fingerprinting and RBP
-- Distinguish encrypted payloads from observable traffic metadata; evaluate the proposed defense with scenario-specific overhead.
-- Evidence: EX-176–EX-178; SRC-105 PDF pp. 1–4, 10–13; P2 Batch 11.
-
-### 3.41 Side-channel cryptanalysis and implementation security
-- Assess observable implementation leakage separately from the mathematical primitive.
-- Evidence: EX-179–EX-180; SRC-106 PDF pp. 1–3, 12–13; P2 Batch 11.
 
 ## 4. Relationships and non-equivalences
 

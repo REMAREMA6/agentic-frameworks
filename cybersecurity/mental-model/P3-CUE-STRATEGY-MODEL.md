@@ -571,3 +571,105 @@ The P3 models now cover 34 partially inspected PDFs and EX-001–EX-103. The ear
 - Missing judges: none
 - Majority voting: prohibited
 - Consolidated P3 status: **PASS** for 43 partially inspected PDFs / EX-001–EX-115.
+
+
+## 14. Batch 09 extension — accepted P2 evidence (run 48000000463)
+
+### CS-42 — Coordinate cross-team strategy through explicit ownership and capability visibility
+
+**Cues:** multiple teams work on the same threat area; responsibilities overlap; training, tools or objectives are fragmented.
+
+**Strategy:** define shared objectives, assign ownership, make capability and training resources visible, and review overlap and duplication across teams.
+
+**Evidence:** EX-116–EX-117; P2 Batch 09, SRC-079, PDF pp. 2–3, 9–20, 22–28, 39–43.
+
+**Boundary:** findings come from a redacted 2020 U.S. DOJ OIG audit of the FBI; do not treat its recommendations as a universal organizational template.
+
+### CS-43 — Separate intervention activity from durable ecosystem outcomes
+
+**Cues:** a takedown or disruption is treated as proof of deterrence; activity is measured through incomplete forum discussions; user identity or truthfulness is unknown.
+
+**Strategy:** distinguish immediate disruption, observed reaction, possible displacement and durable reduction in harmful activity. Combine quantitative indicators with qualitative interpretation and state data limitations.
+
+**Evidence:** EX-118–EX-119; P2 Batch 09, SRC-080, PDF pp. 1–5, 8–10.
+
+**Boundary:** the Reddit-based study is historical and cannot establish population-wide causal effects.
+
+### CS-44 — Treat ethical testing as remediation-oriented work and validate scanner output
+
+**Cues:** a scanner alert is treated as a confirmed vulnerability; testing output is valued over remediation; the report omits the security property affected.
+
+**Strategy:** keep testing within authorized and client-defined boundaries, validate alerts, and explain how findings affect confidentiality, integrity or availability.
+
+**Evidence:** EX-120–EX-121; P2 Batch 09, SRC-081, PDF pp. 13, 21–27, 94–95.
+
+**Boundary:** the source is a 2021 certification guide; only ethical and defensive framing is represented.
+
+### CS-45 — Troubleshoot by narrowing the fault domain and testing one change at a time
+
+**Cues:** multiple changes are made simultaneously; symptoms are treated as root causes; the operator lacks a known baseline or change record.
+
+**Strategy:** define the symptom, gather evidence, divide the system into testable areas, check recent changes, test one variable at a time and verify the fix.
+
+**Evidence:** EX-122; P2 Batch 09, SRC-082, PDF pp. 20–45, 61–90.
+
+**Boundary:** operations troubleshooting examples are not a cybersecurity incident-response standard.
+
+### CS-46 — Interpret mobile messaging artifacts in application and device context
+
+**Cues:** an examiner assumes E2EE means no local plaintext; app-specific data stores are ignored; findings from one client/version are generalized to all clients.
+
+**Strategy:** identify the exact app, version and device environment; preserve state; examine app-specific data stores and correlate artifacts with timestamps and other evidence.
+
+**Evidence:** EX-123; P2 Batch 09, SRC-083, PDF pp. 1–4, 10–13.
+
+**Boundary:** the study covers two apps on Android 9 and explicitly limits generalization.
+
+### CS-47 — Combine asset-impact risk analysis with sensor-visibility analysis
+
+**Cues:** risk is assessed without considering recovery cost or non-physical assets; an IDS is assumed to see all internal traffic regardless of placement.
+
+**Strategy:** identify physical, intellectual, time and perception assets; assess likelihood, impact and recovery cost; map the traffic each sensor can actually observe and address blind spots.
+
+**Evidence:** EX-124–EX-125; P2 Batch 09, SRC-084, PDF pp. 14–16, 175–178.
+
+**Boundary:** the 2001 source's products and numeric examples are historical; current network architectures require validation.
+
+### CS-48 — Evaluate privacy defenses against an informed attacker and real deployment constraints
+
+**Cues:** a defense is tested only against an unaware classifier; bandwidth/latency cost is omitted; offline success is treated as live readiness.
+
+**Strategy:** test against an attacker trained on defended traffic, report both attack performance and overhead, and assess the data/latency requirements for live deployment.
+
+**Evidence:** EX-126–EX-127; P2 Batch 09, SRC-085, PDF pp. 1–5, 13–14, 17–18.
+
+**Boundary:** the paper is an experimental 2020 research defense; results are dataset/model-specific.
+
+### CS-49 — Make text analytics reproducible from corpus through model evaluation
+
+**Cues:** a classifier is selected without describing the corpus; preprocessing is implicit; aggregate accuracy hides poor performance on rare classes.
+
+**Strategy:** define corpus provenance, make preprocessing and feature transformation explicit, use held-out/cross-validation evaluation, inspect class-level precision/recall/F1 and record support.
+
+**Evidence:** EX-128–EX-129; P2 Batch 09, SRC-086, PDF pp. 5–8, 20–50, 58–95, 86–95, 106–115.
+
+**Boundary:** the book is general text analytics; its application to security documents is a transfer, not a source claim.
+
+## 15. Additional source-specific branches
+
+| Branch | Strategy focus | Evidence |
+|---|---|---|
+| Cross-team strategy governance | Shared objectives, explicit ownership, training/tool visibility and coordination | EX-116–EX-117 |
+| Intervention outcome evaluation | Separate disruption, reaction, displacement and durable effect; preserve sampling limits | EX-118–EX-119 |
+| Ethical testing and security foundations | Remediation-oriented testing, scanner validation and CIA impact | EX-120–EX-121 |
+| Operational troubleshooting | Evidence, fault isolation, one-variable tests and verification | EX-122 |
+| Mobile messaging forensics | App/version/device-specific artifact interpretation | EX-123 |
+| Risk and sensor coverage | Asset/impact/recovery analysis plus observation-point limits | EX-124–EX-125 |
+| Website-fingerprinting defense | Adaptive attacker evaluation and live deployment constraints | EX-126–EX-127 |
+| Text analytics | Corpus provenance, reproducible transformation and class-level evaluation | EX-128–EX-129 |
+
+## Expanded P3 gate result — Batch 09
+
+- P2 prerequisite: unanimous PASS for 51 PDFs / EX-001–EX-129 in run [48000000463](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48000000463).
+- P3 extension status: pending independent three-judge evaluation.
+- The previous P3 PASS in run 47997959187 remains scoped to 43 PDFs / EX-001–EX-115.

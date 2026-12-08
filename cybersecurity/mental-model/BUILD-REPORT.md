@@ -4,12 +4,12 @@
 - **Subject slug:** cybersecurity-kit
 - **Target repository:** REMAREMA6/agentic-frameworks
 - **Build date:** 2026-12-08
-- **Overall status:** IN PROGRESS — ORIGINAL COMPREHENSIVE OBJECTIVE NOT COMPLETE; P2, P3 and final corrected P4 pass for 61 partially inspected PDFs / EX-001–EX-152 (runs 48008154340, 48009075596 and 48010304648); full catalogue reconstruction remains incomplete
+- **Overall status:** IN PROGRESS — ORIGINAL COMPREHENSIVE OBJECTIVE NOT COMPLETE; P2, P3 and final corrected P4 pass for 71 partially inspected PDFs / EX-001–EX-180 (runs 48015337676, 48016252720 and 48017948361); full catalogue reconstruction remains incomplete
 - **Source catalogue:** cybersecurity/intent/knowledge-base/
 
 ## 1. Build summary
 
-This report documents preliminary work on a selected sample of the Cybersecurity Kit catalogue. It does **not** fulfill the user's original requirement for a comprehensive, source-grounded Mental Model of the actual Kit. The original brief requires reconstruction of the knowledge architecture, concepts, relationships, methods, decisions, judgment criteria, reasoning patterns, agent application and boundaries. Seventy-one PDFs are now partially inspected and 180 page-traceable working records have been drafted. The accepted P2/P3/P4 basis remains 61 PDFs / EX-001–EX-152, with P2/P3/P4 passing in runs 48008154340, 48009075596 and 48010304648. New Execution Batch 2 / repository Batch 11 adds ten verified partial inspections and 28 working records EX-153–EX-180; its P2 gate is pending, so the new records are not yet accepted for P3. the previous 51-PDF / 129-record P4 pass in run 48000883909 is historical. The remaining catalogue content and the Kit's agent-facing behavior have not been comprehensively reconstructed. The earlier claim that the requested build was complete was incorrect and is withdrawn. See `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`.
+This report documents preliminary work on a selected sample of the Cybersecurity Kit catalogue. It does **not** fulfill the user's original requirement for a comprehensive, source-grounded Mental Model of the actual Kit. The original brief requires reconstruction of the knowledge architecture, concepts, relationships, methods, decisions, judgment criteria, reasoning patterns, agent application and boundaries. Seventy-one PDFs are now partially inspected and 180 page-traceable working records have been drafted. The accepted P2/P3/P4 basis is now 71 PDFs / EX-001–EX-180, with P2/P3/final corrected P4 passing in runs 48015337676, 48016252720 and 48017948361. New Execution Batch 2 / repository Batch 11 adds ten verified partial inspections and 28 accepted records EX-153–EX-180. The first Batch 11 P4 pass in run 48017363783 was superseded after taxonomy correction; the corrected model passed in run 48017948361. the previous 51-PDF / 129-record P4 pass in run 48000883909 is historical. The remaining catalogue content and the Kit's agent-facing behavior have not been comprehensively reconstructed. The earlier claim that the requested build was complete was incorrect and is withdrawn. See `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`.
 
 The current sample-based artifacts are:
 1. Source Map
@@ -347,7 +347,7 @@ Ten new PDFs were retrieved and verified in Actions run [48013243694](https://gi
 | SRC-105 — RBP website fingerprinting defense | EX-176–EX-178 | 1–15 | Traffic metadata and obfuscation trade-offs |
 | SRC-106 — Side Channel Cryptanalysis of Product Ciphers | EX-179–EX-180 | 1–15 | Implementation leakage |
 
-The 28 records EX-153–EX-180 are accepted P2 evidence after unanimous three-judge PASS in run 48015337676. P3 is now accepted for 71 PDFs / EX-001–EX-180 in run 48016252720; P4 remains accepted only for the earlier 61-PDF / 152-record basis until the fresh P4 gate passes.
+The 28 records EX-153–EX-180 are accepted P2 evidence after unanimous three-judge PASS in run 48015337676. P3 is accepted for 71 PDFs / EX-001–EX-180 in run 48016252720; final corrected P4 is accepted for the same basis in run 48017948361.
 
 **Source-age and evidence limits:** the firewall and iptables references are historical; the CPS paper is a simulation study; Tor censorship and DPSelect results use 2017–2018 data; the SSD forensics paper is from 2014; the GnuPG text is from 2017; RBP is a 2021 paper with dataset-specific evaluation; the application-layer Tor poster is preliminary; and the side-channel paper concerns older product ciphers. No PDF was read cover to cover.
 
@@ -369,4 +369,16 @@ The 28 records EX-153–EX-180 are accepted P2 evidence after unanimous three-ju
 - **Traceability:** PASS; **Cognitive Content:** PASS; **Domain Relevance:** PASS.
 - **Missing judges:** none. **Majority voting:** prohibited.
 - **Gate report:** [P3-GATE-REPORT-BATCH-11.md](P3-GATE-REPORT-BATCH-11.md).
-- P4 remains accepted only for 61 PDFs / EX-001–EX-152 until the expanded P4 model passes a fresh gate.
+- P4 is accepted for 71 PDFs / EX-001–EX-180 in final corrected run 48017948361.
+
+
+## Batch 11 P4 gate result — final corrected
+
+- **P4 gate:** PASS for 71 partially inspected PDFs / EX-001–EX-180.
+- **Final corrected run:** [48017948361](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/48017948361).
+- **Traceability:** PASS; **Cognitive Content:** PASS; **Domain Relevance:** PASS.
+- **Missing judges:** none. **Majority voting:** prohibited.
+- **Final branch taxonomy:** 67 source-specific branches + 2 cross-source synthesis branches = 69 total; 70 cognitive demands.
+- **Gate report:** [P4-GATE-REPORT-BATCH-11.md](P4-GATE-REPORT-BATCH-11.md).
+- The first Batch 11 P4 PASS in run 48017363783 was superseded after duplicate domain-summary entries were removed; the corrected representation passed fresh independent validation.
+- New Execution Batch 2 / repository Batch 11 is complete for the 71-PDF / 180-record sample. The full 649-PDF catalogue remains incomplete; 578 PDFs remain outside the partial-inspection sample.

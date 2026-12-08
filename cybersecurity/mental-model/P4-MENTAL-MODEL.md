@@ -366,10 +366,10 @@ SRC-057's inspected pages are front matter/contents only; SRC-058 is architectur
 
 ## 10. Expanded sample gate results
 
-- P2 expanded sample: [47995374804](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47995374804) — Traceability PASS, Cognitive Content PASS, Domain Relevance PASS for thirty-four PDFs / EX-001–EX-103. The earlier P2 run [47990159815](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47990159815) remains historical for twenty-five PDFs / EX-001–EX-085.
-- P3 expanded sample: [47995752973](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47995752973) — Traceability PASS, Cognitive Content PASS, Domain Relevance PASS for thirty-four PDFs / EX-001–EX-103. The earlier P3 run [47990593708](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47990593708) remains historical for twenty-five PDFs / EX-001–EX-085.
+- P2 expanded sample: [47997579498](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47997579498) — Traceability PASS, Cognitive Content PASS, Domain Relevance PASS for forty-three PDFs / EX-001–EX-115. The earlier P2 runs [47995374804](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47995374804) and [47990159815](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47990159815) remain historical for their smaller bases.
+- P3 expanded sample: [47997959187](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47997959187) — Traceability PASS, Cognitive Content PASS, Domain Relevance PASS for forty-three PDFs / EX-001–EX-115. The earlier P3 runs [47995752973](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47995752973) and [47990593708](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47990593708) remain historical for their smaller bases.
 - P4 run [47992986042](https://github.com/REMAREMA6/agentic-frameworks/actions/runs/47992986042) passed for twenty-five PDFs / EX-001–EX-085 only. It is not acceptance evidence for the new thirty-four-PDF / 103-record representation; the Batch 07 P4 gate is pending.
-- The current P2/P3 gates accept thirty-four partially inspected PDFs and EX-001–EX-103. The P4 model is an extension in progress; none of these gates establishes full 651-entry catalogue coverage.
+- The current P2/P3 gates accept forty-three partially inspected PDFs and EX-001–EX-115. The P4 model is an extension in progress; none of these gates establishes full 651-entry catalogue coverage.
 
 
 ## 11. Batch 07 cognitive-demands extension — P4 gate pending

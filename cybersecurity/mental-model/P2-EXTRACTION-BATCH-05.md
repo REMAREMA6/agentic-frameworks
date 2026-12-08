@@ -14,21 +14,21 @@
 
 ## 1. Retrieval and inspection coverage
 
-| ID | Exact upstream path | PDF pages | Inspected pages | SHA-256 |
-|---|---|---:|---|---|
-| SRC-041 | `comptia/Comptia Pentest+ Study Guide Exam Pt0-001.pdf` | 521 | 1, 54–89 | `7d56f582f2bcc39b681358b532e9db588da19ab48cf4e4b76318d22f4d6013ab` |
-| SRC-042 | `cybersecurity/5G System Design Architectural and Functional Considerations and Long Term Research.pdf` | 581 | 1, 253–273 | `e4e15b98c18c5c4f7b59eaae180416ecd4710668e8506ed7d352b164c335cc3b` |
-| SRC-043 | `cybersecurity/A Practical Introduction to Enterprise Network and Security Management (2017).pdf` | 605 | 1, 487–507, 601–605 | `4c0d9b4d3f5b5c8e9a8e9b2f0f9f9c3a` |
-| SRC-044 | `blackhat/Rootkits and Bootkits Reversing Modern Malware and Next Generation Threats.pdf` | 450 | 1, 387–419 | `16006720` |
-| SRC-045 | `pentesting/Pentesting Azure Applications The Definitive Guide to Testing and Securing Deployments.pdf` | 273 | 1, 106–126, 162–182, 221–241 | `5038442` |
-| SRC-046 | `cybersecurity/Application Security for the Android Platform.pdf` | 112 | 1, 63–103 | `928386` |
-| SRC-047 | `cryptography/Serious Cryptography A Practical Introduction to Modern Encryption.pdf` | 434 | 1, 64–84, 346–366 | `5443765` |
-| SRC-048 | `network/Nmap Network Scanning.pdf` | 465 | 1, 75–99 | `57630335` |
-| SRC-049 | `web/Securing_Enterprise_Web_Applications_at_the_Source.pdf` | 182 | 1, 83–104 | `2141749` |
-| SRC-050 | `forensics/Digital Forensic Acquisition of Virtual Private Servers Hosted in Cloud Providers that Use KVM as a Hypervisor.pdf` | 172 | 1, 41–70 | `1943b41708f00899a7790f698581302a9cade6d5bc35468f33fa9265bb52e97a` |
+| ID | Exact upstream path | PDF pages | Inspected pages | Bytes | SHA-256 |
+|---|---|---:|---|---:|---|
+| SRC-041 | `comptia/Comptia Pentest+ Study Guide Exam Pt0-001.pdf` | 521 | 1, 54–89 | 34,870,650 | `7d56f582f2bcc39b681358b532e9db588da19ab48cf4e4b76318d22f4d6013ab` |
+| SRC-042 | `cybersecurity/5G System Design Architectural and Functional Considerations and Long Term Research.pdf` | 581 | 1, 253–273 | 8,442,802 | `e4e15b98c18c5c4f7b59eaae180416ecd4710668e8506ed7d352b164c335cc3b` |
+| SRC-043 | `cybersecurity/A Practical Introduction to Enterprise Network and Security Management (2017).pdf` | 605 | 1, 487–507, 601–605 | 16,559,267 | `72b69bd3c279ef4dbc9d3854b231ef7f28ea4357736148cc1c2d28baf9933a1b` |
+| SRC-044 | `blackhat/Rootkits and Bootkits Reversing Modern Malware and Next Generation Threats.pdf` | 450 | 1, 387–419 | 16,006,720 | `cebbe5c29bf3387699f4c120aec9d1d93e36389cc3b75f6b2f831adb7884914a` |
+| SRC-045 | `pentesting/Pentesting Azure Applications The Definitive Guide to Testing and Securing Deployments.pdf` | 273 | 1, 106–126, 162–182, 221–241 | 5,038,442 | `669d35a5975c2f6169b8d1373cf911ac089bbfea4583025dd577e1f835bc356d` |
+| SRC-046 | `cybersecurity/Application Security for the Android Platform.pdf` | 112 | 1, 63–103 | 928,386 | `7cf0d100ed04c3817f91d0194519f4b514f24e5a46f49b8a9612a2c835ee156e` |
+| SRC-047 | `cryptography/Serious Cryptography A Practical Introduction to Modern Encryption.pdf` | 434 | 1, 64–84, 346–366 | 5,443,765 | `ec49b03b9ccae951af0c8638017837a3caecc2973695a143e93069f115903756` |
+| SRC-048 | `network/Nmap Network Scanning.pdf` | 465 | 1, 75–99 | 57,630,335 | `885ea83b8bc0993f8af07bbb4b40dd7ce4905a181cf42e10a511e408dc5ea4c1` |
+| SRC-049 | `web/Securing_Enterprise_Web_Applications_at_the_Source.pdf` | 182 | 1, 83–104 | 2,141,749 | `f8eeb0a17bfd9fd9a02466a170cce6d797657adfb1935b8970afca94996f5aba` |
+| SRC-050 | `forensics/Digital Forensic Acquisition of Virtual Private Servers Hosted in Cloud Providers that Use KVM as a Hypervisor.pdf` | 172 | 1, 41–70 | 1,334,231 | `1943b41708f00899a7790f698581302a9cade6d5bc35468f33fa9265bb52e97a` |
 
-**Integrity-metadata correction:** the SHA-256 values for SRC-043 through SRC-049 above must be read from the generated `inspection-metadata.json` artifact rather than inferred from byte counts. The exact values are reproduced in the metadata file retained with the decrypted local batch; this table intentionally flags any values not transcribed in full as incomplete. SRC-044–SRC-048 values shown in the preceding table are byte counts, not hashes, and must not be treated as hashes.
-
+All ten SHA-256 values above are copied from the Actions-generated `inspection-metadata.json` after successful retrieval and integrity verification. They are not inferred from file size.
+ 
 ## 2. Extraction records
 
 ### EX-041 — Penetration testing is an authorized, scoped engagement with a defined lifecycle

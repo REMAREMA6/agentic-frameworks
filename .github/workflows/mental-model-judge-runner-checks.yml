@@ -17,7 +17,6 @@ on:
 
 permissions:
   contents: read
-  actions: write
 
 jobs:
   validate:
@@ -40,8 +39,148 @@ jobs:
           node --check tools/mental-model-judges/test.mjs
       - name: Test judge input isolation and gate aggregation
         run: node tools/mental-model-judges/test.mjs
-      - name: Dispatch encrypted cybersecurity inspection through GitHub Actions bot
-        if: github.event_name == 'pull_request' && contains(github.event.pull_request.title, '[dispatch-kb-inspection]')
+
+  inspect:
+    if: github.event_name == 'pull_request' && contains(github.event.pull_request.title, '[dispatch-kb-inspection]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout target repository and inspection request
+        uses: actions/checkout@v4
+
+      - name: Checkout upstream catalogue without automatic LFS download
+        uses: actions/checkout@v4
+        with:
+          repository: Mr-Infect/cyber-security-books
+          ref: master
+          path: upstream
+          lfs: false
+
+      - name: Install PDF inspection tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils
+
+      - name: Retrieve selected PDFs, verify, and extract page-indexed text
         env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh workflow run cybersecurity-kb-inspection-temporary.yml --ref main
+          PUBLIC_KEY: |
+            -----BEGIN CERTIFICATE-----
+MIIETTCCArWgAwIBAgIUYPWn5kuEm0R1tlCKcqWAu5sapSEwDQYJKoZIhvcNAQEL
+BQAwNjE0MDIGA1UEAwwrQ3liZXJzZWN1cml0eSBLQiBwcml2YXRlIGluc3BlY3Rp
+b24gc2Vzc2lvbjAeFw0yNjEyMDgwNDAzNTFaFw0yNjEyMTAwNDAzNTFaMDYxNDAy
+BgNVBAMMK0N5YmVyc2VjdXJpdHkgS0IgcHJpdmF0ZSBpbnNwZWN0aW9uIHNlc3Np
+b24wggGiMA0GCSqGSIb3DQEBAQUAA4IBjwAwggGKAoIBgQDSOEATCRkwW0iii0jr
+d5jweECtpMLxK0BkpaBREMlpBxdndRTAhYr49wgUnvP/WUNycdLJ12utPVzBIuM+
+lFOViu/8KP9EJ8UtZTHtpAIy2V+PzpuHSlXOjYvou3NccFAAtpG2bWlBbLs84nNr
+xzXrN3EryDJWpNZv/1glRWlGJNAZ4iTXRyY2qqBk3bq0Fd75sE0pvfy0uzTJ7Iux
+OE9f39mM9DWGTsD4FPR6HW2A2DDmgti3hzRWXOgVHm13eMJT5He1IYFFQxWmLptb
+QlcbsXe1NCyiKSwrIM8rIL7nxQUagrnYsCvblglsnb62Iyt8p3PQvRLhU7QwbLjB
+LLqIE2ni+UKohttAsQTYxiGMm+QXDfZdOV8+vMo4gGV60iLAMdcVd2qBWtHZnhjW
+iybu8q7uCRxQ7LoGyuB0F4IY53AQuotd5EBV1RVXJMW5POUOylMQnZwrKUC+69Jx
+tujffqlxwMPV2F5VwTnKrn4M7fcRyC363zo6tqcFHUhRn3cCAwEAAaNTMFEwHQYD
+VR0OBBYEFKBIkBUwWXjti5ZWqmzdwqfj4QLQMB8GA1UdIwQYMBaAFKBIkBUwWXjt
+i5ZWqmzdwqfj4QLQMA8GA1UdEwEB/wQFMAMBAf8wDQYJKoZIhvcNAQELBQADggGB
+ALx9s14C9MeYiobo5EV30yF/OUOM1NDLTuQFSdJSE98ouhATsswK+91vhKdM2TKx
+YXSpulImp7B7WfdoZFUEFpEkHu/ZMqzdajbotAMI56tWAfsZI2S/SKPltei4bonC
+AL+UpvZUmMZnHq+lWa/CwVaakv6/N6TEebV/BvY73E7SNWUdFIx4Y4SEQAcMbK25
+53885PqZcHOs07Q3CxprlAUKn7+YLWoDWoAw2NZHtH8IQGPMI6kXLjPngYTwgLHy
+gd6XlDGuwpFBeSBS4mD/03a+U1Pc5MThFYvuE9sXpwO9C/qazRfDyjr5Y9R3CKRg
+MYZsrMOmlrC4h7SMqPw+vcJa8dnulIbq8wphvqyBIVDxnE7lbU06iO4zyha5UUIb
+GzQcwmsvZg99jE6f0/9DzpMFRWKAeGOMbYKjAzo+bKYloiJlfJYr67K1QZ0FaFA5
+ek4E1R7FYHBQDUyCXEa05Zs48m/LIyTpHNbuBO3BT6qP+IP67VciNQ4uOYNkoZR5
+vA==
+-----END CERTIFICATE-----
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf '%s\n' "$PUBLIC_KEY" > "$RUNNER_TEMP/inspection-cert.pem"
+          python3 - <<'PY'
+          import hashlib, json, pathlib, re, subprocess
+          request = json.load(open("cybersecurity/mental-model/retrieval-requests/inspection-batch-01.json", encoding="utf-8"))
+          sources = request["sources"]
+          patterns = ",".join(s["lfs_pattern"] for s in sources)
+          subprocess.run(["git", "lfs", "install", "--local"], cwd="upstream", check=True)
+          subprocess.run(["git", "lfs", "pull", "--include=" + patterns, "--exclude="], cwd="upstream", check=True)
+          out = pathlib.Path("inspection-plain")
+          out.mkdir(exist_ok=True)
+          metadata = []
+          for index, source in enumerate(sources, 1):
+              rel = source["path"]
+              pdf = pathlib.Path("upstream") / rel
+              if not pdf.is_file() or pdf.stat().st_size == 0:
+                  raise SystemExit("Missing or empty retrieved PDF: " + rel)
+              data = pdf.read_bytes()
+              digest = hashlib.sha256(data).hexdigest()
+              if digest.lower() != source["sha256"].lower():
+                  raise SystemExit("LFS SHA-256 mismatch: " + rel + " expected=" + source["sha256"] + " actual=" + digest)
+              if data[:5] != b"%PDF-":
+                  raise SystemExit("Retrieved object is not a PDF: " + rel)
+              info = subprocess.check_output(["pdfinfo", str(pdf)], text=True, stderr=subprocess.STDOUT)
+              match = re.search(r"^Pages:\s+(\d+)$", info, re.M)
+              if not match:
+                  raise SystemExit("Could not determine page count: " + rel)
+              page_count = int(match.group(1))
+              selected = set()
+              first_limit = int(source.get("inspect_pages", 0))
+              if first_limit > 0:
+                  selected.update(range(1, min(first_limit, page_count) + 1))
+              for lo, hi in source.get("page_ranges", []):
+                  selected.update(range(max(1, int(lo)), min(page_count, int(hi)) + 1))
+              matches = {}
+              terms = source.get("find_terms", [])
+              if terms:
+                  full = subprocess.check_output(["pdftotext", "-layout", "-enc", "UTF-8", str(pdf), "-"])
+                  full_pages = full.decode("utf-8", errors="replace").split("\f")
+                  min_page = int(source.get("find_after_page", 1))
+                  before = int(source.get("context_before", 1))
+                  after = int(source.get("context_after", 12))
+                  for term in terms:
+                      hits = [n for n, page in enumerate(full_pages, 1) if n >= min_page and term.casefold() in page.casefold()]
+                      matches[term] = hits[:12]
+                      if hits:
+                          chosen = hits[0]
+                          selected.update(range(max(1, chosen-before), min(page_count, chosen+after) + 1))
+                      else:
+                          print(f"FIND TERM NOT FOUND: {rel}: {term}")
+              if not selected:
+                  raise SystemExit("No pages selected for extraction: " + rel)
+              raw = subprocess.check_output(["pdftotext", "-layout", "-enc", "UTF-8", "-f", str(min(selected)), "-l", str(max(selected)), str(pdf), "-"])
+              all_pages = raw.decode("utf-8", errors="replace").split("\f")
+              # pdftotext returns every page in the requested contiguous span; keep only selected pages.
+              slug = re.sub(r"[^A-Za-z0-9._-]+", "-", rel).strip("-")
+              dest = out / (f"{index:02d}-{slug}.txt")
+              with dest.open("w", encoding="utf-8") as handle:
+                  handle.write(f"SOURCE PATH: {rel}\nSHA256: {digest}\nPDF PAGES: {page_count}\nINSPECTED PDF PAGES: {','.join(map(str, sorted(selected)))}\n")
+                  for page_no, content in enumerate(all_pages, min(selected)):
+                      if page_no in selected:
+                          handle.write(f"\n===== PDF PAGE {page_no} =====\n")
+                          handle.write(content.rstrip() + "\n")
+              ranges = []
+              for n in sorted(selected):
+                  if not ranges or n > ranges[-1][1] + 1:
+                      ranges.append([n, n])
+                  else:
+                      ranges[-1][1] = n
+              metadata.append({"path": rel, "sha256": digest, "bytes": len(data), "pdf_pages": page_count, "inspected_ranges": ranges, "find_matches": matches, "text_file": dest.name})
+              print(f"Verified and extracted {rel}: {page_count} pages; selected {len(selected)} pages in {ranges}.")
+          (out / "inspection-metadata.json").write_text(json.dumps({"batch_id": request["batch_id"], "sources": metadata}, indent=2) + "\n", encoding="utf-8")
+          PY
+
+      - name: Encrypt inspection material for private analysis
+        run: |
+          set -euo pipefail
+          tar -czf "$RUNNER_TEMP/inspection.tar.gz" -C inspection-plain .
+          openssl cms -encrypt -binary -aes-256-cbc \
+            -in "$RUNNER_TEMP/inspection.tar.gz" \
+            -out "$RUNNER_TEMP/inspection.tar.enc" \
+            -outform DER "$RUNNER_TEMP/inspection-cert.pem"
+          sha256sum "$RUNNER_TEMP/inspection.tar.enc"
+          rm -rf inspection-plain upstream "$RUNNER_TEMP/inspection.tar.gz" "$RUNNER_TEMP/inspection-cert.pem"
+
+      - name: Upload encrypted inspection artifact only
+        uses: actions/upload-artifact@v4
+        with:
+          name: cybersecurity-kb-inspection-batch-01-encrypted
+          path: ${{ runner.temp }}/inspection.tar.enc
+          if-no-files-found: error
+          retention-days: 1

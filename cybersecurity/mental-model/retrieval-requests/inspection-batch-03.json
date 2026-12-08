@@ -1,8 +1,8 @@
 {
-  "batch_id": "kb-inspection-07-session-encrypted",
+  "batch_id": "kb-inspection-07-readable",
   "upstream_repository": "Mr-Infect/cyber-security-books",
   "upstream_ref": "master",
-  "inspection_method": "Retrieve only the nine explicitly listed Git LFS PDFs; verify SHA-256 against the target manifest OIDs; extract page-indexed text from the initial pages, specified page ranges and first matching context windows; upload only the page-limited text and metadata as a short-lived GitHub Actions artifact. Do not upload source PDFs or commit extracted text.",
+  "inspection_method": "Retrieve only the nine explicitly listed Git LFS PDFs; verify SHA-256 against the target manifest OIDs; extract page-indexed text from the initial pages, specified page ranges and first matching context windows; upload only page-limited text and metadata as a short-lived readable GitHub Actions artifact. Do not upload source PDFs or commit extracted text.",
   "sources": [
     {
       "path": "cybersecurity/Building a HIPAA-Compliant Cybersecurity Program Using NIST 800-30 and CSF to Secure Protected Health Information by Eric C. Thompson (auth.) (z-lib.org).pdf",

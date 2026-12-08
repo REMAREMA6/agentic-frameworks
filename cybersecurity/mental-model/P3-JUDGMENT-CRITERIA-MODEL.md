@@ -410,3 +410,90 @@ The expanded P3 analysis covers twenty-five partially inspected PDFs and EX-001�
 - Consolidated P3 status: **PASS**
 
 The judgment-criteria model now covers 34 partially inspected PDFs and EX-001–EX-103. The earlier P3 PASS in run 47990593708 remains historical for the 25-PDF / 85-record basis.
+
+
+## 16. Batch 08 judgment criteria extension — accepted P2 evidence (run 47997579498)
+
+### JC-39 — Is penetration-test authority and objective-setting explicit?
+
+**Criteria:** written authorization exists; target and ownership are understood; objectives are clear and achievable; infeasible goals are resolved before testing.
+
+**Failure signals:** informal permission; unclear targets; scope inferred from technical reach; goals changed during execution without agreement.
+
+**Evidence:** EX-104; P2 Batch 08, SRC-070, PDF pp. 14–15.
+
+### JC-40 — Are web request semantics and demonstrated impact both assessed?
+
+**Criteria:** state-changing GET behavior is identified; the server-side effect and prerequisites are documented; impact and user-interaction requirements are distinguished.
+
+**Failure signals:** GET state changes treated as harmless; severity based only on novelty or rendering; user interaction omitted from the report.
+
+**Evidence:** EX-105–EX-106; P2 Batch 08, SRC-071, PDF pp. 97–100, 104–109.
+
+### JC-41 — Is a crime-script model bounded by its evidence base?
+
+**Criteria:** process stages and potential intervention points are traceable to the reviewed literature; representativeness and search-scope limitations are explicit.
+
+**Failure signals:** one script treated as universal; publication or terminology bias omitted; process stages invented beyond the reviewed evidence.
+
+**Evidence:** EX-107; P2 Batch 08, SRC-072, PDF pp. 8–16.
+
+### JC-42 — Is encrypted-traffic classification evaluated for the intended use?
+
+**Criteria:** target granularity and dataset are defined; relevant classification metrics include false positives and precision/recall; training and computational costs are considered.
+
+**Failure signals:** headline accuracy alone; no dataset description; method generalized to all Tor traffic; classification described as decryption.
+
+**Evidence:** EX-108; P2 Batch 08, SRC-073, PDF pp. 2–6.
+
+### JC-43 — Are automated OSINT entities and links validated?
+
+**Criteria:** collection scope is understood; extraction/model limitations are recorded; entity and relationship outputs are checked against source context by an analyst.
+
+**Failure signals:** plausible NLP output treated as verified identity; small collection sample treated as complete; model tuning and source coverage ignored.
+
+**Evidence:** EX-109–EX-110; P2 Batch 08, SRC-074, PDF pp. 8–9, 20–24, 39–42.
+
+### JC-44 — Does SSD forensic interpretation account for the actual device?
+
+**Criteria:** device/controller/firmware, operating-system and interface context are identified; TRIM/garbage-collection behavior and timing are considered; claims are bounded to the evidence.
+
+**Failure signals:** blanket recoverable/unrecoverable statements; 2014 device examples applied as current guarantees; logical deletion equated with physical erasure.
+
+**Evidence:** EX-111; P2 Batch 08, SRC-075, PDF pp. 1–7.
+
+### JC-45 — Is network automation structured, repeatable and bounded?
+
+**Criteria:** structured APIs are used where supported; inventory and variables represent device differences; templates separate common and device-specific data; tasks are idempotent.
+
+**Failure signals:** brittle CLI parsing; duplicated device configurations; repeated runs create unnecessary changes; platform differences are ignored.
+
+**Evidence:** EX-112–EX-113; P2 Batch 08, SRC-076, PDF pp. 32–33, 203–204, 379–391.
+
+### JC-46 — Does privacy analysis account for persistent third-party identifiers?
+
+**Criteria:** third-party cookies and identity leakage are considered alongside IP addresses and HTTPS; control effectiveness is evaluated against the actual linkage mechanism.
+
+**Failure signals:** IP rotation treated as sufficient; HTTPS treated as eliminating all identifier leakage; historical study percentages presented as current prevalence.
+
+**Evidence:** EX-114; P2 Batch 08, SRC-077, PDF pp. 1–3, 8–10.
+
+### JC-47 — Does DDoS architecture address distinct infrastructure and application threats?
+
+**Criteria:** infrastructure-layer and application-layer defenses are distinguished; scaling/traffic distribution, request filtering, attack-surface reduction, origin protection and logging are considered in context.
+
+**Failure signals:** one network control treated as sufficient; origin exposed without need; request-level visibility absent.
+
+**Evidence:** EX-115; P2 Batch 08, SRC-078, PDF pp. 8–25.
+
+## 17. Expanded criteria non-equivalences — Batch 08
+
+- A technically possible test is not an authorized test.
+- A state-changing GET flaw is not equivalent to a demonstrated high-impact compromise.
+- A crime script is not equivalent to a universal offender pathway.
+- Encrypted-traffic classification is not decryption.
+- An extracted entity is not a verified identity.
+- Logical deletion is not equivalent to physical SSD erasure.
+- Automation is not equivalent to safe, validated change management.
+- IP address rotation is not equivalent to browser unlinkability.
+- Infrastructure DDoS mitigation is not equivalent to application-layer resilience.

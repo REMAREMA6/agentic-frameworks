@@ -11,7 +11,7 @@
 
 This report documents preliminary work on a selected sample of the Cybersecurity Kit catalogue. It does **not** fulfill the user's original requirement for a comprehensive, source-grounded Mental Model of the actual Kit. The original brief requires reconstruction of the knowledge architecture, concepts, relationships, methods, decisions, judgment criteria, reasoning patterns, agent application and boundaries. Only five PDFs were partially inspected and 40 records were extracted. The remaining catalogue content and the Kit's agent-facing behavior have not been comprehensively reconstructed. The earlier claim that the requested build was complete was incorrect and is withdrawn. See `COMPLETION-CLAIM-ERROR-AND-STATUS-CORRECTION.md`.
 
-The completed working artifacts are:
+The preliminary artifacts produced from this limited sample are:
 1. Source Map
 2. P2 Extraction Log
 3. P3 Cue / Strategy Model
